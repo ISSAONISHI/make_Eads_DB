@@ -20,7 +20,8 @@ Prints
      test structure only), 4 cells thick (8 atomic layers), 2 x 2 in
      plane, Mg64O64, 7.5 A vacuum per side, pbc (True, True, True) as the
      slabs in 03b:
-     energy, largest force, stress (if available), time per evaluation.
+     energy, largest force, stress (if available), time per evaluation,
+     CUDA capability and peak GPU memory (to compare calculation PCs).
   4. the gas reference H2O in a 14 A box, pbc (False, False, False), as
      in 03b: energy and largest force.
 Nothing is written to structure/.
@@ -104,6 +105,10 @@ def main():
           f"{np.max(np.linalg.norm(f, axis=1)):.6f} eV/A, "
           f"{dt:.3f} s per evaluation")
     print(f"  stress (eV/A^3, Voigt) = {stress_txt}")
+    if torch.cuda.is_available():
+        print(f"  CUDA capability {torch.cuda.get_device_capability(0)}, "
+              f"peak GPU memory "
+              f"{torch.cuda.max_memory_allocated() / 1024 ** 3:.2f} GiB")
 
     import os
     import sys
