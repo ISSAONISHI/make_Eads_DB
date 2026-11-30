@@ -97,7 +97,9 @@ CANDIDATE_FIELDS = [
     "route_reason", "reacted", "reaction_detail", "recon_check",
     "recon_dE_eV", "steps", "fmax_eV_ang", "e_combined_eV", "e_surface_eV",
     "e_ads_eV", "leash_max_strain_ang", "anchor_site_dist_ang",
-    "min_ads_surface_dist_ang", "elapsed_s", "failure",
+    "min_ads_surface_dist_ang", "surface_max_disp_ang",
+    "surface_disp_gt_0p5", "site_changed", "final_site_atoms",
+    "elapsed_s", "failure",
 ]
 BEST_FIELDS = [
     "substrate", "surface", "slab", "cocatalyst", "adsorbate", "reaction",
@@ -106,6 +108,8 @@ BEST_FIELDS = [
     "e_ads_eV", "e_combined_eV", "e_surface_eV", "n_candidates",
     "n_converged", "n_reacted", "recon_check", "recon_dE_eV",
     "leash_max_strain_ang", "anchor_site_dist_ang",
+    "surface_max_disp_ang", "surface_disp_gt_0p5", "site_changed",
+    "final_site_atoms",
 ]
 
 
@@ -301,6 +305,39 @@ def reaction_check(final_traj, clean_traj, sc):
     return "; ".join(bonds), moved_txt
 
 
+def quality_flags(final_traj, clean_traj, sc):
+    """Extra columns (they do not change the most-stable-site choice):
+    surface_max_disp_ang: largest displacement of a free surface atom from
+      the 03b clean surface (all elements, minimum image); surface_disp_gt_0p5:
+      above 0.5 A, the unphysical-relaxation displacement threshold of
+      CatBench (Moon et al., Cell Rep. Phys. Sci. 6, 102968 (2025), Table
+      4), there applied to DFT-relaxed starts.
+    final_site_atoms: surface atoms bonded to the anchor in the final
+      structure (BOND_SCALE x sum of covalent radii); site_changed: True if
+      they do not contain every 03a site atom (the adsorbate left its
+      site). CatBench's adsorbate-migration test (20 % bond-length change
+      from a DFT-relaxed start) is not used, because the 03a starts are
+      placement guesses."""
+    atoms = read(final_traj)
+    clean = read(clean_traj)
+    n = sc["n_surface"]
+    free = np.ones(n, dtype=bool)
+    free[sc["fixed_indices"]] = False
+    disp, _ = find_mic(atoms.positions[:n] - clean.positions, atoms.cell,
+                       atoms.pbc)
+    dmax = float(np.linalg.norm(disp, axis=1)[free].max())
+    a = sc["anchor_index"]
+    d = atoms.get_distances(a, list(range(n)), mic=True)
+    lim = BOND_SCALE * (covalent_radii[atoms.numbers[a]]
+                        + covalent_radii[atoms.numbers[:n]])
+    bonded = [int(j) for j in np.where(d < lim)[0]]
+    sym = atoms.get_chemical_symbols()
+    return {"surface_max_disp_ang": f"{dmax:.3f}",
+            "surface_disp_gt_0p5": dmax > 0.5,
+            "site_changed": not set(sc["site_atoms"]) <= set(bonded),
+            "final_site_atoms": " ".join(f"{sym[j]}@{j}" for j in bonded)}
+
+
 def stripped_check(site_dir, e_clean):
     """(verdict, dE): 'passed' / 'rejected' / 'not checked' from
     <site_dir>/stripped; dE = E(stripped, relaxed) - E(clean surface)."""
@@ -366,6 +403,9 @@ def candidate_rows(substrate, args):
                 if x)
             row["anchor_site_dist_ang"] = " ".join(f"{d:.3f}" for d in d_site)
             row["min_ads_surface_dist_ang"] = f"{d_min:.3f}"
+            row.update(quality_flags(
+                final_traj, os.path.join(out_dir, surface, "surface",
+                                         "final.traj"), sc))
         if gas and st.get("energy_eV") is not None and \
                 surf.get("status") == "converged":
             row["e_ads_eV"] = adsorption_energy(ads, st["energy_eV"],
@@ -462,7 +502,11 @@ def summarize(substrate, args):
                      "recon_check": b.get("recon_check"),
                      "recon_dE_eV": b.get("recon_dE_eV"),
                      "leash_max_strain_ang": b["leash_max_strain_ang"],
-                     "anchor_site_dist_ang": b["anchor_site_dist_ang"]})
+                     "anchor_site_dist_ang": b["anchor_site_dist_ang"],
+                     "surface_max_disp_ang": b.get("surface_max_disp_ang"),
+                     "surface_disp_gt_0p5": b.get("surface_disp_gt_0p5"),
+                     "site_changed": b.get("site_changed"),
+                     "final_site_atoms": b.get("final_site_atoms")})
     order = {a: i for i, a in enumerate(ADSORBATE_ORDER)}
     best.sort(key=lambda r: (r["surface"], order[r["adsorbate"]]))
     path = os.path.join(out_dir, "best_sites.csv")
