@@ -2,8 +2,8 @@
 """
 substrates.py -- per-substrate settings (specification 3.1, 3.2).
 
-Only NaTaO3 is set so far (specification 3.9: NaTaO3 first); the other
-eight substrates are added after the NaTaO3 run.
+SUBSTRATES: substrates with a complete setting; PENDING: substrates whose
+bulk 00a can fetch but whose slab construction is not implemented yet.
 
 Keys
 ----
@@ -23,7 +23,8 @@ Keys
   slab               slab construction of 01a:
     normal_axis        which conventional bulk axis is the surface normal:
                        "longest" (Pnma perovskite (001): the long axis
-                       ~2 a_pc, as the previous 01a), or 0 / 1 / 2
+                       ~2 a_pc, as the previous 01a), "shortest", or
+                       0 / 1 / 2
     inplane_repeat     repeats of the two in-plane axes (in the order they
                        follow the normal axis cyclically)
     planes_per_period  atomic planes per bulk period along the normal
@@ -36,7 +37,9 @@ Keys
     n_layers           number of planes
     n_fixed_layers     bottom planes fixed (FixAtoms)
     vacuum_total_ang   vacuum in total along z (half per side)
-  termination        name of the exposed termination
+  termination        name of the exposed termination, or "auto": chosen by
+                     01c among termination_candidates (UMA surface
+                     energies); the slab's top / bottom then come from 01c
   termination_source reference / reason for the termination
 """
 
@@ -69,43 +72,105 @@ SUBSTRATES = {
     },
 }
 
+
+def _perovskite_001(a_site, b_site, anion_b, normal_axis, ppp, inplane, top,
+                    bottom):
+    """Slab settings of a (pseudo-cubic) perovskite (001): A-site planes
+    "<A>O" (A:O = 1:1) and B-site planes "<B><anions>"."""
+    b_name = b_site + "".join(f"{e}{n if n > 1 else ''}"
+                              for e, n in anion_b.items())
+    return {
+        "normal_axis": normal_axis,
+        "inplane_repeat": inplane,
+        "planes_per_period": ppp,
+        "anchor_element": b_site,
+        "plane_tol_frac": 0.35,
+        "layer_types": {f"{a_site}O": {a_site: 1, "O": 1},
+                        b_name: {b_site: 1, **anion_b}},
+        "top": top, "bottom": bottom,
+        "n_layers": 6, "n_fixed_layers": 2, "vacuum_total_ang": 15.0,
+    }
+
+
+# Added 2026-11-30 after checking the MP entries chosen by 00a (axes and
+# planes of the conventional cells; decisions of the same day):
+#   SrTiO3  mp-4651 I4/mcm: c (7.85 A = 2 a_pc) normal to (001)_pc, SrO/TiO2
+#   CaTiO3  mp-4019 Pnma:   c (7.64 A) normal, CaO/TiO2; termination by 01c
+#   BaTiO3  mp-5777 Amm2 (lowest E_hull, kept): c (3.98 A = a_pc), the
+#           shortest axis, normal; BaO/TiO2
+#   KTaO3   mp-3614 Pm-3m: any axis (2), 5-atom cell, 3 x 3 in plane
+#   CaTaO2N mp-556340 Pmc2_1 (no Pnma entry on the MP; E_hull 0.083
+#           eV/atom): c (7.86 A = 2 a_pc) normal = (010) of the Pnma setting
+#           with b long (Yue et al. 2026); CaO/TaON
+#   SrTaO2N mp-2583419 Ama2 (40 atoms, a, b, c ~ 2 a_pc): a (axis 0) normal,
+#           the only axis whose planes are SrO / TaON; 1 x 1 in plane
+#           (8.2 x 8.1 A, decided)
+SUBSTRATES.update({
+    "SrTiO3": {
+        "formula": "SrTiO3", "mp_spacegroup": None, "bulk_cell": "orthogonal",
+        "facet": "001", "facet_source": "Padilla & Vanderbilt (1998)",
+        "slab": _perovskite_001("Sr", "Ti", {"O": 2}, "longest", 4, [2, 2],
+                                "TiO2", "SrO"),
+        "termination": "TiO2",
+        "termination_source": "specification table 3-2 (Padilla & "
+                              "Vanderbilt 1998)"},
+    "CaTiO3": {
+        "formula": "CaTiO3", "mp_spacegroup": None, "bulk_cell": "orthogonal",
+        "facet": "001", "facet_source": "Eglitis & Vanderbilt (2008)",
+        "slab": _perovskite_001("Ca", "Ti", {"O": 2}, "longest", 4, [2, 2],
+                                None, None),
+        "termination": "auto",
+        "termination_candidates": ["CaO", "TiO2"],
+        "termination_source": "01c: UMA surface energies (Eglitis & "
+                              "Vanderbilt 2008: CaO and TiO2 close)"},
+    "BaTiO3": {
+        "formula": "BaTiO3", "mp_spacegroup": None, "bulk_cell": "orthogonal",
+        "facet": "001", "facet_source": "Eglitis & Vanderbilt (2007)",
+        "slab": _perovskite_001("Ba", "Ti", {"O": 2}, "shortest", 2, [2, 2],
+                                "TiO2", "BaO"),
+        "termination": "TiO2",
+        "termination_source": "specification table 3-2 (Eglitis & "
+                              "Vanderbilt 2007)"},
+    "KTaO3": {
+        "formula": "KTaO3", "mp_spacegroup": None, "bulk_cell": "orthogonal",
+        "facet": "001", "facet_source": "Zhao & Selloni (2019)",
+        "slab": _perovskite_001("K", "Ta", {"O": 2}, 2, 2, [3, 3],
+                                "KO", "TaO2"),
+        "termination": "KO",
+        "termination_source": "specification table 3-2 (Zhao & Selloni "
+                              "2019; Wang et al. 2018)"},
+    "CaTaO2N": {
+        "formula": "CaTaO2N", "mp_spacegroup": None,
+        "bulk_cell": "orthogonal",
+        "facet": "010", "facet_source": "Yue et al. (2026), Pnma setting",
+        "slab": _perovskite_001("Ca", "Ta", {"O": 1, "N": 1}, "longest", 4,
+                                [2, 2], "TaON", "CaO"),
+        "termination": "TaON",
+        "termination_source": "specification table 3-2 (Yue et al. 2026)"},
+    "SrTaO2N": {
+        "formula": "SrTaO2N", "mp_spacegroup": None,
+        "bulk_cell": "orthogonal",
+        "facet": "001", "facet_source": "Ouhbi & Aschauer (2018)",
+        "slab": _perovskite_001("Sr", "Ta", {"O": 1, "N": 1}, 0, 4, [1, 1],
+                                "TaON", "SrO"),
+        "termination": "TaON",
+        "termination_source": "specification table 3-2 (Ouhbi & Aschauer "
+                              "2018)"},
+})
+
 # Substrates whose bulk is fetched by 00a but whose slab construction is not
-# set yet (specification table 3-1; added to SUBSTRATES once the MP entry
-# chosen by 00a has been checked). Same keys as SUBSTRATES where known.
+# implemented yet (the surface normal is not a cell axis).
 PENDING = {
-    "SrTiO3": {"formula": "SrTiO3", "mp_spacegroup": None,
-               "facet": "001", "termination": "TiO2",
-               "termination_source": "specification table 3-2 (Padilla & "
-                                     "Vanderbilt 1998)"},
-    "CaTiO3": {"formula": "CaTiO3", "mp_spacegroup": None,
-               "facet": "001", "termination": None,
-               "termination_source": "UMA surface energies (01c); "
-                                     "Eglitis & Vanderbilt (2008) close"},
-    "BaTiO3": {"formula": "BaTiO3", "mp_spacegroup": None,
-               "facet": "001", "termination": "TiO2",
-               "termination_source": "specification table 3-2 (Eglitis & "
-                                     "Vanderbilt 2007)"},
-    "KTaO3": {"formula": "KTaO3", "mp_spacegroup": None,
-              "facet": "001", "termination": "KO",
-              "termination_source": "specification table 3-2 (Zhao & "
-                                    "Selloni 2019; Wang et al. 2018)"},
-    # anatase (I4_1/amd, 141): the lowest TiO2 entry of the MP is not
-    # anatase (specification table 3-1)
+    # anatase mp-390 (I4_1/amd) is the lowest TiO2 entry anyway
     "TiO2": {"formula": "TiO2", "mp_spacegroup": 141,
              "facet": "101", "termination": "stoichiometric",
              "termination_source": "specification table 3-2 (Lazzeri et "
                                    "al. 2001)"},
-    "CaTaO2N": {"formula": "CaTaO2N", "mp_spacegroup": None,
-                "facet": "010", "termination": "TaON",
-                "termination_source": "specification table 3-2 (Yue et al. "
-                                      "2026)"},
-    "SrTaO2N": {"formula": "SrTaO2N", "mp_spacegroup": None,
-                "facet": "001", "termination": "TaON",
-                "termination_source": "specification table 3-2 (Ouhbi & "
-                                      "Aschauer 2018)"},
-    "BiVO4": {"formula": "BiVO4", "mp_spacegroup": None,
-              "facet": "001", "termination": None,
-              "termination_source": "UMA surface energies (01c)"},
+    # monoclinic clinobisvanite (C2/c, 15; decided 2026-11-30); the lowest
+    # entry is tetragonal I4_1/a (mp-23044)
+    "BiVO4": {"formula": "BiVO4", "mp_spacegroup": 15,
+              "facet": "001", "termination": "auto",
+              "termination_source": "01c: UMA surface energies"},
 }
 
 # order of the calculation (specification 3.9; decided 2026-11-30)

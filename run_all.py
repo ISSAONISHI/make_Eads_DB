@@ -16,7 +16,9 @@ skipped and an interrupted one resumes, so the whole command can simply be
 started again after a stop):
   00c  rutile cocatalyst bulks (once, mace_env)
   00a  substrate bulk from the Materials Project (mace_env)
-  00b  bulk relaxation              01a  slab
+  00b  bulk relaxation
+  01c  termination from UMA surface energies (termination "auto" only)
+  01a  slab
   01b  slab relaxation              02a  cocatalyst layers
   02b  loaded-slab relaxation
   02c  oxide surfaces (MD), then 02c --include-metals for the metals
@@ -114,8 +116,10 @@ def run_substrate(sub, args):
         if run("00a", mace_python() + [os.path.join(ROOT, "00a_fetch_bulk.py")]
                + s, f"{sub}_00a"):
             return "00a"
-    steps = [
-        ("00b", py("00b_relax_bulk.py") + s),
+    steps = [("00b", py("00b_relax_bulk.py") + s)]
+    if cfg.get(sub)["termination"] == "auto":
+        steps.append(("01c", py("01c_compare_terminations.py") + s))
+    steps += [
         ("01a", py("01a_build_slabs.py") + s),
         ("01b", py("01b_relax_slabs.py") + s),
         ("02a", py("02a_build_loaded_slabs.py") + s),

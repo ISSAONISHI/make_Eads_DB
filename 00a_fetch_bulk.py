@@ -21,7 +21,8 @@ Selection (config/substrates.py, mp_spacegroup)
 Output (structure/<substrate>/bulk/)
 ------------------------------------
   <substrate>_mp.cif, <substrate>_mp.json
-  An existing CIF is kept (no query) unless --refetch.
+  An existing CIF is kept (no query) unless --refetch, or unless config
+  mp_spacegroup asks for another space group than the saved entry has.
 """
 
 import argparse
@@ -32,7 +33,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "module"))
 sys.path.insert(0, os.path.join(ROOT, "config"))
 import substrates as cfg  # noqa: E402
-from common import step_dir  # noqa: E402
+from common import read_json, step_dir  # noqa: E402
 
 
 def mp_paths(substrate):
@@ -58,8 +59,15 @@ def main(argv=None):
         conf = cfg.get_any(name)
         cif, meta = mp_paths(name)
         if os.path.isfile(cif) and not args.refetch:
-            print(f"[skip] {name}: {cif} exists (--refetch to query again)")
-            continue
+            want = conf["mp_spacegroup"]
+            have = read_json(meta).get("spacegroup_number") \
+                if os.path.isfile(meta) else None
+            if want is None or have == want:
+                print(f"[skip] {name}: {cif} exists (--refetch to query "
+                      f"again)")
+                continue
+            print(f"[refetch] {name}: the saved entry has space group "
+                  f"{have}, config asks for {want}")
         print(f"\n=== {name} ({conf['formula']})", flush=True)
         fetch_selected(conf["formula"], args.api_key, cif, meta,
                        spacegroup_number=conf["mp_spacegroup"])

@@ -15,9 +15,12 @@ Construction (config/substrates.py "slab"; the previous 01a generalized)
   1. The bulk cell must be orthogonal. normal_axis selects the conventional
      axis along the surface normal ("longest": the longest axis, e.g. the
      ~2 a_pc axis of a Pnma perovskite, whose (001)_pc planes are normal
-     to it, as the previous 01a). A cyclic axis permutation (a proper
-     rotation) puts it on z; the two other axes, in cyclic order, are
-     repeated inplane_repeat times.
+     to it, as the previous 01a; "shortest"; or 0 / 1 / 2). A cyclic axis
+     permutation (a proper rotation) puts it on z; the two other axes, in
+     cyclic order, are repeated inplane_repeat times.
+     Termination "auto" (config): the top / bottom plane types come from
+     01c (slab_initial/termination.json); the substrate is skipped until
+     01c has decided.
   2. Atoms are assigned to ideal planes: spacing = period /
      planes_per_period along the normal, anchored on the lowest atom of
      anchor_element; every atom must lie within plane_tol_frac of a plane.
@@ -121,7 +124,8 @@ def orient(bulk, normal_axis, inplane_repeat, n_periods):
 def build_slab(bulk, sconf):
     lengths = bulk.cell.lengths()
     na = sconf["normal_axis"]
-    normal = int(np.argmax(lengths)) if na == "longest" else int(na)
+    normal = (int(np.argmax(lengths)) if na == "longest" else
+              int(np.argmin(lengths)) if na == "shortest" else int(na))
     n_layers = int(sconf["n_layers"])
     ppp = int(sconf["planes_per_period"])
     period = lengths[normal]
@@ -164,7 +168,7 @@ def build_slab(bulk, sconf):
 
     bulk_ratio = ratio(Formula(bulk.get_chemical_formula()).count())
     slab_ratio = ratio(Formula(slab.get_chemical_formula()).count())
-    if slab_ratio != bulk_ratio:
+    if slab_ratio != bulk_ratio and not sconf.get("allow_nonstoichiometric"):
         raise RuntimeError(f"slab {slab.get_chemical_formula()} is not "
                            f"stoichiometric")
 
@@ -198,6 +202,29 @@ def build_slab(bulk, sconf):
     return slab, info
 
 
+def termination_path(substrate):
+    """01c decision file."""
+    return os.path.join(step_dir(substrate, "slab_initial"),
+                        "termination.json")
+
+
+def resolve_termination(substrate, conf):
+    """(slab config, termination, source). termination "auto": top and
+    bottom from 01c (structure/<substrate>/slab_initial/termination.json);
+    (None, None, None) while 01c has not decided."""
+    sconf = dict(conf["slab"])
+    if conf["termination"] != "auto":
+        return sconf, conf["termination"], conf["termination_source"]
+    path = termination_path(substrate)
+    if not os.path.isfile(path):
+        return None, None, None
+    from common import read_json
+    d = read_json(path)
+    sconf["top"], sconf["bottom"] = d["top"], d["bottom"]
+    return sconf, d["top"], (f"01c: UMA surface energies "
+                             f"{d['surface_energy_J_m2']} J/m^2")
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description="Build substrate slabs")
     target = p.add_mutually_exclusive_group(required=True)
@@ -227,21 +254,25 @@ def main(argv=None):
             print(f"[skip] {name}: {bulk_cif} not found (run 00b)")
             continue
         bulk = load_bulk(bulk_cif)
-        slab, info = build_slab(bulk, conf["slab"])
+        sconf, term, term_src = resolve_termination(name, conf)
+        if sconf is None:
+            print(f"[skip] {name}: termination 'auto' not decided yet (run "
+                  f"01c_compare_terminations.py)")
+            continue
+        slab, info = build_slab(bulk, sconf)
         os.makedirs(out, exist_ok=True)
         write(traj, slab)
         write(os.path.join(out, f"{sname}.cif"), slab)
         write_json(sidecar_path(out, sname), {
             "name": sname, "substrate": name, "facet": conf["facet"],
-            "termination": conf["termination"],
-            "termination_source": conf["termination_source"],
+            "termination": term, "termination_source": term_src,
             "bulk_task": args.bulk_task,
             "bulk_cif": os.path.abspath(bulk_cif),
             "bulk_sha256": file_sha256(bulk_cif),
             "symbols": slab.get_chemical_symbols(),
-            "slab_config": conf["slab"], **info})
+            "slab_config": sconf, **info})
         row = {"name": sname, "substrate": name, "facet": conf["facet"],
-               "termination": conf["termination"],
+               "termination": term,
                "bulk_task": args.bulk_task, "n_atoms": len(slab),
                "formula": slab.get_chemical_formula(),
                "cell_a_ang": info["cell_lengths_ang"][0],
