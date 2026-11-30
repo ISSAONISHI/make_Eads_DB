@@ -1,0 +1,262 @@
+# -*- coding: utf-8 -*-
+"""
+01a_build_slabs.py -- cut the undoped slab of each substrate (one facet,
+one termination) from the relaxed bulk of 00b. ASE only (seconds).
+
+  python 01a_build_slabs.py --substrates NaTaO3 --bulk-task oc22
+  python 01a_build_slabs.py --all
+
+--bulk-task: which 00b bulk (structure/<substrate>/bulk/
+<substrate>_bulk_<task>.cif) is used; required until open question 9 is
+decided (config BULK_TASK).
+
+Construction (config/substrates.py "slab"; the previous 01a generalized)
+-----------------------------------------------------------------------
+  1. The bulk cell must be orthogonal. normal_axis selects the conventional
+     axis along the surface normal ("longest": the longest axis, e.g. the
+     ~2 a_pc axis of a Pnma perovskite, whose (001)_pc planes are normal
+     to it, as the previous 01a). A cyclic axis permutation (a proper
+     rotation) puts it on z; the two other axes, in cyclic order, are
+     repeated inplane_repeat times.
+  2. Atoms are assigned to ideal planes: spacing = period /
+     planes_per_period along the normal, anchored on the lowest atom of
+     anchor_element; every atom must lie within plane_tol_frac of a plane.
+     Each plane's composition must match one of layer_types (element
+     ratio).
+  3. The lowest block of n_layers planes that starts with the `bottom`
+     type (away from the periodic boundary of the repeated cell) is cut;
+     its top plane must be the `top` type (the termination) and the slab
+     must have the bulk composition (stoichiometric).
+  4. The slab is centred along z with vacuum_total_ang of vacuum in total
+     (half per side), pbc (True, True, False); the bottom n_fixed_layers
+     planes are fixed (FixAtoms). Atoms are sorted by plane (bottom first),
+     element, x, y.
+
+Output (structure/<substrate>/slab_initial/)
+--------------------------------------------
+  <substrate>_f<facet>.traj (input of 01b; pbc, FixAtoms), .cif, .json
+  (sidecar: planes, termination, fixed atoms, bulk file and hash, config),
+  manifest.csv. An existing slab is not replaced without --overwrite.
+"""
+
+import argparse
+import hashlib
+import math
+import os
+import sys
+from fractions import Fraction
+
+import numpy as np
+from ase import Atoms
+from ase.constraints import FixAtoms
+from ase.formula import Formula
+from ase.io import read, write
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(ROOT, "module"))
+sys.path.insert(0, os.path.join(ROOT, "config"))
+import substrates as cfg  # noqa: E402
+from common import (read_csv, sidecar_path, step_dir,  # noqa: E402
+                    write_csv, write_json)
+
+ANGLE_TOL_DEG = 0.1
+MANIFEST_FIELDS = ["name", "substrate", "facet", "termination", "bulk_task",
+                   "n_atoms", "formula", "cell_a_ang", "cell_b_ang",
+                   "thickness_ang"]
+
+
+def slab_name(substrate, facet):
+    return f"{substrate}_f{facet}"
+
+
+def file_sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        h.update(f.read())
+    return h.hexdigest()
+
+
+def load_bulk(path):
+    bulk = read(path)
+    angles = bulk.cell.angles()
+    if np.max(np.abs(angles - 90.0)) > ANGLE_TOL_DEG:
+        raise ValueError(f"bulk cell is not orthogonal: angles={angles}")
+    return Atoms(bulk.get_chemical_symbols(),
+                 scaled_positions=bulk.get_scaled_positions(),
+                 cell=np.diag(bulk.cell.lengths()), pbc=True)
+
+
+def ratio(counts):
+    """Element ratio normalised by the smallest count (exact fractions)."""
+    m = min(counts.values())
+    return {e: Fraction(n, m) for e, n in counts.items()}
+
+
+def layer_type(symbols, layer_types):
+    counts = {}
+    for s in symbols:
+        counts[s] = counts.get(s, 0) + 1
+    if not counts:
+        return None
+    r = ratio(counts)
+    for name, comp in layer_types.items():
+        if set(comp) == set(r) and ratio(comp) == r:
+            return name
+    return None
+
+
+def orient(bulk, normal_axis, inplane_repeat, n_periods):
+    """Cyclic axis permutation (proper rotation) putting `normal_axis` on z;
+    the in-plane axes (in cyclic order) repeated inplane_repeat, the normal
+    n_periods."""
+    perm = [(normal_axis + 1) % 3, (normal_axis + 2) % 3, normal_axis]
+    lengths = bulk.cell.lengths()[perm]
+    frac = bulk.get_scaled_positions()[:, perm]
+    oriented = Atoms(bulk.get_chemical_symbols(), scaled_positions=frac,
+                     cell=np.diag(lengths), pbc=True)
+    reps = (int(inplane_repeat[0]), int(inplane_repeat[1]), int(n_periods))
+    return oriented.repeat(reps), perm
+
+
+def build_slab(bulk, sconf):
+    lengths = bulk.cell.lengths()
+    na = sconf["normal_axis"]
+    normal = int(np.argmax(lengths)) if na == "longest" else int(na)
+    n_layers = int(sconf["n_layers"])
+    ppp = int(sconf["planes_per_period"])
+    period = lengths[normal]
+    n_periods = math.ceil(n_layers / ppp) + 2
+    big, perm = orient(bulk, normal, sconf["inplane_repeat"], n_periods)
+
+    spacing = period / ppp
+    n_planes = ppp * n_periods
+    z = big.positions[:, 2]
+    symbols = big.get_chemical_symbols()
+    anchor = sconf["anchor_element"]
+    z0 = np.min(z[[i for i, s in enumerate(symbols) if s == anchor]])
+    k_raw = (z - z0) / spacing
+    k = np.rint(k_raw).astype(int)
+    resid = np.abs(k_raw - k)
+    if resid.max() > sconf["plane_tol_frac"]:
+        raise ValueError(f"an atom is {resid.max():.2f} plane spacings away "
+                         f"from the nearest ideal plane; plane assignment "
+                         f"is ambiguous")
+    k = np.mod(k, n_planes)
+    types = {}
+    for kk in range(n_planes):
+        members = [symbols[i] for i in range(len(big)) if k[i] == kk]
+        t = layer_type(members, sconf["layer_types"])
+        if t is None:
+            raise ValueError(f"plane {kk} has unexpected composition "
+                             f"{sorted(members)}")
+        types[kk] = t
+    top, bottom = sconf["top"], sconf["bottom"]
+    k0 = next((kk for kk in range(1, n_planes - n_layers)
+               if types[kk] == bottom
+               and types[kk + n_layers - 1] == top), None)
+    if k0 is None:
+        raise RuntimeError(f"no block of {n_layers} planes from {bottom} "
+                           f"(bottom) to {top} (top)")
+    keep = [i for i in range(len(big)) if k0 <= k[i] < k0 + n_layers]
+    slab = big[keep]
+    layer_index = [int(k[i] - k0) for i in keep]
+    layer_types = [types[k0 + j] for j in range(n_layers)]
+
+    bulk_ratio = ratio(Formula(bulk.get_chemical_formula()).count())
+    slab_ratio = ratio(Formula(slab.get_chemical_formula()).count())
+    if slab_ratio != bulk_ratio:
+        raise RuntimeError(f"slab {slab.get_chemical_formula()} is not "
+                           f"stoichiometric")
+
+    sym = slab.get_chemical_symbols()
+    order = sorted(range(len(slab)),
+                   key=lambda i: (layer_index[i], sym[i],
+                                  round(slab.positions[i, 0], 3),
+                                  round(slab.positions[i, 1], 3)))
+    slab = slab[order]
+    layer_index = [layer_index[i] for i in order]
+
+    vacuum = float(sconf["vacuum_total_ang"])
+    cell = np.array(slab.cell)
+    zs = slab.positions[:, 2]
+    thickness = float(zs.max() - zs.min())
+    cell[2] = [0.0, 0.0, thickness + vacuum]
+    slab.set_cell(cell, scale_atoms=False)
+    slab.pbc = [True, True, False]
+    slab.center(axis=2)
+    n_fixed = int(sconf["n_fixed_layers"])
+    fixed = [i for i, li in enumerate(layer_index) if li < n_fixed]
+    slab.set_constraint(FixAtoms(indices=fixed))
+    info = {"normal_bulk_axis": normal,
+            "axis_permutation": [int(p) for p in perm],
+            "inplane_repeat": list(sconf["inplane_repeat"]),
+            "n_layers": n_layers, "layer_types": layer_types,
+            "layer_index": layer_index, "n_fixed_layers": n_fixed,
+            "fixed_indices": fixed, "thickness_ang": thickness,
+            "vacuum_total_ang": vacuum,
+            "cell_lengths_ang": [float(x) for x in slab.cell.lengths()]}
+    return slab, info
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description="Build substrate slabs")
+    target = p.add_mutually_exclusive_group(required=True)
+    target.add_argument("--all", action="store_true")
+    target.add_argument("--substrates", nargs="+")
+    p.add_argument("--bulk-task", default=cfg.BULK_TASK,
+                   help="00b bulk to use (required until config BULK_TASK "
+                        "is set)")
+    p.add_argument("--overwrite", action="store_true")
+    args = p.parse_args(sys.argv[1:] if argv is None else argv)
+    if not args.bulk_task:
+        sys.exit("--bulk-task is required (open question 9 not decided; "
+                 "config BULK_TASK is None)")
+    names = list(cfg.SUBSTRATES) if args.all else args.substrates
+    for name in names:
+        conf = cfg.get(name)
+        out = step_dir(name, "slab_initial")
+        sname = slab_name(name, conf["facet"])
+        traj = os.path.join(out, f"{sname}.traj")
+        if os.path.isfile(traj) and not args.overwrite:
+            print(f"[skip] {sname}: {traj} exists (--overwrite to rebuild; "
+                  f"01b may be using it)")
+            continue
+        bulk_cif = os.path.join(step_dir(name, "bulk"),
+                                f"{name}_bulk_{args.bulk_task}.cif")
+        if not os.path.isfile(bulk_cif):
+            print(f"[skip] {name}: {bulk_cif} not found (run 00b)")
+            continue
+        bulk = load_bulk(bulk_cif)
+        slab, info = build_slab(bulk, conf["slab"])
+        os.makedirs(out, exist_ok=True)
+        write(traj, slab)
+        write(os.path.join(out, f"{sname}.cif"), slab)
+        write_json(sidecar_path(out, sname), {
+            "name": sname, "substrate": name, "facet": conf["facet"],
+            "termination": conf["termination"],
+            "termination_source": conf["termination_source"],
+            "bulk_task": args.bulk_task,
+            "bulk_cif": os.path.abspath(bulk_cif),
+            "bulk_sha256": file_sha256(bulk_cif),
+            "symbols": slab.get_chemical_symbols(),
+            "slab_config": conf["slab"], **info})
+        row = {"name": sname, "substrate": name, "facet": conf["facet"],
+               "termination": conf["termination"],
+               "bulk_task": args.bulk_task, "n_atoms": len(slab),
+               "formula": slab.get_chemical_formula(),
+               "cell_a_ang": info["cell_lengths_ang"][0],
+               "cell_b_ang": info["cell_lengths_ang"][1],
+               "thickness_ang": info["thickness_ang"]}
+        mpath = os.path.join(out, "manifest.csv")
+        rows = [r for r in (read_csv(mpath) if os.path.isfile(mpath)
+                            else []) if r["name"] != sname] + [row]
+        write_csv(mpath, rows, MANIFEST_FIELDS)
+        print(f"{sname}: {slab.get_chemical_formula()} ({len(slab)} atoms), "
+              f"cell {np.round(slab.cell.lengths(), 3).tolist()} A, "
+              f"thickness {info['thickness_ang']:.2f} A, planes (bottom->top) "
+              f"{info['layer_types']}, {len(info['fixed_indices'])} atoms "
+              f"fixed -> {traj}")
+
+
+if __name__ == "__main__":
+    main()

@@ -17,6 +17,15 @@ MACE (fallback route)
   (module/relax.py), fmax 0.0005 eV/A, at most 3000 steps. Not inside
   torch.no_grad(): MACE computes the forces by automatic differentiation.
   Loaded only when a structure needs it.
+  fairchem-core 2.23.0 needs e3nn>=0.5 and mace-torch 0.3.16 needs
+  e3nn==0.4.4, so MACE cannot be installed in uma_env. When mace cannot be
+  imported (mace_mode "auto" in uma_env, or "subprocess"), the MACE stage
+  runs in mace_env as a separate process: `conda run -n mace_env python
+  module/mace_worker.py <stage folder>` (conda from the CONDA_EXE
+  environment variable, else "conda"). The stage folder gets input.traj
+  (start structure, FixAtoms) and input.json (all constraints: FixAtoms,
+  leashes, tether; fmax, steps, cell mask, MACE settings); the worker
+  writes the same files as an in-process stage.
 Route (relax_with_route)
 ------------------------
   The constraints of the structure (FixAtoms, leashes, tether) are kept in
@@ -75,6 +84,9 @@ MACE_DTYPE = "float64"
 MACE_FMAX = 0.0005
 MAX_STEPS = 3000
 INITIAL_FMAX_THRESHOLD = 100.0
+MACE_ENV = "mace_env"
+WORKER = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                      "mace_worker.py")
 
 FINAL = ("converged", "unconverged", "failed")
 STAGE_UMA = "uma"
@@ -86,12 +98,26 @@ class Calculators:
     """UMA and MACE calculators, created on first use."""
 
     def __init__(self, device="cuda", uma_model=UMA_MODEL, uma_task=UMA_TASK,
-                 mace_model=MACE_MODEL, mace_dtype=MACE_DTYPE):
+                 mace_model=MACE_MODEL, mace_dtype=MACE_DTYPE,
+                 mace_mode="auto", mace_env=MACE_ENV, mace_command=None):
+        """mace_mode: "auto" (in-process if mace can be imported, else
+        subprocess), "inprocess" or "subprocess"; mace_env: conda
+        environment of the subprocess; mace_command: full command list
+        replacing `conda run -n <mace_env> --no-capture-output python`."""
         self.device = device
         self.uma_model = uma_model
         self.uma_task = uma_task
         self.mace_model = mace_model
         self.mace_dtype = mace_dtype
+        if mace_mode not in ("auto", "inprocess", "subprocess"):
+            raise ValueError(f"mace_mode {mace_mode!r}")
+        if mace_mode == "auto":
+            import importlib.util
+            mace_mode = ("inprocess" if importlib.util.find_spec("mace")
+                         else "subprocess")
+        self.mace_mode = mace_mode
+        self.mace_env = mace_env
+        self.mace_command = mace_command
         self._predictor = None
         self._uma = {}
         self._mace = None
@@ -119,8 +145,30 @@ class Calculators:
         return {"uma": {"model": self.uma_model,
                         "task": task or self.uma_task,
                         "inference_settings": UMA_INFERENCE_SETTINGS},
-                "mace": {"model": self.mace_model, "dtype": self.mace_dtype},
+                "mace": {"model": self.mace_model, "dtype": self.mace_dtype,
+                         "mode": self.mace_mode,
+                         "env": (self.mace_env if self.mace_mode ==
+                                 "subprocess" else None)},
                 "device": self.device}
+
+    def subprocess_command(self):
+        if self.mace_command:
+            return list(self.mace_command)
+        conda = os.environ.get("CONDA_EXE") or "conda"
+        return [conda, "run", "-n", self.mace_env, "--no-capture-output",
+                "python"]
+
+    def run_mace_stage(self, atoms, work, fmax, max_steps, *, cell_mask,
+                       retry, label):
+        """MACE stage in-process or in mace_env (see the module
+        docstring)."""
+        if self.mace_mode == "inprocess":
+            return run_stage(atoms, work, self.mace(), fmax, max_steps,
+                             no_grad=False, cell_mask=cell_mask,
+                             retry=retry, label=label)
+        return run_stage_subprocess(atoms, work, self, fmax, max_steps,
+                                    cell_mask=cell_mask, retry=retry,
+                                    label=label)
 
 
 def _optimizable(atoms, cell_mask):
@@ -231,6 +279,87 @@ def _write_final(atoms, work):
     write(os.path.join(work, "final.cif"), out)
 
 
+def serialize_constraints(atoms):
+    """JSON-ready list of the constraints of `atoms` (FixAtoms,
+    BondWindowLeash, ZWindowTether)."""
+    from adsorbates import BondWindowLeash, ZWindowTether
+    out = []
+    for c in atoms.constraints:
+        if isinstance(c, FixAtoms):
+            out.append({"type": "FixAtoms",
+                        "indices": [int(i) for i in c.get_indices()]})
+        elif isinstance(c, BondWindowLeash):
+            out.append({"type": "BondWindowLeash",
+                        "pairs": [list(p) for p in c.pairs], "k": c.k})
+        elif isinstance(c, ZWindowTether):
+            out.append({"type": "ZWindowTether",
+                        "entries": [list(e) for e in c.entries], "k": c.k})
+        else:
+            raise TypeError(f"cannot pass constraint {type(c).__name__} to "
+                            f"the MACE subprocess")
+    return out
+
+
+def restore_constraints(atoms, spec):
+    from adsorbates import BondWindowLeash, ZWindowTether
+    cons = []
+    for c in spec:
+        if c["type"] == "FixAtoms":
+            cons.append(FixAtoms(indices=c["indices"]))
+        elif c["type"] == "BondWindowLeash":
+            cons.append(BondWindowLeash(c["pairs"], c["k"]))
+        elif c["type"] == "ZWindowTether":
+            cons.append(ZWindowTether(c["entries"], c["k"]))
+        else:
+            raise ValueError(f"unknown constraint {c['type']!r}")
+    atoms.set_constraint(cons)
+
+
+def run_stage_subprocess(atoms, work, calcs, fmax, max_steps, *, cell_mask,
+                         retry, label):
+    """run_stage with MACE in mace_env (module/mace_worker.py). Returns
+    the stage status; `atoms` ends at the stage's final structure."""
+    import subprocess
+    os.makedirs(work, exist_ok=True)
+    status_path = os.path.join(work, "status.json")
+    old = read_json(status_path) if os.path.isfile(status_path) else {}
+    if not (old.get("status") in FINAL and old["status"] not in retry):
+        start = atoms.copy()
+        start.calc = None
+        start.set_constraint([c for c in atoms.constraints
+                              if isinstance(c, FixAtoms)])
+        write(os.path.join(work, "input.traj"), start)
+        write_json(os.path.join(work, "input.json"), {
+            "constraints": serialize_constraints(atoms),
+            "fmax": fmax, "max_steps": max_steps, "cell_mask": cell_mask,
+            "retry": sorted(retry), "label": label,
+            "mace": {"model": calcs.mace_model, "dtype": calcs.mace_dtype,
+                     "device": calcs.device}})
+        cmd = calcs.subprocess_command() + [WORKER, os.path.abspath(work)]
+        with open(os.path.join(work, "worker.log"), "a") as log:
+            log.write("# " + " ".join(cmd) + "\n")
+            log.flush()
+            proc = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT)
+        if proc.returncode != 0 and not os.path.isfile(status_path):
+            status = {"stage": label, "status": "failed",
+                      "failure": f"MACE subprocess exited with "
+                                 f"{proc.returncode} (see worker.log)"}
+            write_json(status_path, status)
+            return status
+    status = read_json(status_path)
+    if status.get("status") == "running":
+        status.update({"status": "failed",
+                       "failure": "MACE subprocess ended while running "
+                                  "(see worker.log)"})
+        write_json(status_path, status)
+        return status
+    final = os.path.join(work, "final.traj")
+    if status.get("status") in ("converged", "unconverged") and \
+            os.path.isfile(final):
+        _set_structure(atoms, read(final), cell_mask is not None)
+    return status
+
+
 def relax_with_route(atoms, work, calcs, info=None, *, task=None,
                      fmax_uma=UMA_FMAX, fmax_mace=MACE_FMAX,
                      max_steps=MAX_STEPS,
@@ -321,10 +450,11 @@ def relax_with_route(atoms, work, calcs, info=None, *, task=None,
 
     # MACE pre-relaxation of the start structure, then UMA again
     mace_atoms = start.copy()
-    s = run_stage(mace_atoms, os.path.join(work, STAGE_MACE), calcs.mace(),
-                  fmax_mace, max_steps, no_grad=False, cell_mask=cell_mask,
-                  retry=stage_retry if stage_retry & {"failed"} else (),
-                  label=STAGE_MACE)
+    s = calcs.run_mace_stage(
+        mace_atoms, os.path.join(work, STAGE_MACE), fmax_mace, max_steps,
+        cell_mask=cell_mask,
+        retry=stage_retry if stage_retry & {"failed"} else (),
+        label=STAGE_MACE)
     stages[STAGE_MACE] = _brief(s)
     if s["status"] == "failed":
         return finish("failed", s, {"failure": f"MACE: {s['failure']}"})
