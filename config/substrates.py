@@ -158,14 +158,26 @@ SUBSTRATES.update({
                               "2018)"},
 })
 
+# TiO2 anatase (101) (added 2026-12-01): mp-390 (I4_1/amd, the lowest TiO2
+# entry anyway). ase.build.surface (1, 0, 1) of the conventional cell gives
+# a 10.33 x 3.78 A rectangular cell stacked in Ti4O8 units (O2 / Ti4O4 band
+# / O2, atoms within 0.73 A; units 1.18 A apart, period 3.52 A), so units
+# split at gaps > 1.0 A are stoichiometric and end with the two-fold O on
+# top. 1 x 3 in plane (10.3 x 11.3 A), 4 units (~12.9 A), 2 fixed.
+SUBSTRATES["TiO2"] = {
+    "formula": "TiO2", "mp_spacegroup": 141, "bulk_cell": "orthogonal",
+    "facet": "101", "facet_source": "Lazzeri et al. (2001) PRB 63, 155409",
+    "slab": {"mode": "miller", "miller": [1, 0, 1], "inplane_repeat": [1, 3],
+             "unit_gap_ang": 1.0,
+             "layer_types": {"TiO2": {"Ti": 1, "O": 2}},
+             "top": "TiO2", "bottom": "TiO2",
+             "n_layers": 4, "n_fixed_layers": 2, "vacuum_total_ang": 15.0},
+    "termination": "stoichiometric",
+    "termination_source": "specification table 3-2 (Lazzeri et al. 2001)"}
+
 # Substrates whose bulk is fetched by 00a but whose slab construction is not
-# implemented yet (the surface normal is not a cell axis).
+# implemented yet.
 PENDING = {
-    # anatase mp-390 (I4_1/amd) is the lowest TiO2 entry anyway
-    "TiO2": {"formula": "TiO2", "mp_spacegroup": 141,
-             "facet": "101", "termination": "stoichiometric",
-             "termination_source": "specification table 3-2 (Lazzeri et "
-                                   "al. 2001)"},
     # monoclinic clinobisvanite (C2/c, 15; decided 2026-11-30); the lowest
     # entry is tetragonal I4_1/a (mp-23044)
     "BiVO4": {"formula": "BiVO4", "mp_spacegroup": 15,

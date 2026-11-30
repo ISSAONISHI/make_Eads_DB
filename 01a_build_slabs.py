@@ -34,6 +34,14 @@ Construction (config/substrates.py "slab"; the previous 01a generalized)
      (half per side), pbc (True, True, False); the bottom n_fixed_layers
      planes are fixed (FixAtoms). Atoms are sorted by plane (bottom first),
      element, x, y.
+  slab mode "miller" (facets whose normal is not a cell axis, e.g. anatase
+  (101)): ase.build.surface(bulk, miller) gives the stacking (its in-plane
+  cell must be rectangular), repeated inplane_repeat times in plane; the
+  atoms are grouped into units along z, a new unit starting wherever two
+  consecutive atoms (sorted by height) are more than unit_gap_ang apart;
+  each unit's composition must match layer_types, and the lowest interior
+  block of n_layers units from `bottom` to `top` is kept (steps 3 and 4
+  then as above, "planes" being these units).
 
 Output (structure/<substrate>/slab_initial/)
 --------------------------------------------
@@ -121,7 +129,56 @@ def orient(bulk, normal_axis, inplane_repeat, n_periods):
     return oriented.repeat(reps), perm
 
 
+def build_slab_miller(bulk, sconf):
+    """Slab mode "miller" (see the module docstring). Returns the block of
+    units and its unit indices / types, as build_slab before finishing."""
+    from ase.build import surface
+    n_layers = int(sconf["n_layers"])
+    s = surface(bulk, tuple(sconf["miller"]), n_layers + 4, vacuum=10.0)
+    cell = np.array(s.cell)
+    if abs(cell[0] @ cell[1]) > 1e-6 * np.linalg.norm(cell[0]) * \
+            np.linalg.norm(cell[1]) or np.abs(cell[2, :2]).max() > 1e-6:
+        raise ValueError(f"surface {sconf['miller']}: cell is not "
+                         f"rectangular / c not normal: {cell}")
+    s = s.repeat((int(sconf["inplane_repeat"][0]),
+                  int(sconf["inplane_repeat"][1]), 1))
+    z = s.positions[:, 2]
+    order = np.argsort(z, kind="stable")
+    unit = np.zeros(len(s), dtype=int)
+    u = 0
+    for a, b in zip(order[:-1], order[1:]):
+        unit[a] = u
+        if z[b] - z[a] > float(sconf["unit_gap_ang"]):
+            u += 1
+    unit[order[-1]] = u
+    n_units = u + 1
+    symbols = s.get_chemical_symbols()
+    types = {}
+    for kk in range(n_units):
+        members = [symbols[i] for i in range(len(s)) if unit[i] == kk]
+        types[kk] = layer_type(members, sconf["layer_types"])
+    top, bottom = sconf["top"], sconf["bottom"]
+    k0 = next((kk for kk in range(1, n_units - n_layers)
+               if all(types[kk + j] is not None for j in range(n_layers))
+               and types[kk] == bottom
+               and types[kk + n_layers - 1] == top), None)
+    if k0 is None:
+        raise RuntimeError(f"no block of {n_layers} complete units from "
+                           f"{bottom} to {top}; unit types {types}")
+    keep = [i for i in range(len(s)) if k0 <= unit[i] < k0 + n_layers]
+    slab = s[keep]
+    layer_index = [int(unit[i] - k0) for i in keep]
+    layer_types = [types[k0 + j] for j in range(n_layers)]
+    return slab, layer_index, layer_types, {
+        "miller": list(sconf["miller"]),
+        "unit_gap_ang": float(sconf["unit_gap_ang"])}
+
+
 def build_slab(bulk, sconf):
+    if sconf.get("mode") == "miller":
+        slab, layer_index, layer_types, extra = build_slab_miller(bulk, sconf)
+        return finish_slab(bulk, slab, layer_index, layer_types, sconf,
+                           extra)
     lengths = bulk.cell.lengths()
     na = sconf["normal_axis"]
     normal = (int(np.argmax(lengths)) if na == "longest" else
@@ -165,7 +222,14 @@ def build_slab(bulk, sconf):
     slab = big[keep]
     layer_index = [int(k[i] - k0) for i in keep]
     layer_types = [types[k0 + j] for j in range(n_layers)]
+    return finish_slab(bulk, slab, layer_index, layer_types, sconf,
+                       {"normal_bulk_axis": normal,
+                        "axis_permutation": [int(p) for p in perm]})
 
+
+def finish_slab(bulk, slab, layer_index, layer_types, sconf, extra):
+    """Stoichiometry check, sorting, vacuum, FixAtoms (steps 3-4)."""
+    n_layers = int(sconf["n_layers"])
     bulk_ratio = ratio(Formula(bulk.get_chemical_formula()).count())
     slab_ratio = ratio(Formula(slab.get_chemical_formula()).count())
     if slab_ratio != bulk_ratio and not sconf.get("allow_nonstoichiometric"):
@@ -191,8 +255,7 @@ def build_slab(bulk, sconf):
     n_fixed = int(sconf["n_fixed_layers"])
     fixed = [i for i, li in enumerate(layer_index) if li < n_fixed]
     slab.set_constraint(FixAtoms(indices=fixed))
-    info = {"normal_bulk_axis": normal,
-            "axis_permutation": [int(p) for p in perm],
+    info = {**extra,
             "inplane_repeat": list(sconf["inplane_repeat"]),
             "n_layers": n_layers, "layer_types": layer_types,
             "layer_index": layer_index, "n_fixed_layers": n_fixed,
