@@ -69,6 +69,53 @@ SUBSTRATES = {
     },
 }
 
+# Substrates whose bulk is fetched by 00a but whose slab construction is not
+# set yet (specification table 3-1; added to SUBSTRATES once the MP entry
+# chosen by 00a has been checked). Same keys as SUBSTRATES where known.
+PENDING = {
+    "SrTiO3": {"formula": "SrTiO3", "mp_spacegroup": None,
+               "facet": "001", "termination": "TiO2",
+               "termination_source": "specification table 3-2 (Padilla & "
+                                     "Vanderbilt 1998)"},
+    "CaTiO3": {"formula": "CaTiO3", "mp_spacegroup": None,
+               "facet": "001", "termination": None,
+               "termination_source": "UMA surface energies (01c); "
+                                     "Eglitis & Vanderbilt (2008) close"},
+    "BaTiO3": {"formula": "BaTiO3", "mp_spacegroup": None,
+               "facet": "001", "termination": "TiO2",
+               "termination_source": "specification table 3-2 (Eglitis & "
+                                     "Vanderbilt 2007)"},
+    "KTaO3": {"formula": "KTaO3", "mp_spacegroup": None,
+              "facet": "001", "termination": "KO",
+              "termination_source": "specification table 3-2 (Zhao & "
+                                    "Selloni 2019; Wang et al. 2018)"},
+    # anatase (I4_1/amd, 141): the lowest TiO2 entry of the MP is not
+    # anatase (specification table 3-1)
+    "TiO2": {"formula": "TiO2", "mp_spacegroup": 141,
+             "facet": "101", "termination": "stoichiometric",
+             "termination_source": "specification table 3-2 (Lazzeri et "
+                                   "al. 2001)"},
+    "CaTaO2N": {"formula": "CaTaO2N", "mp_spacegroup": None,
+                "facet": "010", "termination": "TaON",
+                "termination_source": "specification table 3-2 (Yue et al. "
+                                      "2026)"},
+    "SrTaO2N": {"formula": "SrTaO2N", "mp_spacegroup": None,
+                "facet": "001", "termination": "TaON",
+                "termination_source": "specification table 3-2 (Ouhbi & "
+                                      "Aschauer 2018)"},
+    "BiVO4": {"formula": "BiVO4", "mp_spacegroup": None,
+              "facet": "001", "termination": None,
+              "termination_source": "UMA surface energies (01c)"},
+}
+
+# order of the calculation (specification 3.9; decided 2026-11-30)
+ORDER = ["NaTaO3", "SrTiO3", "CaTiO3", "BaTiO3", "KTaO3", "TiO2",
+         "CaTaO2N", "SrTaO2N", "BiVO4"]
+
+# 03a sites (decided 2026-11-30): "most_exposed" (the previous narrowing:
+# the most exposed site per site set / type / elements) or "all"
+SITE_MODE = "most_exposed"
+
 # bulk relaxation task of open question 9: oc22 (decided 2026-11-30 after
 # the NaTaO3 comparison of 00b: oc22 a b c = 5.5323 5.5839 7.8694 A, omat
 # 5.5308 5.5827 7.8695 A; the whole pipeline stays on oc22). 00b relaxes
@@ -80,7 +127,24 @@ BULK_TASKS_COMPARED = ("oc22", "omat")
 
 
 def get(substrate):
+    if substrate in PENDING:
+        raise SystemExit(f"substrate {substrate!r} is pending (only 00a "
+                         f"can fetch its bulk; its slab is not set yet)")
     if substrate not in SUBSTRATES:
         raise SystemExit(f"unknown substrate {substrate!r}; set in "
                          f"config/substrates.py: {list(SUBSTRATES)}")
     return SUBSTRATES[substrate]
+
+
+def get_any(substrate):
+    """Settings of a ready or pending substrate (00a)."""
+    if substrate in SUBSTRATES:
+        return SUBSTRATES[substrate]
+    if substrate in PENDING:
+        return PENDING[substrate]
+    raise SystemExit(f"unknown substrate {substrate!r}")
+
+
+def ready_in_order():
+    """Substrates with a complete setting, in the calculation order."""
+    return [s for s in ORDER if s in SUBSTRATES]

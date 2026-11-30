@@ -637,7 +637,7 @@ def build_substrate(substrate, args):
 
 def main(argv=None):
     args = parse_args(sys.argv[1:] if argv is None else argv)
-    for substrate in (list(cfg.SUBSTRATES) if args.all else args.substrates):
+    for substrate in (cfg.ready_in_order() if args.all else args.substrates):
         build_substrate(substrate, args)
 
 

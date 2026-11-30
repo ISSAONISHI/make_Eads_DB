@@ -3,12 +3,13 @@
 03a_build_adsorption_structures.py -- place each adsorbate on every
 symmetry-distinct top / bridge / hollow site of the surfaces. No energy
 calculation (ASE, numpy, scipy only). Site rules, grouping and placement
-of the previous 03a; new layout, and every site by default
-(specification 3.6).
+of the previous 03a; new layout. Which sites are written follows config
+SITE_MODE (decided 2026-11-30: "most_exposed", the previous narrowing,
+because every site would not fit the deadline; specification 3.6).
 
   python 03a_build_adsorption_structures.py --substrates NaTaO3
   python 03a_build_adsorption_structures.py --substrates NaTaO3 --surfaces NaTaO3_f001_Ag
-  python 03a_build_adsorption_structures.py --substrates NaTaO3 --most-exposed-only
+  python 03a_build_adsorption_structures.py --substrates NaTaO3 --all-sites
 
 Input: structure/<substrate>/loaded_md/<name>/final.traj (02c) when its
 status is converged and adopted, else structure/<substrate>/loaded/<name>/
@@ -38,15 +39,17 @@ Sites
   distance / sum of covalent radii above LONG_RATIO, 1.6) are dropped;
   those up to NN_RATIO (1.3) are "nn", up to 1.6 "long".
 
-Every site (default) or one site per chemical kind
+One site per chemical kind (default) or every site
 -------------------------------------------------
-  Default: every symmetry-distinct site is written (specification 3.6).
-  --most-exposed-only (the previous default, to fall back on if the
-  computational cost is too high): the sites are grouped by (site set, site
-  type, elements of the site atoms) and only the most exposed site of each
-  group is written (metal sites: the smallest lift a probe atom needs to
-  be SEAT_DIST_ANG from every surface atom, then the highest mean height;
-  other sites: the highest mean height of the site atoms).
+  SITE_MODE "most_exposed" (default, the previous 03a; --most-exposed-only
+  forces it): the sites are grouped by (site set, site type, elements of
+  the site atoms) and only the most exposed site of each group is written
+  (metal sites: the smallest lift a probe atom needs to be SEAT_DIST_ANG
+  from every surface atom, then the highest mean height; other sites: the
+  highest mean height of the site atoms).
+  SITE_MODE "all" or --all-sites: every symmetry-distinct site is written.
+  The site labels come from the full site list in both modes, so a site
+  computed in one mode keeps its label (and its 03b result) in the other.
 
 Placement (previous 03a)
 ------------------------
@@ -448,7 +451,14 @@ def build_surface(substrate, name, args):
                   f"{source_rel} (rebuild with --changed-only first)")
             return 0
     elif os.path.isdir(out):
-        if args.changed_only:
+        sj = os.path.join(out, "sites.json")
+        old_mode = read_json(sj).get("site_mode", "all") \
+            if os.path.isfile(sj) else None
+        new_mode = "most_exposed" if args.most_exposed_only else "all"
+        if args.changed_only and old_mode != new_mode:
+            print(f"[mode] {name}: built with site mode {old_mode}, now "
+                  f"{new_mode}; rebuilding")
+        elif args.changed_only:
             if not source_changed(out, src, source_rel):
                 return 0
             print(f"[changed] {name}: surface now {source_rel}")
@@ -523,6 +533,8 @@ def build_surface(substrate, name, args):
     if not add:
         write_json(os.path.join(out, "sites.json"), {
             "surface": name, "site_sets": set_info,
+            "site_mode": ("most_exposed" if args.most_exposed_only
+                          else "all"),
             "n_symmetry_ops": len(ops), "symprec_ang": args.symprec,
             "warnings": warnings,
             "sites": [{"type": s["type"], "set": s["set"],
@@ -680,13 +692,17 @@ def parse_args(argv):
                    help="tolerance (A) of the symmetry analysis")
     p.add_argument("--allow-unconverged", action="store_true",
                    help="also surfaces whose 02b status is unconverged")
-    p.add_argument("--most-exposed-only", action="store_true",
-                   help="write only the most exposed site per set/type/"
-                        "elements (previous default; default: every site)")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--most-exposed-only", action="store_true",
+                      help="write only the most exposed site per set/type/"
+                           "elements (config SITE_MODE 'most_exposed')")
+    mode.add_argument("--all-sites", action="store_true",
+                      help="write every symmetry-distinct site (config "
+                           "SITE_MODE 'all')")
     p.add_argument("--changed-only", action="store_true",
                    help="rebuild only surfaces whose source (02b or 02c) "
-                        "differs from the one an earlier run used (and "
-                        "surfaces not built yet)")
+                        "or site mode differs from the one an earlier run "
+                        "used (and surfaces not built yet)")
     p.add_argument("--overwrite", action="store_true",
                    help="rebuild surfaces whose output folder exists")
     p.add_argument("--add-sites", action="store_true",
@@ -697,7 +713,12 @@ def parse_args(argv):
 
 def main(argv=None):
     args = parse_args(sys.argv[1:] if argv is None else argv)
-    for sub in (list(cfg.SUBSTRATES) if args.all else args.substrates):
+    if not (args.most_exposed_only or args.all_sites):
+        if cfg.SITE_MODE not in ("most_exposed", "all"):
+            sys.exit(f"config SITE_MODE {cfg.SITE_MODE!r}")
+        args.most_exposed_only = cfg.SITE_MODE == "most_exposed"
+    print(f"site mode: {'most exposed per group' if args.most_exposed_only else 'every site'}")
+    for sub in (cfg.ready_in_order() if args.all else args.substrates):
         cfg.get(sub)
         mpath = os.path.join(step_dir(sub, "loaded"), "manifest.csv")
         if not os.path.isfile(mpath):

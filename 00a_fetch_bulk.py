@@ -45,16 +45,17 @@ def main(argv=None):
     p = argparse.ArgumentParser(description="Fetch substrate bulks from MP")
     target = p.add_mutually_exclusive_group(required=True)
     target.add_argument("--all", action="store_true",
-                        help="every substrate in config/substrates.py")
+                        help="every substrate in config ORDER (ready and "
+                             "pending)")
     target.add_argument("--substrates", nargs="+")
     p.add_argument("--api-key", default=None,
                    help="Materials Project API key (default: MP_API_KEY)")
     p.add_argument("--refetch", action="store_true")
     args = p.parse_args(sys.argv[1:] if argv is None else argv)
     from mp_fetch import fetch_selected
-    names = list(cfg.SUBSTRATES) if args.all else args.substrates
+    names = list(cfg.ORDER) if args.all else args.substrates
     for name in names:
-        conf = cfg.get(name)
+        conf = cfg.get_any(name)
         cif, meta = mp_paths(name)
         if os.path.isfile(cif) and not args.refetch:
             print(f"[skip] {name}: {cif} exists (--refetch to query again)")

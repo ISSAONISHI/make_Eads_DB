@@ -211,7 +211,7 @@ def main(argv=None):
     if not args.bulk_task:
         sys.exit("--bulk-task is required (open question 9 not decided; "
                  "config BULK_TASK is None)")
-    names = list(cfg.SUBSTRATES) if args.all else args.substrates
+    names = cfg.ready_in_order() if args.all else args.substrates
     for name in names:
         conf = cfg.get(name)
         out = step_dir(name, "slab_initial")

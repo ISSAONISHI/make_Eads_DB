@@ -166,7 +166,7 @@ def main(argv=None):
     tasks = args.tasks or ([cfg.BULK_TASK] if cfg.BULK_TASK
                            else list(cfg.BULK_TASKS_COMPARED))
     calcs = Calculators(device=args.device)
-    names = list(cfg.SUBSTRATES) if args.all else args.substrates
+    names = cfg.ready_in_order() if args.all else args.substrates
     for name in names:
         conf = cfg.get(name)
         rows = [r for r in (relax_one(name, conf, t, calcs, args)

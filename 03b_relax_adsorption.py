@@ -620,7 +620,7 @@ def main(argv=None):
     if calcs is not None:
         os.makedirs(GAS_DIR, exist_ok=True)
         gas_references(calcs, args)
-    for sub in (list(cfg.SUBSTRATES) if args.all else args.substrates):
+    for sub in (cfg.ready_in_order() if args.all else args.substrates):
         cfg.get(sub)
         run_substrate(sub, calcs, args)
 

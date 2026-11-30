@@ -350,7 +350,7 @@ def main(argv=None):
     if args.md_steps % args.snapshots:
         sys.exit("--md-steps must be a multiple of --snapshots")
     calcs = Calculators(device=args.device)
-    for sub in (list(cfg.SUBSTRATES) if args.all else args.substrates):
+    for sub in (cfg.ready_in_order() if args.all else args.substrates):
         cfg.get(sub)
         mpath = os.path.join(step_dir(sub, "loaded"), "manifest.csv")
         if not os.path.isfile(mpath):

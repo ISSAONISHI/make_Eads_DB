@@ -149,7 +149,7 @@ def main(argv=None):
                         "restart)")
     args = p.parse_args(sys.argv[1:] if argv is None else argv)
     calcs = Calculators(device=args.device)
-    subs = list(cfg.SUBSTRATES) if args.all else args.substrates
+    subs = cfg.ready_in_order() if args.all else args.substrates
     for sub in subs:
         cfg.get(sub)
         mpath = os.path.join(step_dir(sub, "slab_initial"), "manifest.csv")
