@@ -99,11 +99,21 @@ class Calculators:
 
     def __init__(self, device="cuda", uma_model=UMA_MODEL, uma_task=UMA_TASK,
                  mace_model=MACE_MODEL, mace_dtype=MACE_DTYPE,
-                 mace_mode="auto", mace_env=MACE_ENV, mace_command=None):
+                 mace_mode="auto", mace_env=MACE_ENV, mace_command=None,
+                 require_uma=True):
         """mace_mode: "auto" (in-process if mace can be imported, else
         subprocess), "inprocess" or "subprocess"; mace_env: conda
         environment of the subprocess; mace_command: full command list
-        replacing `conda run -n <mace_env> --no-capture-output python`."""
+        replacing `conda run -n <mace_env> --no-capture-output python`.
+        require_uma: stop at once (before any structure is touched) if
+        fairchem cannot be imported, i.e. the script was started outside
+        uma_env."""
+        import importlib.util
+        if require_uma and importlib.util.find_spec("fairchem") is None:
+            raise SystemExit(
+                "fairchem (UMA) cannot be imported in this environment: run "
+                "this script in uma_env (conda activate uma_env). Nothing "
+                "was computed or written.")
         self.device = device
         self.uma_model = uma_model
         self.uma_task = uma_task
@@ -112,8 +122,7 @@ class Calculators:
         if mace_mode not in ("auto", "inprocess", "subprocess"):
             raise ValueError(f"mace_mode {mace_mode!r}")
         if mace_mode == "auto":
-            import importlib.util
-            mace_mode = ("inprocess" if importlib.util.find_spec("mace")
+            mace_mode =("inprocess" if importlib.util.find_spec("mace")
                          else "subprocess")
         self.mace_mode = mace_mode
         self.mace_env = mace_env

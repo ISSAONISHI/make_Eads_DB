@@ -183,6 +183,8 @@ def relax_loaded(substrate, name, calcs, args):
           + f"): E={st.get('energy_eV')}, fmax={st.get('fmax_eV_ang')}, "
           f"steps={st.get('steps')}, {st.get('elapsed_s', 0):.0f} s",
           flush=True)
+    if st["status"] == "failed":
+        print(f"  [FAILED] {st.get('failure')}", flush=True)
     return st
 
 

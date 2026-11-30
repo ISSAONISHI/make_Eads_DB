@@ -110,6 +110,8 @@ def relax_slab(substrate, name, calcs, args):
           + (f", {st['route_reason']}" if st.get("route_reason") else "")
           + f"): E={st.get('energy_eV')}, fmax={st.get('fmax_eV_ang')}, "
           f"steps={st.get('steps')}", flush=True)
+    if st["status"] == "failed":
+        print(f"  [FAILED] {st.get('failure')}", flush=True)
     return st
 
 
