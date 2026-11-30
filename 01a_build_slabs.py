@@ -7,8 +7,8 @@ one termination) from the relaxed bulk of 00b. ASE only (seconds).
   python 01a_build_slabs.py --all
 
 --bulk-task: which 00b bulk (structure/<substrate>/bulk/
-<substrate>_bulk_<task>.cif) is used; required until open question 9 is
-decided (config BULK_TASK).
+<substrate>_bulk_<task>.cif) is used; default config BULK_TASK (oc22,
+open question 9 decided).
 
 Construction (config/substrates.py "slab"; the previous 01a generalized)
 -----------------------------------------------------------------------

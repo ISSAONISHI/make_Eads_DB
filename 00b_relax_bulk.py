@@ -8,10 +8,11 @@ Run in uma_env (MACE, if needed, runs in mace_env by itself):
   python 00b_relax_bulk.py --substrates NaTaO3
   python 00b_relax_bulk.py --substrates NaTaO3 --tasks oc22 omat
 
-Open question 9 (bulk relaxation task): until it is decided, the bulk is
-relaxed with every task of config BULK_TASKS_COMPARED (oc22 and omat) and
-the lattices are compared with the Materials Project cell; 01a then takes
-the chosen one with --bulk-task.
+Open question 9 (bulk relaxation task): decided as oc22 (config
+BULK_TASK) after the NaTaO3 comparison of oc22 and omat. By default the
+bulk is relaxed with BULK_TASK only; --tasks oc22 omat repeats the
+comparison (compare_tasks.csv). With BULK_TASK = None every task of
+BULK_TASKS_COMPARED is relaxed.
 
 Settings
 --------

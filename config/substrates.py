@@ -69,10 +69,13 @@ SUBSTRATES = {
     },
 }
 
-# bulk relaxation task of open question 9: None until decided (NaTaO3 is
-# relaxed with both oc22 and omat by 00b and compared); 01a then needs
-# --bulk-task.
-BULK_TASK = None
+# bulk relaxation task of open question 9: oc22 (decided 2026-11-30 after
+# the NaTaO3 comparison of 00b: oc22 a b c = 5.5323 5.5839 7.8694 A, omat
+# 5.5308 5.5827 7.8695 A; the whole pipeline stays on oc22). 00b relaxes
+# with BULK_TASK only, 01a uses <substrate>_bulk_oc22.cif by default.
+# None would make 00b relax with every task of BULK_TASKS_COMPARED and 01a
+# require --bulk-task.
+BULK_TASK = "oc22"
 BULK_TASKS_COMPARED = ("oc22", "omat")
 
 
