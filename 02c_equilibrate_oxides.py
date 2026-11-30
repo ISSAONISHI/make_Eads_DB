@@ -44,6 +44,10 @@ Output (structure/<substrate>/loaded_md/<name>/)
   final.traj (pbc (True, True, False)), final.cif, status.json (every
   candidate's energy and route, the chosen one, adopt, the 02b junction
   leash and substrate tether for 03b); manifest.csv.
+  --use-03b-stripped (previous 02c): after each surface, the surfaces the
+  03b energy test relaxed (ads/<name>/*/*/stripped/) are candidates too;
+  the lowest is adopted if it is more than ADOPT_DE_EV below the surface in
+  use (then run 03a --changed-only and 03b --stale-only).
   A surface with a status.json is skipped (--redo to recompute it: the MD
   is rerun, finished candidate relaxations of the 02b structure are kept).
   An interrupted MD restarts from step 0; finished relaxations are kept.
@@ -225,6 +229,74 @@ def equilibrate(substrate, name, calcs, args):
     return s
 
 
+def adopt_03b_stripped(substrate, name, args):
+    """--use-03b-stripped (previous 02c): the 03b energy test relaxed the
+    surface part of adsorbed structures again (structure/<substrate>/ads/
+    <name>/<adsorbate>/<site>/stripped/, clean-surface settings and the
+    same constraints). If the lowest of them is more than ADOPT_DE_EV below
+    the surface 03a / 03b currently use (adopted 02c structure, else the
+    03b clean surface), it becomes the new loaded_md/<name> (adopt True).
+    Returns True if the surface changed."""
+    import glob
+    ads_dir = os.path.join(step_dir(substrate, "ads"), name)
+    found = []
+    for p in glob.glob(os.path.join(ads_dir, "*", "*", "stripped",
+                                    "status.json")):
+        st = read_json(p)
+        if st.get("status") == "converged" and st.get("energy_eV") is not None:
+            found.append((float(st["energy_eV"]), os.path.dirname(p),
+                          st.get("relax_route")))
+    if not found:
+        print(f"  [03b stripped] {name}: no converged stripped surface",
+              flush=True)
+        return False
+    e_new, d_new, route = min(found)
+    work = os.path.join(step_dir(substrate, "loaded_md"), name)
+    status_path = os.path.join(work, "status.json")
+    s = read_json(status_path) if os.path.isfile(status_path) else {}
+    if s.get("status") == "converged" and s.get("adopt", True):
+        e_ref, ref = float(s["energy_eV"]), f"02c {s.get('chosen')}"
+    else:
+        clean = os.path.join(ads_dir, "surface", "status.json")
+        if not os.path.isfile(clean):
+            return False
+        e_ref, ref = float(read_json(clean)["energy_eV"]), \
+            "03b clean surface"
+    label = "03b-stripped:" + "/".join(d_new.split(os.sep)[-3:-1])
+    de = e_new - e_ref
+    if de >= -ADOPT_DE_EV:
+        print(f"  [03b stripped] {name}: lowest {label} {de:+.3f} eV vs "
+              f"{ref} -> kept", flush=True)
+        return False
+    os.makedirs(work, exist_ok=True)
+    final = read(os.path.join(d_new, "final.traj"))
+    final.pbc = [True, True, False]   # as 02b, for 03a
+    write(os.path.join(work, "final.traj"), final)
+    write(os.path.join(work, "final.cif"), final)
+    st02b = read_json(os.path.join(step_dir(substrate, "loaded"), name,
+                                   "status.json"))
+    sidecar = read_json(sidecar_path(step_dir(substrate, "loaded_initial"),
+                                     name))
+    s.setdefault("candidates", {})[label] = {"status": "converged",
+                                             "relax_route": route,
+                                             "energy_eV": e_new}
+    e02b = s.get("energy_02b_relaxed_eV")
+    s.update({"name": name, "substrate": substrate,
+              "cocatalyst": sidecar["cocatalyst"],
+              "status": "converged", "adopt": True, "chosen": label,
+              "chosen_relax_route": route, "energy_eV": e_new,
+              "dE_vs_02b_relaxed_eV": (e_new - e02b if e02b is not None
+                                       else None),
+              "replaced": ref, "dE_vs_replaced_eV": de,
+              "junction_leash": st02b.get("junction_leash"),
+              "substrate_tether": st02b.get("substrate_tether")})
+    s.setdefault("source", f"loaded/{name}/final.traj")
+    write_json(status_path, s)
+    print(f"  [03b stripped] {name}: {label} {de:+.3f} eV vs {ref} -> "
+          f"adopted", flush=True)
+    return True
+
+
 def rebuild_manifest(substrate, names):
     out_dir = step_dir(substrate, "loaded_md")
     rows = []
@@ -255,6 +327,10 @@ def parse_args(argv):
     p.add_argument("--friction", type=float,
                    default=DEFAULT_FRICTION_PER_FS, help="1/fs")
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--use-03b-stripped", action="store_true",
+                   help="after each surface, also take the surfaces the 03b "
+                        "energy test relaxed (adsorbate removed) when one is "
+                        "more than ADOPT_DE_EV below the surface in use")
     p.add_argument("--include-metals", action="store_true",
                    help="also the metal-supported surfaces; adopted only if "
                         "more than ADOPT_DE_EV (0.1 eV) below the 02b one "
@@ -310,6 +386,8 @@ def main(argv=None):
                     if os.path.isdir(d):
                         shutil.rmtree(d)
             equilibrate(sub, name, calcs, args)
+            if args.use_03b_stripped:
+                adopt_03b_stripped(sub, name, args)
             rebuild_manifest(sub, names)
         print(f"\nManifest: {rebuild_manifest(sub, names)}")
 
