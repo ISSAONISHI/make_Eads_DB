@@ -21,7 +21,13 @@ Columns
   src                 "own" (the surface's own 03b value), "filled:<M>"
                       (Cr-modified M without a usable site: the value of M
                       alone on the same substrate, as the previous 04),
-                      "missing" (no value)
+                      "reacted" (added 2026-12-01: every converged
+                      candidate reacted, e.g. CO2 bound to a surface O as
+                      a carbonate; the lowest E_ads among the reacted
+                      candidates whose reason is a bond only, without a
+                      surface atom moved > 1 A; if there is none, the
+                      lowest among all reacted candidates), "missing" (no
+                      value)
   best_site, site_type, site_atoms, multiplicity  of the value used
   relax_route         route of the adsorbed structure (uma / mace->uma);
   surface_relax_route route of the clean surface (03b)
@@ -30,8 +36,9 @@ Columns
   site_mode           03a site mode (most_exposed / all)
   quality flags:
     converged         the value comes from a converged relaxation
-    reacted           False for every value (reacted candidates are never
-                      used; kept as a column for clarity)
+    reacted           True only for src "reacted"
+    reaction_detail   03b reaction reason of the value used (src
+                      "reacted")
     recon_check       03b energy test of the value used (passed / not run)
     leash_reachable   03a leash window reachable at the start
     layer_strain_max_pct  largest |in-plane strain| of the cocatalyst
@@ -72,7 +79,8 @@ FIELDS = [
     "surface", "cocatalyst", "cocatalyst_type", "adsorbate", "reaction",
     "E_ads_eV", "src", "best_site", "site_type", "site_atoms",
     "multiplicity", "relax_route", "surface_relax_route", "surface_source",
-    "model", "task", "site_mode", "converged", "reacted", "recon_check",
+    "model", "task", "site_mode", "converged", "reacted",
+    "reaction_detail", "recon_check",
     "leash_reachable", "layer_strain_max_pct", "fragmented",
     "surface_disp_gt_0p5", "site_changed", "n_candidates", "n_converged",
     "n_reacted",
@@ -112,6 +120,20 @@ def metal_layer_indices(sc):
     return None
 
 
+def reacted_fallback(cands):
+    """Value of a surface x adsorbate whose converged candidates all
+    reacted (see src "reacted" above), or None."""
+    rs = [c for c in cands if c.get("status") == "converged"
+          and c.get("reacted") == "True" and c.get("e_ads_eV")]
+    if not rs:
+        return None
+    bond_only = [c for c in rs if "moved >" not in c.get(
+        "reaction_detail", "")]
+    pick = min(bond_only or rs, key=lambda c: float(c["e_ads_eV"]))
+    return pick, len(cands), sum(c.get("status") == "converged"
+                                 for c in cands), len(rs)
+
+
 def substrate_rows(sub, args):
     conf = cfg.get(sub)
     init_dir = step_dir(sub, "loaded_initial")
@@ -122,6 +144,11 @@ def substrate_rows(sub, args):
         print(f"[skip] {sub}: no 02a manifest or no 03b best_sites.csv")
         return []
     best = {(r["surface"], r["adsorbate"]): r for r in read_csv(bpath)}
+    cpath = os.path.join(ads_dir, "candidates.csv")
+    cands = {}
+    if os.path.isfile(cpath):
+        for c in read_csv(cpath):
+            cands.setdefault((c["surface"], c["adsorbate"]), []).append(c)
     meta_path = os.path.join(step_dir(sub, "bulk"), f"{sub}_mp.json")
     mp_id = read_json(meta_path).get("material_id") \
         if os.path.isfile(meta_path) else ""
@@ -156,8 +183,10 @@ def substrate_rows(sub, args):
             if b is None and metal:
                 b = best.get((f"{sc['slab']}_{metal}", ads))
                 src = f"filled:{metal}"
+            fb = None
             if b is None:
-                src = "missing"
+                fb = reacted_fallback(cands.get((name, ads), []))
+                src = "reacted" if fb else "missing"
             row = {"substrate": sub, "facet": conf["facet"],
                    "termination": conf["termination"],
                    "bulk_mp_id": mp_id, "bulk_task": cfg.BULK_TASK,
@@ -188,6 +217,24 @@ def substrate_rows(sub, args):
                             "n_candidates": b.get("n_candidates"),
                             "n_converged": b.get("n_converged"),
                             "n_reacted": b.get("n_reacted")})
+            elif fb is not None:
+                c, n_c, n_conv, n_r = fb
+                row.update({"E_ads_eV": c["e_ads_eV"],
+                            "best_site": c["site"],
+                            "site_type": c["site_type"],
+                            "site_atoms": c["site_atoms"],
+                            "multiplicity": c.get("multiplicity"),
+                            "relax_route": c.get("relax_route"),
+                            "converged": True, "reacted": True,
+                            "reaction_detail": c.get("reaction_detail"),
+                            "recon_check": c.get("recon_check") or
+                            "not needed",
+                            "leash_reachable": c.get("leash_reachable"),
+                            "surface_disp_gt_0p5":
+                                c.get("surface_disp_gt_0p5"),
+                            "site_changed": c.get("site_changed"),
+                            "n_candidates": n_c, "n_converged": n_conv,
+                            "n_reacted": n_r})
             rows.append(row)
     return rows
 
@@ -204,10 +251,11 @@ def main(argv=None):
         r = substrate_rows(sub, args)
         n_own = sum(x["src"] == "own" for x in r)
         n_fill = sum(x["src"].startswith("filled") for x in r)
+        n_reac = sum(x["src"] == "reacted" for x in r)
         n_miss = sum(x["src"] == "missing" for x in r)
         if r:
             print(f"{sub}: {len(r)} rows (own {n_own}, filled {n_fill}, "
-                  f"missing {n_miss})")
+                  f"reacted {n_reac}, missing {n_miss})")
         rows += r
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     write_csv(args.out, rows, FIELDS)
