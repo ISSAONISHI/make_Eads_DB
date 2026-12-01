@@ -10,6 +10,8 @@ sending them by hand.
                                                  best_sites, run logs)
   python tools\\share.py --paths structure/NaTaO3/loaded/NaTaO3_f001_NiO/final.cif
   python tools\\share.py --db
+  python tools\\share.py --structures NaTaO3 SrTiO3 --dry-run   (count only)
+  python tools\\share.py --structures NaTaO3 SrTiO3
 
 How: the files are copied into a temporary clone of the data-share branch
 (created on the first use, with no code in it) under the same relative
@@ -17,6 +19,13 @@ paths as in this folder, committed and pushed. This working folder (code,
 structure/, the running calculation) is not touched: no pull, no
 checkout. Files larger than --max-mb (default 5 MB) are skipped (e.g.
 trajectories); the git identity of this computer is used for the commit.
+
+--structures (added 2026-12-01): every file under structure/<substrate>/
+(initial, relaxed and final structures as .traj / .cif, status.json,
+sidecar .json, every CSV) except the per-step working files
+STRUCTURES_EXCLUDED (BFGS trajectories and Hessians, MD trajectories,
+logs, MACE inputs), plus structure/gas/ and structure/cocatalyst_bulk/.
+With --dry-run nothing is pushed: only the number and size of the files.
 """
 
 import argparse
@@ -32,6 +41,21 @@ sys.path.insert(0, os.path.join(ROOT, "config"))
 import substrates as cfg  # noqa: E402
 
 BRANCH = "data-share"
+STRUCTURES_EXCLUDED = {"relax.traj", "relax_bfgs.json", "relax.log",
+                       "md.traj", "md.log", "worker.log", "input.traj",
+                       "input.json"}
+
+
+def structure_files(subs):
+    roots = [os.path.join(ROOT, "structure", s) for s in subs]
+    roots += [os.path.join(ROOT, "structure", "gas"),
+              os.path.join(ROOT, "structure", "cocatalyst_bulk")]
+    out = []
+    for r in roots:
+        for d, _, names in os.walk(r):
+            out += [os.path.join(d, n) for n in names
+                    if n not in STRUCTURES_EXCLUDED]
+    return out
 
 
 def git(args, cwd, check=True, capture=False):
@@ -64,6 +88,9 @@ def collect(args):
     if args.db:
         pats += ["db/*.csv", "structure/run_logs/all_*.log"]
     files = []
+    if args.structures:
+        files += structure_files(cfg.ORDER if "all" in args.structures
+                                 else args.structures)
     for p in pats:
         files += glob.glob(os.path.join(ROOT, p))
     for p in args.paths or []:
@@ -86,6 +113,11 @@ def main():
                    help="db/*.csv and the run_all logs")
     p.add_argument("--paths", nargs="+",
                    help="files or glob patterns relative to this folder")
+    p.add_argument("--structures", nargs="+", metavar="SUBSTRATE",
+                   help="every structure / status / CSV file of these "
+                        "substrates (see the module docstring); 'all'")
+    p.add_argument("--dry-run", action="store_true",
+                   help="only count the files and their size")
     p.add_argument("--max-mb", type=float, default=5.0)
     p.add_argument("--message", default=None)
     args = p.parse_args()
@@ -100,6 +132,10 @@ def main():
             keep.append(f)
     if not keep:
         sys.exit("nothing to share")
+    total = sum(os.path.getsize(f) for f in keep) / 1e6
+    print(f"{len(keep)} file(s), {total:.1f} MB in total")
+    if args.dry_run:
+        return
     url = git(["remote", "get-url", "origin"], ROOT,
               capture=True).stdout.strip()
     exists = git(["ls-remote", "--heads", "origin", BRANCH], ROOT,
@@ -130,9 +166,11 @@ def main():
         msg = args.message or f"share: {len(keep)} file(s)"
         git(["commit", "--quiet", "-m", msg], tmp)
         git(["push", "--quiet", "origin", f"HEAD:{BRANCH}"], tmp)
-        print(f"pushed {len(keep)} file(s) to branch {BRANCH}:")
-        for f in keep:
-            print(f"  {os.path.relpath(f, ROOT)}")
+        print(f"pushed {len(keep)} file(s) to branch {BRANCH}"
+              + (":" if len(keep) <= 50 else " (list not printed)"))
+        if len(keep) <= 50:
+            for f in keep:
+                print(f"  {os.path.relpath(f, ROOT)}")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
