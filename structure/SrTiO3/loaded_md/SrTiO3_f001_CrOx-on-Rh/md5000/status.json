@@ -1,0 +1,45 @@
+{
+  "name": "SrTiO3_f001_CrOx-on-Rh/md5000",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 2.5925796031951904,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 166,
+      "hessian_resets": 0,
+      "energy_eV": -1138.2383013913136,
+      "fmax_eV_ang": 0.0017993369838222861,
+      "elapsed_s": 23.047824382781982,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 23.11040234565735,
+  "energy_eV": -1138.2383013913136,
+  "fmax_eV_ang": 0.0017993369838222861,
+  "steps": 166,
+  "hessian_resets": 0,
+  "junction_leash_max_strain_ang": 0.017177035085705672,
+  "substrate_tether_max_strain_ang": 0.0
+}

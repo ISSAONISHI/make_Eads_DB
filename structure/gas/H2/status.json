@@ -1,0 +1,43 @@
+{
+  "name": "H2",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 0.5810125470161438,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 2,
+      "hessian_resets": 0,
+      "energy_eV": -6.132800429759051,
+      "fmax_eV_ang": 0.0008649163646623492,
+      "elapsed_s": 0.12299776077270508,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 0.18552613258361816,
+  "energy_eV": -6.132800429759051,
+  "fmax_eV_ang": 0.0008649163646623492,
+  "steps": 2,
+  "hessian_resets": 0
+}

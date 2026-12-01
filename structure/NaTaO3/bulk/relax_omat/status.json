@@ -1,0 +1,73 @@
+{
+  "name": "NaTaO3/bulk/omat",
+  "substrate": "NaTaO3",
+  "materials_project": {
+    "material_id": "mp-3858",
+    "energy_above_hull_eV_atom": 0.0,
+    "spacegroup_symbol": "Pnma",
+    "spacegroup_number": 62,
+    "crystal_system": "orthorhombic",
+    "n_sites": 20,
+    "formula": "NaTaO3",
+    "database_version": "2026.09.28",
+    "selection": "lowest energy above hull",
+    "saved_cell": "conventional standard",
+    "lattice_abc_ang": [
+      5.45388623,
+      5.51999928,
+      7.77470694
+    ],
+    "lattice_angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ]
+  },
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "omat",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "initial_fmax_eV_ang": 0.4108932056773956,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 36,
+      "hessian_resets": 0,
+      "energy_eV": -165.1666932995981,
+      "fmax_eV_ang": 0.0018853347074691883,
+      "elapsed_s": 2.6977736949920654,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 2.767754077911377,
+  "energy_eV": -165.1666932995981,
+  "fmax_eV_ang": 0.0018853347074691883,
+  "steps": 36,
+  "hessian_resets": 0
+}

@@ -1,0 +1,46 @@
+{
+  "name": "NaTaO3_f001_None/OOH/top001",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 5.384144306182861,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 357,
+      "hessian_resets": 0,
+      "energy_eV": -984.1575941361826,
+      "fmax_eV_ang": 0.001815098337829113,
+      "elapsed_s": 29.961962461471558,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 30.01896595954895,
+  "energy_eV": -984.1575941361826,
+  "fmax_eV_ang": 0.001815098337829113,
+  "steps": 357,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.0675322028122678,
+  "junction_leash_max_strain_ang": null,
+  "substrate_tether_max_strain_ang": 0.0
+}

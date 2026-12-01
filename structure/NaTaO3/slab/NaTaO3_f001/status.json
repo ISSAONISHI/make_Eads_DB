@@ -1,0 +1,53 @@
+{
+  "name": "NaTaO3_f001",
+  "substrate": "NaTaO3",
+  "n_atoms": 120,
+  "pbc_relax": [
+    true,
+    true,
+    true
+  ],
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 4.225741386413574,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 77,
+      "hessian_resets": 0,
+      "energy_eV": -970.833143888003,
+      "fmax_eV_ang": 0.001661444897763431,
+      "elapsed_s": 6.964446544647217,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 19.249324798583984,
+  "energy_eV": -970.833143888003,
+  "fmax_eV_ang": 0.001661444897763431,
+  "steps": 77,
+  "hessian_resets": 0,
+  "max_dz_ang": 0.3650428940010819,
+  "min_vacuum_margin_ang": 7.2891921519147544,
+  "warnings": []
+}

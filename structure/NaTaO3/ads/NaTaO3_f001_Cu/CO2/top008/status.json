@@ -1,0 +1,46 @@
+{
+  "name": "NaTaO3_f001_Cu/CO2/top008",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 5.851041316986084,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 198,
+      "hessian_resets": 0,
+      "energy_eV": -1038.740895331507,
+      "fmax_eV_ang": 0.0016772911185398698,
+      "elapsed_s": 17.62474489212036,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 17.679897785186768,
+  "energy_eV": -1038.740895331507,
+  "fmax_eV_ang": 0.0016772911185398698,
+  "steps": 198,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.04228477408670228,
+  "junction_leash_max_strain_ang": 0.020286367484184442,
+  "substrate_tether_max_strain_ang": 0.0
+}

@@ -1,0 +1,53 @@
+{
+  "name": "SrTiO3_f001",
+  "substrate": "SrTiO3",
+  "n_atoms": 120,
+  "pbc_relax": [
+    true,
+    true,
+    true
+  ],
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 2.1670475006103516,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 100,
+      "hessian_resets": 0,
+      "energy_eV": -943.4186749908912,
+      "fmax_eV_ang": 0.0016522678779438138,
+      "elapsed_s": 8.950681209564209,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 20.860116481781006,
+  "energy_eV": -943.4186749908912,
+  "fmax_eV_ang": 0.0016522678779438138,
+  "steps": 100,
+  "hessian_resets": 0,
+  "max_dz_ang": 0.15860861890423017,
+  "min_vacuum_margin_ang": 7.483882093349607,
+  "warnings": []
+}

@@ -1,0 +1,45 @@
+{
+  "name": "NaTaO3_f001_Cr2O3-on-Rh/md2000",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 1.96271550655365,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 210,
+      "hessian_resets": 0,
+      "energy_eV": -1133.469970829668,
+      "fmax_eV_ang": 0.0018487012712284923,
+      "elapsed_s": 32.200883626937866,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 32.29271650314331,
+  "energy_eV": -1133.469970829668,
+  "fmax_eV_ang": 0.0018487012712284923,
+  "steps": 210,
+  "hessian_resets": 0,
+  "junction_leash_max_strain_ang": 0.015744158167027678,
+  "substrate_tether_max_strain_ang": 0.0
+}

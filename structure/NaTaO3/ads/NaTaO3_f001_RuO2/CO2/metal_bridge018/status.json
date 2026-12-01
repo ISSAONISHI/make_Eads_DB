@@ -1,0 +1,46 @@
+{
+  "name": "NaTaO3_f001_RuO2/CO2/metal_bridge018",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 21.0909423828125,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 205,
+      "hessian_resets": 0,
+      "energy_eV": -1337.009998492368,
+      "fmax_eV_ang": 0.001550049870274961,
+      "elapsed_s": 21.81018304824829,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 21.868924379348755,
+  "energy_eV": -1337.009998492368,
+  "fmax_eV_ang": 0.001550049870274961,
+  "steps": 205,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.12037189328813236,
+  "junction_leash_max_strain_ang": 0.02474154400363071,
+  "substrate_tether_max_strain_ang": 0.0
+}

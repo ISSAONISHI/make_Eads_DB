@@ -1,0 +1,46 @@
+{
+  "name": "NaTaO3_f001_Cu/COOH/bridge002/stripped",
+  "source": "NaTaO3_f001_Cu/COOH/bridge002/final.traj",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 0.4193612039089203,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 154,
+      "hessian_resets": 0,
+      "energy_eV": -1016.3599999574628,
+      "fmax_eV_ang": 0.001919599948450923,
+      "elapsed_s": 13.686041831970215,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 13.748043060302734,
+  "energy_eV": -1016.3599999574628,
+  "fmax_eV_ang": 0.001919599948450923,
+  "steps": 154,
+  "hessian_resets": 0,
+  "junction_leash_max_strain_ang": 0.014934904418782535,
+  "substrate_tether_max_strain_ang": 0.0
+}

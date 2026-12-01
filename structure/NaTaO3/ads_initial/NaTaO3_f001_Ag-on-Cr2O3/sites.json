@@ -1,0 +1,88 @@
+{
+  "surface": "NaTaO3_f001_Ag-on-Cr2O3",
+  "site_sets": {
+    "metal": {
+      "atoms": [
+        165,
+        166
+      ],
+      "n_triangles": 4,
+      "counts_all": {
+        "top": 2,
+        "bridge": 6,
+        "hollow": 2
+      },
+      "n_dropped_long": 7,
+      "counts_unique": {
+        "top": 2,
+        "bridge": 1,
+        "hollow": 0
+      },
+      "symbols": [
+        "Ag",
+        "Ag"
+      ]
+    }
+  },
+  "site_mode": "most_exposed",
+  "n_symmetry_ops": 1,
+  "symprec_ang": 0.1,
+  "warnings": [],
+  "sites": [
+    {
+      "type": "top",
+      "set": "metal",
+      "atoms": [
+        165
+      ],
+      "xy": [
+        3.186783944642035,
+        6.804256631204918
+      ],
+      "representative": 0,
+      "label": "metal_top001"
+    },
+    {
+      "type": "top",
+      "set": "metal",
+      "atoms": [
+        166
+      ],
+      "xy": [
+        4.195754797415797,
+        4.214655590291572
+      ],
+      "representative": 1,
+      "label": "metal_top002"
+    },
+    {
+      "type": "bridge",
+      "set": "metal",
+      "atoms": [
+        165,
+        166
+      ],
+      "xy": [
+        3.691269371028916,
+        5.5094561107482445
+      ],
+      "representative": 2,
+      "label": "metal_bridge001"
+    }
+  ],
+  "groups": {
+    "metal/top/Ag": {
+      "members": [
+        "metal_top001",
+        "metal_top002"
+      ],
+      "chosen": "metal_top002"
+    },
+    "metal/bridge/Ag-Ag": {
+      "members": [
+        "metal_bridge001"
+      ],
+      "chosen": "metal_bridge001"
+    }
+  }
+}

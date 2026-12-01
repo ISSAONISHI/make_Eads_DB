@@ -1,0 +1,45 @@
+{
+  "name": "SrTiO3_f001_NiO/md5000",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 2.9780800342559814,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 99,
+      "hessian_resets": 0,
+      "energy_eV": -1090.1445636260216,
+      "fmax_eV_ang": 0.0019992059096693993,
+      "elapsed_s": 13.001279354095459,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 13.07656741142273,
+  "energy_eV": -1090.1445636260216,
+  "fmax_eV_ang": 0.0019992059096693993,
+  "steps": 99,
+  "hessian_resets": 0,
+  "junction_leash_max_strain_ang": 0.04397009446264333,
+  "substrate_tether_max_strain_ang": 0.0
+}

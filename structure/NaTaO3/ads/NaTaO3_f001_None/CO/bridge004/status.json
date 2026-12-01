@@ -1,0 +1,46 @@
+{
+  "name": "NaTaO3_f001_None/CO/bridge004",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 6.561180114746094,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 95,
+      "hessian_resets": 0,
+      "energy_eV": -985.1914149172973,
+      "fmax_eV_ang": 0.001933995052240789,
+      "elapsed_s": 7.455441474914551,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 7.515522480010986,
+  "energy_eV": -985.1914149172973,
+  "fmax_eV_ang": 0.001933995052240789,
+  "steps": 95,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.09479905678134726,
+  "junction_leash_max_strain_ang": null,
+  "substrate_tether_max_strain_ang": 0.0
+}

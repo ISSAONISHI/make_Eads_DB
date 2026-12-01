@@ -1,0 +1,508 @@
+{
+  "surface": "NaTaO3_f001_CoOx",
+  "site_sets": {
+    "surface": {
+      "atoms": [
+        148,
+        161,
+        163
+      ],
+      "n_triangles": 6,
+      "counts_all": {
+        "top": 3,
+        "bridge": 9,
+        "hollow": 4
+      },
+      "n_dropped_long": 12,
+      "counts_unique": {
+        "top": 3,
+        "bridge": 1,
+        "hollow": 0
+      },
+      "symbols": [
+        "O",
+        "H",
+        "H"
+      ]
+    },
+    "metal": {
+      "atoms": [
+        120,
+        122,
+        125,
+        127,
+        128,
+        130,
+        131,
+        133,
+        135
+      ],
+      "n_triangles": 18,
+      "counts_all": {
+        "top": 9,
+        "bridge": 27,
+        "hollow": 14
+      },
+      "n_dropped_long": 27,
+      "counts_unique": {
+        "top": 9,
+        "bridge": 12,
+        "hollow": 2
+      },
+      "symbols": [
+        "Co",
+        "Co",
+        "Co",
+        "Co",
+        "Co",
+        "Co",
+        "Co",
+        "Co",
+        "Co"
+      ]
+    }
+  },
+  "site_mode": "most_exposed",
+  "n_symmetry_ops": 1,
+  "symprec_ang": 0.1,
+  "warnings": [],
+  "sites": [
+    {
+      "type": "top",
+      "set": "surface",
+      "atoms": [
+        148
+      ],
+      "xy": [
+        9.326247177146074,
+        1.2042661627387066
+      ],
+      "representative": 0,
+      "label": "top001"
+    },
+    {
+      "type": "top",
+      "set": "surface",
+      "atoms": [
+        161
+      ],
+      "xy": [
+        3.76092171206672,
+        1.5989528808716928
+      ],
+      "representative": 1,
+      "label": "top002"
+    },
+    {
+      "type": "top",
+      "set": "surface",
+      "atoms": [
+        163
+      ],
+      "xy": [
+        9.907031930015277,
+        1.423236367229414
+      ],
+      "representative": 2,
+      "label": "top003"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        148,
+        163
+      ],
+      "xy": [
+        9.616639553580676,
+        1.3137512649840604
+      ],
+      "representative": 3,
+      "label": "bridge001"
+    },
+    {
+      "type": "top",
+      "set": "metal",
+      "atoms": [
+        120
+      ],
+      "xy": [
+        -1.1446218956010312,
+        0.0028357336479112264
+      ],
+      "representative": 4,
+      "label": "metal_top001"
+    },
+    {
+      "type": "top",
+      "set": "metal",
+      "atoms": [
+        122
+      ],
+      "xy": [
+        -0.8670136787905401,
+        5.871482491873375
+      ],
+      "representative": 5,
+      "label": "metal_top002"
+    },
+    {
+      "type": "top",
+      "set": "metal",
+      "atoms": [
+        125
+      ],
+      "xy": [
+        3.548188203699473,
+        3.352863189591914
+      ],
+      "representative": 6,
+      "label": "metal_top003"
+    },
+    {
+      "type": "top",
+      "set": "metal",
+      "atoms": [
+        127
+      ],
+      "xy": [
+        3.1441617420208945,
+        8.873988096021279
+      ],
+      "representative": 7,
+      "label": "metal_top004"
+    },
+    {
+      "type": "top",
+      "set": "metal",
+      "atoms": [
+        128
+      ],
+      "xy": [
+        4.677761749351231,
+        0.2259314118052094
+      ],
+      "representative": 8,
+      "label": "metal_top005"
+    },
+    {
+      "type": "top",
+      "set": "metal",
+      "atoms": [
+        130
+      ],
+      "xy": [
+        4.8337418439696656,
+        5.873654356096405
+      ],
+      "representative": 9,
+      "label": "metal_top006"
+    },
+    {
+      "type": "top",
+      "set": "metal",
+      "atoms": [
+        131
+      ],
+      "xy": [
+        5.924241353320951,
+        8.482052382431094
+      ],
+      "representative": 10,
+      "label": "metal_top007"
+    },
+    {
+      "type": "top",
+      "set": "metal",
+      "atoms": [
+        133
+      ],
+      "xy": [
+        9.10202021334469,
+        2.7213840353867993
+      ],
+      "representative": 11,
+      "label": "metal_top008"
+    },
+    {
+      "type": "top",
+      "set": "metal",
+      "atoms": [
+        135
+      ],
+      "xy": [
+        8.713587357411628,
+        8.193915353478834
+      ],
+      "representative": 12,
+      "label": "metal_top009"
+    },
+    {
+      "type": "bridge",
+      "set": "metal",
+      "atoms": [
+        127,
+        128
+      ],
+      "xy": [
+        3.9109617456860626,
+        10.133865162987085
+      ],
+      "representative": 13,
+      "label": "metal_bridge001"
+    },
+    {
+      "type": "bridge",
+      "set": "metal",
+      "atoms": [
+        128,
+        131
+      ],
+      "xy": [
+        5.301001551336091,
+        9.937897306191992
+      ],
+      "representative": 14,
+      "label": "metal_bridge002"
+    },
+    {
+      "type": "hollow",
+      "set": "metal",
+      "atoms": [
+        131,
+        128,
+        127
+      ],
+      "xy": [
+        4.5820549482310255,
+        9.583260902801754
+      ],
+      "representative": 15,
+      "label": "metal_hollow001"
+    },
+    {
+      "type": "bridge",
+      "set": "metal",
+      "atoms": [
+        127,
+        131
+      ],
+      "xy": [
+        4.534201547670922,
+        8.678020239226186
+      ],
+      "representative": 16,
+      "label": "metal_bridge003"
+    },
+    {
+      "type": "bridge",
+      "set": "metal",
+      "atoms": [
+        120,
+        133
+      ],
+      "xy": [
+        -1.5535626740031474,
+        1.3621098845173552
+      ],
+      "representative": 17,
+      "label": "metal_bridge004"
+    },
+    {
+      "type": "bridge",
+      "set": "metal",
+      "atoms": [
+        122,
+        133
+      ],
+      "xy": [
+        -1.4147585655979018,
+        4.296433263630087
+      ],
+      "representative": 18,
+      "label": "metal_bridge005"
+    },
+    {
+      "type": "bridge",
+      "set": "metal",
+      "atoms": [
+        131,
+        135
+      ],
+      "xy": [
+        7.318914355366289,
+        8.337983867954964
+      ],
+      "representative": 19,
+      "label": "metal_bridge006"
+    },
+    {
+      "type": "bridge",
+      "set": "metal",
+      "atoms": [
+        120,
+        135
+      ],
+      "xy": [
+        9.316744563780276,
+        9.682280952637214
+      ],
+      "representative": 20,
+      "label": "metal_bridge007"
+    },
+    {
+      "type": "bridge",
+      "set": "metal",
+      "atoms": [
+        122,
+        135
+      ],
+      "xy": [
+        9.455548672185522,
+        7.032698922676104
+      ],
+      "representative": 21,
+      "label": "metal_bridge008"
+    },
+    {
+      "type": "bridge",
+      "set": "metal",
+      "atoms": [
+        125,
+        130
+      ],
+      "xy": [
+        4.190965023834569,
+        4.613258772844159
+      ],
+      "representative": 22,
+      "label": "metal_bridge009"
+    },
+    {
+      "type": "hollow",
+      "set": "metal",
+      "atoms": [
+        130,
+        131,
+        127
+      ],
+      "xy": [
+        4.634048313103837,
+        7.743231611516259
+      ],
+      "representative": 23,
+      "label": "metal_hollow002"
+    },
+    {
+      "type": "bridge",
+      "set": "metal",
+      "atoms": [
+        130,
+        131
+      ],
+      "xy": [
+        5.3789915986453085,
+        7.177853369263749
+      ],
+      "representative": 24,
+      "label": "metal_bridge010"
+    },
+    {
+      "type": "bridge",
+      "set": "metal",
+      "atoms": [
+        127,
+        130
+      ],
+      "xy": [
+        3.9889517929952802,
+        7.373821226058842
+      ],
+      "representative": 25,
+      "label": "metal_bridge011"
+    },
+    {
+      "type": "bridge",
+      "set": "metal",
+      "atoms": [
+        125,
+        128
+      ],
+      "xy": [
+        4.1129749765253525,
+        1.7893973006985617
+      ],
+      "representative": 26,
+      "label": "metal_bridge012"
+    }
+  ],
+  "groups": {
+    "surface/top/O": {
+      "members": [
+        "top001"
+      ],
+      "chosen": "top001"
+    },
+    "surface/top/H": {
+      "members": [
+        "top002",
+        "top003"
+      ],
+      "chosen": "top003"
+    },
+    "surface/bridge/H-O": {
+      "members": [
+        "bridge001"
+      ],
+      "chosen": "bridge001"
+    },
+    "metal/top/Co": {
+      "members": [
+        "metal_top001",
+        "metal_top002",
+        "metal_top003",
+        "metal_top004",
+        "metal_top005",
+        "metal_top006",
+        "metal_top007",
+        "metal_top008",
+        "metal_top009"
+      ],
+      "chosen": "metal_top006"
+    },
+    "metal/bridge/Co-Co": {
+      "members": [
+        "metal_bridge001",
+        "metal_bridge002",
+        "metal_bridge003",
+        "metal_bridge004",
+        "metal_bridge006",
+        "metal_bridge007",
+        "metal_bridge008",
+        "metal_bridge009",
+        "metal_bridge010"
+      ],
+      "chosen": "metal_bridge002"
+    },
+    "metal/hollow/Co-Co-Co": {
+      "members": [
+        "metal_hollow001"
+      ],
+      "chosen": "metal_hollow001"
+    },
+    "metal/bridge-long/Co-Co": {
+      "members": [
+        "metal_bridge005",
+        "metal_bridge011",
+        "metal_bridge012"
+      ],
+      "chosen": "metal_bridge011"
+    },
+    "metal/hollow-long/Co-Co-Co": {
+      "members": [
+        "metal_hollow002"
+      ],
+      "chosen": "metal_hollow002"
+    }
+  }
+}
