@@ -18,7 +18,12 @@ For every structure (reads files only; any environment with ASE):
     reaction check), and how many O lie below the mean layer-cation
     height;
   - layer cations: coordination by O (layer + substrate) initial / final,
-    and how many are bonded to a substrate O.
+    and how many are bonded to a substrate O, all together and per element
+    (added 2026-12-01);
+  - detached fragments (added 2026-12-01): groups of layer atoms connected
+    by bonds that hold no cation and no substrate atom (e.g. H2O, OH, H2,
+    O2 formed in the layer), with their formula, height and the shortest
+    distance to any atom outside the group.
 """
 
 import argparse
@@ -88,6 +93,49 @@ def cation_o_cn(atoms, bonds, cations):
                            if sym[j] == "O")) for i in cations)
 
 
+def detached_fragments(atoms, bonds, ns, layer):
+    """Connected groups (bond graph) of layer atoms that contain no cation
+    and are not bonded to a cation or a substrate atom."""
+    sym = atoms.get_chemical_symbols()
+    light = {"O", "H", "C", "N"}
+    cand = [i for i in layer if sym[i] in light]
+    cand_set = set(cand)
+    seen, frags = set(), []
+    for i in cand:
+        if i in seen:
+            continue
+        group, stack, attached = [], [i], False
+        seen.add(i)
+        while stack:
+            k = stack.pop()
+            group.append(k)
+            for j in np.where(bonds[k])[0]:
+                j = int(j)
+                if j in cand_set:
+                    if j not in seen:
+                        seen.add(j)
+                        stack.append(j)
+                else:
+                    attached = True
+        if not attached:
+            frags.append(sorted(group))
+    if not frags:
+        return []
+    d = atoms.get_all_distances(mic=True)
+    zt = atoms.positions[:ns, 2].max()
+    out = []
+    for g in frags:
+        rest = [k for k in range(len(atoms)) if k not in g]
+        dmin = float(d[np.ix_(g, rest)].min())
+        far = rest[int(np.argmin(d[np.ix_(g, rest)].min(axis=0)))]
+        formula = "".join(f"{e}{n if n > 1 else ''}" for e, n in
+                          sorted(Counter(sym[k] for k in g).items()))
+        z = atoms.positions[g, 2] - zt
+        out.append(f"{formula} (atoms {g}) height {z.mean():+.2f}, "
+                   f"nearest outside atom {sym[far]}{far} at {dmin:.2f} A")
+    return out
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--substrate", required=True)
@@ -137,6 +185,19 @@ def main():
                   f"final {dict(sorted(cation_o_cn(a1, b1, cat).items()))}; "
                   f"bonded to a substrate O: "
                   f"{sum(bool(b1[i, sub_o].any()) for i in cat)}")
+            for e in sorted({sym[i] for i in cat}):
+                idx = [i for i in cat if sym[i] == e]
+                print(f"    {e} ({len(idx)}): O coordination 02a "
+                      f"{dict(sorted(cation_o_cn(a0, b0, idx).items()))} -> "
+                      f"final "
+                      f"{dict(sorted(cation_o_cn(a1, b1, idx).items()))}; "
+                      f"bonded to a substrate O: "
+                      f"{sum(bool(b1[i, sub_o].any()) for i in idx)}")
+        frags = detached_fragments(a1, b1, ns, layer)
+        print(f"  detached fragments (no bond to a cation or the "
+              f"substrate): {len(frags)}")
+        for f in frags:
+            print(f"    {f}")
 
 
 if __name__ == "__main__":
