@@ -23,7 +23,9 @@ For every structure (reads files only; any environment with ASE):
   - detached fragments (added 2026-12-01): groups of layer atoms connected
     by bonds that hold no cation and no substrate atom (e.g. H2O, OH, H2,
     O2 formed in the layer), with their formula, height and the shortest
-    distance to any atom outside the group.
+    distance to any atom outside the group;
+  - layer O bonded to no cation (added 2026-12-01): height and every atom
+    it is bonded to (e.g. H of an OH / H2O, or another O: an O-O bond).
 """
 
 import argparse
@@ -193,6 +195,18 @@ def main():
                       f"{dict(sorted(cation_o_cn(a1, b1, idx).items()))}; "
                       f"bonded to a substrate O: "
                       f"{sum(bool(b1[i, sub_o].any()) for i in idx)}")
+        if o_layer:
+            d1 = a1.get_all_distances(mic=True)
+            zt1 = a1.positions[:ns, 2].max()
+            free_o = [i for i in o_layer
+                      if not b1[i, cat].any() and not b1[i, sub_cat].any()]
+            for i in free_o:
+                nb = ", ".join(
+                    f"{sym[j]}{j}{'(substrate)' if j < ns else ''} "
+                    f"{d1[i, j]:.2f} A" for j in np.where(b1[i])[0])
+                print(f"    O{i} bonded to no cation: height "
+                      f"{a1.positions[i, 2] - zt1:+.2f}, bonded to "
+                      f"{nb or 'nothing'}")
         frags = detached_fragments(a1, b1, ns, layer)
         print(f"  detached fragments (no bond to a cation or the "
               f"substrate): {len(frags)}")
