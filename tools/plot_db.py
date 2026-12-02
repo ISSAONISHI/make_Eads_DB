@@ -23,6 +23,7 @@ printed.
 import argparse
 import csv
 import os
+import re
 
 import matplotlib
 matplotlib.use("Agg")
@@ -48,7 +49,15 @@ GROUPS = {"metals": METALS,                 # 12 rows
           "crmod": CR}                      # 9 Cr-modified
 ALL = [n for g in GROUPS.values() for n in g]
 
-CELL_W, CELL_H = 0.95, 0.48         # inches per heatmap cell
+CELL_W, CELL_H = 1.05, 0.58         # inches per heatmap cell
+CELL_FONT = 16                      # numbers inside the cells (pt)
+
+
+def sub(text):
+    """Chemical formula with subscripts (matplotlib mathtext):
+    CO2 -> CO$_2$, Cr2O3-on-Rh -> Cr$_2$O$_3$-on-Rh, CoOx -> CoO$_x$."""
+    text = re.sub(r"(?<=[A-Za-z])(\d+)", r"$_{\1}$", text)
+    return re.sub(r"(?<=O)x(?=$|-)", r"$_x$", text)
 
 
 def load(path):
@@ -87,9 +96,9 @@ def heatmap_figure(vals, reacted, names, norm, cmap, cbar_label, out):
     ax = fig.add_axes([lab / w, 0.95 / h, w_ax / w, h_ax / h])
     im = ax.imshow(vals, cmap=cmap, norm=norm, aspect="auto")
     ax.set_xticks(range(len(ADS)))
-    ax.set_xticklabels(ADS)
+    ax.set_xticklabels([sub(a) for a in ADS])
     ax.set_yticks(range(len(names)))
-    ax.set_yticklabels(names)
+    ax.set_yticklabels([sub(n) for n in names])
     ax.set_xlabel("Adsorbate")
     ax.set_ylabel("Cocatalyst")
     ax.tick_params(length=0)
@@ -100,11 +109,11 @@ def heatmap_figure(vals, reacted, names, norm, cmap, cbar_label, out):
         for j in range(vals.shape[1]):
             v = vals[i, j]
             if np.isnan(v):
-                ax.text(j, i, "-", ha="center", va="center", fontsize=FONT)
+                ax.text(j, i, "-", ha="center", va="center", fontsize=CELL_FONT)
                 continue
             dark = abs(v) > 0.65 * max(abs(lo), abs(hi))
             ax.text(j, i, f"{v:.2f}", ha="center", va="center",
-                    fontsize=FONT, color="white" if dark else "black")
+                    fontsize=CELL_FONT, color="white" if dark else "black")
             if reacted[i, j]:
                 ax.add_patch(Rectangle((j - .5, i - .5), 1, 1, fill=False,
                                        ec="black", lw=3))
@@ -139,7 +148,7 @@ def parity(db, a, b, out):
     fig, ax = plt.subplots(figsize=(10.5, 7.5))
     colors = plt.get_cmap("tab10")
     for k, ad in enumerate(ADS):
-        ax.scatter(*pts[ad], s=70, color=colors(k), label=ad,
+        ax.scatter(*pts[ad], s=70, color=colors(k), label=sub(ad),
                    edgecolor="white", lw=0.6)
     lo = min(xs.min(), ys.min()) - 0.3
     hi = max(xs.max(), ys.max()) + 0.3
@@ -147,8 +156,8 @@ def parity(db, a, b, out):
     ax.set_xlim(lo, hi)
     ax.set_ylim(lo, hi)
     ax.set_aspect("equal")
-    ax.set_xlabel(f"E_ads on {a} (eV)")
-    ax.set_ylabel(f"E_ads on {b} (eV)")
+    ax.set_xlabel(f"E$_{{\\mathrm{{ads}}}}$ on {sub(a)} (eV)")
+    ax.set_ylabel(f"E$_{{\\mathrm{{ads}}}}$ on {sub(b)} (eV)")
     ax.legend(loc="center left", bbox_to_anchor=(1.02, 0.5), frameon=False)
     ax.text(0.03, 0.97, f"n = {len(xs)}\nMAE = {np.abs(d).mean():.2f} eV\n"
             f"r = {r:.2f}", transform=ax.transAxes, va="top", fontsize=FONT)
@@ -164,18 +173,21 @@ def main():
                                                 "adsorption_energy_db.csv"))
     p.add_argument("--out", default="figs")
     p.add_argument("--substrates", nargs="+", default=["NaTaO3", "SrTiO3"])
+    p.add_argument("--cell-font", type=float, default=CELL_FONT,
+                   help="font size of the numbers inside the cells (pt)")
     p.add_argument("--vlim", type=float, default=3.0,
                    help="color range of the E_ads heatmaps (+-eV)")
     p.add_argument("--dlim", type=float, default=1.5,
                    help="color range of the difference heatmap (+-eV)")
     args = p.parse_args()
     os.makedirs(args.out, exist_ok=True)
+    globals()["CELL_FONT"] = args.cell_font
     db = load(args.db)
     norm = TwoSlopeNorm(vcenter=0.0, vmin=-args.vlim, vmax=args.vlim)
     for s in args.substrates:
         for g, names in GROUPS.items():
             v, rc = matrix(db, s, names)
-            heatmap_figure(v, rc, names, norm, "coolwarm", "E_ads (eV)",
+            heatmap_figure(v, rc, names, norm, "coolwarm", "E$_{\\mathrm{ads}}$ (eV)",
                            os.path.join(args.out, f"heatmap_{s}_{g}.png"))
     if len(args.substrates) >= 2:
         a, b = args.substrates[:2]
@@ -184,7 +196,7 @@ def main():
         for g, names in GROUPS.items():
             v, rc = matrix(db, a, names, b)
             heatmap_figure(v, rc, names, dn, "PuOr_r",
-                           f"{b} - {a} (eV)",
+                           f"E$_{{\\mathrm{{ads}}}}$({sub(b)}) - E$_{{\\mathrm{{ads}}}}$({sub(a)}) (eV)",
                            os.path.join(args.out, f"diff_{a}_vs_{b}_{g}.png"))
 
 
