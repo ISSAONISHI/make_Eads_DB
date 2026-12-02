@@ -1,0 +1,46 @@
+{
+  "name": "SrTiO3_f001_MnOx/O/metal_top009",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 2.721714973449707,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 137,
+      "hessian_resets": 0,
+      "energy_eV": -1236.6275458009711,
+      "fmax_eV_ang": 0.0018098853761330247,
+      "elapsed_s": 15.860637664794922,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 15.968673706054688,
+  "energy_eV": -1236.6275458009711,
+  "fmax_eV_ang": 0.0018098853761330247,
+  "steps": 137,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.0,
+  "junction_leash_max_strain_ang": 0.10554748976524753,
+  "substrate_tether_max_strain_ang": 0.0
+}

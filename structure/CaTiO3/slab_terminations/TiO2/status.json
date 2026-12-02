@@ -1,0 +1,54 @@
+{
+  "name": "CaTiO3/termination/TiO2",
+  "substrate": "CaTiO3",
+  "outer_planes": "TiO2",
+  "layer_types": [
+    "TiO2",
+    "CaO",
+    "TiO2",
+    "CaO",
+    "TiO2",
+    "CaO",
+    "TiO2"
+  ],
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 2.559908151626587,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 55,
+      "hessian_resets": 0,
+      "energy_eV": -1168.6932270991238,
+      "fmax_eV_ang": 0.0017624010797590017,
+      "elapsed_s": 6.527968645095825,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 6.6035380363464355,
+  "energy_eV": -1168.6932270991238,
+  "fmax_eV_ang": 0.0017624010797590017,
+  "steps": 55,
+  "hessian_resets": 0
+}

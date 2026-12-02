@@ -1,0 +1,45 @@
+{
+  "name": "CaTiO3_f001_Cr2O3/md2000",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 1.864073395729065,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 230,
+      "hessian_resets": 0,
+      "energy_eV": -1226.1032641023853,
+      "fmax_eV_ang": 0.0018966913921758533,
+      "elapsed_s": 26.0239839553833,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 26.103490114212036,
+  "energy_eV": -1226.1032641023853,
+  "fmax_eV_ang": 0.0018966913921758533,
+  "steps": 230,
+  "hessian_resets": 0,
+  "junction_leash_max_strain_ang": 0.05650061246467608,
+  "substrate_tether_max_strain_ang": 0.0
+}

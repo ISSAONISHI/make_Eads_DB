@@ -1,0 +1,46 @@
+{
+  "name": "SrTiO3_f001_Ag/CO/bridge004",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 8.370307922363281,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 90,
+      "hessian_resets": 0,
+      "energy_eV": -992.6466167617282,
+      "fmax_eV_ang": 0.0019881241023540497,
+      "elapsed_s": 8.481943368911743,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 8.545832395553589,
+  "energy_eV": -992.6466167617282,
+  "fmax_eV_ang": 0.0019881241023540497,
+  "steps": 90,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.06666964844507595,
+  "junction_leash_max_strain_ang": 0.014843699912249875,
+  "substrate_tether_max_strain_ang": 0.0
+}

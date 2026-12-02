@@ -1,0 +1,45 @@
+{
+  "name": "CaTiO3_f001_Ag-on-Cr2O3/md3000",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 2.0464398860931396,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 211,
+      "hessian_resets": 0,
+      "energy_eV": -1342.9569009176967,
+      "fmax_eV_ang": 0.001770159462466836,
+      "elapsed_s": 27.04763126373291,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 27.117153644561768,
+  "energy_eV": -1342.9569009176967,
+  "fmax_eV_ang": 0.001770159462466836,
+  "steps": 211,
+  "hessian_resets": 0,
+  "junction_leash_max_strain_ang": 0.09545055209582376,
+  "substrate_tether_max_strain_ang": 0.001164227029484266
+}

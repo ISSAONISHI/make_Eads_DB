@@ -5,11 +5,11 @@
   "status": "converged",
   "adopt": true,
   "oxide_surface": true,
-  "chosen": "md2000",
+  "chosen": "03b-stripped:OOH/top004",
   "chosen_relax_route": "uma",
-  "energy_eV": -1049.076450770671,
+  "energy_eV": -1049.3042129992702,
   "energy_02b_relaxed_eV": -1047.501954749755,
-  "dE_vs_02b_relaxed_eV": -1.5744960209160581,
+  "dE_vs_02b_relaxed_eV": -1.802258249515262,
   "candidates": {
     "02b": {
       "status": "converged",
@@ -70,6 +70,11 @@
       "steps": 106,
       "junction_leash_max_strain_ang": 0.04380973073580985,
       "substrate_tether_max_strain_ang": 0.0
+    },
+    "03b-stripped:OOH/top004": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -1049.3042129992702
     }
   },
   "settings": {
@@ -684,5 +689,7 @@
     "k": 20.0
   },
   "source": "loaded/SrTiO3_f001_Cu2O/final.traj",
-  "elapsed_s": 396.935200214386
+  "elapsed_s": 396.935200214386,
+  "replaced": "02c md2000",
+  "dE_vs_replaced_eV": -0.2277622285992038
 }

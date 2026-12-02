@@ -1,0 +1,52 @@
+{
+  "surface": "SrTiO3_f001_Au-on-Cr2O3",
+  "site_sets": {
+    "metal": {
+      "atoms": [
+        171
+      ],
+      "n_triangles": 2,
+      "counts_all": {
+        "top": 1,
+        "bridge": 3,
+        "hollow": 0
+      },
+      "n_dropped_long": 3,
+      "counts_unique": {
+        "top": 1,
+        "bridge": 0,
+        "hollow": 0
+      },
+      "symbols": [
+        "Au"
+      ]
+    }
+  },
+  "site_mode": "most_exposed",
+  "n_symmetry_ops": 1,
+  "symprec_ang": 0.1,
+  "warnings": [],
+  "sites": [
+    {
+      "type": "top",
+      "set": "metal",
+      "atoms": [
+        171
+      ],
+      "xy": [
+        9.887464618019164,
+        2.0341067593321442
+      ],
+      "representative": 0,
+      "label": "metal_top001"
+    }
+  ],
+  "groups": {
+    "metal/top/Au": {
+      "members": [
+        "metal_top001"
+      ],
+      "chosen": "metal_top001"
+    }
+  }
+}

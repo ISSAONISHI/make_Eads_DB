@@ -1,0 +1,45 @@
+{
+  "name": "SrTiO3_f001_Pt/md2000",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 1.9617424011230469,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 183,
+      "hessian_resets": 0,
+      "energy_eV": -1022.1649332858548,
+      "fmax_eV_ang": 0.0014880414819344878,
+      "elapsed_s": 17.898868083953857,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 17.975380897521973,
+  "energy_eV": -1022.1649332858548,
+  "fmax_eV_ang": 0.0014880414819344878,
+  "steps": 183,
+  "hessian_resets": 0,
+  "junction_leash_max_strain_ang": 0.050110627135149244,
+  "substrate_tether_max_strain_ang": 0.0
+}

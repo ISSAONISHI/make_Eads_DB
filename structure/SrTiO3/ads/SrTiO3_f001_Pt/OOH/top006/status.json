@@ -1,0 +1,46 @@
+{
+  "name": "SrTiO3_f001_Pt/OOH/top006",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 3.5852231979370117,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 149,
+      "hessian_resets": 0,
+      "energy_eV": -1037.678056809803,
+      "fmax_eV_ang": 0.001977501204237342,
+      "elapsed_s": 15.629143238067627,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 15.69417428970337,
+  "energy_eV": -1037.678056809803,
+  "fmax_eV_ang": 0.001977501204237342,
+  "steps": 149,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.0,
+  "junction_leash_max_strain_ang": 0.03179242442185304,
+  "substrate_tether_max_strain_ang": 0.0
+}

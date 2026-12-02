@@ -1,0 +1,46 @@
+{
+  "substrate": "CaTiO3",
+  "top": "TiO2",
+  "bottom": "CaO",
+  "surface_energy_J_m2": {
+    "CaO": 1.0589,
+    "TiO2": 0.9777
+  },
+  "cleavage_J_m2": 1.3587906680903217,
+  "n_formula_units": 56,
+  "bulk_energy_per_fu_eV": -40.30839261848574,
+  "slabs": {
+    "CaO": {
+      "E_unrelaxed_eV": -1053.8170002892555,
+      "E_relaxed_eV": -1058.2776788130022,
+      "area_A2": 119.17490081147231,
+      "relax_route": "uma",
+      "formula": "Ca32O80Ti24",
+      "relaxation_J_m2": -0.2998448017942339
+    },
+    "TiO2": {
+      "E_unrelaxed_eV": -1163.024549266837,
+      "E_relaxed_eV": -1168.6932270991238,
+      "area_A2": 119.17490081147231,
+      "relax_route": "uma",
+      "formula": "Ca24O88Ti32",
+      "relaxation_J_m2": -0.38104597137156526
+    }
+  },
+  "n_planes": 7,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda"
+  },
+  "method": "E_s = E_cl + E_rel (symmetric slabs, see 01c)"
+}

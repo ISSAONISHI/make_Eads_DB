@@ -1,0 +1,68 @@
+{
+  "surface": "SrTiO3_f001_Ag-on-Cr2O3",
+  "site_sets": {
+    "metal": {
+      "atoms": [
+        169,
+        171
+      ],
+      "n_triangles": 4,
+      "counts_all": {
+        "top": 2,
+        "bridge": 6,
+        "hollow": 4
+      },
+      "n_dropped_long": 10,
+      "counts_unique": {
+        "top": 2,
+        "bridge": 0,
+        "hollow": 0
+      },
+      "symbols": [
+        "Ag",
+        "Ag"
+      ]
+    }
+  },
+  "site_mode": "most_exposed",
+  "n_symmetry_ops": 1,
+  "symprec_ang": 0.1,
+  "warnings": [],
+  "sites": [
+    {
+      "type": "top",
+      "set": "metal",
+      "atoms": [
+        169
+      ],
+      "xy": [
+        1.2393814668036678,
+        6.487893444806541
+      ],
+      "representative": 0,
+      "label": "metal_top001"
+    },
+    {
+      "type": "top",
+      "set": "metal",
+      "atoms": [
+        171
+      ],
+      "xy": [
+        7.086705595083319,
+        6.36673026746435
+      ],
+      "representative": 1,
+      "label": "metal_top002"
+    }
+  ],
+  "groups": {
+    "metal/top/Ag": {
+      "members": [
+        "metal_top001",
+        "metal_top002"
+      ],
+      "chosen": "metal_top002"
+    }
+  }
+}

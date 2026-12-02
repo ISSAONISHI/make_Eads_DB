@@ -5,11 +5,11 @@
   "status": "converged",
   "adopt": true,
   "oxide_surface": true,
-  "chosen": "02b",
+  "chosen": "03b-stripped:OOH/metal_bridge003",
   "chosen_relax_route": "uma",
-  "energy_eV": -1078.4130853730733,
+  "energy_eV": -1079.23251999432,
   "energy_02b_relaxed_eV": -1078.4130853730733,
-  "dE_vs_02b_relaxed_eV": 0.0,
+  "dE_vs_02b_relaxed_eV": -0.8194346212467281,
   "candidates": {
     "02b": {
       "status": "converged",
@@ -70,6 +70,11 @@
       "steps": 347,
       "junction_leash_max_strain_ang": 0.01510036058664399,
       "substrate_tether_max_strain_ang": 0.0
+    },
+    "03b-stripped:OOH/metal_bridge003": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -1079.23251999432
     }
   },
   "settings": {
@@ -684,5 +689,7 @@
     "k": 20.0
   },
   "source": "loaded/SrTiO3_f001_CrOx-on-Ag/final.traj",
-  "elapsed_s": 656.8551912307739
+  "elapsed_s": 656.8551912307739,
+  "replaced": "02c 02b",
+  "dE_vs_replaced_eV": -0.8194346212467281
 }

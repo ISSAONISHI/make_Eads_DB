@@ -1,0 +1,46 @@
+{
+  "name": "SrTiO3_f001_Ag/COOH/top002",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 5.615538120269775,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 209,
+      "hessian_resets": 0,
+      "energy_eV": -1003.6270835163721,
+      "fmax_eV_ang": 0.0018809345783665776,
+      "elapsed_s": 22.01844596862793,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 22.08847403526306,
+  "energy_eV": -1003.6270835163721,
+  "fmax_eV_ang": 0.0018809345783665776,
+  "steps": 209,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.026851056437133813,
+  "junction_leash_max_strain_ang": 0.01151859534664057,
+  "substrate_tether_max_strain_ang": 0.0
+}

@@ -1,0 +1,45 @@
+{
+  "name": "CaTiO3_f001_CrOx-on-Au/md1000",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 3.433903217315674,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 256,
+      "hessian_resets": 0,
+      "energy_eV": -1092.4498880321416,
+      "fmax_eV_ang": 0.0017993482761085033,
+      "elapsed_s": 30.53950810432434,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 30.608508348464966,
+  "energy_eV": -1092.4498880321416,
+  "fmax_eV_ang": 0.0017993482761085033,
+  "steps": 256,
+  "hessian_resets": 0,
+  "junction_leash_max_strain_ang": 0.012560758980562525,
+  "substrate_tether_max_strain_ang": 0.0
+}
