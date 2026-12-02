@@ -7,12 +7,15 @@ tools/plot_db.py -- figures from db/adsorption_energy_db.csv (seminar slides).
 
 Reads the CSV only (any environment with numpy and matplotlib; default font,
 all text 20 pt, labels in English). Output (folder --out, default figs/):
-  heatmap_<substrate>.png  E_ads of every surface x adsorbate (eV, CHE).
+  heatmap_<substrate>_<group>.png  E_ads (eV, CHE) of surface x adsorbate,
+                           one figure per group (metals / oxides = bare
+                           substrate + oxides / crmod = Cr-modified), each
+                           about slide size so that 20 pt text stays large.
                            A black frame marks a value that comes from a
                            candidate that reacted (src "reacted").
   parity_<A>_vs_<B>.png    E_ads on substrate B against substrate A for the
                            same surface and adsorbate (first two substrates)
-  diff_<A>_vs_<B>.png      the difference B - A as a heatmap
+  diff_<A>_vs_<B>_<group>.png  the difference B - A as a heatmap
 The numbers of the comparison (n, MAE, mean difference, Pearson r) are
 printed.
 """
@@ -40,10 +43,12 @@ METALS = ["Fe", "Co", "Ni", "Cu", "Ru", "Rh", "Pd", "Ag", "Os", "Ir", "Pt",
 OXIDES = ["CoOx", "MnOx", "FeOOH", "NiO", "Cu2O", "Cr2O3", "IrOx", "RuO2"]
 CR = [n for m in ("Rh", "Au", "Ag")
       for n in (f"CrOx-on-{m}", f"Cr2O3-on-{m}", f"{m}-on-Cr2O3")]
-LEFT = ["None"] + METALS            # bare substrate and metals
-RIGHT = OXIDES + CR                 # oxides and Cr-modified
+GROUPS = {"metals": METALS,                 # 12 rows
+          "oxides": ["None"] + OXIDES,      # bare substrate + 8 oxides
+          "crmod": CR}                      # 9 Cr-modified
+ALL = [n for g in GROUPS.values() for n in g]
 
-CELL_W, CELL_H = 0.95, 0.45         # inches per heatmap cell
+CELL_W, CELL_H = 0.95, 0.48         # inches per heatmap cell
 
 
 def load(path):
@@ -74,17 +79,22 @@ def matrix(db, sub, names, sub2=None):
     return v, reacted
 
 
-def draw_panel(fig, rect, vals, reacted, names, norm, cmap, ylabel_names=True):
-    ax = fig.add_axes(rect)
+def heatmap_figure(vals, reacted, names, norm, cmap, cbar_label, out):
+    w_ax, h_ax = CELL_W * len(ADS), CELL_H * len(names)
+    lab = 0.9 + 0.17 * max(len(n) for n in names)     # tick labels + ylabel
+    w, h = lab + w_ax + 2.0, h_ax + 1.4
+    fig = plt.figure(figsize=(w, h))
+    ax = fig.add_axes([lab / w, 0.95 / h, w_ax / w, h_ax / h])
     im = ax.imshow(vals, cmap=cmap, norm=norm, aspect="auto")
     ax.set_xticks(range(len(ADS)))
     ax.set_xticklabels(ADS)
-    ax.xaxis.tick_top()
     ax.set_yticks(range(len(names)))
     ax.set_yticklabels(names)
+    ax.set_xlabel("Adsorbate")
+    ax.set_ylabel("Cocatalyst")
     ax.tick_params(length=0)
-    for s in ax.spines.values():
-        s.set_visible(False)
+    for sp in ax.spines.values():
+        sp.set_visible(False)
     lo, hi = norm.vmin, norm.vmax
     for i in range(vals.shape[0]):
         for j in range(vals.shape[1]):
@@ -98,35 +108,13 @@ def draw_panel(fig, rect, vals, reacted, names, norm, cmap, ylabel_names=True):
             if reacted[i, j]:
                 ax.add_patch(Rectangle((j - .5, i - .5), 1, 1, fill=False,
                                        ec="black", lw=3))
-    return ax, im
-
-
-def two_panel_figure(left, right, norm, cmap, title, cbar_label, out):
-    n_l, n_r = len(LEFT), len(RIGHT)
-    w_ax = CELL_W * len(ADS)
-    top, bottom = 1.55, 0.25
-    h = CELL_H * n_r + top + bottom
-    lab_l, lab_r, gap, cb_w, cb_pad, cb_lab = 0.95, 2.15, 0.25, 0.3, 0.3, 1.5
-    w = lab_l + w_ax + gap + lab_r + w_ax + cb_pad + cb_w + cb_lab
-    fig = plt.figure(figsize=(w, h))
-
-    def rect(x0, rows):
-        return [x0 / w, (h - top - CELL_H * rows) / h, w_ax / w,
-                CELL_H * rows / h]
-
-    x_l = lab_l
-    x_r = lab_l + w_ax + gap + lab_r
-    draw_panel(fig, rect(x_l, n_l), left[0], left[1], LEFT, norm, cmap)
-    _, im = draw_panel(fig, rect(x_r, n_r), right[0], right[1], RIGHT, norm,
-                       cmap)
-    cax = fig.add_axes([(x_r + w_ax + cb_pad) / w, (h - top - 4.5) / h,
-                        cb_w / w, 4.5 / h])
+    cax = fig.add_axes([(lab + w_ax + 0.25) / w, 0.95 / h, 0.3 / w,
+                        h_ax / h])
     cb = fig.colorbar(im, cax=cax)
     cb.set_label(cbar_label, fontsize=FONT)
     cb.ax.tick_params(labelsize=FONT)
-    fig.text(0.01, 1 - 0.28 / h, title, fontsize=FONT, va="center",
-             ha="left")
-    fig.savefig(out, dpi=120, facecolor="white")
+    fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
+                pad_inches=0.1)
     plt.close(fig)
     print("saved", out)
 
@@ -134,7 +122,7 @@ def two_panel_figure(left, right, norm, cmap, title, cbar_label, out):
 def parity(db, a, b, out):
     pts = {ad: ([], []) for ad in ADS}
     xs, ys = [], []
-    for n in LEFT + RIGHT:
+    for n in ALL:
         for ad in ADS:
             ea = db.get((a, n, ad), (np.nan, ""))[0]
             eb = db.get((b, n, ad), (np.nan, ""))[0]
@@ -148,7 +136,7 @@ def parity(db, a, b, out):
     r = np.corrcoef(xs, ys)[0, 1]
     print(f"{b} vs {a}: n = {len(xs)}, MAE = {np.abs(d).mean():.3f} eV, "
           f"mean({b}-{a}) = {d.mean():+.3f} eV, Pearson r = {r:.3f}")
-    fig, ax = plt.subplots(figsize=(11.5, 8))
+    fig, ax = plt.subplots(figsize=(10.5, 7.5))
     colors = plt.get_cmap("tab10")
     for k, ad in enumerate(ADS):
         ax.scatter(*pts[ad], s=70, color=colors(k), label=ad,
@@ -185,20 +173,19 @@ def main():
     db = load(args.db)
     norm = TwoSlopeNorm(vcenter=0.0, vmin=-args.vlim, vmax=args.vlim)
     for s in args.substrates:
-        two_panel_figure(matrix(db, s, LEFT), matrix(db, s, RIGHT), norm,
-                         "coolwarm",
-                         f"{s}: adsorption energy E_ads (eV)   "
-                         f"[black frame: reacted candidate]",
-                         "E_ads (eV)",
-                         os.path.join(args.out, f"heatmap_{s}.png"))
+        for g, names in GROUPS.items():
+            v, rc = matrix(db, s, names)
+            heatmap_figure(v, rc, names, norm, "coolwarm", "E_ads (eV)",
+                           os.path.join(args.out, f"heatmap_{s}_{g}.png"))
     if len(args.substrates) >= 2:
         a, b = args.substrates[:2]
         parity(db, a, b, os.path.join(args.out, f"parity_{a}_vs_{b}.png"))
         dn = TwoSlopeNorm(vcenter=0.0, vmin=-args.dlim, vmax=args.dlim)
-        two_panel_figure(matrix(db, a, LEFT, b), matrix(db, a, RIGHT, b), dn,
-                         "PuOr_r", f"E_ads({b}) - E_ads({a}) (eV)",
-                         "difference (eV)",
-                         os.path.join(args.out, f"diff_{a}_vs_{b}.png"))
+        for g, names in GROUPS.items():
+            v, rc = matrix(db, a, names, b)
+            heatmap_figure(v, rc, names, dn, "PuOr_r",
+                           f"{b} - {a} (eV)",
+                           os.path.join(args.out, f"diff_{a}_vs_{b}_{g}.png"))
 
 
 if __name__ == "__main__":
