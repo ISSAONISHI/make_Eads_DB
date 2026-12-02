@@ -14,7 +14,10 @@ all text 20 pt, labels in English). Output (folder --out, default figs/):
                            A black frame marks a value that comes from a
                            candidate that reacted (src "reacted").
   parity_<A>_vs_<B>.png    E_ads on substrate B against substrate A for the
-                           same surface and adsorbate (first two substrates)
+                           same surface and adsorbate (first two substrates);
+                           marker by reaction (HER circle, OER star, CO2RR
+                           square), colour by adsorbate; no metrics in the
+                           figure
   diff_<A>_vs_<B>_<group>.png  the difference B - A as a heatmap
 The numbers of the comparison (n, MAE, mean difference, Pearson r) are
 printed.
@@ -147,9 +150,18 @@ def parity(db, a, b, out):
           f"mean({b}-{a}) = {d.mean():+.3f} eV, Pearson r = {r:.3f}")
     fig, ax = plt.subplots(figsize=(10.5, 7.5))
     colors = plt.get_cmap("tab10")
+    # marker by reaction: HER circle, OER star, CO2RR square
+    marker = {"HER": ("o", 70), "OER": ("*", 190), "CO2RR": ("s", 70)}
+    rname = {"CO2": "CO2RR", "COOH": "CO2RR", "CO": "CO2RR", "H": "HER",
+             "OH": "OER", "O": "OER", "OOH": "OER"}
+    ad_handles = []
     for k, ad in enumerate(ADS):
-        ax.scatter(*pts[ad], s=70, color=colors(k), label=sub(ad),
+        m, size = marker[rname[ad]]
+        ax.scatter(*pts[ad], s=size, marker=m, color=colors(k),
                    edgecolor="white", lw=0.6)
+        ad_handles.append(plt.Line2D([], [], ls="", marker=m, color=colors(k),
+                                     markersize=11 if m != "*" else 16,
+                                     label=sub(ad)))
     lo = min(xs.min(), ys.min()) - 0.3
     hi = max(xs.max(), ys.max()) + 0.3
     ax.plot([lo, hi], [lo, hi], "k--", lw=1.5)
@@ -158,11 +170,16 @@ def parity(db, a, b, out):
     ax.set_aspect("equal")
     ax.set_xlabel(f"E$_{{\\mathrm{{ads}}}}$ on {sub(a)} (eV)")
     ax.set_ylabel(f"E$_{{\\mathrm{{ads}}}}$ on {sub(b)} (eV)")
-    ax.legend(loc="center left", bbox_to_anchor=(1.02, 0.5), frameon=False)
-    ax.text(0.03, 0.97, f"n = {len(xs)}\nMAE = {np.abs(d).mean():.2f} eV\n"
-            f"r = {r:.2f}", transform=ax.transAxes, va="top", fontsize=FONT)
-    fig.tight_layout()
-    fig.savefig(out, dpi=120, facecolor="white")
+    rx_handles = [plt.Line2D([], [], ls="", marker=marker[r][0], color="gray",
+                             markersize=11 if r != "OER" else 16,
+                             label=sub(r)) for r in ("CO2RR", "HER", "OER")]
+    leg_rx = ax.legend(handles=rx_handles, loc="lower right", frameon=True,
+                       framealpha=0.95, edgecolor="none", borderpad=0.4)
+    ax.add_artist(leg_rx)
+    ax.legend(handles=ad_handles, loc="upper left", bbox_to_anchor=(1.02, 1.0),
+              frameon=False, title="Adsorbate", title_fontsize=FONT)
+    fig.savefig(out, dpi=120, facecolor="white", bbox_inches="tight",
+                pad_inches=0.15)
     plt.close(fig)
     print("saved", out)
 
