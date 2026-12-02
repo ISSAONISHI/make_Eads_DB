@@ -19,6 +19,9 @@ all text 20 pt, labels in English). Output (folder --out, default figs/):
                            square), colour by adsorbate; no metrics in the
                            figure
   diff_<A>_vs_<B>_<group>.png  the difference B - A as a heatmap
+  crmod_bars_<substrate>_<M>.png   E_ads of the metal M (Rh, Au, Ag) alone and
+                           with the three Cr modifications (grouped bars)
+  crmod_diff_<substrate>.png  E_ads(Cr-modified) - E_ads(M alone) heatmap
 The numbers of the comparison (n, MAE, mean difference, Pearson r) are
 printed.
 """
@@ -184,6 +187,44 @@ def parity(db, a, b, out):
     print("saved", out)
 
 
+def crmod_bars(db, sub_name, metal, out):
+    names = [metal, f"CrOx-on-{metal}", f"Cr2O3-on-{metal}",
+             f"{metal}-on-Cr2O3"]
+    colors = ["#555555", "tab:blue", "tab:orange", "tab:green"]
+    fig, ax = plt.subplots(figsize=(10.5, 5.2))
+    w = 0.2
+    for k, n in enumerate(names):
+        y = [db.get((sub_name, n, a), (np.nan, ""))[0] for a in ADS]
+        ax.bar(np.arange(len(ADS)) + (k - 1.5) * w, y, w, color=colors[k],
+               label=sub(n))
+    ax.axhline(0, color="black", lw=1)
+    ax.set_xticks(range(len(ADS)))
+    ax.set_xticklabels([sub(a) for a in ADS])
+    ax.set_ylabel("E$_{\\mathrm{ads}}$ (eV)")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2,
+              frameon=False, columnspacing=1.2, handlelength=1.2)
+    fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
+                pad_inches=0.15)
+    plt.close(fig)
+    print("saved", out)
+
+
+def crmod_diff(db, sub_name, lim, out):
+    names, vals = [], []
+    for n in CR:
+        base = n.split("-on-")[1] if n.split("-on-")[1] in METALS \
+            else n.split("-on-")[0]
+        names.append(n)
+        vals.append([db.get((sub_name, n, a), (np.nan, ""))[0]
+                     - db.get((sub_name, base, a), (np.nan, ""))[0]
+                     for a in ADS])
+    vals = np.array(vals)
+    norm = TwoSlopeNorm(vcenter=0.0, vmin=-lim, vmax=lim)
+    heatmap_figure(vals, np.zeros(vals.shape, dtype=bool), names, norm,
+                   "PuOr_r", "$\\Delta$E$_{\\mathrm{ads}}$ (eV)",
+                   out)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--db", default=os.path.join("db",
@@ -206,6 +247,12 @@ def main():
             v, rc = matrix(db, s, names)
             heatmap_figure(v, rc, names, norm, "coolwarm", "E$_{\\mathrm{ads}}$ (eV)",
                            os.path.join(args.out, f"heatmap_{s}_{g}.png"))
+    for s_ in args.substrates:
+        for m in ("Rh", "Au", "Ag"):
+            crmod_bars(db, s_, m,
+                       os.path.join(args.out, f"crmod_bars_{s_}_{m}.png"))
+        crmod_diff(db, s_, args.dlim,
+                   os.path.join(args.out, f"crmod_diff_{s_}.png"))
     if len(args.substrates) >= 2:
         a, b = args.substrates[:2]
         parity(db, a, b, os.path.join(args.out, f"parity_{a}_vs_{b}.png"))
