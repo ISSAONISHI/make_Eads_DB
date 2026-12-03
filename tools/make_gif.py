@@ -8,6 +8,7 @@ and Pillow; reads files only.
   python tools\\make_gif.py --relax SrTiO3 SrTiO3_f001_Ir CO bridge009
   python tools\\make_gif.py --md SrTiO3 SrTiO3_f001_FeOOH
   python tools\\make_gif.py --ads-md SrTiO3 SrTiO3_f001_Ir CO bridge009
+  python tools\\make_gif.py --neb NaTaO3 NaTaO3_f001_Rh OH_formation --fps 3
 
 Inputs (one of):
   --traj FILE [FILE ...]   any ASE trajectories, played one after another
@@ -20,6 +21,11 @@ Inputs (one of):
                            every 10 steps)
   --ads-md SUB SURFACE ADS SITE
                            the MD of tools/md_adsorbed.py (ads_md md.traj)
+  --neb SUB SURFACE REACTION
+                           the final NEB band of 05_neb_barriers.py
+                           (neb/<surface>/<reaction>/neb/neb.traj: initial
+                           state, images, final state; a few frames, so use
+                           a low --fps)
 Note: relax.traj / md.traj are not shared by tools/share.py (too large):
 make the GIF where the calculation ran, or share the file with
 share.py --paths <file> --max-mb 50.
@@ -113,6 +119,8 @@ def main():
     src.add_argument("--md", nargs=2, metavar=("SUB", "SURFACE"))
     src.add_argument("--ads-md", nargs=4,
                      metavar=("SUB", "SURFACE", "ADS", "SITE"))
+    src.add_argument("--neb", nargs=3,
+                     metavar=("SUB", "SURFACE", "REACTION"))
     p.add_argument("--view", choices=["side", "top", "both"], default="side")
     p.add_argument("--frames", type=int, default=60)
     p.add_argument("--repeat", type=int, nargs=2, default=[2, 2])
@@ -139,6 +147,11 @@ def main():
         paths = [os.path.join(step_dir(sub, "loaded_md"), surface,
                               "md.traj")]
         name = f"md_{surface}"
+    elif args.neb:
+        sub, surface, reaction = args.neb
+        paths = [os.path.join(STRUCTURE_DIR, sub, "neb", surface, reaction,
+                              "neb", "neb.traj")]
+        name = f"neb_{surface}_{reaction}"
     else:
         sub, surface, ads, site = args.ads_md
         paths = [os.path.join(STRUCTURE_DIR, sub, "ads_md", surface, ads,

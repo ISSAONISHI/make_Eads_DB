@@ -17,11 +17,15 @@ Layout (repository root = BASE_DIR)
     <substrate>/loaded_md/       02c: oxide surfaces re-equilibrated (MD)
     <substrate>/ads_initial/     03a: adsorbate on every site
     <substrate>/ads/             03b: relaxations, adsorption energies
+    <substrate>/neb/             05: NEB end points, bands, barriers
+    neb_validation/              05 --validate: clean fcc(111) slabs
     cocatalyst_bulk/             bulk entries for the rutile layers (IrO2,
                                  RuO2), shared by all substrates
     gas/                         gas references (CO2, H2, H2O), shared by
                                  all substrates
   db/adsorption_energy_db.csv    04: the database (tracked by git)
+  db/descriptor_db.csv           06: one row per surface, energy barrier
+                                 descriptors and NEB barriers
 """
 
 import csv

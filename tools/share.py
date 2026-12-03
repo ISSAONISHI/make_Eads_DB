@@ -24,7 +24,10 @@ trajectories); the git identity of this computer is used for the commit.
 (initial, relaxed and final structures as .traj / .cif, status.json,
 sidecar .json, every CSV) except the per-step working files
 STRUCTURES_EXCLUDED (BFGS trajectories and Hessians, MD trajectories,
-logs, MACE inputs), plus structure/gas/ and structure/cocatalyst_bulk/.
+logs, MACE inputs, NEB checkpoints), plus structure/gas/,
+structure/cocatalyst_bulk/ and structure/neb_validation/ (05 --validate).
+The 05 results of a substrate (structure/<substrate>/neb/: end points,
+final bands neb.traj, path.csv, summary.csv) are part of its folder.
 With --dry-run nothing is pushed: only the number and size of the files.
 """
 
@@ -43,13 +46,14 @@ import substrates as cfg  # noqa: E402
 BRANCH = "data-share"
 STRUCTURES_EXCLUDED = {"relax.traj", "relax_bfgs.json", "relax.log",
                        "md.traj", "md.log", "worker.log", "input.traj",
-                       "input.json"}
+                       "input.json", "band.traj"}
 
 
 def structure_files(subs):
     roots = [os.path.join(ROOT, "structure", s) for s in subs]
     roots += [os.path.join(ROOT, "structure", "gas"),
-              os.path.join(ROOT, "structure", "cocatalyst_bulk")]
+              os.path.join(ROOT, "structure", "cocatalyst_bulk"),
+              os.path.join(ROOT, "structure", "neb_validation")]
     out = []
     for r in roots:
         for d, _, names in os.walk(r):

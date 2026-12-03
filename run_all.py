@@ -30,6 +30,9 @@ started again after a stop):
        if a surface changed, 03a --changed-only and 03b --stale-only;
        stops when no surface changes
   04   database CSV (every ready substrate)
+  06   descriptor database CSV (energy barrier descriptors from 04; the
+       NEB barriers of 05 where they exist. 05 itself is not part of this
+       run: start 05_neb_barriers.py by hand)
 A step that fails (non-zero exit) stops this substrate; the run goes on
 with the next one and lists the failures at the end. The output of every
 step is also written to structure/run_logs/<substrate>_<step>.log.
@@ -201,7 +204,8 @@ def main(argv=None):
         failed = run_substrate(sub, args)
         if failed:
             failures[sub] = failed
-        run("04", py("04_build_db_csv.py"), "all_04")
+        if not run("04", py("04_build_db_csv.py"), "all_04"):
+            run("06", py("06_build_descriptor_db.py"), "all_06")
     print("\n##### run_all finished")
     for sub in subs:
         print(f"  {sub}: {'FAILED at ' + failures[sub] if sub in failures else 'done'}")
