@@ -155,22 +155,25 @@ def equilibrate(substrate, name, calcs, args):
         cands = {"02b": start, **snaps}
         results = {}
         for label, atoms in cands.items():
-            jl, tt = surface_cons
+            jl, tt, lr = surface_cons
             atoms = constrained(atoms, fixed, surface_cons)
             st = relax_with_route(
                 atoms, os.path.join(work, label), calcs,
                 {"name": f"{name}/{label}"}, fmax_uma=args.fmax,
                 max_steps=args.max_steps,
-                report=lambda a, jl=jl, tt=tt: {
+                report=lambda a, jl=jl, tt=tt, lr=lr: {
                     "junction_leash_max_strain_ang":
                         jl.max_strain(a) if jl else None,
                     "substrate_tether_max_strain_ang":
-                        tt.max_strain(a) if tt else None})
+                        tt.max_strain(a) if tt else None,
+                    "layer_restraint_max_strain_ang":
+                        lr.max_strain(a) if lr else None})
             results[label] = {k: st.get(k) for k in
                               ("status", "relax_route", "route_reason",
                                "energy_eV", "fmax_eV_ang", "steps",
                                "junction_leash_max_strain_ang",
-                               "substrate_tether_max_strain_ang")}
+                               "substrate_tether_max_strain_ang",
+                               "layer_restraint_max_strain_ang")}
             print(f"  {label:7s} {st['status']:11s} "
                   f"({st.get('relax_route')}) E={st.get('energy_eV')}",
                   flush=True)
@@ -215,9 +218,11 @@ def equilibrate(substrate, name, calcs, args):
                              "friction_per_fs": args.friction,
                              "snapshots": args.snapshots,
                              "seed": args.seed}},
-         # the 02b constraints, read by 03b
+         # the 02b constraints (layer restraint: restrained surfaces
+         # only), read by 03b
          "junction_leash": st02b.get("junction_leash"),
          "substrate_tether": st02b.get("substrate_tether"),
+         "layer_restraint": st02b.get("layer_restraint"),
          "source": f"loaded/{name}/final.traj",
          "elapsed_s": float(time.time() - t0)}
     write_json(status_path, s)
@@ -289,7 +294,8 @@ def adopt_03b_stripped(substrate, name, args):
                                        else None),
               "replaced": ref, "dE_vs_replaced_eV": de,
               "junction_leash": st02b.get("junction_leash"),
-              "substrate_tether": st02b.get("substrate_tether")})
+              "substrate_tether": st02b.get("substrate_tether"),
+              "layer_restraint": st02b.get("layer_restraint")})
     s.setdefault("source", f"loaded/{name}/final.traj")
     write_json(status_path, s)
     print(f"  [03b stripped] {name}: {label} {de:+.3f} eV vs {ref} -> "

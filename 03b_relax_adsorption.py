@@ -121,11 +121,14 @@ def relax(atoms, work, calcs, args, info, leash=None, surface_cons=None):
         if leash is not None:
             out["leash_max_strain_ang"] = leash.max_strain(final)
         if surface_cons is not None:
-            junction, tether = surface_cons
+            junction, tether, layer = surface_cons
             out["junction_leash_max_strain_ang"] = \
                 junction.max_strain(final) if junction else None
             out["substrate_tether_max_strain_ang"] = \
                 tether.max_strain(final) if tether else None
+            if layer is not None:
+                out["layer_restraint_max_strain_ang"] = \
+                    layer.max_strain(final)
         return out
     return relax_with_route(atoms, work, calcs, info, fmax_uma=args.fmax,
                             max_steps=args.max_steps, redo=args.redo,

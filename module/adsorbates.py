@@ -268,6 +268,89 @@ class ZWindowTether:
         return ZWindowTether(self.entries, self.k)
 
 
+class LayerRestraint:
+    """Layer restraint of a collapsed cocatalyst layer (module/layers.py,
+    added 2026-12-03): a BondWindowLeash over the layer bonds of the 02a
+    structure (cation-O, O-H) and the O-O minimum-distance pairs, plus a
+    part-order term for layered layers: for consecutive parts A (below) and
+    B (above), an atom b of B below mean_z(A) + gap feels
+    E = 0.5 k (z_b - mean_z(A) - gap)^2 (and the reaction spread over A),
+    an atom a of A above mean_z(B) - gap the mirror term. All terms act only
+    outside their windows; the energy is excluded from recorded energies
+    (model_energy). No todict(), as above."""
+
+    def __init__(self, bond_pairs, oo_pairs, groups, gap, k):
+        self.bond_pairs = [list(p) for p in bond_pairs]
+        self.oo_pairs = [list(p) for p in oo_pairs]
+        self.groups = [[int(i) for i in g] for g in groups]
+        self.gap = float(gap)
+        self.k = float(k)
+        self.leash = BondWindowLeash(self.bond_pairs + self.oo_pairs, self.k)
+
+    @classmethod
+    def from_spec(cls, spec):
+        return cls(spec["bond_pairs"], spec["oo_pairs"], spec["groups"],
+                   spec["gap"], spec["k"])
+
+    def to_spec(self):
+        return {"bond_pairs": self.bond_pairs, "oo_pairs": self.oo_pairs,
+                "groups": self.groups, "gap": self.gap, "k": self.k}
+
+    def get_removed_dof(self, atoms):
+        return 0
+
+    def adjust_positions(self, atoms, newpositions):
+        pass
+
+    def adjust_momenta(self, atoms, momenta):
+        pass
+
+    def _order(self, atoms):
+        """(energy, z forces, largest violation) of the part-order term."""
+        z = atoms.positions[:, 2]
+        fz = np.zeros(len(atoms))
+        e, worst = 0.0, 0.0
+        for a_idx, b_idx in zip(self.groups, self.groups[1:]):
+            za, zb = z[a_idx].mean(), z[b_idx].mean()
+            for b in b_idx:              # B atoms must stay above A
+                d = z[b] - (za + self.gap)
+                if d < 0.0:
+                    e += 0.5 * self.k * d * d
+                    fz[b] -= self.k * d
+                    fz[a_idx] += self.k * d / len(a_idx)
+                    worst = max(worst, -d)
+            for a in a_idx:              # A atoms must stay below B
+                d = z[a] - (zb - self.gap)
+                if d > 0.0:
+                    e += 0.5 * self.k * d * d
+                    fz[a] -= self.k * d
+                    fz[b_idx] += self.k * d / len(b_idx)
+                    worst = max(worst, d)
+        return e, fz, worst
+
+    def adjust_forces(self, atoms, forces):
+        self.leash.adjust_forces(atoms, forces)
+        if self.groups:
+            forces[:, 2] += self._order(atoms)[1]
+
+    def adjust_potential_energy(self, atoms):
+        e = self.leash.adjust_potential_energy(atoms)
+        if self.groups:
+            e += self._order(atoms)[0]
+        return float(e)
+
+    def max_strain(self, atoms):
+        """Largest violation (A) of any term (0 if all inside)."""
+        s = self.leash.max_strain(atoms)
+        if self.groups:
+            s = max(s, self._order(atoms)[2])
+        return float(s)
+
+    def copy(self):
+        return LayerRestraint(self.bond_pairs, self.oo_pairs, self.groups,
+                              self.gap, self.k)
+
+
 def adsorption_leash_pairs(name, site_atoms, anchor_abs, n_surface,
                            d_low=D_ADS_LOW, d_high=D_ADS_HIGH):
     """One (site_atom, anchor, d_low, d_high) pair per site atom (top: 1,

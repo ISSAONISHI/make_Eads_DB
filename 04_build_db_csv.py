@@ -50,6 +50,15 @@ Columns
                       FRAG_SCALE x 2 x covalent radius, periodic images
                       included); empty for other layers
     surface_disp_gt_0p5, site_changed  03b quality columns
+    layer integrity of the surface used by 03a (module/layers.py, added
+    2026-12-03; empty for the bare substrate):
+      layer_crossings   layered Cr-modified layers: atoms crossing the mean
+                        height of the neighbouring part
+      layer_n_oo_bonds  bonded O-O pairs with a layer O
+      layer_n_detached  layer O/H groups bonded to nothing else (H2O, ...)
+      layer_collapsed   any of the three above
+      layer_restrained  the surface was computed with the layer restraint
+                        (tools/restrain_surfaces.py)
     n_candidates, n_converged, n_reacted  of the surface x adsorbate
 
 Output: db/adsorption_energy_db.csv
@@ -66,6 +75,7 @@ from ase.io import read
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "module"))
 sys.path.insert(0, os.path.join(ROOT, "config"))
+import layers  # noqa: E402
 import substrates as cfg  # noqa: E402
 from adsorbates import ADSORBATE_ORDER, ADSORBATE_REACTION  # noqa: E402
 from calculators import UMA_MODEL, UMA_TASK  # noqa: E402
@@ -83,7 +93,8 @@ FIELDS = [
     "reaction_detail", "recon_check",
     "leash_reachable", "layer_strain_max_pct", "fragmented",
     "surface_disp_gt_0p5", "site_changed", "n_candidates", "n_converged",
-    "n_reacted",
+    "n_reacted", "layer_crossings", "layer_n_oo_bonds", "layer_n_detached",
+    "layer_collapsed", "layer_restrained",
 ]
 
 
@@ -173,8 +184,17 @@ def substrate_rows(sub, args):
                         "surface_source"]
                     break
         mi = metal_layer_indices(sc)
-        if mi and src_rel:
-            frag = fragmented(read(os.path.join(STRUCTURE_DIR, src_rel)), mi)
+        used = read(os.path.join(STRUCTURE_DIR, src_rel)) if src_rel else None
+        if mi and used is not None:
+            frag = fragmented(used, mi)
+        integ = {}
+        if used is not None and sc.get("layer_indices"):
+            f = layers.integrity(used, sc)
+            integ = {"layer_crossings": f["n_crossings"],
+                     "layer_n_oo_bonds": f["n_oo_bonds"],
+                     "layer_n_detached": f["n_detached"],
+                     "layer_collapsed": f["collapsed"],
+                     "layer_restrained": layers.is_restrained(sub, name)}
         surf_st = os.path.join(ads_dir, name, "surface", "status.json")
         surf_route = read_json(surf_st).get("relax_route") \
             if os.path.isfile(surf_st) else ""
@@ -199,7 +219,7 @@ def substrate_rows(sub, args):
                    "model": UMA_MODEL, "task": UMA_TASK,
                    "site_mode": site_mode,
                    "layer_strain_max_pct": m.get("layer_strain_max_pct"),
-                   "fragmented": frag}
+                   "fragmented": frag, **integ}
             if b is not None:
                 row.update({"E_ads_eV": b["e_ads_eV"],
                             "best_site": b["best_site"],

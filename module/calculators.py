@@ -290,8 +290,8 @@ def _write_final(atoms, work):
 
 def serialize_constraints(atoms):
     """JSON-ready list of the constraints of `atoms` (FixAtoms,
-    BondWindowLeash, ZWindowTether)."""
-    from adsorbates import BondWindowLeash, ZWindowTether
+    BondWindowLeash, ZWindowTether, LayerRestraint)."""
+    from adsorbates import BondWindowLeash, LayerRestraint, ZWindowTether
     out = []
     for c in atoms.constraints:
         if isinstance(c, FixAtoms):
@@ -303,6 +303,8 @@ def serialize_constraints(atoms):
         elif isinstance(c, ZWindowTether):
             out.append({"type": "ZWindowTether",
                         "entries": [list(e) for e in c.entries], "k": c.k})
+        elif isinstance(c, LayerRestraint):
+            out.append({"type": "LayerRestraint", **c.to_spec()})
         else:
             raise TypeError(f"cannot pass constraint {type(c).__name__} to "
                             f"the MACE subprocess")
@@ -310,7 +312,7 @@ def serialize_constraints(atoms):
 
 
 def restore_constraints(atoms, spec):
-    from adsorbates import BondWindowLeash, ZWindowTether
+    from adsorbates import BondWindowLeash, LayerRestraint, ZWindowTether
     cons = []
     for c in spec:
         if c["type"] == "FixAtoms":
@@ -319,6 +321,8 @@ def restore_constraints(atoms, spec):
             cons.append(BondWindowLeash(c["pairs"], c["k"]))
         elif c["type"] == "ZWindowTether":
             cons.append(ZWindowTether(c["entries"], c["k"]))
+        elif c["type"] == "LayerRestraint":
+            cons.append(LayerRestraint.from_spec(c))
         else:
             raise ValueError(f"unknown constraint {c['type']!r}")
     atoms.set_constraint(cons)

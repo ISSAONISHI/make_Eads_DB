@@ -28,6 +28,14 @@ Settings
   "substrate_tether"); 02c and 03b apply the same ones.
   --no-junction-leash / --junction-window / --no-substrate-tether /
   --substrate-dz as in the previous 02b.
+  Layer restraint (added 2026-12-03, seminar feedback: keep the layer
+    structure): only for the surfaces listed in
+    structure/<substrate>/layer_restraint.json (tools/restrain_surfaces.py,
+    which also moves their old results to *_unrestrained folders): the
+    module/layers.py restraint built from the 02a structure (bond leash of
+    the cation-O / O-H bonds, O-O minimum distance, part order of the
+    layered Cr-modified layers), recorded as "layer_restraint" and applied
+    by 02c / 03b in the same way. Other surfaces: unchanged.
 
 Output (structure/<substrate>/loaded/<name>/)
 ---------------------------------------------
@@ -51,11 +59,13 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "module"))
 sys.path.insert(0, os.path.join(ROOT, "config"))
 import substrates as cfg  # noqa: E402
-from adsorbates import BondWindowLeash, ZWindowTether  # noqa: E402
+from adsorbates import (BondWindowLeash, LayerRestraint,  # noqa: E402
+                        ZWindowTether)
 from calculators import (MAX_STEPS, UMA_FMAX, Calculators,  # noqa: E402
                          relax_with_route)
 from common import (read_csv, read_json, sidecar_path,  # noqa: E402
                     step_dir, write_csv, write_json)
+import layers  # noqa: E402
 
 JUNCTION_WINDOW_ANG = (2.0, 3.0)
 JUNCTION_K = 20.0
@@ -71,7 +81,8 @@ MANIFEST_FIELDS = [
     "hessian_resets", "energy_eV", "fmax_eV_ang", "max_dz_ang",
     "max_substrate_dz_ang", "junction_leash_max_strain_ang",
     "substrate_tether_max_strain_ang", "min_vacuum_margin_ang", "warnings",
-    "elapsed_s", "failure"]
+    "elapsed_s", "failure", "layer_restrained",
+    "layer_restraint_max_strain_ang"]
 
 
 def check_layout(atoms, sidecar):
@@ -125,8 +136,14 @@ def relax_loaded(substrate, name, calcs, args):
     entries = [] if args.no_substrate_tether else \
         substrate_tether_entries(atoms, sidecar, args.substrate_dz)
     tether = ZWindowTether(entries, SUBSTRATE_K) if entries else None
+    marker = layers.read_marker(substrate) or {}
+    layer_spec = None
+    if name in (marker.get("surfaces") or []):
+        layer_spec = layers.restraint_spec(atoms, sidecar,
+                                           **(marker.get("settings") or {}))
+    layer_r = LayerRestraint.from_spec(layer_spec) if layer_spec else None
     fix = FixAtoms(indices=sorted(sidecar["fixed_indices"]))
-    atoms.set_constraint([fix] + [c for c in (leash, tether) if c])
+    atoms.set_constraint([fix] + [c for c in (leash, tether, layer_r) if c])
     z_start = atoms.positions[:, 2].copy()
     free = np.ones(len(atoms), dtype=bool)
     free[sidecar["fixed_indices"]] = False
@@ -152,11 +169,16 @@ def relax_loaded(substrate, name, calcs, args):
                                                   if leash else None),
                 "substrate_tether_max_strain_ang": (tether.max_strain(final)
                                                     if tether else None),
+                "layer_restraint_max_strain_ang": (layer_r.max_strain(final)
+                                                   if layer_r else None),
                 "min_vacuum_margin_ang": margin, "warnings": warnings}
 
     print(f"\n=== {name} ({len(atoms)} atoms, junction leash pairs "
-          f"{len(pairs)}, substrate tether atoms {len(entries)})",
-          flush=True)
+          f"{len(pairs)}, substrate tether atoms {len(entries)}"
+          + (f", layer restraint: {len(layer_spec['bond_pairs'])} bonds, "
+             f"{len(layer_spec['oo_pairs'])} O-O pairs, "
+             f"{len(layer_spec['groups'])} ordered parts"
+             if layer_spec else "") + ")", flush=True)
     st = relax_with_route(
         atoms, work, calcs,
         {"name": name, "substrate": substrate, "slab": sidecar["slab"],
@@ -164,7 +186,8 @@ def relax_loaded(substrate, name, calcs, args):
          "cocatalyst_type": sidecar.get("cocatalyst_type"),
          "n_atoms": len(atoms), "pbc_relax": [True, True, True],
          "junction_leash": {"pairs": pairs, "k": JUNCTION_K},
-         "substrate_tether": {"entries": entries, "k": SUBSTRATE_K}},
+         "substrate_tether": {"entries": entries, "k": SUBSTRATE_K},
+         "layer_restraint": layer_spec, "layer_restrained": bool(layer_spec)},
         fmax_uma=args.fmax, max_steps=args.max_steps, redo=args.redo,
         retry_unconverged=args.retry_unconverged,
         retry_failed=args.retry_failed, report=report)
