@@ -1,0 +1,46 @@
+{
+  "name": "CaTiO3_f001_IrOx/CO2/top006",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 4.8200249671936035,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 218,
+      "hessian_resets": 0,
+      "energy_eV": -1215.9091944991594,
+      "fmax_eV_ang": 0.0017746554221957922,
+      "elapsed_s": 25.51513910293579,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 25.58152675628662,
+  "energy_eV": -1215.9091944991594,
+  "fmax_eV_ang": 0.0017746554221957922,
+  "steps": 218,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.055161743505031335,
+  "junction_leash_max_strain_ang": 0.0,
+  "substrate_tether_max_strain_ang": 0.0
+}

@@ -3,13 +3,13 @@
   "substrate": "CaTiO3",
   "cocatalyst": "Cu",
   "status": "converged",
-  "adopt": false,
+  "adopt": true,
   "oxide_surface": false,
-  "chosen": "md3000",
+  "chosen": "03b-stripped:OH/bridge010",
   "chosen_relax_route": "uma",
-  "energy_eV": -994.5638781306744,
+  "energy_eV": -995.8276221155845,
   "energy_02b_relaxed_eV": -994.563844035178,
-  "dE_vs_02b_relaxed_eV": -3.409549640309706e-05,
+  "dE_vs_02b_relaxed_eV": -1.263778080406496,
   "candidates": {
     "02b": {
       "status": "converged",
@@ -70,6 +70,16 @@
       "steps": 161,
       "junction_leash_max_strain_ang": 0.02861160475383162,
       "substrate_tether_max_strain_ang": 0.0
+    },
+    "03b-stripped:CO2/bridge007": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -994.9708180056848
+    },
+    "03b-stripped:OH/bridge010": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -995.8276221155845
     }
   },
   "settings": {
@@ -684,5 +694,7 @@
     "k": 20.0
   },
   "source": "loaded/CaTiO3_f001_Cu/final.traj",
-  "elapsed_s": 351.6344950199127
+  "elapsed_s": 351.6344950199127,
+  "replaced": "02c 03b-stripped:CO2/bridge007",
+  "dE_vs_replaced_eV": -0.8568041098997128
 }

@@ -1,0 +1,46 @@
+{
+  "name": "CaTiO3_f001_NiO/H/top002",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 1.506905436515808,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 50,
+      "hessian_resets": 0,
+      "energy_eV": -1097.8154413089947,
+      "fmax_eV_ang": 0.0019307866459712386,
+      "elapsed_s": 5.623150587081909,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 5.7006919384002686,
+  "energy_eV": -1097.8154413089947,
+  "fmax_eV_ang": 0.0019307866459712386,
+  "steps": 50,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.0,
+  "junction_leash_max_strain_ang": 0.05370485318000373,
+  "substrate_tether_max_strain_ang": 0.0
+}

@@ -1,0 +1,46 @@
+{
+  "name": "CaTiO3_f001_Ir/O/top004",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 3.4847443103790283,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 96,
+      "hessian_resets": 0,
+      "energy_eV": -1067.128082180366,
+      "fmax_eV_ang": 0.0019345120526850224,
+      "elapsed_s": 14.870311737060547,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 14.959838151931763,
+  "energy_eV": -1067.128082180366,
+  "fmax_eV_ang": 0.0019345120526850224,
+  "steps": 96,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.0,
+  "junction_leash_max_strain_ang": 0.03741625574126317,
+  "substrate_tether_max_strain_ang": 0.0
+}

@@ -1,0 +1,45 @@
+{
+  "name": "BaTiO3_f001_Ni/md4000",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 2.791499137878418,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 192,
+      "hessian_resets": 0,
+      "energy_eV": -968.9653456479834,
+      "fmax_eV_ang": 0.001997949555516243,
+      "elapsed_s": 18.548035144805908,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 18.611083507537842,
+  "energy_eV": -968.9653456479834,
+  "fmax_eV_ang": 0.001997949555516243,
+  "steps": 192,
+  "hessian_resets": 0,
+  "junction_leash_max_strain_ang": 0.01828534457441844,
+  "substrate_tether_max_strain_ang": 0.0
+}

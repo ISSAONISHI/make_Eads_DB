@@ -1,0 +1,48 @@
+{
+  "name": "CaTiO3_f001_Fe/surface",
+  "surface": "CaTiO3_f001_Fe",
+  "source": "CaTiO3/loaded/CaTiO3_f001_Fe/final.traj",
+  "source_fingerprint": "6fb1d70d052c4926",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 0.001955591142177582,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 0,
+      "hessian_resets": 0,
+      "energy_eV": -1014.0331038453344,
+      "fmax_eV_ang": 0.001955591142177582,
+      "elapsed_s": 0.005318403244018555,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 0.06134319305419922,
+  "energy_eV": -1014.0331038453344,
+  "fmax_eV_ang": 0.001955591142177582,
+  "steps": 0,
+  "hessian_resets": 0,
+  "junction_leash_max_strain_ang": 0.0018225438409402717,
+  "substrate_tether_max_strain_ang": 0.0
+}

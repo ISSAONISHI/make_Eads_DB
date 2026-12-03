@@ -1,0 +1,46 @@
+{
+  "name": "CaTiO3_f001_Rh-on-Cr2O3/O/metal_top001",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 3.0712339878082275,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 145,
+      "hessian_resets": 0,
+      "energy_eV": -1422.7294524506492,
+      "fmax_eV_ang": 0.0019938666373491287,
+      "elapsed_s": 19.18061351776123,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 19.25271224975586,
+  "energy_eV": -1422.7294524506492,
+  "fmax_eV_ang": 0.0019938666373491287,
+  "steps": 145,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.0,
+  "junction_leash_max_strain_ang": 0.11454404017193864,
+  "substrate_tether_max_strain_ang": 0.0
+}

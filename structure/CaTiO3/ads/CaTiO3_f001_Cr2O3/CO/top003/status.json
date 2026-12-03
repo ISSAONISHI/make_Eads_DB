@@ -1,0 +1,46 @@
+{
+  "name": "CaTiO3_f001_Cr2O3/CO/top003",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 3.949141263961792,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 201,
+      "hessian_resets": 0,
+      "energy_eV": -1258.9251760999243,
+      "fmax_eV_ang": 0.0019865769427269697,
+      "elapsed_s": 24.177804470062256,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 24.27182149887085,
+  "energy_eV": -1258.9251760999243,
+  "fmax_eV_ang": 0.0019865769427269697,
+  "steps": 201,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.0,
+  "junction_leash_max_strain_ang": 0.07167851647683854,
+  "substrate_tether_max_strain_ang": 0.04606290824120762
+}

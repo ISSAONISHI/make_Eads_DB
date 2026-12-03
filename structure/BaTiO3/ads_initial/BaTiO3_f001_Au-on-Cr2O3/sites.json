@@ -1,0 +1,160 @@
+{
+  "surface": "BaTiO3_f001_Au-on-Cr2O3",
+  "site_sets": {
+    "metal": {
+      "atoms": [
+        168,
+        169,
+        173
+      ],
+      "n_triangles": 6,
+      "counts_all": {
+        "top": 3,
+        "bridge": 9,
+        "hollow": 3
+      },
+      "n_dropped_long": 8,
+      "counts_unique": {
+        "top": 3,
+        "bridge": 3,
+        "hollow": 1
+      },
+      "symbols": [
+        "Au",
+        "Au",
+        "Au"
+      ]
+    }
+  },
+  "site_mode": "most_exposed",
+  "n_symmetry_ops": 1,
+  "symprec_ang": 0.1,
+  "warnings": [],
+  "sites": [
+    {
+      "type": "top",
+      "set": "metal",
+      "atoms": [
+        168
+      ],
+      "xy": [
+        -1.2805819355378207,
+        4.150170801739733
+      ],
+      "representative": 0,
+      "label": "metal_top001"
+    },
+    {
+      "type": "top",
+      "set": "metal",
+      "atoms": [
+        169
+      ],
+      "xy": [
+        -1.9529634016555777,
+        6.778170271572985
+      ],
+      "representative": 1,
+      "label": "metal_top002"
+    },
+    {
+      "type": "top",
+      "set": "metal",
+      "atoms": [
+        173
+      ],
+      "xy": [
+        0.8224557000091818,
+        7.145785165162511
+      ],
+      "representative": 2,
+      "label": "metal_top003"
+    },
+    {
+      "type": "bridge",
+      "set": "metal",
+      "atoms": [
+        168,
+        173
+      ],
+      "xy": [
+        -0.22906311776431948,
+        5.647977983451122
+      ],
+      "representative": 3,
+      "label": "metal_bridge001"
+    },
+    {
+      "type": "bridge",
+      "set": "metal",
+      "atoms": [
+        168,
+        169
+      ],
+      "xy": [
+        9.99648248274417,
+        5.4641705366563595
+      ],
+      "representative": 4,
+      "label": "metal_bridge002"
+    },
+    {
+      "type": "hollow",
+      "set": "metal",
+      "atoms": [
+        168,
+        173,
+        169
+      ],
+      "xy": [
+        10.809558605612798,
+        6.02470874615841
+      ],
+      "representative": 5,
+      "label": "metal_hollow001"
+    },
+    {
+      "type": "bridge",
+      "set": "metal",
+      "atoms": [
+        169,
+        173
+      ],
+      "xy": [
+        11.048001300517672,
+        6.9619777183677485
+      ],
+      "representative": 6,
+      "label": "metal_bridge003"
+    }
+  ],
+  "groups": {
+    "metal/top/Au": {
+      "members": [
+        "metal_top001",
+        "metal_top002",
+        "metal_top003"
+      ],
+      "chosen": "metal_top001"
+    },
+    "metal/bridge-long/Au-Au": {
+      "members": [
+        "metal_bridge001"
+      ],
+      "chosen": "metal_bridge001"
+    },
+    "metal/bridge/Au-Au": {
+      "members": [
+        "metal_bridge002",
+        "metal_bridge003"
+      ],
+      "chosen": "metal_bridge002"
+    },
+    "metal/hollow-long/Au-Au-Au": {
+      "members": [
+        "metal_hollow001"
+      ],
+      "chosen": "metal_hollow001"
+    }
+  }
+}

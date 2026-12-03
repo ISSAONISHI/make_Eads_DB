@@ -1,0 +1,46 @@
+{
+  "name": "CaTiO3_f001_Ir/OOH/hollow002",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 35.0129508972168,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 121,
+      "hessian_resets": 0,
+      "energy_eV": -1075.72363924122,
+      "fmax_eV_ang": 0.0018741306848824024,
+      "elapsed_s": 12.853302001953125,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 12.94132137298584,
+  "energy_eV": -1075.72363924122,
+  "fmax_eV_ang": 0.0018741306848824024,
+  "steps": 121,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.058352885913649066,
+  "junction_leash_max_strain_ang": 0.026999588737099955,
+  "substrate_tether_max_strain_ang": 0.0
+}

@@ -1,0 +1,45 @@
+{
+  "name": "BaTiO3_f001_CrOx-on-Rh/md5000",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 2.796950578689575,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 269,
+      "hessian_resets": 0,
+      "energy_eV": -1137.1435594257428,
+      "fmax_eV_ang": 0.0017900312086567283,
+      "elapsed_s": 26.56342053413391,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 26.621208429336548,
+  "energy_eV": -1137.1435594257428,
+  "fmax_eV_ang": 0.0017900312086567283,
+  "steps": 269,
+  "hessian_resets": 0,
+  "junction_leash_max_strain_ang": 0.01654122428670668,
+  "substrate_tether_max_strain_ang": 0.0
+}

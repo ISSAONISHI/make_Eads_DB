@@ -5,11 +5,11 @@
   "status": "converged",
   "adopt": true,
   "oxide_surface": true,
-  "chosen": "md5000",
+  "chosen": "03b-stripped:O/metal_bridge008",
   "chosen_relax_route": "uma",
-  "energy_eV": -1349.9653282475474,
+  "energy_eV": -1352.0088647177606,
   "energy_02b_relaxed_eV": -1341.2940544401472,
-  "dE_vs_02b_relaxed_eV": -8.671273807400212,
+  "dE_vs_02b_relaxed_eV": -10.714810277613424,
   "candidates": {
     "02b": {
       "status": "converged",
@@ -70,6 +70,21 @@
       "steps": 265,
       "junction_leash_max_strain_ang": 0.1331821962102393,
       "substrate_tether_max_strain_ang": 0.0
+    },
+    "03b-stripped:CO/metal_hollow003": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -1350.9056715097906
+    },
+    "03b-stripped:COOH/metal_hollow015": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -1351.8944413575873
+    },
+    "03b-stripped:O/metal_bridge008": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -1352.0088647177606
     }
   },
   "settings": {
@@ -684,5 +699,7 @@
     "k": 20.0
   },
   "source": "loaded/CaTiO3_f001_Au-on-Cr2O3/final.traj",
-  "elapsed_s": 510.46634435653687
+  "elapsed_s": 510.46634435653687,
+  "replaced": "02c 03b-stripped:COOH/metal_hollow015",
+  "dE_vs_replaced_eV": -0.1144233601733049
 }

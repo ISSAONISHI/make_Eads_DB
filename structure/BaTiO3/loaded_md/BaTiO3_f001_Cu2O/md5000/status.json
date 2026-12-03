@@ -1,0 +1,45 @@
+{
+  "name": "BaTiO3_f001_Cu2O/md5000",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 2.2059106826782227,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 106,
+      "hessian_resets": 0,
+      "energy_eV": -1049.8731537109454,
+      "fmax_eV_ang": 0.001961827278137207,
+      "elapsed_s": 9.74975061416626,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 9.80375075340271,
+  "energy_eV": -1049.8731537109454,
+  "fmax_eV_ang": 0.001961827278137207,
+  "steps": 106,
+  "hessian_resets": 0,
+  "junction_leash_max_strain_ang": 0.029498846017507407,
+  "substrate_tether_max_strain_ang": 0.018668484546488173
+}

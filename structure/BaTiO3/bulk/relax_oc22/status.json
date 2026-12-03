@@ -1,0 +1,73 @@
+{
+  "name": "BaTiO3/bulk/oc22",
+  "substrate": "BaTiO3",
+  "materials_project": {
+    "material_id": "mp-5777",
+    "energy_above_hull_eV_atom": 0.0,
+    "spacegroup_symbol": "Amm2",
+    "spacegroup_number": 38,
+    "crystal_system": "orthorhombic",
+    "n_sites": 5,
+    "formula": "BaTiO3",
+    "database_version": "2026.09.28",
+    "selection": "lowest energy above hull",
+    "saved_cell": "conventional standard",
+    "lattice_abc_ang": [
+      5.725190216775036,
+      5.750679062021152,
+      3.98333387
+    ],
+    "lattice_angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ]
+  },
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "initial_fmax_eV_ang": 0.2530789765074234,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 26,
+      "hessian_resets": 0,
+      "energy_eV": -79.88394074185446,
+      "fmax_eV_ang": 0.00132980922173687,
+      "elapsed_s": 1.6994967460632324,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 12.956791877746582,
+  "energy_eV": -79.88394074185446,
+  "fmax_eV_ang": 0.00132980922173687,
+  "steps": 26,
+  "hessian_resets": 0
+}

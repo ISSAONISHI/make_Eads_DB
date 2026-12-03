@@ -1,0 +1,109 @@
+{
+  "surface": "BaTiO3_f001_Cu2O",
+  "site_sets": {
+    "surface": {
+      "atoms": [
+        129,
+        141,
+        142
+      ],
+      "n_triangles": 6,
+      "counts_all": {
+        "top": 3,
+        "bridge": 9,
+        "hollow": 3
+      },
+      "n_dropped_long": 11,
+      "counts_unique": {
+        "top": 3,
+        "bridge": 1,
+        "hollow": 0
+      },
+      "symbols": [
+        "Cu",
+        "O",
+        "O"
+      ]
+    }
+  },
+  "site_mode": "most_exposed",
+  "n_symmetry_ops": 1,
+  "symprec_ang": 0.1,
+  "warnings": [],
+  "sites": [
+    {
+      "type": "top",
+      "set": "surface",
+      "atoms": [
+        129
+      ],
+      "xy": [
+        6.029626219105454,
+        3.480958796102031
+      ],
+      "representative": 0,
+      "label": "top001"
+    },
+    {
+      "type": "top",
+      "set": "surface",
+      "atoms": [
+        141
+      ],
+      "xy": [
+        6.1600923699170655,
+        5.104628861954343
+      ],
+      "representative": 1,
+      "label": "top002"
+    },
+    {
+      "type": "top",
+      "set": "surface",
+      "atoms": [
+        142
+      ],
+      "xy": [
+        11.143545206323639,
+        1.9842005666410565
+      ],
+      "representative": 2,
+      "label": "top003"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        129,
+        141
+      ],
+      "xy": [
+        6.094859294511259,
+        4.292793829028187
+      ],
+      "representative": 3,
+      "label": "bridge001"
+    }
+  ],
+  "groups": {
+    "surface/top/Cu": {
+      "members": [
+        "top001"
+      ],
+      "chosen": "top001"
+    },
+    "surface/top/O": {
+      "members": [
+        "top002",
+        "top003"
+      ],
+      "chosen": "top002"
+    },
+    "surface/bridge/Cu-O": {
+      "members": [
+        "bridge001"
+      ],
+      "chosen": "bridge001"
+    }
+  }
+}
