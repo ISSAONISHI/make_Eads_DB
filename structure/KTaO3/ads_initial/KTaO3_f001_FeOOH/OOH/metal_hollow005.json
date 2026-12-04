@@ -10,9 +10,9 @@
   "site_type": "hollow",
   "site_set": "metal",
   "site_atoms": [
-    151,
-    156,
-    157
+    157,
+    158,
+    151
   ],
   "site_symbols": [
     "Fe",
@@ -20,13 +20,13 @@
     "Fe"
   ],
   "site_xy": [
-    9.206559537371822,
-    3.0257833980255966
+    8.479123626623172,
+    4.730432161645061
   ],
   "site_inplane_r_ang": [
-    1.6859924620986972,
-    1.7582276407996889,
-    1.7253989782677417
+    1.3415102953016862,
+    2.018351606961918,
+    2.1410252899142033
   ],
   "multiplicity": 1,
   "leash_reachable": false,
@@ -34,19 +34,19 @@
   "n_surface": 235,
   "leash_pairs": [
     [
-      151,
-      235,
-      1.0,
-      2.0
-    ],
-    [
-      156,
-      235,
-      1.0,
-      2.0
-    ],
-    [
       157,
+      235,
+      1.0,
+      2.0
+    ],
+    [
+      158,
+      235,
+      1.0,
+      2.0
+    ],
+    [
+      151,
       235,
       1.0,
       2.0
@@ -69,10 +69,10 @@
     1.0,
     2.0
   ],
-  "initial_anchor_site_dist_ang": 1.8,
-  "raised_for_clash_ang": 4.94999999999999,
-  "site_group": "metal/hollow/Fe-Fe-Fe",
-  "group_size": 1,
+  "initial_anchor_site_dist_ang": 2.2410252899142034,
+  "raised_for_clash_ang": 4.6499999999999915,
+  "site_group": "metal/hollow-long/Fe-Fe-Fe",
+  "group_size": 4,
   "fixed_indices": [
     0,
     1,
@@ -600,8 +600,8 @@
     0.0,
     0.0
   ],
-  "min_ads_surface_dist_ang": 1.8001682789331315,
-  "vacuum_above_ang": -5.5905401476193255,
+  "min_ads_surface_dist_ang": 1.8224763222726705,
+  "vacuum_above_ang": -5.707398407044035,
   "surface_source": "KTaO3/loaded_md/KTaO3_f001_FeOOH/final.traj",
-  "surface_fingerprint": "47d20fd55c49a76c"
+  "surface_fingerprint": "7a399145488d2f40"
 }

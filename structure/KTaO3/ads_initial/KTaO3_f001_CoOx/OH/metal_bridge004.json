@@ -10,34 +10,34 @@
   "site_type": "bridge",
   "site_set": "metal",
   "site_atoms": [
-    142,
-    146
+    149,
+    154
   ],
   "site_symbols": [
     "Co",
     "Co"
   ],
   "site_xy": [
-    3.5262673238149125,
-    3.21839581201135
+    7.141971016819637,
+    9.117167885133275
   ],
   "site_inplane_r_ang": [
-    1.6400199448123862,
-    1.6400199448123867
+    1.3985321278172622,
+    1.3985321278172613
   ],
   "multiplicity": 1,
-  "leash_reachable": false,
+  "leash_reachable": true,
   "anchor_index": 204,
   "n_surface": 204,
   "leash_pairs": [
     [
-      142,
+      149,
       204,
       1.0,
       2.0
     ],
     [
-      146,
+      154,
       204,
       1.0,
       2.0
@@ -55,9 +55,9 @@
     2.0
   ],
   "initial_anchor_site_dist_ang": 1.8,
-  "raised_for_clash_ang": 1.4500000000000006,
-  "site_group": "metal/bridge-long/Co-Co",
-  "group_size": 4,
+  "raised_for_clash_ang": 0.0,
+  "site_group": "metal/bridge/Co-Co",
+  "group_size": 9,
   "fixed_indices": [
     0,
     1,
@@ -521,8 +521,8 @@
     1.0,
     0.0
   ],
-  "min_ads_surface_dist_ang": 1.819147588889625,
-  "vacuum_above_ang": 6.620797597653901,
+  "min_ads_surface_dist_ang": 1.8,
+  "vacuum_above_ang": 6.360995102070639,
   "surface_source": "KTaO3/loaded_md/KTaO3_f001_CoOx/final.traj",
-  "surface_fingerprint": "d90ccb303ff6ff97"
+  "surface_fingerprint": "d4c3db658bd15732"
 }

@@ -1,0 +1,55 @@
+{
+  "name": "KTaO3_f001_FeOOH/H/top001",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 133.1248016357422,
+  "stages": {
+    "mace": {
+      "status": "converged",
+      "steps": 1501,
+      "hessian_resets": 1,
+      "energy_eV": -1656.494952868503,
+      "fmax_eV_ang": 0.00046972954716511465,
+      "elapsed_s": 446.28578305244446,
+      "failure": null
+    },
+    "uma_after_mace": {
+      "status": "converged",
+      "steps": 447,
+      "hessian_resets": 0,
+      "energy_eV": -1651.2868005102575,
+      "fmax_eV_ang": 0.001950989942997694,
+      "elapsed_s": 112.14308834075928,
+      "failure": null
+    }
+  },
+  "relax_route": "mace->uma",
+  "route_reason": "initial_fmax",
+  "elapsed_s": 567.562801361084,
+  "energy_eV": -1651.2868005102575,
+  "fmax_eV_ang": 0.001950989942997694,
+  "steps": 447,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.02231266154304279,
+  "junction_leash_max_strain_ang": 0.09929981087126682,
+  "substrate_tether_max_strain_ang": 0.03698860599858378
+}

@@ -5,11 +5,11 @@
   "status": "converged",
   "adopt": true,
   "oxide_surface": true,
-  "chosen": "03b-stripped:COOH/metal_bridge001",
+  "chosen": "03b-stripped:O/metal_top001",
   "chosen_relax_route": "uma",
-  "energy_eV": -1457.625907497947,
+  "energy_eV": -1457.968898210364,
   "energy_02b_relaxed_eV": -1443.096438267708,
-  "dE_vs_02b_relaxed_eV": -14.529469230239101,
+  "dE_vs_02b_relaxed_eV": -14.87245994265595,
   "candidates": {
     "02b": {
       "status": "converged",
@@ -80,6 +80,11 @@
       "status": "converged",
       "relax_route": "uma",
       "energy_eV": -1457.625907497947
+    },
+    "03b-stripped:O/metal_top001": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -1457.968898210364
     }
   },
   "settings": {
@@ -809,6 +814,6 @@
   },
   "source": "loaded/KTaO3_f001_CoOx/final.traj",
   "elapsed_s": 532.9083709716797,
-  "replaced": "02c 03b-stripped:OH/metal_hollow001",
-  "dE_vs_replaced_eV": -10.120087752875179
+  "replaced": "02c 03b-stripped:COOH/metal_bridge001",
+  "dE_vs_replaced_eV": -0.3429907124168494
 }

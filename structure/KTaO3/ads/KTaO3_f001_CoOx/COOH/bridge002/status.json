@@ -1,0 +1,46 @@
+{
+  "name": "KTaO3_f001_CoOx/COOH/bridge002",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 3.5229411125183105,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 185,
+      "hessian_resets": 0,
+      "energy_eV": -1485.7477031945268,
+      "fmax_eV_ang": 0.001933543593622744,
+      "elapsed_s": 34.380584716796875,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 34.4882173538208,
+  "energy_eV": -1485.7477031945268,
+  "fmax_eV_ang": 0.001933543593622744,
+  "steps": 185,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.0,
+  "junction_leash_max_strain_ang": 0.09192951914174907,
+  "substrate_tether_max_strain_ang": 0.03754598743276816
+}

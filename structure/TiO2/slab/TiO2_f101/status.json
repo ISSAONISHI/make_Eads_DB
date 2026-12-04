@@ -1,0 +1,53 @@
+{
+  "name": "TiO2_f101",
+  "substrate": "TiO2",
+  "n_atoms": 144,
+  "pbc_relax": [
+    true,
+    true,
+    true
+  ],
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 3.999927043914795,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 59,
+      "hessian_resets": 0,
+      "energy_eV": -1275.1507752922635,
+      "fmax_eV_ang": 0.0016793508548289537,
+      "elapsed_s": 7.729608535766602,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 21.049394845962524,
+  "energy_eV": -1275.1507752922635,
+  "fmax_eV_ang": 0.0016793508548289537,
+  "steps": 59,
+  "hessian_resets": 0,
+  "max_dz_ang": 0.2242247384911238,
+  "min_vacuum_margin_ang": 7.5,
+  "warnings": []
+}

@@ -1,6 +1,6 @@
 {
   "name": "KTaO3_f001_FeOOH/COOH/top001",
-  "status": "running",
+  "status": "converged",
   "failure": null,
   "settings": {
     "uma": {
@@ -21,18 +21,35 @@
     "initial_fmax_threshold": 100.0,
     "cell_mask": null
   },
-  "initial_fmax_eV_ang": 49.44704818725586,
+  "initial_fmax_eV_ang": 111.76226806640625,
   "stages": {
-    "uma": {
-      "status": "unconverged",
-      "steps": 3000,
+    "mace": {
+      "status": "converged",
+      "steps": 1612,
+      "hessian_resets": 1,
+      "energy_eV": -1655.4659805730364,
+      "fmax_eV_ang": 0.000427138585922849,
+      "elapsed_s": 472.33348417282104,
+      "failure": null
+    },
+    "uma_after_mace": {
+      "status": "converged",
+      "steps": 437,
       "hessian_resets": 0,
-      "energy_eV": -1555.9283520375993,
-      "fmax_eV_ang": 17942.146484375,
-      "elapsed_s": 564.9252822399139,
+      "energy_eV": -1648.3225052413732,
+      "fmax_eV_ang": 0.0019567569252103567,
+      "elapsed_s": 96.48686528205872,
       "failure": null
     }
   },
   "relax_route": "mace->uma",
-  "route_reason": "unconverged"
+  "route_reason": "initial_fmax",
+  "elapsed_s": 577.130343914032,
+  "energy_eV": -1648.3225052413732,
+  "fmax_eV_ang": 0.0019567569252103567,
+  "steps": 437,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.07579258716229686,
+  "junction_leash_max_strain_ang": 0.13146826478112672,
+  "substrate_tether_max_strain_ang": 0.10965722486670515
 }

@@ -1,0 +1,73 @@
+{
+  "name": "TiO2/bulk/oc22",
+  "substrate": "TiO2",
+  "materials_project": {
+    "material_id": "mp-390",
+    "energy_above_hull_eV_atom": 0.0,
+    "spacegroup_symbol": "I4_1/amd",
+    "spacegroup_number": 141,
+    "crystal_system": "tetragonal",
+    "n_sites": 6,
+    "formula": "TiO2",
+    "database_version": "2026.09.28",
+    "selection": "lowest energy above hull with space group 141",
+    "saved_cell": "conventional standard",
+    "lattice_abc_ang": [
+      3.7825396799176323,
+      3.7825396799176323,
+      9.615021574801236
+    ],
+    "lattice_angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ]
+  },
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "initial_fmax_eV_ang": 0.33792694770166526,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 13,
+      "hessian_resets": 0,
+      "energy_eV": -107.27609150852182,
+      "fmax_eV_ang": 0.0013223670307147145,
+      "elapsed_s": 1.0560693740844727,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 16.39861559867859,
+  "energy_eV": -107.27609150852182,
+  "fmax_eV_ang": 0.0013223670307147145,
+  "steps": 13,
+  "hessian_resets": 0
+}
