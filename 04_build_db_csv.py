@@ -26,8 +26,9 @@ Columns
                       a carbonate; the lowest E_ads among the reacted
                       candidates whose reason is a bond only, without a
                       surface atom moved > 1 A; if there is none, the
-                      lowest among all reacted candidates), "missing" (no
-                      value)
+                      lowest among all reacted candidates; candidates
+                      with a contact across the vacuum, 03b, are used
+                      only if there is no other), "missing" (no value)
   best_site, site_type, site_atoms, multiplicity  of the value used
   relax_route         route of the adsorbed structure (uma / mace->uma);
   surface_relax_route route of the clean surface (03b)
@@ -59,6 +60,13 @@ Columns
       layer_collapsed   any of the three above
       layer_restrained  the surface was computed with the layer restraint
                         (tools/restrain_surfaces.py)
+    across_vacuum     (added 2026-12-04) the surface used by 03a has an
+                      atom closer than 6 A to the periodic image of another
+                      atom along z (module/surface.py z_image_contact; e.g.
+                      "O163 - image of Ba3 3.05 A"): an atom left through
+                      the vacuum to the bottom face of the slab. Every
+                      adsorption structure on such a surface has src
+                      "reacted". Empty if there is none.
     n_candidates, n_converged, n_reacted  of the surface x adsorbate
 
 Output: db/adsorption_energy_db.csv
@@ -81,6 +89,7 @@ from adsorbates import ADSORBATE_ORDER, ADSORBATE_REACTION  # noqa: E402
 from calculators import UMA_MODEL, UMA_TASK  # noqa: E402
 from common import (DB_CSV, STRUCTURE_DIR, read_csv, read_json,  # noqa: E402
                     sidecar_path, step_dir, write_csv)
+from surface import ACROSS_VACUUM, z_image_text  # noqa: E402
 
 FRAG_SCALE = 1.25
 
@@ -94,7 +103,7 @@ FIELDS = [
     "leash_reachable", "layer_strain_max_pct", "fragmented",
     "surface_disp_gt_0p5", "site_changed", "n_candidates", "n_converged",
     "n_reacted", "layer_crossings", "layer_n_oo_bonds", "layer_n_detached",
-    "layer_collapsed", "layer_restrained",
+    "layer_collapsed", "layer_restrained", "across_vacuum",
 ]
 
 
@@ -138,9 +147,12 @@ def reacted_fallback(cands):
           and c.get("reacted") == "True" and c.get("e_ads_eV")]
     if not rs:
         return None
-    bond_only = [c for c in rs if "moved >" not in c.get(
+    inside = [c for c in rs if ACROSS_VACUUM not in c.get(
         "reaction_detail", "")]
-    pick = min(bond_only or rs, key=lambda c: float(c["e_ads_eV"]))
+    bond_only = [c for c in (inside or rs) if "moved >" not in c.get(
+        "reaction_detail", "")]
+    pick = min(bond_only or inside or rs,
+               key=lambda c: float(c["e_ads_eV"]))
     return pick, len(cands), sum(c.get("status") == "converged"
                                  for c in cands), len(rs)
 
@@ -187,14 +199,16 @@ def substrate_rows(sub, args):
         used = read(os.path.join(STRUCTURE_DIR, src_rel)) if src_rel else None
         if mi and used is not None:
             frag = fragmented(used, mi)
-        integ = {}
+        integ = {"across_vacuum": z_image_text(used)
+                 if used is not None else ""}
         if used is not None and sc.get("layer_indices"):
             f = layers.integrity(used, sc)
-            integ = {"layer_crossings": f["n_crossings"],
-                     "layer_n_oo_bonds": f["n_oo_bonds"],
-                     "layer_n_detached": f["n_detached"],
-                     "layer_collapsed": f["collapsed"],
-                     "layer_restrained": layers.is_restrained(sub, name)}
+            integ.update({
+                "layer_crossings": f["n_crossings"],
+                "layer_n_oo_bonds": f["n_oo_bonds"],
+                "layer_n_detached": f["n_detached"],
+                "layer_collapsed": f["collapsed"],
+                "layer_restrained": layers.is_restrained(sub, name)})
         surf_st = os.path.join(ads_dir, name, "surface", "status.json")
         surf_route = read_json(surf_st).get("relax_route") \
             if os.path.isfile(surf_st) else ""

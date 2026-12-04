@@ -41,6 +41,12 @@ Reaction check (previous 03b, from the final structures):
   reacted if
     - an adsorbate atom is bonded to a surface O or H, except the anchor H
       of *H bonded to a surface O, or
+    - (added 2026-12-04) an atom is closer than 6 A (the UMA graph cutoff)
+      to the periodic image of another atom along z (module/surface.py
+      z_image_contact): an atom left through the vacuum and sits at the
+      bottom face of the slab (seen for O2 released by oxide layers). It
+      is listed with the bonds ("contact across the vacuum: ..."), so the
+      structure is never a most stable site and gets no energy test, or
     - a free surface atom other than H moved more than RECONSTRUCTION_ANG
       (1.0 A) from the 03b clean surface AND the energy test did not pass
       (failed or not run): the surface part (adsorbate removed) is relaxed
@@ -84,7 +90,8 @@ from calculators import (MAX_STEPS, UMA_FMAX, Calculators,  # noqa: E402
 from common import (GAS_DIR, STRUCTURE_DIR, read_csv, read_json,  # noqa: E402
                     step_dir, write_csv, write_json)
 from relax import fingerprint  # noqa: E402
-from surface import recorded_constraints  # noqa: E402
+from surface import (ACROSS_VACUUM, recorded_constraints,  # noqa: E402
+                     z_image_text)
 
 BOND_SCALE = 1.2
 RECONSTRUCTION_ANG = 1.0
@@ -290,6 +297,9 @@ def reaction_check(final_traj, clean_traj, sc):
                     and sym[j] == "O":
                 continue
             bonds.append(f"{sym[i]}{i}-{sym[j]}{j} {d[j]:.2f} A")
+    across = z_image_text(atoms)
+    if across:
+        bonds.append(f"{ACROSS_VACUUM}: {across}")
     free = np.ones(n, dtype=bool)
     free[sc["fixed_indices"]] = False
     disp, _ = find_mic(atoms.positions[:n] - clean.positions, atoms.cell,
