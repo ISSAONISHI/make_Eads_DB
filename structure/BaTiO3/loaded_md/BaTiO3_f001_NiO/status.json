@@ -5,11 +5,11 @@
   "status": "converged",
   "adopt": true,
   "oxide_surface": true,
-  "chosen": "03b-stripped:H/top001",
+  "chosen": "03b-stripped:CO2/top002",
   "chosen_relax_route": "uma",
-  "energy_eV": -1149.0931957358505,
+  "energy_eV": -1150.2672948674563,
   "energy_02b_relaxed_eV": -1138.7748044805066,
-  "dE_vs_02b_relaxed_eV": -10.31839125534384,
+  "dE_vs_02b_relaxed_eV": -11.492490386949612,
   "candidates": {
     "02b": {
       "status": "converged",
@@ -75,6 +75,11 @@
       "status": "converged",
       "relax_route": "uma",
       "energy_eV": -1149.0931957358505
+    },
+    "03b-stripped:CO2/top002": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -1150.2672948674563
     }
   },
   "settings": {
@@ -744,6 +749,6 @@
   },
   "source": "loaded/BaTiO3_f001_NiO/final.traj",
   "elapsed_s": 378.73825335502625,
-  "replaced": "02c md5000",
-  "dE_vs_replaced_eV": -0.8743041707175507
+  "replaced": "02c 03b-stripped:H/top001",
+  "dE_vs_replaced_eV": -1.1740991316057716
 }

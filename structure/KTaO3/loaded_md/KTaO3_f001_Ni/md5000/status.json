@@ -1,0 +1,45 @@
+{
+  "name": "KTaO3_f001_Ni/md5000",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 2.642881155014038,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 104,
+      "hessian_resets": 0,
+      "energy_eV": -1108.246208292019,
+      "fmax_eV_ang": 0.0015172780258581042,
+      "elapsed_s": 9.994889974594116,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 10.054474830627441,
+  "energy_eV": -1108.246208292019,
+  "fmax_eV_ang": 0.0015172780258581042,
+  "steps": 104,
+  "hessian_resets": 0,
+  "junction_leash_max_strain_ang": 0.03751546727157962,
+  "substrate_tether_max_strain_ang": 0.0
+}

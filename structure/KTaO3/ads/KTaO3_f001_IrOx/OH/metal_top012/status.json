@@ -1,0 +1,46 @@
+{
+  "name": "KTaO3_f001_IrOx/OH/metal_top012",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 6.370735168457031,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 201,
+      "hessian_resets": 0,
+      "energy_eV": -1422.670218233767,
+      "fmax_eV_ang": 0.001970430137589574,
+      "elapsed_s": 22.832379817962646,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 22.890382051467896,
+  "energy_eV": -1422.670218233767,
+  "fmax_eV_ang": 0.001970430137589574,
+  "steps": 201,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.0,
+  "junction_leash_max_strain_ang": 0.00862678009348583,
+  "substrate_tether_max_strain_ang": 0.0
+}

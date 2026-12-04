@@ -1,0 +1,46 @@
+{
+  "name": "KTaO3_f001_Ru/OH/hollow002",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 40.70877456665039,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 107,
+      "hessian_resets": 0,
+      "energy_eV": -1276.5197276051101,
+      "fmax_eV_ang": 0.0016997974598780274,
+      "elapsed_s": 10.301610708236694,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 10.35974907875061,
+  "energy_eV": -1276.5197276051101,
+  "fmax_eV_ang": 0.0016997974598780274,
+  "steps": 107,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.084556106901986,
+  "junction_leash_max_strain_ang": 0.07012013304308296,
+  "substrate_tether_max_strain_ang": 0.0
+}

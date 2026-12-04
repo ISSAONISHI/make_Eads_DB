@@ -1,0 +1,38 @@
+{
+  "name": "KTaO3_f001_FeOOH/COOH/top001",
+  "status": "running",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 49.44704818725586,
+  "stages": {
+    "uma": {
+      "status": "unconverged",
+      "steps": 3000,
+      "hessian_resets": 0,
+      "energy_eV": -1555.9283520375993,
+      "fmax_eV_ang": 17942.146484375,
+      "elapsed_s": 564.9252822399139,
+      "failure": null
+    }
+  },
+  "relax_route": "mace->uma",
+  "route_reason": "unconverged"
+}

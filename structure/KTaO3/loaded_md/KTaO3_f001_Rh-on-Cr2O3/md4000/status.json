@@ -1,0 +1,45 @@
+{
+  "name": "KTaO3_f001_Rh-on-Cr2O3/md4000",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 2.528383493423462,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 129,
+      "hessian_resets": 0,
+      "energy_eV": -1553.0978743875169,
+      "fmax_eV_ang": 0.0016216952353715897,
+      "elapsed_s": 15.720202445983887,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 15.783445358276367,
+  "energy_eV": -1553.0978743875169,
+  "fmax_eV_ang": 0.0016216952353715897,
+  "steps": 129,
+  "hessian_resets": 0,
+  "junction_leash_max_strain_ang": 0.048918044565507746,
+  "substrate_tether_max_strain_ang": 0.0
+}

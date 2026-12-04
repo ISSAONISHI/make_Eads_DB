@@ -1,0 +1,46 @@
+{
+  "name": "BaTiO3_f001_CoOx/O/metal_hollow002",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 20.16836929321289,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 231,
+      "hessian_resets": 0,
+      "energy_eV": -1328.596639676345,
+      "fmax_eV_ang": 0.0019504866795614362,
+      "elapsed_s": 33.689401626586914,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 33.76548624038696,
+  "energy_eV": -1328.596639676345,
+  "fmax_eV_ang": 0.0019504866795614362,
+  "steps": 231,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.01009016004624641,
+  "junction_leash_max_strain_ang": 0.0877533673186437,
+  "substrate_tether_max_strain_ang": 0.06427452323673322
+}

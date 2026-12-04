@@ -1,0 +1,73 @@
+{
+  "name": "KTaO3/bulk/oc22",
+  "substrate": "KTaO3",
+  "materials_project": {
+    "material_id": "mp-3614",
+    "energy_above_hull_eV_atom": 0.0,
+    "spacegroup_symbol": "Pm-3m",
+    "spacegroup_number": 221,
+    "crystal_system": "cubic",
+    "n_sites": 5,
+    "formula": "KTaO3",
+    "database_version": "2026.09.28",
+    "selection": "lowest energy above hull",
+    "saved_cell": "conventional standard",
+    "lattice_abc_ang": [
+      3.99488137,
+      3.99488137,
+      3.99488137
+    ],
+    "lattice_angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ]
+  },
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "initial_fmax_eV_ang": 0.39012458289575835,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 3,
+      "hessian_resets": 0,
+      "energy_eV": -41.07011835954684,
+      "fmax_eV_ang": 0.00026734144082813874,
+      "elapsed_s": 0.3048593997955322,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 12.979198694229126,
+  "energy_eV": -41.07011835954684,
+  "fmax_eV_ang": 0.00026734144082813874,
+  "steps": 3,
+  "hessian_resets": 0
+}

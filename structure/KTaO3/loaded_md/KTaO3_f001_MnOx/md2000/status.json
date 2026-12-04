@@ -1,0 +1,45 @@
+{
+  "name": "KTaO3_f001_MnOx/md2000",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 2.8341498374938965,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 210,
+      "hessian_resets": 0,
+      "energy_eV": -1373.1419144895347,
+      "fmax_eV_ang": 0.00192362442612648,
+      "elapsed_s": 22.355823278427124,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 22.418915510177612,
+  "energy_eV": -1373.1419144895347,
+  "fmax_eV_ang": 0.00192362442612648,
+  "steps": 210,
+  "hessian_resets": 0,
+  "junction_leash_max_strain_ang": 0.06341493737595938,
+  "substrate_tether_max_strain_ang": 0.0
+}

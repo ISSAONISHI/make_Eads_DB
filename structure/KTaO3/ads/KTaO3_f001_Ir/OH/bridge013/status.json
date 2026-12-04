@@ -1,0 +1,46 @@
+{
+  "name": "KTaO3_f001_Ir/OH/bridge013",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 6.839339256286621,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 104,
+      "hessian_resets": 0,
+      "energy_eV": -1203.0068616645392,
+      "fmax_eV_ang": 0.001905143028125167,
+      "elapsed_s": 9.204320669174194,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 9.259323596954346,
+  "energy_eV": -1203.0068616645392,
+  "fmax_eV_ang": 0.001905143028125167,
+  "steps": 104,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.05493713079836082,
+  "junction_leash_max_strain_ang": 0.07049516855927696,
+  "substrate_tether_max_strain_ang": 0.03392852368693511
+}

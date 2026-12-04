@@ -1,0 +1,45 @@
+{
+  "name": "KTaO3_f001_IrOx/md4000",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 3.209798812866211,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 151,
+      "hessian_resets": 0,
+      "energy_eV": -1412.7171944658678,
+      "fmax_eV_ang": 0.001949518220499158,
+      "elapsed_s": 17.291710138320923,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 17.351797103881836,
+  "energy_eV": -1412.7171944658678,
+  "fmax_eV_ang": 0.001949518220499158,
+  "steps": 151,
+  "hessian_resets": 0,
+  "junction_leash_max_strain_ang": 0.011463549411023344,
+  "substrate_tether_max_strain_ang": 0.0
+}
