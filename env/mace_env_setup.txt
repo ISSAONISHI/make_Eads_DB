@@ -1,0 +1,22 @@
+# mace_env setup (Windows Anaconda Prompt, RTX 5090)
+
+# 0. Delete existing environment
+conda remove -n mace_env --all -y
+
+# 1. Create new environment
+conda create -n mace_env python=3.11 -y
+conda activate mace_env
+python -m pip install --upgrade pip
+
+# 2. Install PyTorch (CUDA 12.8 build, required for RTX 5090; installs 2.11.0+cu128)
+pip install torch --index-url https://download.pytorch.org/whl/cu128
+
+# 3. Check GPU (expect: True, RTX 5090, (12, 0))
+python -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0), torch.cuda.get_device_capability(0))"
+
+# 4. Install MACE, and mp-api (Materials Project access for 00 and fetch_iro2_mp.py)
+pip install mace-torch==0.3.16
+pip install mp-api
+
+# 5. Test MACE on GPU
+python -c "from mace.calculators import mace_mp; from ase.build import bulk; a = bulk('Cu', 'fcc', a=3.6, cubic=True); a.calc = mace_mp(model='medium-mpa-0', device='cuda', default_dtype='float64'); print(a.get_potential_energy())"

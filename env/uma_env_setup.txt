@@ -1,0 +1,35 @@
+# uma_env setup (Windows Anaconda Prompt, RTX 5090)
+
+# 0. Delete existing environment
+conda remove -n uma_env --all -y
+
+# 1. Create new environment
+conda create -n uma_env python=3.11 -y
+conda activate uma_env
+python -m pip install --upgrade pip
+
+# 2. Install PyTorch first (fairchem-core 2.23.0 requires torch 2.13.x;
+#    torch 2.13 for Windows is on the cu130 index, not on cu128)
+pip install "torch~=2.13.0" --index-url https://download.pytorch.org/whl/cu130
+
+# 3. Check GPU (expect: True, RTX 5090, (12, 0))
+python -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0), torch.cuda.get_device_capability(0))"
+
+# 4. Install fairchem
+pip install fairchem-core==2.23.0
+
+# 4b. Python UTF-8 mode (torch reads UTF-8 template files without an encoding;
+#     on Japanese Windows this fails with "'cp932' codec can't decode")
+conda env config vars set PYTHONUTF8=1 -n uma_env
+conda activate uma_env
+
+# 5. Login to Hugging Face (request access at https://huggingface.co/facebook/UMA first)
+hf auth login
+
+# 6. Test UMA on GPU (model and task of the database: uma-s-1p2, oc22;
+#    fairchem-core 2.23.0 already lists uma-s-1p2 in its pretrained models)
+python -c "from fairchem.core import pretrained_mlip, FAIRChemCalculator; from ase.build import fcc111; p = pretrained_mlip.get_predict_unit('uma-s-1p2', inference_settings='batch', device='cuda'); a = fcc111('Pt', size=(2, 2, 3), vacuum=8.0); a.calc = FAIRChemCalculator(p, task_name='oc22'); print(a.get_potential_energy())"
+
+# 7. Tasks / trained properties of the checkpoint, and an oxide slab test
+#    (run in the repository folder)
+python tools\check_uma.py
