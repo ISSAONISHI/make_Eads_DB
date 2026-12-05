@@ -1,0 +1,1851 @@
+
+##### 2026-12-05 00:22:18 C:\Users\DCE_M\anaconda3\envs\uma_env\python.exe C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\03b_relax_adsorption.py --substrates TiO2 --stale-only
+  gas CO2: converged (uma), E=-22.54927979119469
+  gas H2: converged (uma), E=-6.132800429759051
+  gas H2O: converged (uma), E=-12.811711618179448
+--stale-only: 30 surface(s) to compute: TiO2_f101_Ag, TiO2_f101_Ag-on-Cr2O3, TiO2_f101_Au, TiO2_f101_Au-on-Cr2O3, TiO2_f101_Co, TiO2_f101_CoOx, TiO2_f101_Cr2O3, TiO2_f101_Cr2O3-on-Ag, TiO2_f101_Cr2O3-on-Au, TiO2_f101_Cr2O3-on-Rh, TiO2_f101_CrOx-on-Ag, TiO2_f101_CrOx-on-Au, TiO2_f101_CrOx-on-Rh, TiO2_f101_Cu, TiO2_f101_Cu2O, TiO2_f101_Fe, TiO2_f101_FeOOH, TiO2_f101_Ir, TiO2_f101_IrOx, TiO2_f101_MnOx, TiO2_f101_Ni, TiO2_f101_NiO, TiO2_f101_None, TiO2_f101_Os, TiO2_f101_Pd, TiO2_f101_Pt, TiO2_f101_Rh, TiO2_f101_Rh-on-Cr2O3, TiO2_f101_Ru, TiO2_f101_RuO2
+TiO2: 903 adsorption structure(s) on 30 surface(s)
+W1205 00:22:23.079000 49348 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Warp 1.18.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.3
+   Devices:
+     "cpu"      : "AMD64 Family 26 Model 8 Stepping 1, AuthenticAMD"
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (32 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\DCE_M\AppData\Local\NVIDIA\warp\Cache\1.18.0
+
+=== TiO2_f101_Ag: clean surface converged (uma), E=-1309.0176127287289
+  CO2   bridge008        converged   (uma) steps=107 E=-1330.11934062524
+  CO2   hollow007        converged   (uma) steps=114 E=-1329.0684850886912
+  CO2   top004           converged   (uma) steps=174 E=-1330.9829390976342
+  COOH  bridge008        converged   (uma) steps=148 E=-1333.9236528501492
+  COOH  hollow007        converged   (uma) steps=136 E=-1332.8741066781388
+  COOH  top004           converged   (uma) steps=318 E=-1334.2205195353497
+  CO    bridge008        converged   (uma) steps=121 E=-1323.7071997076262
+  CO    hollow007        converged   (uma) steps=115 E=-1323.5793616744747
+  CO    top004           converged   (uma) steps=148 E=-1323.7563484552898
+  H     bridge008        converged   (uma) steps=126 E=-1312.2811982562853
+  H     hollow007        converged   (uma) steps=102 E=-1312.281274886163
+  H     top004           converged   (uma) steps=157 E=-1312.3490955073537
+  OH    bridge008        converged   (uma) steps=155 E=-1318.9787075329791
+  OH    hollow007        converged   (uma) steps=117 E=-1318.8204871632029
+  OH    top004           converged   (uma) steps=173 E=-1319.2297684189268
+  O     bridge008        converged   (uma) steps=109 E=-1314.486054094954
+  O     hollow007        converged   (uma) steps=96 E=-1314.460718741644
+  O     top004           converged   (uma) steps=164 E=-1314.5092070565486
+  OOH   bridge008        converged   (uma) steps=172 E=-1322.9720904830128
+  OOH   hollow007        converged   (uma) steps=216 E=-1322.8164989959723
+  OOH   top004           converged   (uma) steps=288 E=-1323.2948054537671
+
+=== TiO2_f101_Ag-on-Cr2O3: clean surface converged (uma), E=-1671.451385896925
+  CO2   metal_bridge007  converged   (uma) steps=405 E=-1693.9396437638509
+  CO2   metal_hollow003  converged   (uma) steps=278 E=-1692.4256520080844
+  CO2   metal_top007     converged   (uma) steps=378 E=-1693.9856456746984
+  COOH  metal_bridge007  converged   (uma) steps=344 E=-1697.192889097302
+  COOH  metal_hollow003  converged   (uma) steps=359 E=-1695.8530587630685
+  COOH  metal_top007     converged   (uma) steps=337 E=-1697.8568104236795
+  CO    metal_bridge007  converged   (uma) steps=188 E=-1686.1633655153519
+  CO    metal_hollow003  converged   (uma) steps=193 E=-1685.8779176767707
+  CO    metal_top007     converged   (uma) steps=239 E=-1686.699459062223
+  H     metal_bridge007  converged   (uma) steps=169 E=-1674.7760106839605
+  H     metal_hollow003  converged   (uma) steps=199 E=-1674.6521465958683
+  H     metal_top007     converged   (uma) steps=337 E=-1675.0256810310925
+  OH    metal_bridge007  converged   (uma) steps=195 E=-1682.2762853838292
+  OH    metal_hollow003  converged   (uma) steps=145 E=-1681.443340817188
+  OH    metal_top007     converged   (uma) steps=287 E=-1682.627536940025
+  O     metal_bridge007  converged   (uma) steps=179 E=-1678.2742783735425
+  O     metal_hollow003  converged   (uma) steps=297 E=-1677.8606774834236
+  O     metal_top007     converged   (uma) steps=347 E=-1678.667249418775
+  OOH   metal_bridge007  converged   (uma) steps=195 E=-1686.2258856098701
+  OOH   metal_hollow003  converged   (uma) steps=180 E=-1685.4404790961587
+  OOH   metal_top007     converged   (uma) steps=241 E=-1686.3458575196023
+
+=== TiO2_f101_Au: clean surface converged (uma), E=-1314.7111943764844
+  CO2   bridge011        converged   (uma) steps=134 E=-1335.3319236208276
+  CO2   bridge018        converged   (uma) steps=217 E=-1335.3503809976887
+  CO2   hollow002        converged   (uma) steps=258 E=-1334.846254475612
+  CO2   hollow011        converged   (uma) steps=162 E=-1334.3657488883123
+  CO2   top004           converged   (uma) steps=159 E=-1336.8611465571219
+  COOH  bridge011        converged   (uma) steps=150 E=-1339.4453245014683
+  COOH  bridge018        converged   (uma) steps=164 E=-1339.5449481916116
+  COOH  hollow002        converged   (uma) steps=212 E=-1338.3537555579835
+  COOH  hollow011        converged   (uma) steps=153 E=-1338.4948304076086
+  COOH  top004           converged   (uma) steps=205 E=-1340.4605746463349
+  CO    bridge011        converged   (uma) steps=154 E=-1329.5993544047444
+  CO    bridge018        converged   (uma) steps=119 E=-1329.774367346295
+  CO    hollow002        converged   (uma) steps=64 E=-1329.6836277326038
+  CO    hollow011        converged   (uma) steps=87 E=-1329.6853194291382
+  CO    top004           converged   (uma) steps=190 E=-1329.905792185645
+  H     bridge011        converged   (uma) steps=88 E=-1318.0483353726831
+  H     bridge018        converged   (uma) steps=111 E=-1318.1676505016726
+  H     hollow002        converged   (uma) steps=99 E=-1318.207595865064
+  H     hollow011        converged   (uma) steps=74 E=-1318.1676468221592
+  H     top004           converged   (uma) steps=117 E=-1317.9230987358987
+  OH    bridge011        converged   (uma) steps=143 E=-1324.0879916289027
+  OH    bridge018        converged   (uma) steps=187 E=-1324.1894797977563
+  OH    hollow002        converged   (uma) steps=114 E=-1324.3809130052614
+  OH    hollow011        converged   (uma) steps=110 E=-1324.0593206862097
+  OH    top004           converged   (uma) steps=178 E=-1324.4162064681486
+  O     bridge011        converged   (uma) steps=116 E=-1319.7746502595326
+  O     bridge018        converged   (uma) steps=120 E=-1320.0642374063284
+  O     hollow002        converged   (uma) steps=116 E=-1320.2652661313073
+  O     hollow011        converged   (uma) steps=110 E=-1320.0496409744537
+  O     top004           converged   (uma) steps=122 E=-1319.9002030545537
+  OOH   bridge011        converged   (uma) steps=276 E=-1328.2968059163923
+  OOH   bridge018        converged   (uma) steps=149 E=-1328.1308867135983
+  OOH   hollow002        converged   (uma) steps=195 E=-1328.4247106207367
+  OOH   hollow011        converged   (uma) steps=136 E=-1328.1451484296877
+  OOH   top004           converged   (uma) steps=276 E=-1328.5444087691312
+
+=== TiO2_f101_Au-on-Cr2O3: clean surface converged (uma), E=-1682.1096684992538
+  CO2   metal_bridge001  converged   (uma) steps=277 E=-1704.9531365519574
+  CO2   metal_hollow001  converged   (uma) steps=203 E=-1703.0833956516074
+  CO2   metal_top003     converged   (uma) steps=195 E=-1704.8066559364106
+  COOH  metal_bridge001  converged   (uma) steps=372 E=-1708.7519932225214
+  COOH  metal_hollow001  converged   (uma) steps=231 E=-1706.8530059379914
+  COOH  metal_top003     converged   (uma) steps=240 E=-1708.608639221462
+  CO    metal_bridge001  converged   (uma) steps=253 E=-1697.8576887037202
+  CO    metal_hollow001  converged   (uma) steps=1774 E=-1697.0131371003176
+  CO    metal_top003     converged   (uma) steps=162 E=-1697.3825864451642
+  H     metal_bridge001  converged   (uma) steps=145 E=-1685.4172839806442
+  H     metal_hollow001  converged   (uma) steps=332 E=-1685.32947847937
+  H     metal_top003     converged   (uma) steps=145 E=-1685.4693147601047
+  OH    metal_bridge001  converged   (uma) steps=336 E=-1693.104246432373
+  OH    metal_hollow001  converged   (uma) steps=202 E=-1691.5447146647437
+  OH    metal_top003     converged   (uma) steps=185 E=-1692.9562818678492
+  O     metal_bridge001  converged   (uma) steps=204 E=-1688.0002138598747
+  O     metal_hollow001  converged   (uma) steps=192 E=-1687.7046487452421
+  O     metal_top003     converged   (uma) steps=175 E=-1688.6870153738787
+  OOH   metal_bridge001  converged   (uma) steps=297 E=-1696.6830574855526
+  OOH   metal_hollow001  converged   (uma) steps=171 E=-1696.3108269105942
+  OOH   metal_top003     converged   (uma) steps=177 E=-1697.169217655906
+
+=== TiO2_f101_Co: clean surface converged (uma), E=-1345.0572328208941
+  CO2   bridge003        converged   (uma) steps=151 E=-1368.289544116595
+  CO2   hollow003        converged   (uma) steps=133 E=-1368.2013524763277
+  CO2   top008           converged   (uma) steps=310 E=-1368.427685768683
+  COOH  bridge003        converged   (uma) steps=207 E=-1371.7320267826167
+  COOH  hollow003        converged   (uma) steps=151 E=-1371.6284209834926
+  COOH  top008           converged   (uma) steps=211 E=-1372.069886332838
+  CO    bridge003        converged   (uma) steps=172 E=-1361.276720026618
+  CO    hollow003        converged   (uma) steps=86 E=-1361.4221932302398
+  CO    top008           converged   (uma) steps=221 E=-1361.4331791790437
+  H     bridge003        converged   (uma) steps=103 E=-1348.756612761902
+  H     hollow003        converged   (uma) steps=92 E=-1348.767794884792
+  H     top008           converged   (uma) steps=141 E=-1348.8802698473382
+  OH    bridge003        converged   (uma) steps=149 E=-1356.4259666171492
+  OH    hollow003        converged   (uma) steps=155 E=-1356.4831264265868
+  OH    top008           converged   (uma) steps=181 E=-1356.42594072057
+  O     bridge003        converged   (uma) steps=131 E=-1352.9836862544043
+  O     hollow003        converged   (uma) steps=173 E=-1353.1928368565186
+  O     top008           converged   (uma) steps=159 E=-1353.208561699335
+  OOH   bridge003        converged   (uma) steps=206 E=-1360.7658637191687
+  OOH   hollow003        converged   (uma) steps=148 E=-1361.0913892386616
+  OOH   top008           converged   (uma) steps=319 E=-1360.7658511608274
+
+=== TiO2_f101_CoOx: clean surface converged (uma), E=-1575.283529324634
+  CO2   bridge001        converged   (uma) steps=456 E=-1597.2247324151194
+  CO2   metal_bridge003  converged   (uma) steps=419 E=-1600.3198386550323
+  CO2   metal_bridge005  converged   (mace->uma) steps=249 E=-1596.7727886649252
+  CO2   metal_hollow001  converged   (uma) steps=408 E=-1593.6383315755888
+  CO2   metal_top006     converged   (uma) steps=127 E=-1597.1563095209867
+  CO2   top002           converged   (uma) steps=659 E=-1597.896685768001
+  COOH  bridge001        converged   (uma) steps=2222 E=-1601.96598043988
+  COOH  metal_bridge003  converged   (uma) steps=426 E=-1603.790031248193
+  COOH  metal_bridge005  converged   (mace->uma) steps=153 E=-1600.0171122069066
+  COOH  metal_hollow001  converged   (uma) steps=341 E=-1597.5998327740172
+  COOH  metal_top006     converged   (uma) steps=265 E=-1600.6365504468058
+  COOH  top002           converged   (uma) steps=348 E=-1602.701681197006
+  CO    bridge001        converged   (uma) steps=376 E=-1589.0983596450856
+  CO    metal_bridge003  converged   (uma) steps=449 E=-1591.9950041659285
+  CO    metal_bridge005  converged   (mace->uma) steps=279 E=-1589.8450928648713
+  CO    metal_hollow001  converged   (mace->uma) steps=171 E=-1592.4241900323404
+  CO    metal_top006     converged   (uma) steps=237 E=-1590.051232549714
+  CO    top002           converged   (uma) steps=490 E=-1589.8074317797368
+  H     bridge001        converged   (uma) steps=307 E=-1579.2697729421961
+  H     metal_bridge003  converged   (uma) steps=328 E=-1579.5457132516804
+  H     metal_bridge005  converged   (uma) steps=360 E=-1578.6844704831087
+  H     metal_hollow001  converged   (uma) steps=348 E=-1580.530302881668
+  H     metal_top006     converged   (uma) steps=291 E=-1577.6478969799648
+  H     top002           converged   (uma) steps=392 E=-1579.3553543622625
+  OH    bridge001        converged   (uma) steps=350 E=-1584.0199246663626
+  OH    metal_bridge003  converged   (uma) steps=450 E=-1585.3962082552798
+  OH    metal_bridge005  converged   (mace->uma) steps=253 E=-1585.8529552559853
+  OH    metal_hollow001  converged   (mace->uma) steps=219 E=-1587.2839352247486
+  OH    metal_top006     converged   (uma) steps=426 E=-1585.4324946520044
+  OH    top002           converged   (uma) steps=404 E=-1584.298764530328
+  O     bridge001        converged   (uma) steps=263 E=-1579.6718129600026
+  O     metal_bridge003  converged   (uma) steps=464 E=-1579.9207838920242
+  O     metal_bridge005  converged   (uma) steps=184 E=-1578.9638051247616
+  O     metal_hollow001  converged   (uma) steps=347 E=-1577.9242013569028
+  O     metal_top006     converged   (uma) steps=347 E=-1580.122980662709
+  O     top002           converged   (uma) steps=1344 E=-1579.9153955687982
+  OOH   bridge001        converged   (uma) steps=304 E=-1588.7817425744765
+  OOH   metal_bridge003  converged   (uma) steps=281 E=-1588.943009266847
+  OOH   metal_bridge005  converged   (mace->uma) steps=352 E=-1589.7590124288745
+  OOH   metal_hollow001  converged   (mace->uma) steps=251 E=-1590.7810394110504
+  OOH   metal_top006     converged   (uma) steps=497 E=-1590.0737994793728
+  OOH   top002           converged   (uma) steps=399 E=-1589.1449839068748
+
+=== TiO2_f101_Cr2O3: clean surface converged (uma), E=-1559.5597813637064
+  CO2   bridge002        converged   (uma) steps=156 E=-1581.8251456389075
+  CO2   bridge003        converged   (uma) steps=164 E=-1582.1649528868465
+  CO2   top001           converged   (uma) steps=170 E=-1581.5721860812664
+  CO2   top003           converged   (uma) steps=227 E=-1582.7643959105276
+  COOH  bridge002        converged   (uma) steps=285 E=-1589.1337980082085
+  COOH  bridge003        converged   (uma) steps=240 E=-1585.1934866612185
+  COOH  top001           converged   (uma) steps=170 E=-1585.3085251451344
+  COOH  top003           converged   (uma) steps=215 E=-1586.8864484783176
+  CO    bridge002        converged   (uma) steps=159 E=-1573.9716415466066
+  CO    bridge003        converged   (uma) steps=178 E=-1574.5722664991597
+  CO    top001           converged   (uma) steps=220 E=-1574.702531069276
+  CO    top003           converged   (uma) steps=229 E=-1574.5757246348553
+  H     bridge002        converged   (uma) steps=93 E=-1563.1596052706336
+  H     bridge003        converged   (uma) steps=119 E=-1563.5572879034858
+  H     top001           converged   (uma) steps=104 E=-1562.2186233777538
+  H     top003           converged   (uma) steps=121 E=-1564.0097736170887
+  OH    bridge002        converged   (uma) steps=197 E=-1569.5202745599267
+  OH    bridge003        converged   (uma) steps=120 E=-1569.5983020153385
+  OH    top001           converged   (uma) steps=136 E=-1570.220610853545
+  OH    top003           converged   (uma) steps=138 E=-1569.5980705459147
+  O     bridge002        converged   (uma) steps=124 E=-1563.5755101344541
+  O     bridge003        converged   (uma) steps=68 E=-1563.8686850348233
+  O     top001           converged   (uma) steps=101 E=-1565.8499663736663
+  O     top003           converged   (uma) steps=115 E=-1563.733195152448
+  OOH   bridge002        converged   (uma) steps=192 E=-1573.1516674672719
+  OOH   bridge003        converged   (uma) steps=155 E=-1573.548621308894
+  OOH   top001           converged   (uma) steps=165 E=-1574.6316022593155
+  OOH   top003           converged   (uma) steps=320 E=-1574.0491052096452
+
+=== TiO2_f101_Cr2O3-on-Ag: clean surface converged (uma), E=-1379.4416890587108
+  CO2   metal_bridge006  converged   (uma) steps=556 E=-1400.9807058162633
+  CO2   metal_hollow016  converged   (uma) steps=282 E=-1399.5547972025963
+  CO2   metal_top004     converged   (uma) steps=383 E=-1401.3496602139903
+  COOH  metal_bridge006  converged   (uma) steps=374 E=-1404.7109774366145
+  COOH  metal_hollow016  converged   (uma) steps=359 E=-1403.4804585128181
+  COOH  metal_top004     converged   (uma) steps=366 E=-1404.94911906414
+  CO    metal_bridge006  converged   (uma) steps=207 E=-1394.1834459061945
+  CO    metal_hollow016  converged   (uma) steps=164 E=-1393.9316450304962
+  CO    metal_top004     converged   (uma) steps=196 E=-1394.155824777326
+  H     metal_bridge006  converged   (uma) steps=338 E=-1382.8200099002306
+  H     metal_hollow016  converged   (uma) steps=159 E=-1382.700794493068
+  H     metal_top004     converged   (uma) steps=354 E=-1382.7679836476727
+  OH    metal_bridge006  converged   (uma) steps=217 E=-1389.6798726707336
+  OH    metal_hollow016  converged   (uma) steps=335 E=-1389.3886933292592
+  OH    metal_top004     converged   (uma) steps=245 E=-1390.296064149516
+  O     metal_bridge006  converged   (uma) steps=281 E=-1384.7691652883182
+  O     metal_hollow016  converged   (uma) steps=187 E=-1384.9747123439447
+  O     metal_top004     converged   (uma) steps=287 E=-1386.3324681228053
+  OOH   metal_bridge006  converged   (uma) steps=375 E=-1393.7512457936036
+  OOH   metal_hollow016  converged   (uma) steps=263 E=-1393.470831080169
+  OOH   metal_top004     converged   (uma) steps=273 E=-1394.493846519274
+
+=== TiO2_f101_Cr2O3-on-Au: clean surface converged (uma), E=-1384.9922387703634
+  CO2   metal_bridge001  converged   (uma) steps=427 E=-1406.5735330407404
+  CO2   metal_bridge011  converged   (uma) steps=234 E=-1406.2371932222688
+  CO2   metal_hollow009  converged   (uma) steps=291 E=-1405.2995470212586
+  CO2   metal_hollow010  converged   (uma) steps=1620 E=-1405.3033479191765
+  CO2   metal_top010     converged   (uma) steps=422 E=-1407.4734815539516
+  COOH  metal_bridge001  converged   (mace->uma) steps=330 E=-1408.9937077666993
+  COOH  metal_bridge011  converged   (uma) steps=274 E=-1410.223112472679
+  COOH  metal_hollow009  converged   (uma) steps=497 E=-1409.2152631351978
+  COOH  metal_hollow010  converged   (uma) steps=487 E=-1408.8019872421478
+  COOH  metal_top010     converged   (uma) steps=331 E=-1411.0019597203416
+  CO    metal_bridge001  converged   (mace->uma) steps=265 E=-1400.1284591809247
+  CO    metal_bridge011  converged   (uma) steps=469 E=-1399.9795195851982
+  CO    metal_hollow009  converged   (uma) steps=226 E=-1399.9437006067296
+  CO    metal_hollow010  converged   (uma) steps=1309 E=-1400.0796808743269
+  CO    metal_top010     converged   (uma) steps=303 E=-1400.1785835797093
+  H     metal_bridge001  converged   (uma) steps=214 E=-1388.3963525547479
+  H     metal_bridge011  converged   (uma) steps=173 E=-1388.310927489028
+  H     metal_hollow009  converged   (uma) steps=84 E=-1388.4155562380245
+  H     metal_hollow010  converged   (uma) steps=159 E=-1388.4593407942752
+  H     metal_top010     converged   (uma) steps=193 E=-1388.1217715557045
+  OH    metal_bridge001  converged   (mace->uma) steps=251 E=-1394.9358636598133
+  OH    metal_bridge011  converged   (uma) steps=391 E=-1394.7154914675227
+  OH    metal_hollow009  converged   (uma) steps=194 E=-1394.344469952853
+  OH    metal_hollow010  converged   (uma) steps=437 E=-1394.8782967866475
+  OH    metal_top010     converged   (uma) steps=276 E=-1394.8047760034237
+  O     metal_bridge001  converged   (uma) steps=191 E=-1390.6941978749098
+  O     metal_bridge011  converged   (uma) steps=292 E=-1390.0750542360947
+  O     metal_hollow009  converged   (uma) steps=179 E=-1390.3383722529286
+  O     metal_hollow010  converged   (uma) steps=210 E=-1390.5141909680399
+  O     metal_top010     converged   (uma) steps=235 E=-1390.0854582117743
+  OOH   metal_bridge001  converged   (mace->uma) steps=399 E=-1399.3721322390795
+  OOH   metal_bridge011  converged   (uma) steps=283 E=-1398.4705056600333
+  OOH   metal_hollow009  converged   (uma) steps=507 E=-1398.6764270787087
+  OOH   metal_hollow010  converged   (uma) steps=459 E=-1398.9992884701212
+  OOH   metal_top010     converged   (uma) steps=213 E=-1398.9828159260733
+
+=== TiO2_f101_Cr2O3-on-Rh: clean surface converged (uma), E=-1436.890196984765
+  CO2   metal_bridge003  converged   (uma) steps=222 E=-1460.21650649621
+  CO2   metal_bridge005  converged   (uma) steps=123 E=-1459.0176729369148
+  CO2   metal_hollow002  converged   (uma) steps=107 E=-1459.4512963971397
+  CO2   metal_top004     converged   (uma) steps=194 E=-1460.4515232840133
+  COOH  metal_bridge003  converged   (uma) steps=156 E=-1463.271757098905
+  COOH  metal_bridge005  converged   (uma) steps=198 E=-1463.1263744483215
+  COOH  metal_hollow002  converged   (uma) steps=155 E=-1463.2993035401396
+  COOH  metal_top004     converged   (uma) steps=148 E=-1464.0528986335016
+  CO    metal_bridge003  converged   (uma) steps=125 E=-1453.386800837084
+  CO    metal_bridge005  converged   (uma) steps=157 E=-1453.3616642100233
+  CO    metal_hollow002  converged   (uma) steps=105 E=-1453.7951573499627
+  CO    metal_top004     converged   (uma) steps=169 E=-1453.5587515381435
+  H     metal_bridge003  converged   (uma) steps=140 E=-1440.6946090989793
+  H     metal_bridge005  converged   (uma) steps=116 E=-1440.5761674971
+  H     metal_hollow002  converged   (uma) steps=87 E=-1440.8085007293896
+  H     metal_top004     converged   (uma) steps=144 E=-1440.657757624399
+  OH    metal_bridge003  converged   (uma) steps=250 E=-1447.3579524638417
+  OH    metal_bridge005  converged   (uma) steps=134 E=-1447.0565890351413
+  OH    metal_hollow002  converged   (uma) steps=108 E=-1447.4070912353234
+  OH    metal_top004     converged   (uma) steps=159 E=-1448.1424119701487
+  O     metal_bridge003  converged   (uma) steps=199 E=-1443.9839853697106
+  O     metal_bridge005  converged   (uma) steps=118 E=-1443.7159432694075
+  O     metal_hollow002  converged   (uma) steps=108 E=-1444.0176639259196
+  O     metal_top004     converged   (uma) steps=121 E=-1443.8723080742961
+  OOH   metal_bridge003  converged   (uma) steps=202 E=-1452.5029658235014
+  OOH   metal_bridge005  converged   (uma) steps=224 E=-1452.2974925931223
+  OOH   metal_hollow002  converged   (uma) steps=173 E=-1452.9206811051272
+  OOH   metal_top004     converged   (uma) steps=172 E=-1452.3819133890017
+
+=== TiO2_f101_CrOx-on-Ag: clean surface converged (uma), E=-1409.4431012967434
+  CO2   metal_bridge033  converged   (mace->uma) steps=361 E=-1430.6865540220203
+  CO2   metal_hollow018  converged   (mace->uma) steps=217 E=-1429.5579468411258
+  CO2   metal_top001     converged   (uma) steps=158 E=-1431.4368588050183
+  COOH  metal_bridge033  converged   (mace->uma) steps=329 E=-1434.8367815705183
+  COOH  metal_hollow018  converged   (mace->uma) steps=246 E=-1434.1155142143023
+  COOH  metal_top001     converged   (uma) steps=183 E=-1434.7267181969116
+  CO    metal_bridge033  converged   (uma) steps=286 E=-1423.8432470145735
+  CO    metal_hollow018  converged   (uma) steps=285 E=-1423.7606423612895
+  CO    metal_top001     converged   (uma) steps=231 E=-1424.229181596792
+  H     metal_bridge033  converged   (uma) steps=175 E=-1412.7060803844079
+  H     metal_hollow018  converged   (uma) steps=182 E=-1412.68480843684
+  H     metal_top001     converged   (uma) steps=198 E=-1412.698083790723
+  OH    metal_bridge033  converged   (uma) steps=486 E=-1419.5551797367114
+  OH    metal_hollow018  converged   (uma) steps=445 E=-1419.4674783016897
+  OH    metal_top001     converged   (uma) steps=271 E=-1419.5583982215635
+  O     metal_bridge033  converged   (uma) steps=376 E=-1415.3703525811716
+  O     metal_hollow018  converged   (uma) steps=279 E=-1414.871174440435
+  O     metal_top001     converged   (uma) steps=328 E=-1414.7845512579813
+  OOH   metal_bridge033  converged   (uma) steps=413 E=-1423.765042475705
+  OOH   metal_hollow018  converged   (uma) steps=343 E=-1423.578863029201
+  OOH   metal_top001     converged   (uma) steps=539 E=-1423.7131441262518
+
+=== TiO2_f101_CrOx-on-Au: clean surface converged (uma), E=-1415.0296626514146
+  CO2   metal_bridge003  converged   (uma) steps=304 E=-1436.6314832853477
+  CO2   metal_bridge017  converged   (uma) steps=214 E=-1436.4026907778443
+  CO2   metal_hollow012  converged   (uma) steps=303 E=-1435.1504624217698
+  CO2   metal_hollow025  converged   (uma) steps=390 E=-1435.1504400272281
+  CO2   metal_top004     converged   (uma) steps=1778 E=-1437.3986821792073
+  COOH  metal_bridge003  converged   (uma) steps=326 E=-1440.595839916586
+  COOH  metal_bridge017  converged   (uma) steps=329 E=-1440.228933748297
+  COOH  metal_hollow012  converged   (uma) steps=431 E=-1438.8136257893293
+  COOH  metal_hollow025  converged   (uma) steps=402 E=-1438.7806866804426
+  COOH  metal_top004     converged   (uma) steps=307 E=-1440.537522380079
+  CO    metal_bridge003  converged   (uma) steps=300 E=-1429.8455034427316
+  CO    metal_bridge017  converged   (uma) steps=351 E=-1429.9429015368664
+  CO    metal_hollow012  converged   (uma) steps=206 E=-1429.803619320442
+  CO    metal_hollow025  converged   (uma) steps=160 E=-1429.981149444484
+  CO    metal_top004     converged   (uma) steps=257 E=-1430.0924261053206
+  H     metal_bridge003  converged   (uma) steps=75 E=-1418.2702999653307
+  H     metal_bridge017  converged   (uma) steps=223 E=-1418.357038452553
+  H     metal_hollow012  converged   (uma) steps=245 E=-1418.3571271358385
+  H     metal_hollow025  converged   (uma) steps=107 E=-1418.4830141017171
+  H     metal_top004     converged   (uma) steps=336 E=-1418.375398057329
+  OH    metal_bridge003  converged   (uma) steps=304 E=-1424.8290907161388
+  OH    metal_bridge017  converged   (uma) steps=319 E=-1424.5642959993704
+  OH    metal_hollow012  converged   (uma) steps=286 E=-1424.3839131571601
+  OH    metal_hollow025  converged   (uma) steps=195 E=-1424.5888794120085
+  OH    metal_top004     converged   (uma) steps=490 E=-1425.4188741133144
+  O     metal_bridge003  converged   (uma) steps=284 E=-1420.7612268302591
+  O     metal_bridge017  converged   (uma) steps=314 E=-1420.4723607032197
+  O     metal_hollow012  converged   (uma) steps=283 E=-1420.4431370335394
+  O     metal_hollow025  converged   (uma) steps=187 E=-1420.5545656892982
+  O     metal_top004     converged   (uma) steps=293 E=-1421.1099188995518
+  OOH   metal_bridge003  converged   (uma) steps=279 E=-1429.1414185499386
+  OOH   metal_bridge017  converged   (uma) steps=441 E=-1429.0435405591957
+  OOH   metal_hollow012  converged   (uma) steps=578 E=-1428.402548266493
+  OOH   metal_hollow025  converged   (uma) steps=391 E=-1428.6355507628755
+  OOH   metal_top004     converged   (uma) steps=344 E=-1429.5241455208684
+
+=== TiO2_f101_CrOx-on-Rh: clean surface converged (uma), E=-1466.89174176279
+  CO2   metal_bridge005  converged   (uma) steps=225 E=-1489.879184509562
+  CO2   metal_bridge006  converged   (uma) steps=218 E=-1489.2621373938052
+  CO2   metal_hollow001  converged   (uma) steps=168 E=-1489.8788401750476
+  CO2   metal_top003     converged   (uma) steps=221 E=-1490.1407983315128
+  COOH  metal_bridge005  converged   (uma) steps=199 E=-1493.8149050135085
+  COOH  metal_bridge006  converged   (uma) steps=235 E=-1492.997072133179
+  COOH  metal_hollow001  converged   (uma) steps=147 E=-1493.3386222308948
+  COOH  metal_top003     converged   (uma) steps=296 E=-1493.943937671355
+  CO    metal_bridge005  converged   (uma) steps=149 E=-1483.9626198709745
+  CO    metal_bridge006  converged   (uma) steps=211 E=-1483.4984509131773
+  CO    metal_hollow001  converged   (uma) steps=139 E=-1483.9414721594953
+  CO    metal_top003     converged   (uma) steps=145 E=-1483.5572298237387
+  H     metal_bridge005  converged   (uma) steps=146 E=-1470.9321149500713
+  H     metal_bridge006  converged   (uma) steps=173 E=-1470.6908992186216
+  H     metal_hollow001  converged   (uma) steps=114 E=-1470.932143228836
+  H     metal_top003     converged   (uma) steps=113 E=-1470.6654885252638
+  OH    metal_bridge005  converged   (uma) steps=107 E=-1477.7504100614813
+  OH    metal_bridge006  converged   (uma) steps=219 E=-1477.6824359380673
+  OH    metal_hollow001  converged   (uma) steps=131 E=-1477.6935336446088
+  OH    metal_top003     converged   (uma) steps=176 E=-1477.5828192020056
+  O     metal_bridge005  converged   (uma) steps=134 E=-1474.1741618628052
+  O     metal_bridge006  converged   (uma) steps=159 E=-1473.945069839866
+  O     metal_hollow001  converged   (uma) steps=127 E=-1474.17410368549
+  O     metal_top003     converged   (uma) steps=134 E=-1473.28230577062
+  OOH   metal_bridge005  converged   (uma) steps=185 E=-1482.1093389394855
+  OOH   metal_bridge006  converged   (uma) steps=190 E=-1481.5997481417157
+  OOH   metal_hollow001  converged   (uma) steps=143 E=-1482.6903213492333
+  OOH   metal_top003     converged   (uma) steps=355 E=-1483.1622345190538
+
+=== TiO2_f101_Cu: clean surface converged (uma), E=-1318.0055621704546
+  CO2   bridge008        converged   (uma) steps=190 E=-1339.8955901509496
+  CO2   bridge020        converged   (uma) steps=208 E=-1340.6402818804077
+  CO2   hollow001        converged   (uma) steps=299 E=-1340.5168069309118
+  CO2   top011           converged   (uma) steps=384 E=-1340.8482750604123
+  COOH  bridge008        converged   (uma) steps=251 E=-1344.411630109717
+  COOH  bridge020        converged   (uma) steps=209 E=-1344.4671504657194
+  COOH  hollow001        converged   (uma) steps=241 E=-1344.2952239964593
+  COOH  top011           converged   (uma) steps=270 E=-1344.728328885185
+  CO    bridge008        converged   (uma) steps=139 E=-1333.4274471484675
+  CO    bridge020        converged   (uma) steps=128 E=-1333.370581617657
+  CO    hollow001        converged   (uma) steps=97 E=-1333.5776402661093
+  CO    top011           converged   (uma) steps=352 E=-1333.716157478587
+  H     bridge008        converged   (uma) steps=149 E=-1321.4779201500774
+  H     bridge020        converged   (uma) steps=113 E=-1321.8400666420994
+  H     hollow001        converged   (uma) steps=91 E=-1321.3807798743858
+  H     top011           converged   (uma) steps=113 E=-1321.72112744845
+  OH    bridge008        converged   (uma) steps=203 E=-1329.122017056658
+  OH    bridge020        converged   (uma) steps=814 E=-1329.6478891812346
+  OH    hollow001        converged   (uma) steps=256 E=-1329.1348991749858
+  OH    top011           converged   (uma) steps=254 E=-1328.797329106525
+  O     bridge008        converged   (uma) steps=237 E=-1325.6540048029835
+  O     bridge020        converged   (uma) steps=95 E=-1325.2885229465492
+  O     hollow001        converged   (uma) steps=180 E=-1324.8067996201078
+  O     top011           converged   (uma) steps=287 E=-1325.6540653949796
+  OOH   bridge008        converged   (uma) steps=173 E=-1332.7277255668005
+  OOH   bridge020        converged   (uma) steps=294 E=-1333.3444872377631
+  OOH   hollow001        converged   (uma) steps=298 E=-1333.1597691957138
+  OOH   top011           converged   (uma) steps=343 E=-1333.024573694452
+
+=== TiO2_f101_Cu2O: clean surface converged (uma), E=-1378.9336904579864
+  CO2   bridge009        converged   (uma) steps=240 E=-1400.5799282721032
+  CO2   bridge026        converged   (uma) steps=254 E=-1401.1301701475422
+  CO2   bridge028        converged   (uma) steps=119 E=-1400.9489673536436
+  CO2   hollow006        converged   (uma) steps=139 E=-1399.7842759543178
+  CO2   hollow007        converged   (uma) steps=212 E=-1400.433424424625
+  CO2   top006           converged   (uma) steps=139 E=-1401.4253886054664
+  CO2   top016           converged   (uma) steps=122 E=-1401.4679764098023
+  COOH  bridge009        converged   (uma) steps=1180 E=-1404.1853310895808
+  COOH  bridge026        converged   (uma) steps=242 E=-1405.164630538378
+  COOH  bridge028        converged   (uma) steps=251 E=-1403.9995901126567
+  COOH  hollow006        converged   (uma) steps=167 E=-1403.6722629461533
+  COOH  hollow007        converged   (uma) steps=237 E=-1403.8745460154387
+  COOH  top006           converged   (uma) steps=262 E=-1404.3970742317315
+  COOH  top016           converged   (uma) steps=228 E=-1405.035335145238
+  CO    bridge009        converged   (uma) steps=156 E=-1394.1426242784219
+  CO    bridge026        converged   (uma) steps=205 E=-1394.9706341619135
+  CO    bridge028        converged   (uma) steps=108 E=-1394.285416771154
+  CO    hollow006        converged   (uma) steps=204 E=-1394.0071846744052
+  CO    hollow007        converged   (uma) steps=108 E=-1394.2020932678265
+  CO    top006           converged   (uma) steps=197 E=-1394.445783842361
+  CO    top016           converged   (uma) steps=131 E=-1394.2854528763846
+  H     bridge009        converged   (uma) steps=122 E=-1382.162594216854
+  H     bridge026        converged   (uma) steps=142 E=-1382.0857894974233
+  H     bridge028        converged   (uma) steps=195 E=-1381.7214064808368
+  H     hollow006        converged   (uma) steps=83 E=-1382.0903034761468
+  H     hollow007        converged   (uma) steps=180 E=-1381.7213115983702
+  H     top006           converged   (uma) steps=161 E=-1382.1626832300954
+  H     top016           converged   (uma) steps=148 E=-1382.2938728655145
+  OH    bridge009        converged   (uma) steps=116 E=-1389.2776032386453
+  OH    bridge026        converged   (uma) steps=135 E=-1389.365116723494
+  OH    bridge028        converged   (uma) steps=162 E=-1388.8690501167375
+  OH    hollow006        converged   (uma) steps=137 E=-1388.9336922577918
+  OH    hollow007        converged   (uma) steps=142 E=-1388.7124242713312
+  OH    top006           converged   (uma) steps=188 E=-1389.3650974310424
+  OH    top016           converged   (uma) steps=187 E=-1388.869007622351
+  O     bridge009        converged   (uma) steps=144 E=-1385.0473741105086
+  O     bridge026        converged   (uma) steps=230 E=-1386.1222799451177
+  O     bridge028        converged   (uma) steps=155 E=-1384.0650782825196
+  O     hollow006        converged   (uma) steps=104 E=-1384.3789856217243
+  O     hollow007        converged   (uma) steps=159 E=-1384.065065084263
+  O     top006           converged   (uma) steps=239 E=-1386.1222525237401
+  O     top016           converged   (uma) steps=139 E=-1384.0651929573717
+  OOH   bridge009        converged   (uma) steps=200 E=-1393.3512560803742
+  OOH   bridge026        converged   (uma) steps=416 E=-1394.4968151669964
+  OOH   bridge028        converged   (uma) steps=166 E=-1393.0126399500941
+  OOH   hollow006        converged   (uma) steps=264 E=-1393.08750058133
+  OOH   hollow007        converged   (uma) steps=166 E=-1393.0418418626484
+  OOH   top006           converged   (uma) steps=321 E=-1393.3065129507477
+  OOH   top016           converged   (uma) steps=232 E=-1393.0125987105416
+
+=== TiO2_f101_Fe: clean surface converged (uma), E=-1337.70836276589
+  CO2   bridge026        converged   (uma) steps=175 E=-1361.4734173285192
+  CO2   hollow014        converged   (uma) steps=165 E=-1361.0107678775018
+  CO2   top016           converged   (uma) steps=280 E=-1362.1032598190625
+  COOH  bridge026        converged   (uma) steps=255 E=-1364.3011172346728
+  COOH  hollow014        converged   (uma) steps=296 E=-1364.3460413203961
+  COOH  top016           converged   (uma) steps=320 E=-1364.5756935293368
+  CO    bridge026        converged   (uma) steps=278 E=-1353.2875467753838
+  CO    hollow014        converged   (uma) steps=193 E=-1353.2864863429622
+  CO    top016           converged   (uma) steps=187 E=-1353.5979661828287
+  H     bridge026        converged   (uma) steps=178 E=-1341.6536786448285
+  H     hollow014        converged   (uma) steps=170 E=-1341.5023474300244
+  H     top016           converged   (uma) steps=157 E=-1341.6537878604015
+  OH    bridge026        converged   (uma) steps=223 E=-1350.0663099413548
+  OH    hollow014        converged   (uma) steps=185 E=-1349.6990619382207
+  OH    top016           converged   (uma) steps=203 E=-1350.1013189618152
+  O     bridge026        converged   (uma) steps=188 E=-1346.8311209027459
+  O     hollow014        converged   (uma) steps=200 E=-1346.8310447927995
+  O     top016           converged   (uma) steps=150 E=-1346.9124076051257
+  OOH   bridge026        converged   (uma) steps=197 E=-1354.2262116599825
+  OOH   hollow014        converged   (uma) steps=155 E=-1356.6374574998829
+  OOH   top016           converged   (uma) steps=311 E=-1354.2378995960566
+
+=== TiO2_f101_FeOOH: clean surface converged (uma), E=-1632.2881367902637
+  CO2   bridge003        converged   (uma) steps=529 E=-1655.1506168040698
+  CO2   metal_bridge004  converged   (uma) steps=228 E=-1653.7555618997621
+  CO2   metal_bridge014  converged   (uma) steps=196 E=-1652.7082188442291
+  CO2   metal_hollow002  converged   (mace->uma) steps=244 E=-1654.9398091008513
+  CO2   metal_top003     converged   (uma) steps=298 E=-1653.621091897665
+  CO2   top005           converged   (uma) steps=211 E=-1654.844122325659
+  CO2   top009           converged   (uma) steps=263 E=-1654.9318654426745
+  COOH  bridge003        converged   (uma) steps=562 E=-1661.4283306258735
+  COOH  metal_bridge004  converged   (uma) steps=203 E=-1656.4605026268694
+  COOH  metal_bridge014  converged   (uma) steps=208 E=-1656.3695241697285
+  COOH  metal_hollow002  converged   (mace->uma) steps=212 E=-1658.7473786679798
+  COOH  metal_top003     converged   (uma) steps=326 E=-1658.1956477617355
+  COOH  top005           converged   (uma) steps=282 E=-1661.4048612485765
+  COOH  top009           converged   (uma) steps=365 E=-1661.3432418482319
+  CO    bridge003        converged   (uma) steps=205 E=-1646.6944730403513
+  CO    metal_bridge004  converged   (uma) steps=251 E=-1645.9696195003546
+  CO    metal_bridge014  converged   (uma) steps=239 E=-1648.3543475181443
+  CO    metal_hollow002  converged   (mace->uma) steps=194 E=-1648.1665064261367
+  CO    metal_top003     converged   (uma) steps=204 E=-1647.1331311955148
+  CO    top005           converged   (uma) steps=212 E=-1646.7344691595374
+  CO    top009           converged   (uma) steps=334 E=-1646.9735695229183
+  H     bridge003        converged   (uma) steps=577 E=-1638.711350034726
+  H     metal_bridge004  converged   (uma) steps=2192 E=-1635.6947109521425
+  H     metal_bridge014  converged   (uma) steps=223 E=-1635.5064618565304
+  H     metal_hollow002  converged   (mace->uma) steps=138 E=-1635.4307201441818
+  H     metal_top003     converged   (uma) steps=137 E=-1634.278025477639
+  H     top005           converged   (uma) steps=158 E=-1633.3340523548873
+  H     top009           converged   (uma) steps=161 E=-1633.3894665724097
+  OH    bridge003        converged   (uma) steps=387 E=-1641.6389385840691
+  OH    metal_bridge004  converged   (uma) steps=341 E=-1644.3800622935364
+  OH    metal_bridge014  converged   (uma) steps=355 E=-1642.7989077121872
+  OH    metal_hollow002  converged   (mace->uma) steps=261 E=-1642.2170276885101
+  OH    metal_top003     converged   (uma) steps=334 E=-1642.7317814642727
+  OH    top005           converged   (uma) steps=357 E=-1641.7478119523703
+  OH    top009           converged   (uma) steps=484 E=-1642.5473780256657
+  O     bridge003        converged   (uma) steps=1764 E=-1637.3097246563946
+  O     metal_bridge004  converged   (uma) steps=275 E=-1636.4556270314804
+  O     metal_bridge014  converged   (uma) steps=229 E=-1637.1644314464966
+  O     metal_hollow002  converged   (mace->uma) steps=122 E=-1638.0880399293283
+  O     metal_top003     converged   (uma) steps=1679 E=-1638.4657932847515
+  O     top005           converged   (uma) steps=359 E=-1636.1215194981337
+  O     top009           converged   (uma) steps=436 E=-1638.5578024632384
+  OOH   bridge003        converged   (uma) steps=251 E=-1645.5256612809587
+  OOH   metal_bridge004  converged   (uma) steps=286 E=-1645.4702628288533
+  OOH   metal_bridge014  converged   (uma) steps=217 E=-1646.3092998182121
+  OOH   metal_hollow002  converged   (mace->uma) steps=146 E=-1646.8082849219477
+  OOH   metal_top003     converged   (uma) steps=144 E=-1646.375301294704
+  OOH   top005           converged   (uma) steps=184 E=-1645.3570498837912
+  OOH   top009           converged   (uma) steps=2149 E=-1646.4213230279329
+
+=== TiO2_f101_Ir: clean surface converged (uma), E=-1380.515278870672
+  CO2   bridge001        converged   (uma) steps=113 E=-1403.0057307877737
+  CO2   bridge005        converged   (uma) steps=116 E=-1402.7746801610576
+  CO2   hollow001        converged   (uma) steps=82 E=-1402.6056211205225
+  CO2   hollow002        converged   (uma) steps=116 E=-1402.264074387362
+  CO2   top002           converged   (uma) steps=136 E=-1403.6028142081482
+  COOH  bridge001        converged   (uma) steps=193 E=-1406.7724813169195
+  COOH  bridge005        converged   (uma) steps=135 E=-1406.8385256002566
+  COOH  hollow001        converged   (uma) steps=135 E=-1405.960223472652
+  COOH  hollow002        converged   (uma) steps=220 E=-1406.114956795552
+  COOH  top002           converged   (uma) steps=181 E=-1407.332234823413
+  CO    bridge001        converged   (uma) steps=130 E=-1397.2476924360524
+  CO    bridge005        converged   (uma) steps=97 E=-1397.223722452383
+  CO    hollow001        converged   (uma) steps=118 E=-1396.7476756860924
+  CO    hollow002        converged   (uma) steps=119 E=-1396.8563204795873
+  CO    top002           converged   (uma) steps=97 E=-1397.1729425351896
+  H     bridge001        converged   (uma) steps=109 E=-1384.3116283324275
+  H     bridge005        converged   (uma) steps=82 E=-1384.4249399544547
+  H     hollow001        converged   (uma) steps=108 E=-1384.1593521374512
+  H     hollow002        converged   (uma) steps=152 E=-1384.135126587541
+  H     top002           converged   (uma) steps=57 E=-1384.517575312726
+  OH    bridge001        converged   (uma) steps=120 E=-1391.041247442552
+  OH    bridge005        converged   (uma) steps=117 E=-1391.146244042957
+  OH    hollow001        converged   (uma) steps=100 E=-1390.6492555829736
+  OH    hollow002        converged   (uma) steps=127 E=-1390.4709066370945
+  OH    top002           converged   (uma) steps=150 E=-1391.220222145771
+  O     bridge001        converged   (uma) steps=123 E=-1387.4581945602451
+  O     bridge005        converged   (uma) steps=84 E=-1387.4066113391643
+  O     hollow001        converged   (uma) steps=106 E=-1387.2799094609322
+  O     hollow002        converged   (uma) steps=112 E=-1387.2634162796096
+  O     top002           converged   (uma) steps=107 E=-1387.13117771275
+  OOH   bridge001        converged   (uma) steps=198 E=-1396.4576566569986
+  OOH   bridge005        converged   (uma) steps=181 E=-1395.4254079225714
+  OOH   hollow001        converged   (uma) steps=133 E=-1396.2515497478253
+  OOH   hollow002        converged   (uma) steps=219 E=-1395.0382628877485
+  OOH   top002           converged   (uma) steps=228 E=-1396.4322949271723
+
+=== TiO2_f101_IrOx: clean surface converged (uma), E=-1514.0807216937837
+  CO2   bridge020        converged   (uma) steps=155 E=-1535.1326948551794
+  CO2   bridge049        converged   (uma) steps=186 E=-1533.3361899606707
+  CO2   top008           converged   (uma) steps=88 E=-1536.5528983799638
+  CO2   top017           converged   (uma) steps=141 E=-1535.3099446087567
+  COOH  bridge020        converged   (uma) steps=82 E=-1539.7525264210265
+  COOH  bridge049        converged   (uma) steps=179 E=-1537.8380861752655
+  COOH  top008           converged   (uma) steps=185 E=-1540.597851567247
+  COOH  top017           converged   (uma) steps=204 E=-1539.8775404947103
+  CO    bridge020        converged   (uma) steps=132 E=-1529.6854680691001
+  CO    bridge049        converged   (uma) steps=176 E=-1527.8991318438545
+  CO    top008           converged   (uma) steps=106 E=-1528.4406651146626
+  CO    top017           converged   (uma) steps=117 E=-1529.3942249635493
+  H     bridge020        converged   (uma) steps=68 E=-1517.378862831694
+  H     bridge049        converged   (uma) steps=117 E=-1517.1547688860308
+  H     top008           converged   (uma) steps=121 E=-1518.2545747014606
+  H     top017           converged   (uma) steps=87 E=-1517.397151253373
+  OH    bridge020        converged   (uma) steps=126 E=-1523.1880200883302
+  OH    bridge049        converged   (uma) steps=187 E=-1523.5434833031836
+  OH    top008           converged   (uma) steps=197 E=-1522.4015662429665
+  OH    top017           converged   (uma) steps=138 E=-1523.5489476788637
+  O     bridge020        converged   (uma) steps=106 E=-1518.5913999788509
+  O     bridge049        converged   (uma) steps=166 E=-1518.8976276000121
+  O     top008           converged   (uma) steps=110 E=-1517.401966912791
+  O     top017           converged   (uma) steps=116 E=-1518.676632769969
+  OOH   bridge020        converged   (uma) steps=141 E=-1527.5910707530384
+  OOH   bridge049        converged   (uma) steps=219 E=-1527.5601275180052
+  OOH   top008           converged   (uma) steps=245 E=-1527.2963554736464
+  OOH   top017           converged   (uma) steps=159 E=-1528.0570682467942
+
+=== TiO2_f101_MnOx: clean surface converged (uma), E=-1551.6311411690945
+  CO2   bridge001        converged   (uma) steps=203 E=-1574.1270465508173
+  CO2   metal_bridge006  converged   (uma) steps=853 E=-1572.2198733451119
+  CO2   metal_bridge020  converged   (uma) steps=180 E=-1573.3114616260427
+  CO2   metal_hollow005  converged   (uma) steps=172 E=-1571.4208976413313
+  CO2   metal_hollow006  converged   (uma) steps=207 E=-1571.4234630624503
+  CO2   metal_top008     converged   (uma) steps=163 E=-1573.6332300518316
+  CO2   top005           converged   (uma) steps=201 E=-1574.5452984715557
+  COOH  bridge001        converged   (uma) steps=290 E=-1578.1847916983381
+  COOH  metal_bridge006  converged   (uma) steps=166 E=-1575.92096363519
+  COOH  metal_bridge020  converged   (uma) steps=136 E=-1576.2400921496999
+  COOH  metal_hollow005  converged   (uma) steps=159 E=-1575.0796243674522
+  COOH  metal_hollow006  converged   (uma) steps=151 E=-1575.49408214938
+  COOH  metal_top008     converged   (uma) steps=288 E=-1577.0221359801078
+  COOH  top005           converged   (uma) steps=237 E=-1581.0532606060578
+  CO    bridge001        converged   (uma) steps=173 E=-1565.940118052432
+  CO    metal_bridge006  converged   (uma) steps=119 E=-1565.6139104105441
+  CO    metal_bridge020  converged   (uma) steps=294 E=-1567.6373447436597
+  CO    metal_hollow005  converged   (uma) steps=125 E=-1564.832315370853
+  CO    metal_hollow006  converged   (uma) steps=180 E=-1565.8698813528947
+  CO    metal_top008     converged   (uma) steps=188 E=-1566.748166042803
+  CO    top005           converged   (uma) steps=278 E=-1566.5249961800723
+  H     bridge001        converged   (uma) steps=192 E=-1555.8499537928021
+  H     metal_bridge006  converged   (uma) steps=222 E=-1555.0593853834541
+  H     metal_bridge020  converged   (uma) steps=150 E=-1554.8009442299074
+  H     metal_hollow005  converged   (uma) steps=124 E=-1555.0266806961013
+  H     metal_hollow006  converged   (uma) steps=185 E=-1555.059383348723
+  H     metal_top008     converged   (uma) steps=251 E=-1555.059322974198
+  H     top005           converged   (uma) steps=1057 E=-1558.545522482389
+  OH    bridge001        converged   (uma) steps=268 E=-1560.3914815377893
+  OH    metal_bridge006  converged   (uma) steps=127 E=-1561.8904293657936
+  OH    metal_bridge020  converged   (uma) steps=137 E=-1561.1040456811618
+  OH    metal_hollow005  converged   (uma) steps=170 E=-1561.6805793435697
+  OH    metal_hollow006  converged   (uma) steps=314 E=-1562.885344149373
+  OH    metal_top008     converged   (uma) steps=441 E=-1563.1974887314298
+  OH    top005           converged   (uma) steps=261 E=-1560.6020662654616
+  O     bridge001        converged   (uma) steps=175 E=-1556.2272372183463
+  O     metal_bridge006  converged   (uma) steps=205 E=-1558.2840522370182
+  O     metal_bridge020  converged   (uma) steps=141 E=-1555.0924804197894
+  O     metal_hollow005  converged   (uma) steps=201 E=-1556.6932881625414
+  O     metal_hollow006  converged   (uma) steps=166 E=-1558.6649158015962
+  O     metal_top008     converged   (uma) steps=208 E=-1556.51933332372
+  O     top005           converged   (uma) steps=1324 E=-1557.5988637424416
+  OOH   bridge001        converged   (uma) steps=261 E=-1564.9218970481543
+  OOH   metal_bridge006  converged   (uma) steps=194 E=-1565.9837023132923
+  OOH   metal_bridge020  converged   (uma) steps=176 E=-1565.1736704549814
+  OOH   metal_hollow005  converged   (uma) steps=179 E=-1565.6246511973845
+  OOH   metal_hollow006  converged   (uma) steps=178 E=-1566.4200460141847
+  OOH   metal_top008     converged   (uma) steps=330 E=-1565.9620587673105
+  OOH   top005           converged   (uma) steps=334 E=-1565.4547779119077
+
+=== TiO2_f101_Ni: clean surface converged (uma), E=-1291.9632728424033
+  CO2   bridge003        converged   (uma) steps=283 E=-1315.003074407803
+  CO2   bridge024        converged   (uma) steps=230 E=-1315.0958792336887
+  CO2   hollow001        converged   (uma) steps=97 E=-1314.5398737545968
+  CO2   top005           converged   (uma) steps=1302 E=-1314.7939923141391
+  COOH  bridge003        converged   (uma) steps=143 E=-1318.1562465754844
+  COOH  bridge024        converged   (uma) steps=164 E=-1318.8367605725418
+  COOH  hollow001        converged   (uma) steps=266 E=-1318.2728059085034
+  COOH  top005           converged   (uma) steps=376 E=-1318.4454018493293
+  CO    bridge003        converged   (uma) steps=126 E=-1308.0257284063246
+  CO    bridge024        converged   (uma) steps=142 E=-1308.0717275550371
+  CO    hollow001        converged   (uma) steps=73 E=-1308.0256774730528
+  CO    top005           converged   (uma) steps=143 E=-1308.0735286171243
+  H     bridge003        converged   (uma) steps=157 E=-1295.691519130292
+  H     bridge024        converged   (uma) steps=159 E=-1295.8427645114343
+  H     hollow001        converged   (uma) steps=135 E=-1295.691433821561
+  H     top005           converged   (uma) steps=125 E=-1295.7770625703752
+  OH    bridge003        converged   (uma) steps=138 E=-1303.2576080113936
+  OH    bridge024        converged   (uma) steps=153 E=-1303.5471596478803
+  OH    hollow001        converged   (uma) steps=196 E=-1303.3569737756081
+  OH    top005           converged   (uma) steps=167 E=-1303.2407677609174
+  O     bridge003        converged   (uma) steps=166 E=-1299.4724497563286
+  O     bridge024        converged   (uma) steps=178 E=-1299.7840271783048
+  O     hollow001        converged   (uma) steps=154 E=-1299.4723638276794
+  O     top005           converged   (uma) steps=1344 E=-1299.6250963123814
+  OOH   bridge003        converged   (uma) steps=270 E=-1307.3913349825918
+  OOH   bridge024        converged   (uma) steps=219 E=-1308.4405091112471
+  OOH   hollow001        converged   (uma) steps=129 E=-1307.2533675474904
+  OOH   top005           converged   (uma) steps=269 E=-1307.272770604431
+
+=== TiO2_f101_NiO: clean surface converged (uma), E=-1443.3140643768254
+  CO2   bridge002        converged   (uma) steps=256 E=-1465.7458830141286
+  CO2   bridge003        converged   (uma) steps=152 E=-1465.7170136876412
+  CO2   top001           converged   (uma) steps=185 E=-1466.0340293412505
+  CO2   top006           converged   (uma) steps=222 E=-1466.108825530999
+  COOH  bridge002        converged   (uma) steps=312 E=-1468.7699154056133
+  COOH  bridge003        converged   (uma) steps=243 E=-1469.5654630872211
+  COOH  top001           converged   (uma) steps=336 E=-1469.6659235968243
+  COOH  top006           converged   (uma) steps=335 E=-1473.8101205814073
+  CO    bridge002        converged   (uma) steps=264 E=-1458.6961953736666
+  CO    bridge003        converged   (uma) steps=167 E=-1457.6668033018868
+  CO    top001           converged   (uma) steps=313 E=-1459.0179082467937
+  CO    top006           converged   (uma) steps=159 E=-1458.0738121077916
+  H     bridge002        converged   (uma) steps=138 E=-1446.435403924458
+  H     bridge003        converged   (uma) steps=227 E=-1447.0884797759752
+  H     top001           converged   (uma) steps=143 E=-1446.4949764551855
+  H     top006           converged   (uma) steps=247 E=-1450.8596724328095
+  OH    bridge002        converged   (uma) steps=252 E=-1454.1578611949747
+  OH    bridge003        converged   (uma) steps=205 E=-1451.9464701351264
+  OH    top001           converged   (uma) steps=264 E=-1455.1316009881784
+  OH    top006           converged   (uma) steps=220 E=-1454.3258162488416
+  O     bridge002        converged   (uma) steps=84 E=-1447.7776164645584
+  O     bridge003        converged   (uma) steps=148 E=-1445.9935205858728
+  O     top001           converged   (uma) steps=168 E=-1450.0973158073532
+  O     top006           converged   (uma) steps=1105 E=-1449.7811396828454
+  OOH   bridge002        converged   (uma) steps=210 E=-1458.7740020538938
+  OOH   bridge003        converged   (uma) steps=252 E=-1456.0673417994544
+  OOH   top001           converged   (uma) steps=301 E=-1458.999470937934
+  OOH   top006           converged   (uma) steps=245 E=-1459.826880455731
+
+=== TiO2_f101_None: clean surface converged (uma), E=-1275.1507666534046
+  CO2   bridge002        converged   (uma) steps=127 E=-1297.2689897103214
+  CO2   top001           converged   (uma) steps=107 E=-1297.8172822582583
+  CO2   top003           converged   (uma) steps=166 E=-1297.2688817345847
+  COOH  bridge002        converged   (uma) steps=188 E=-1301.246032428283
+  COOH  top001           converged   (uma) steps=120 E=-1301.8825077926524
+  COOH  top003           converged   (uma) steps=160 E=-1299.5716458024817
+  CO    bridge002        converged   (uma) steps=78 E=-1289.7014211796752
+  CO    top001           converged   (uma) steps=118 E=-1289.8256647726364
+  CO    top003           converged   (uma) steps=100 E=-1289.9120325038346
+  H     bridge002        converged   (uma) steps=70 E=-1276.2505581487524
+  H     top001           converged   (uma) steps=388 E=-1278.8128047671057
+  H     top003           converged   (uma) steps=69 E=-1276.250561028372
+  OH    bridge002        converged   (uma) steps=81 E=-1284.2582644991048
+  OH    top001           converged   (uma) steps=271 E=-1283.6972830623154
+  OH    top003           converged   (uma) steps=75 E=-1284.8424663935727
+  O     bridge002        converged   (uma) steps=119 E=-1279.3180451775881
+  O     top001           converged   (uma) steps=156 E=-1279.318045037607
+  O     top003           converged   (uma) steps=68 E=-1278.3794405131864
+  OOH   bridge002        converged   (uma) steps=120 E=-1288.6062682652691
+  OOH   top001           converged   (uma) steps=255 E=-1288.3537157263625
+  OOH   top003           converged   (uma) steps=98 E=-1288.9082883547273
+
+=== TiO2_f101_Os: clean surface converged (uma), E=-1407.4775824882497
+  CO2   bridge003        converged   (uma) steps=252 E=-1429.6675579919802
+  CO2   bridge006        converged   (uma) steps=197 E=-1431.7273192964606
+  CO2   hollow001        converged   (uma) steps=155 E=-1429.2342620734885
+  CO2   hollow005        converged   (uma) steps=195 E=-1431.2223909952954
+  CO2   top002           converged   (uma) steps=287 E=-1431.8452276312817
+  COOH  bridge003        converged   (uma) steps=206 E=-1432.9488742348858
+  COOH  bridge006        converged   (uma) steps=191 E=-1434.9215100457654
+  COOH  hollow001        converged   (uma) steps=131 E=-1432.201622936036
+  COOH  hollow005        converged   (uma) steps=237 E=-1434.7021746815146
+  COOH  top002           converged   (uma) steps=275 E=-1435.2801691084617
+  CO    bridge003        converged   (uma) steps=151 E=-1423.2409007219128
+  CO    bridge006        converged   (uma) steps=191 E=-1424.8720231777233
+  CO    hollow001        converged   (uma) steps=183 E=-1422.5462761887957
+  CO    hollow005        converged   (uma) steps=140 E=-1423.9694836042795
+  CO    top002           converged   (uma) steps=162 E=-1425.2992598466155
+  H     bridge003        converged   (uma) steps=125 E=-1410.8737617307524
+  H     bridge006        converged   (uma) steps=135 E=-1411.8033217249158
+  H     hollow001        converged   (uma) steps=125 E=-1409.9504667040142
+  H     hollow005        converged   (uma) steps=153 E=-1411.0031578430883
+  H     top002           converged   (uma) steps=240 E=-1412.1428162041698
+  OH    bridge003        converged   (uma) steps=117 E=-1417.566757318685
+  OH    bridge006        converged   (uma) steps=130 E=-1419.4071440865887
+  OH    hollow001        converged   (uma) steps=172 E=-1416.9084974369557
+  OH    hollow005        converged   (uma) steps=225 E=-1418.9942002496755
+  OH    top002           converged   (uma) steps=130 E=-1419.2227572182928
+  O     bridge003        converged   (uma) steps=145 E=-1414.0656772581244
+  O     bridge006        converged   (uma) steps=152 E=-1415.9386295242673
+  O     hollow001        converged   (uma) steps=117 E=-1413.2766158097138
+  O     hollow005        converged   (uma) steps=131 E=-1414.4735105601176
+  O     top002           converged   (uma) steps=167 E=-1416.2648772333623
+  OOH   bridge003        converged   (uma) steps=187 E=-1423.2678357695618
+  OOH   bridge006        converged   (uma) steps=156 E=-1425.719727450323
+  OOH   hollow001        converged   (uma) steps=123 E=-1423.2602236350915
+  OOH   hollow005        converged   (uma) steps=181 E=-1425.6999844682855
+  OOH   top002           converged   (uma) steps=367 E=-1424.223648860805
+
+=== TiO2_f101_Pd: clean surface converged (uma), E=-1339.6890063999306
+  CO2   bridge021        converged   (uma) steps=180 E=-1362.625329689361
+  CO2   bridge026        converged   (uma) steps=273 E=-1362.6735170440206
+  CO2   hollow010        converged   (uma) steps=106 E=-1361.6120819199891
+  CO2   hollow025        converged   (uma) steps=211 E=-1362.0825807541373
+  CO2   top006           converged   (uma) steps=248 E=-1362.7683597007178
+  COOH  bridge021        converged   (uma) steps=129 E=-1366.0161827554284
+  COOH  bridge026        converged   (uma) steps=173 E=-1366.5249367012425
+  COOH  hollow010        converged   (uma) steps=196 E=-1365.6504643202447
+  COOH  hollow025        converged   (uma) steps=160 E=-1365.2181064728381
+  COOH  top006           converged   (uma) steps=239 E=-1366.603577013199
+  CO    bridge021        converged   (uma) steps=227 E=-1356.4631203018773
+  CO    bridge026        converged   (uma) steps=134 E=-1356.4308269476892
+  CO    hollow010        converged   (uma) steps=125 E=-1356.4556112337923
+  CO    hollow025        converged   (uma) steps=205 E=-1356.306348290779
+  CO    top006           converged   (uma) steps=145 E=-1356.4962154701493
+  H     bridge021        converged   (uma) steps=111 E=-1343.937964938993
+  H     bridge026        converged   (uma) steps=158 E=-1343.7522721881987
+  H     hollow010        converged   (uma) steps=123 E=-1343.7115960013464
+  H     hollow025        converged   (uma) steps=133 E=-1343.677926009006
+  H     top006           converged   (uma) steps=147 E=-1343.9380519874944
+  OH    bridge021        converged   (uma) steps=230 E=-1349.91331735947
+  OH    bridge026        converged   (uma) steps=127 E=-1350.3593312229766
+  OH    hollow010        converged   (uma) steps=321 E=-1350.5246367818304
+  OH    hollow025        converged   (uma) steps=163 E=-1350.5246785663107
+  OH    top006           converged   (uma) steps=204 E=-1350.072440869946
+  O     bridge021        converged   (uma) steps=175 E=-1346.415972060564
+  O     bridge026        converged   (uma) steps=131 E=-1346.17109234811
+  O     hollow010        converged   (uma) steps=216 E=-1346.0882149958484
+  O     hollow025        converged   (uma) steps=166 E=-1346.2847829300779
+  O     top006           converged   (uma) steps=136 E=-1344.72981913404
+  OOH   bridge021        converged   (uma) steps=316 E=-1354.3169543917218
+  OOH   bridge026        converged   (uma) steps=275 E=-1354.4922804919054
+  OOH   hollow010        converged   (uma) steps=292 E=-1354.3070396214196
+  OOH   hollow025        converged   (uma) steps=273 E=-1354.6319600808388
+  OOH   top006           converged   (uma) steps=376 E=-1354.8521691321798
+
+=== TiO2_f101_Pt: clean surface converged (uma), E=-1350.6050734708579
+  CO2   bridge010        converged   (uma) steps=138 E=-1373.30975286944
+  CO2   bridge013        converged   (uma) steps=134 E=-1373.8986360555296
+  CO2   hollow003        converged   (uma) steps=137 E=-1372.9275383533172
+  CO2   hollow004        converged   (uma) steps=211 E=-1372.4920074750537
+  CO2   top001           converged   (uma) steps=181 E=-1374.5630261874796
+  COOH  bridge010        converged   (uma) steps=246 E=-1377.9945449267884
+  COOH  bridge013        converged   (uma) steps=142 E=-1377.5114984501295
+  COOH  hollow003        converged   (uma) steps=267 E=-1378.152180046374
+  COOH  hollow004        converged   (uma) steps=234 E=-1377.3544563697058
+  COOH  top001           converged   (uma) steps=248 E=-1378.7686459014126
+  CO    bridge010        converged   (uma) steps=131 E=-1367.4049366164415
+  CO    bridge013        converged   (uma) steps=120 E=-1368.1895251007113
+  CO    hollow003        converged   (uma) steps=126 E=-1367.6537319316615
+  CO    hollow004        converged   (uma) steps=131 E=-1367.3832759877166
+  CO    top001           converged   (uma) steps=145 E=-1368.2995781831773
+  H     bridge010        converged   (uma) steps=117 E=-1354.6290881140321
+  H     bridge013        converged   (uma) steps=117 E=-1355.2072531459435
+  H     hollow003        converged   (uma) steps=288 E=-1355.9529523823137
+  H     hollow004        converged   (uma) steps=109 E=-1354.6291201098054
+  H     top001           converged   (uma) steps=117 E=-1355.2072630446357
+  OH    bridge010        converged   (uma) steps=145 E=-1361.6763414810512
+  OH    bridge013        converged   (uma) steps=153 E=-1362.419239722421
+  OH    hollow003        converged   (uma) steps=106 E=-1361.691763213907
+  OH    hollow004        converged   (uma) steps=148 E=-1361.5068228637238
+  OH    top001           converged   (uma) steps=168 E=-1362.4335125870375
+  O     bridge010        converged   (uma) steps=143 E=-1357.6787854178133
+  O     bridge013        converged   (uma) steps=134 E=-1358.1299896356968
+  O     hollow003        converged   (uma) steps=158 E=-1358.1803988568574
+  O     hollow004        converged   (uma) steps=140 E=-1357.6789441168503
+  O     top001           converged   (uma) steps=146 E=-1358.130055447003
+  OOH   bridge010        converged   (uma) steps=170 E=-1365.7732695682216
+  OOH   bridge013        converged   (uma) steps=155 E=-1366.5702424515662
+  OOH   hollow003        converged   (uma) steps=251 E=-1366.2477553507113
+  OOH   hollow004        converged   (uma) steps=151 E=-1365.6782138246724
+  OOH   top001           converged   (uma) steps=224 E=-1366.6037851407227
+
+=== TiO2_f101_Rh: clean surface converged (uma), E=-1362.519309666368
+  CO2   bridge016        converged   (uma) steps=279 E=-1386.0926816119386
+  CO2   bridge032        converged   (uma) steps=130 E=-1385.5628024766702
+  CO2   hollow014        converged   (uma) steps=83 E=-1385.0028623873234
+  CO2   top001           converged   (uma) steps=179 E=-1385.6143205313588
+  COOH  bridge016        converged   (uma) steps=347 E=-1389.4905206251929
+  COOH  bridge032        converged   (uma) steps=144 E=-1389.2310102603844
+  COOH  hollow014        converged   (uma) steps=173 E=-1388.8795568608518
+  COOH  top001           converged   (uma) steps=107 E=-1389.5621090586717
+  CO    bridge016        converged   (uma) steps=155 E=-1379.0428513303186
+  CO    bridge032        converged   (uma) steps=95 E=-1379.6292061103995
+  CO    hollow014        converged   (uma) steps=81 E=-1379.3431894919522
+  CO    top001           converged   (uma) steps=155 E=-1379.611407596506
+  H     bridge016        converged   (uma) steps=83 E=-1366.2342721664872
+  H     bridge032        converged   (uma) steps=58 E=-1366.4897656769044
+  H     hollow014        converged   (uma) steps=70 E=-1366.3373502653185
+  H     top001           converged   (uma) steps=116 E=-1366.443774994574
+  OH    bridge016        converged   (uma) steps=255 E=-1373.451547859296
+  OH    bridge032        converged   (uma) steps=106 E=-1373.4464023739918
+  OH    hollow014        converged   (uma) steps=94 E=-1372.9875282467708
+  OH    top001           converged   (uma) steps=172 E=-1373.2385910699622
+  O     bridge016        converged   (uma) steps=101 E=-1369.2167597483813
+  O     bridge032        converged   (uma) steps=83 E=-1369.5974754024976
+  O     hollow014        converged   (uma) steps=80 E=-1369.5664854461359
+  O     top001           converged   (uma) steps=91 E=-1368.9875789071746
+  OOH   bridge016        converged   (uma) steps=159 E=-1378.0719400291352
+  OOH   bridge032        converged   (uma) steps=126 E=-1377.843495705638
+  OOH   hollow014        converged   (uma) steps=148 E=-1377.8128945029237
+  OOH   top001           converged   (uma) steps=185 E=-1377.6607711977515
+
+=== TiO2_f101_Rh-on-Cr2O3: clean surface converged (uma), E=-1739.5390135964794
+  CO2   metal_bridge007  converged   (uma) steps=165 E=-1761.730793679333
+  CO2   metal_bridge024  converged   (uma) steps=218 E=-1761.9796663518343
+  CO2   metal_hollow003  converged   (uma) steps=135 E=-1761.3115779184134
+  CO2   metal_hollow009  converged   (uma) steps=194 E=-1760.8914080435286
+  CO2   metal_top003     converged   (uma) steps=156 E=-1762.979622791933
+  COOH  metal_bridge007  converged   (uma) steps=203 E=-1765.715182421916
+  COOH  metal_bridge024  converged   (uma) steps=207 E=-1765.3331465496954
+  COOH  metal_hollow003  converged   (uma) steps=156 E=-1765.128124364735
+  COOH  metal_hollow009  converged   (uma) steps=183 E=-1764.411728867468
+  COOH  metal_top003     converged   (uma) steps=206 E=-1766.8643752035423
+  CO    metal_bridge007  converged   (uma) steps=129 E=-1755.7988276652
+  CO    metal_bridge024  converged   (uma) steps=175 E=-1755.333897727925
+  CO    metal_hollow003  converged   (uma) steps=122 E=-1756.1214389246545
+  CO    metal_hollow009  converged   (uma) steps=152 E=-1755.3029994919475
+  CO    metal_top003     converged   (uma) steps=191 E=-1756.7392382810433
+  H     metal_bridge007  converged   (uma) steps=132 E=-1743.4134178925303
+  H     metal_bridge024  converged   (uma) steps=77 E=-1742.994390369246
+  H     metal_hollow003  converged   (uma) steps=103 E=-1743.4134738826347
+  H     metal_hollow009  converged   (uma) steps=101 E=-1742.898485130411
+  H     metal_top003     converged   (uma) steps=113 E=-1743.6165780134615
+  OH    metal_bridge007  converged   (uma) steps=109 E=-1749.9268478877975
+  OH    metal_bridge024  converged   (uma) steps=167 E=-1749.8903691814764
+  OH    metal_hollow003  converged   (uma) steps=173 E=-1749.7381430673847
+  OH    metal_hollow009  converged   (uma) steps=169 E=-1749.479594865479
+  OH    metal_top003     converged   (uma) steps=161 E=-1750.26802820686
+  O     metal_bridge007  converged   (uma) steps=108 E=-1745.4141729045316
+  O     metal_bridge024  converged   (uma) steps=154 E=-1745.5734900769253
+  O     metal_hollow003  converged   (uma) steps=192 E=-1746.1278214721563
+  O     metal_hollow009  converged   (uma) steps=150 E=-1745.561143127904
+  O     metal_top003     converged   (uma) steps=137 E=-1746.9713678533444
+  OOH   metal_bridge007  converged   (uma) steps=236 E=-1754.1749424090392
+  OOH   metal_bridge024  converged   (uma) steps=267 E=-1754.73304448118
+  OOH   metal_hollow003  converged   (uma) steps=183 E=-1754.2439463114233
+  OOH   metal_hollow009  converged   (uma) steps=167 E=-1753.9381115933609
+  OOH   metal_top003     converged   (uma) steps=159 E=-1755.1539630821617
+
+=== TiO2_f101_Ru: clean surface converged (uma), E=-1384.7074116676774
+  CO2   bridge003        converged   (uma) steps=106 E=-1408.1882408602437
+  CO2   bridge004        converged   (uma) steps=131 E=-1408.3895073288177
+  CO2   top004           converged   (uma) steps=142 E=-1408.3563568678494
+  COOH  bridge003        converged   (uma) steps=165 E=-1411.4103908162592
+  COOH  bridge004        converged   (uma) steps=215 E=-1411.9734564677328
+  COOH  top004           converged   (uma) steps=201 E=-1411.8106451344026
+  CO    bridge003        converged   (uma) steps=112 E=-1401.2437840542457
+  CO    bridge004        converged   (uma) steps=116 E=-1401.7103757445102
+  CO    top004           converged   (uma) steps=108 E=-1401.6096864401302
+  H     bridge003        converged   (uma) steps=66 E=-1388.5374669870355
+  H     bridge004        converged   (uma) steps=88 E=-1388.6040626800334
+  H     top004           converged   (uma) steps=81 E=-1388.541993809062
+  OH    bridge003        converged   (uma) steps=226 E=-1395.9509242301133
+  OH    bridge004        converged   (uma) steps=120 E=-1396.2640801885716
+  OH    top004           converged   (uma) steps=179 E=-1396.226876033079
+  O     bridge003        converged   (uma) steps=72 E=-1392.342750571152
+  O     bridge004        converged   (uma) steps=142 E=-1392.6046495704318
+  O     top004           converged   (uma) steps=143 E=-1392.224133254984
+  OOH   bridge003        converged   (uma) steps=126 E=-1401.6602173458687
+  OOH   bridge004        converged   (uma) steps=138 E=-1402.0694549023654
+  OOH   top004           converged   (uma) steps=194 E=-1400.6009313029529
+
+=== TiO2_f101_RuO2: clean surface converged (uma), E=-1529.3981423187176
+  CO2   bridge001        converged   (uma) steps=187 E=-1550.6064380680784
+  CO2   top001           converged   (uma) steps=216 E=-1551.394852531953
+  CO2   top003           converged   (uma) steps=221 E=-1552.001659930332
+  COOH  bridge001        converged   (uma) steps=232 E=-1554.6314075201262
+  COOH  top001           converged   (uma) steps=335 E=-1555.1906584330104
+  COOH  top003           converged   (uma) steps=321 E=-1556.1192121500987
+  CO    bridge001        converged   (uma) steps=130 E=-1544.3351589832282
+  CO    top001           converged   (uma) steps=111 E=-1545.0064786223204
+  CO    top003           converged   (uma) steps=291 E=-1543.9190463349012
+  H     bridge001        converged   (uma) steps=146 E=-1533.2614536451015
+  H     top001           converged   (uma) steps=246 E=-1532.390414130637
+  H     top003           converged   (uma) steps=150 E=-1533.4884203387874
+  OH    bridge001        converged   (uma) steps=159 E=-1538.6554828908445
+  OH    top001           converged   (uma) steps=205 E=-1539.67530594165
+  OH    top003           converged   (uma) steps=200 E=-1537.8180515018926
+  O     bridge001        converged   (uma) steps=157 E=-1533.605026371183
+  O     top001           converged   (uma) steps=170 E=-1533.6049510961263
+  O     top003           converged   (uma) steps=189 E=-1533.6050840435646
+  OOH   bridge001        converged   (uma) steps=199 E=-1543.0023628654567
+  OOH   top001           converged   (uma) steps=224 E=-1544.392216816788
+  OOH   top003           converged   (uma) steps=312 E=-1542.7157280186746
+  [energy test] TiO2_f101_Ag-on-Cr2O3/CO2/metal_top007: rejected, dE -0.102 eV
+  [energy test] TiO2_f101_Ag-on-Cr2O3/CO2/metal_bridge007: rejected, dE -0.355 eV
+  [energy test] TiO2_f101_Ag-on-Cr2O3/COOH/metal_top007: rejected, dE -0.102 eV
+  [energy test] TiO2_f101_Ag-on-Cr2O3/H/metal_top007: rejected, dE -0.102 eV
+  [energy test] TiO2_f101_Ag-on-Cr2O3/O/metal_top007: rejected, dE -0.102 eV
+  [energy test] TiO2_f101_Ag-on-Cr2O3/OH/metal_top007: passed, dE -0.000 eV
+  [energy test] TiO2_f101_Ag-on-Cr2O3/OOH/metal_top007: passed, dE -0.000 eV
+  [energy test] TiO2_f101_Au-on-Cr2O3/CO/metal_bridge001: rejected, dE -0.324 eV
+  [energy test] TiO2_f101_Au-on-Cr2O3/CO2/metal_bridge001: rejected, dE -0.324 eV
+  [energy test] TiO2_f101_Au-on-Cr2O3/COOH/metal_bridge001: rejected, dE -0.377 eV
+  [energy test] TiO2_f101_Au-on-Cr2O3/OH/metal_bridge001: rejected, dE -0.377 eV
+  [energy test] TiO2_f101_Au-on-Cr2O3/OH/metal_top003: passed, dE -0.000 eV
+  [energy test] TiO2_f101_Co/CO2/top008: passed, dE +0.119 eV
+  [energy test] TiO2_f101_CoOx/CO2/top002: rejected, dE -0.101 eV
+  [energy test] TiO2_f101_CoOx/CO2/bridge001: passed, dE +0.000 eV
+  [energy test] TiO2_f101_CoOx/H/metal_hollow001: rejected, dE -0.650 eV
+  [energy test] TiO2_f101_CoOx/H/metal_bridge003: rejected, dE -0.235 eV
+  [energy test] TiO2_f101_CoOx/H/top002: passed, dE -0.084 eV
+  [energy test] TiO2_f101_CoOx/O/metal_top006: passed, dE -0.087 eV
+  [energy test] TiO2_f101_CoOx/OH/metal_hollow001: rejected, dE -2.154 eV
+  [energy test] TiO2_f101_CoOx/OH/metal_bridge005: passed, dE +0.008 eV
+  [energy test] TiO2_f101_CoOx/OOH/metal_hollow001: rejected, dE -2.844 eV
+  [energy test] TiO2_f101_CoOx/OOH/metal_top006: rejected, dE -0.217 eV
+  [energy test] TiO2_f101_CoOx/OOH/metal_bridge005: passed, dE +0.008 eV
+  [energy test] TiO2_f101_Cr2O3-on-Ag/CO2/metal_top004: passed, dE +0.000 eV
+  [energy test] TiO2_f101_Cr2O3-on-Ag/COOH/metal_top004: passed, dE +0.000 eV
+  [energy test] TiO2_f101_Cr2O3-on-Ag/H/metal_bridge006: passed, dE +0.000 eV
+  [energy test] TiO2_f101_Cr2O3-on-Ag/O/metal_top004: passed, dE +0.002 eV
+  [energy test] TiO2_f101_Cr2O3-on-Au/CO2/metal_top010: passed, dE -0.056 eV
+  [energy test] TiO2_f101_Cr2O3-on-Au/COOH/metal_top010: passed, dE +0.000 eV
+  [energy test] TiO2_f101_Cr2O3-on-Au/OH/metal_bridge001: passed, dE -0.056 eV
+  [energy test] TiO2_f101_Cr2O3-on-Au/OOH/metal_bridge001: passed, dE -0.098 eV
+  [energy test] TiO2_f101_CrOx-on-Ag/COOH/metal_bridge033: passed, dE +0.000 eV
+  [energy test] TiO2_f101_CrOx-on-Ag/O/metal_bridge033: passed, dE +0.000 eV
+  [energy test] TiO2_f101_CrOx-on-Ag/OOH/metal_bridge033: passed, dE +0.129 eV
+  [energy test] TiO2_f101_CrOx-on-Au/CO2/metal_top004: passed, dE +0.000 eV
+  [energy test] TiO2_f101_CrOx-on-Au/COOH/metal_bridge003: passed, dE +0.000 eV
+  [energy test] TiO2_f101_CrOx-on-Au/O/metal_top004: passed, dE +0.000 eV
+  [energy test] TiO2_f101_CrOx-on-Au/OH/metal_top004: passed, dE +0.021 eV
+  [energy test] TiO2_f101_Cu/CO2/top011: passed, dE -0.000 eV
+  [energy test] TiO2_f101_Cu/COOH/top011: passed, dE +0.124 eV
+  [energy test] TiO2_f101_Cu/O/top011: passed, dE -0.012 eV
+  [energy test] TiO2_f101_Cu/OH/bridge020: rejected, dE -0.139 eV
+  [energy test] TiO2_f101_Cu/OH/hollow001: passed, dE +0.171 eV
+  [energy test] TiO2_f101_Cu/OOH/bridge020: passed, dE +0.000 eV
+  [energy test] TiO2_f101_Cu2O/CO/bridge026: passed, dE +0.440 eV
+  [energy test] TiO2_f101_Cu2O/COOH/bridge026: passed, dE +0.440 eV
+  [energy test] TiO2_f101_Cu2O/H/top016: passed, dE -0.084 eV
+  [energy test] TiO2_f101_Cu2O/O/bridge026: passed, dE +0.440 eV
+  [energy test] TiO2_f101_Cu2O/OOH/bridge026: passed, dE +0.440 eV
+  [energy test] TiO2_f101_Fe/CO2/top016: rejected, dE -0.155 eV
+  [energy test] TiO2_f101_Fe/CO2/bridge026: passed, dE -0.078 eV
+  [energy test] TiO2_f101_FeOOH/CO/metal_top003: rejected, dE -0.142 eV
+  [energy test] TiO2_f101_FeOOH/COOH/metal_top003: rejected, dE -0.571 eV
+  [energy test] TiO2_f101_FeOOH/COOH/metal_bridge004: rejected, dE -0.151 eV
+  [energy test] TiO2_f101_FeOOH/COOH/metal_bridge014: rejected, dE -0.553 eV
+  [energy test] TiO2_f101_FeOOH/H/bridge003: rejected, dE -2.296 eV
+  [energy test] TiO2_f101_FeOOH/H/metal_bridge004: rejected, dE -0.162 eV
+  [energy test] TiO2_f101_FeOOH/H/metal_bridge014: rejected, dE -0.331 eV
+  [energy test] TiO2_f101_FeOOH/H/metal_hollow002: rejected, dE -0.545 eV
+  [energy test] TiO2_f101_FeOOH/O/metal_hollow002: passed, dE +0.290 eV
+  [energy test] TiO2_f101_FeOOH/OH/metal_bridge004: rejected, dE -2.458 eV
+  [energy test] TiO2_f101_FeOOH/OH/metal_bridge014: rejected, dE -0.687 eV
+  [energy test] TiO2_f101_FeOOH/OH/metal_hollow002: passed, dE +0.037 eV
+  [energy test] TiO2_f101_FeOOH/OOH/metal_hollow002: passed, dE +0.037 eV
+  [energy test] TiO2_f101_MnOx/CO/metal_bridge020: rejected, dE -2.507 eV
+  [energy test] TiO2_f101_MnOx/H/top005: rejected, dE -2.340 eV
+  [energy test] TiO2_f101_MnOx/H/bridge001: rejected, dE -2.507 eV
+  [energy test] TiO2_f101_MnOx/H/metal_bridge006: rejected, dE -2.404 eV
+  [energy test] TiO2_f101_MnOx/H/metal_hollow006: rejected, dE -2.946 eV
+  [energy test] TiO2_f101_MnOx/H/metal_top008: rejected, dE -2.946 eV
+  [energy test] TiO2_f101_MnOx/O/metal_hollow006: rejected, dE -1.106 eV
+  [energy test] TiO2_f101_MnOx/O/metal_bridge006: rejected, dE -2.404 eV
+  [energy test] TiO2_f101_MnOx/O/metal_hollow005: passed, dE +0.012 eV
+  [energy test] TiO2_f101_MnOx/OH/metal_top008: rejected, dE -0.728 eV
+  [energy test] TiO2_f101_MnOx/OH/metal_hollow006: rejected, dE -2.404 eV
+  [energy test] TiO2_f101_MnOx/OOH/metal_hollow006: rejected, dE -2.946 eV
+  [energy test] TiO2_f101_NiO/COOH/top001: passed, dE +0.016 eV
+  [energy test] TiO2_f101_NiO/H/top006: rejected, dE -2.890 eV
+  [energy test] TiO2_f101_NiO/OOH/top006: rejected, dE -2.589 eV
+  [energy test] TiO2_f101_NiO/OOH/top001: rejected, dE -0.250 eV
+  [energy test] TiO2_f101_NiO/OOH/bridge002: passed, dE -0.081 eV
+  [energy test] TiO2_f101_Pd/COOH/top006: passed, dE -0.030 eV
+  [energy test] TiO2_f101_Pd/OOH/top006: passed, dE +0.112 eV
+  [energy test] TiO2_f101_Pt/CO/top001: rejected, dE -0.445 eV
+  [energy test] TiO2_f101_Pt/H/hollow003: rejected, dE -1.443 eV
+  [energy test] TiO2_f101_Rh/CO2/bridge016: passed, dE -0.011 eV
+  [energy test] TiO2_f101_Rh/OH/bridge016: passed, dE -0.011 eV
+  [energy test] TiO2_f101_RuO2/COOH/top001: passed, dE +0.563 eV
+  [energy test] TiO2_f101_RuO2/OH/top001: passed, dE +0.563 eV
+  [energy test] TiO2_f101_RuO2/OOH/top001: passed, dE +0.159 eV
+energy test: 91 surface relaxation(s)
+
+TiO2: 903 candidates -> C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\ads\candidates.csv; 208 of 210 surface x adsorbate -> C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\ads\best_sites.csv
+##### exit 0
+
+##### 2026-12-05 08:58:41 C:\Users\DCE_M\anaconda3\envs\uma_env\python.exe C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\03b_relax_adsorption.py --substrates TiO2 --stale-only
+  gas CO2: converged (uma), E=-22.54927979119469
+  gas H2: converged (uma), E=-6.132800429759051
+  gas H2O: converged (uma), E=-12.811711618179448
+[stale] TiO2_f101_Ag-on-Cr2O3: computed from TiO2/loaded_md/TiO2_f101_Ag-on-Cr2O3/final.traj, now TiO2/loaded_md/TiO2_f101_Ag-on-Cr2O3/final.traj; removing C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\ads\TiO2_f101_Ag-on-Cr2O3
+[stale] TiO2_f101_Au-on-Cr2O3: computed from TiO2/loaded_md/TiO2_f101_Au-on-Cr2O3/final.traj, now TiO2/loaded_md/TiO2_f101_Au-on-Cr2O3/final.traj; removing C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\ads\TiO2_f101_Au-on-Cr2O3
+[stale] TiO2_f101_CoOx: computed from TiO2/loaded_md/TiO2_f101_CoOx/final.traj, now TiO2/loaded_md/TiO2_f101_CoOx/final.traj; removing C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\ads\TiO2_f101_CoOx
+[stale] TiO2_f101_Cu: computed from TiO2/loaded_md/TiO2_f101_Cu/final.traj, now TiO2/loaded_md/TiO2_f101_Cu/final.traj; removing C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\ads\TiO2_f101_Cu
+[stale] TiO2_f101_Fe: computed from TiO2/loaded_md/TiO2_f101_Fe/final.traj, now TiO2/loaded_md/TiO2_f101_Fe/final.traj; removing C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\ads\TiO2_f101_Fe
+[stale] TiO2_f101_FeOOH: computed from TiO2/loaded_md/TiO2_f101_FeOOH/final.traj, now TiO2/loaded_md/TiO2_f101_FeOOH/final.traj; removing C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\ads\TiO2_f101_FeOOH
+[stale] TiO2_f101_MnOx: computed from TiO2/loaded_md/TiO2_f101_MnOx/final.traj, now TiO2/loaded_md/TiO2_f101_MnOx/final.traj; removing C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\ads\TiO2_f101_MnOx
+[stale] TiO2_f101_NiO: computed from TiO2/loaded_md/TiO2_f101_NiO/final.traj, now TiO2/loaded_md/TiO2_f101_NiO/final.traj; removing C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\ads\TiO2_f101_NiO
+[stale] TiO2_f101_Pt: computed from TiO2/loaded/TiO2_f101_Pt/final.traj, now TiO2/loaded_md/TiO2_f101_Pt/final.traj; removing C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\ads\TiO2_f101_Pt
+--stale-only: 9 surface(s) to compute: TiO2_f101_Ag-on-Cr2O3, TiO2_f101_Au-on-Cr2O3, TiO2_f101_CoOx, TiO2_f101_Cu, TiO2_f101_Fe, TiO2_f101_FeOOH, TiO2_f101_MnOx, TiO2_f101_NiO, TiO2_f101_Pt
+TiO2: 308 adsorption structure(s) on 9 surface(s)
+W1205 08:58:46.740000 78180 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Warp 1.18.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.3
+   Devices:
+     "cpu"      : "AMD64 Family 26 Model 8 Stepping 1, AuthenticAMD"
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (32 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\DCE_M\AppData\Local\NVIDIA\warp\Cache\1.18.0
+
+=== TiO2_f101_Ag-on-Cr2O3: clean surface converged (uma), E=-1671.8060885097507
+  CO2   metal_bridge007  converged   (uma) steps=286 E=-1693.2209275606388
+  CO2   metal_bridge010  converged   (uma) steps=341 E=-1693.545337222532
+  CO2   metal_hollow004  converged   (uma) steps=216 E=-1692.8071300964864
+  CO2   metal_top002     converged   (uma) steps=251 E=-1693.925810543659
+  COOH  metal_bridge007  converged   (uma) steps=343 E=-1696.7657444612526
+  COOH  metal_bridge010  converged   (uma) steps=340 E=-1697.0466632680989
+  COOH  metal_hollow004  converged   (uma) steps=223 E=-1696.3196789145736
+  COOH  metal_top002     converged   (uma) steps=363 E=-1697.802353307228
+  CO    metal_bridge007  converged   (uma) steps=169 E=-1686.2455747433694
+  CO    metal_bridge010  converged   (uma) steps=207 E=-1686.4507873456764
+  CO    metal_hollow004  converged   (uma) steps=247 E=-1686.1245462832035
+  CO    metal_top002     converged   (uma) steps=228 E=-1686.673915991352
+  H     metal_bridge007  converged   (uma) steps=224 E=-1674.9941219974035
+  H     metal_bridge010  converged   (uma) steps=164 E=-1675.1128195429735
+  H     metal_hollow004  converged   (uma) steps=200 E=-1674.9942018568545
+  H     metal_top002     converged   (uma) steps=306 E=-1674.9942788816797
+  OH    metal_bridge007  converged   (uma) steps=329 E=-1681.7960365776103
+  OH    metal_bridge010  converged   (uma) steps=202 E=-1682.0211611821283
+  OH    metal_hollow004  converged   (uma) steps=226 E=-1681.6462133211114
+  OH    metal_top002     converged   (uma) steps=402 E=-1682.706526463352
+  O     metal_bridge007  converged   (uma) steps=255 E=-1677.504316487163
+  O     metal_bridge010  converged   (uma) steps=163 E=-1677.1499300800676
+  O     metal_hollow004  converged   (uma) steps=249 E=-1677.4827925553807
+  O     metal_top002     converged   (uma) steps=274 E=-1677.7543818821105
+  OOH   metal_bridge007  converged   (uma) steps=435 E=-1685.8076156415161
+  OOH   metal_bridge010  converged   (uma) steps=212 E=-1686.2781876459987
+  OOH   metal_hollow004  converged   (uma) steps=272 E=-1685.6792558772831
+  OOH   metal_top002     converged   (uma) steps=295 E=-1686.5986658722175
+
+=== TiO2_f101_Au-on-Cr2O3: clean surface converged (uma), E=-1682.486946052528
+  CO2   metal_bridge001  converged   (uma) steps=204 E=-1703.8397178922253
+  CO2   metal_bridge008  converged   (uma) steps=166 E=-1704.2745025790568
+  CO2   metal_hollow002  converged   (uma) steps=197 E=-1703.2151854577464
+  CO2   metal_hollow004  converged   (uma) steps=255 E=-1702.4113808893376
+  CO2   metal_top008     converged   (uma) steps=197 E=-1704.7881250142646
+  COOH  metal_bridge001  converged   (uma) steps=199 E=-1707.6891660873684
+  COOH  metal_bridge008  converged   (uma) steps=190 E=-1708.1354238436575
+  COOH  metal_hollow002  converged   (uma) steps=207 E=-1707.007999936458
+  COOH  metal_hollow004  converged   (uma) steps=359 E=-1706.7554341493008
+  COOH  metal_top008     converged   (uma) steps=223 E=-1708.2090684455256
+  CO    metal_bridge001  converged   (uma) steps=253 E=-1697.4452798486377
+  CO    metal_bridge008  converged   (uma) steps=264 E=-1697.6199471658442
+  CO    metal_hollow002  converged   (uma) steps=156 E=-1697.2507296378756
+  CO    metal_hollow004  converged   (uma) steps=206 E=-1697.3819535687644
+  CO    metal_top008     converged   (uma) steps=218 E=-1697.3968270640407
+  H     metal_bridge001  converged   (uma) steps=116 E=-1685.7258386569124
+  H     metal_bridge008  converged   (uma) steps=180 E=-1685.727164394288
+  H     metal_hollow002  converged   (uma) steps=104 E=-1685.7258677255725
+  H     metal_hollow004  converged   (uma) steps=199 E=-1685.7737100783054
+  H     metal_top008     converged   (uma) steps=333 E=-1685.842700422481
+  OH    metal_bridge001  converged   (uma) steps=272 E=-1692.7001523714425
+  OH    metal_bridge008  converged   (uma) steps=191 E=-1692.5423143736564
+  OH    metal_hollow002  converged   (uma) steps=201 E=-1691.8119590579204
+  OH    metal_hollow004  converged   (uma) steps=174 E=-1691.9605242031103
+  OH    metal_top008     converged   (uma) steps=220 E=-1692.865213830041
+  O     metal_bridge001  converged   (uma) steps=198 E=-1688.5845023928985
+  O     metal_bridge008  converged   (uma) steps=186 E=-1688.1970970674586
+  O     metal_hollow002  converged   (uma) steps=248 E=-1688.1651176667986
+  O     metal_hollow004  converged   (uma) steps=180 E=-1687.961458316814
+  O     metal_top008     converged   (uma) steps=255 E=-1688.621872736438
+  OOH   metal_bridge001  converged   (uma) steps=209 E=-1696.577112680401
+  OOH   metal_bridge008  converged   (uma) steps=201 E=-1696.7728277097956
+  OOH   metal_hollow002  converged   (uma) steps=313 E=-1696.2111305950443
+  OOH   metal_hollow004  converged   (uma) steps=220 E=-1696.0342495777586
+  OOH   metal_top008     converged   (uma) steps=305 E=-1697.3242072824498
+
+=== TiO2_f101_CoOx: clean surface converged (uma), E=-1578.1272236099737
+  CO2   bridge001        converged   (uma) steps=320 E=-1600.1380799645653
+  CO2   metal_bridge004  converged   (uma) steps=242 E=-1598.8026625299067
+  CO2   metal_bridge006  converged   (uma) steps=242 E=-1598.978232970314
+  CO2   metal_hollow001  converged   (uma) steps=391 E=-1598.7104137730666
+  CO2   metal_top009     converged   (uma) steps=193 E=-1600.073592828036
+  CO2   top001           converged   (uma) steps=852 E=-1600.6716613607812
+  COOH  bridge001        converged   (uma) steps=309 E=-1604.8681036920068
+  COOH  metal_bridge004  converged   (uma) steps=288 E=-1602.6590785446315
+  COOH  metal_bridge006  converged   (uma) steps=298 E=-1603.041649496171
+  COOH  metal_hollow001  converged   (mace->uma) steps=312 E=-1601.9999465556034
+  COOH  metal_top009     converged   (uma) steps=437 E=-1604.291859271391
+  COOH  top001           converged   (uma) steps=516 E=-1607.130260465925
+  CO    bridge001        converged   (uma) steps=439 E=-1591.9590097506348
+  CO    metal_bridge004  converged   (uma) steps=148 E=-1592.3391781195446
+  CO    metal_bridge006  converged   (uma) steps=363 E=-1592.8906192390687
+  CO    metal_hollow001  converged   (mace->uma) steps=154 E=-1593.0543942351035
+  CO    metal_top009     converged   (uma) steps=177 E=-1593.0254200474674
+  CO    top001           converged   (uma) steps=219 E=-1592.5806141543935
+  H     bridge001        converged   (uma) steps=268 E=-1582.7505033528316
+  H     metal_bridge004  converged   (uma) steps=227 E=-1580.09114338273
+  H     metal_bridge006  converged   (uma) steps=293 E=-1580.508783584274
+  H     metal_hollow001  converged   (uma) steps=186 E=-1581.5532415459147
+  H     metal_top009     converged   (uma) steps=408 E=-1580.5344978525304
+  H     top001           converged   (uma) steps=392 E=-1583.148500244171
+  OH    bridge001        converged   (uma) steps=605 E=-1586.9151034283261
+  OH    metal_bridge004  converged   (uma) steps=228 E=-1587.866653805156
+  OH    metal_bridge006  converged   (uma) steps=219 E=-1588.1896089991776
+  OH    metal_hollow001  converged   (mace->uma) steps=503 E=-1588.0832554655174
+  OH    metal_top009     converged   (uma) steps=385 E=-1588.1635725934739
+  OH    top001           converged   (uma) steps=536 E=-1587.1471319658644
+  O     bridge001        converged   (uma) steps=610 E=-1583.25092887184
+  O     metal_bridge004  converged   (uma) steps=460 E=-1583.6726152114068
+  O     metal_bridge006  converged   (uma) steps=264 E=-1582.6609043240194
+  O     metal_hollow001  converged   (uma) steps=119 E=-1581.73958863082
+  O     metal_top009     converged   (uma) steps=684 E=-1583.6545175620276
+  O     top001           converged   (uma) steps=483 E=-1583.5876288627344
+  OOH   bridge001        converged   (uma) steps=472 E=-1590.9961330481156
+  OOH   metal_bridge004  converged   (uma) steps=302 E=-1592.147986808238
+  OOH   metal_bridge006  converged   (uma) steps=255 E=-1592.382178432542
+  OOH   metal_hollow001  converged   (uma) steps=200 E=-1592.0896874043358
+  OOH   metal_top009     converged   (uma) steps=434 E=-1592.3826676704157
+  OOH   top001           converged   (uma) steps=517 E=-1591.734885662105
+
+=== TiO2_f101_Cu: clean surface converged (uma), E=-1318.1448170254935
+  CO2   bridge001        converged   (uma) steps=277 E=-1340.7023013779014
+  CO2   bridge010        converged   (uma) steps=839 E=-1339.9379405116513
+  CO2   hollow001        converged   (uma) steps=227 E=-1340.717669252872
+  CO2   top005           converged   (uma) steps=153 E=-1340.6551763429138
+  COOH  bridge001        converged   (uma) steps=223 E=-1344.275524523674
+  COOH  bridge010        converged   (uma) steps=164 E=-1343.2725744440218
+  COOH  hollow001        converged   (uma) steps=232 E=-1344.8432400509191
+  COOH  top005           converged   (uma) steps=293 E=-1344.444603934018
+  CO    bridge001        converged   (uma) steps=109 E=-1333.8042816177717
+  CO    bridge010        converged   (uma) steps=96 E=-1333.6703044955675
+  CO    hollow001        converged   (uma) steps=97 E=-1333.9529794204377
+  CO    top005           converged   (uma) steps=136 E=-1333.6895569524013
+  H     bridge001        converged   (uma) steps=106 E=-1322.0715596828738
+  H     bridge010        converged   (uma) steps=69 E=-1321.6397525677178
+  H     hollow001        converged   (uma) steps=98 E=-1321.9459085908372
+  H     top005           converged   (uma) steps=133 E=-1322.0716509008246
+  OH    bridge001        converged   (uma) steps=163 E=-1329.1578364250747
+  OH    bridge010        converged   (uma) steps=138 E=-1329.0045269915852
+  OH    hollow001        converged   (uma) steps=218 E=-1329.514470865215
+  OH    top005           converged   (uma) steps=167 E=-1329.2025743353913
+  O     bridge001        converged   (uma) steps=105 E=-1325.3149226692603
+  O     bridge010        converged   (uma) steps=92 E=-1325.0452970956271
+  O     hollow001        converged   (uma) steps=126 E=-1325.5008118041135
+  O     top005           converged   (uma) steps=226 E=-1325.3270612108117
+  OOH   bridge001        converged   (uma) steps=169 E=-1333.2228889878636
+  OOH   bridge010        converged   (uma) steps=199 E=-1332.9978259652112
+  OOH   hollow001        converged   (uma) steps=326 E=-1333.5287574989622
+  OOH   top005           converged   (uma) steps=204 E=-1333.2230463470773
+
+=== TiO2_f101_Fe: clean surface converged (uma), E=-1337.863581562161
+  CO2   bridge017        converged   (uma) steps=179 E=-1361.1523800411503
+  CO2   bridge041        converged   (uma) steps=276 E=-1361.5060290456531
+  CO2   hollow008        converged   (uma) steps=134 E=-1360.888542182985
+  CO2   hollow023        converged   (uma) steps=102 E=-1361.1451422372327
+  CO2   top016           converged   (uma) steps=239 E=-1362.1032642534767
+  COOH  bridge017        converged   (uma) steps=163 E=-1364.1012069569517
+  COOH  bridge041        converged   (uma) steps=251 E=-1364.6848795513379
+  COOH  hollow008        converged   (uma) steps=140 E=-1364.0912887820996
+  COOH  hollow023        converged   (uma) steps=408 E=-1364.319903333111
+  COOH  top016           converged   (uma) steps=270 E=-1364.7415332176347
+  CO    bridge017        converged   (uma) steps=119 E=-1353.014277915513
+  CO    bridge041        converged   (uma) steps=192 E=-1353.5628958954612
+  CO    hollow008        converged   (uma) steps=155 E=-1353.10786951247
+  CO    hollow023        converged   (uma) steps=100 E=-1353.2778823545116
+  CO    top016           converged   (uma) steps=194 E=-1353.5979411736323
+  H     bridge017        converged   (uma) steps=115 E=-1341.3870936645462
+  H     bridge041        converged   (uma) steps=122 E=-1341.8264148821222
+  H     hollow008        converged   (uma) steps=97 E=-1341.387108752553
+  H     hollow023        converged   (uma) steps=56 E=-1341.5894000657495
+  H     top016           converged   (uma) steps=130 E=-1341.826418931587
+  OH    bridge017        converged   (uma) steps=277 E=-1349.693445505127
+  OH    bridge041        converged   (uma) steps=140 E=-1350.2426501725768
+  OH    hollow008        converged   (uma) steps=110 E=-1349.5993517545025
+  OH    hollow023        converged   (uma) steps=63 E=-1349.6897361051228
+  OH    top016           converged   (uma) steps=163 E=-1350.2540618051491
+  O     bridge017        converged   (uma) steps=178 E=-1346.3351970921265
+  O     bridge041        converged   (uma) steps=108 E=-1347.1184347048406
+  O     hollow008        converged   (uma) steps=167 E=-1346.3352109602945
+  O     hollow023        converged   (uma) steps=89 E=-1346.8831730018896
+  O     top016           converged   (uma) steps=118 E=-1347.1184507027272
+  OOH   bridge017        converged   (uma) steps=172 E=-1356.1242366891222
+  OOH   bridge041        converged   (uma) steps=195 E=-1354.411098067291
+  OOH   hollow008        converged   (uma) steps=252 E=-1356.129834194716
+  OOH   hollow023        converged   (uma) steps=196 E=-1356.5841419926296
+  OOH   top016           converged   (uma) steps=240 E=-1356.946572797095
+
+=== TiO2_f101_FeOOH: clean surface converged (uma), E=-1634.7458983481395
+  CO2   bridge002        converged   (uma) steps=419 E=-1657.525899822003
+  CO2   metal_bridge001  converged   (uma) steps=328 E=-1655.6196790704823
+  CO2   metal_bridge005  converged   (uma) steps=336 E=-1655.2609698719089
+  CO2   metal_hollow002  converged   (uma) steps=222 E=-1654.3733231186886
+  CO2   metal_top005     converged   (uma) steps=203 E=-1656.857560306749
+  CO2   top002           converged   (uma) steps=398 E=-1657.7124345540751
+  CO2   top009           converged   (uma) steps=595 E=-1657.652825320696
+  COOH  bridge002        converged   (uma) steps=336 E=-1663.8360908537086
+  COOH  metal_bridge001  converged   (uma) steps=468 E=-1659.3977381608165
+  COOH  metal_bridge005  converged   (uma) steps=183 E=-1657.7125216905904
+  COOH  metal_hollow002  converged   (mace->uma) steps=140 E=-1659.4079573109111
+  COOH  metal_top005     converged   (uma) steps=275 E=-1659.7120190281794
+  COOH  top002           converged   (uma) steps=334 E=-1663.836118962495
+  COOH  top009           converged   (uma) steps=216 E=-1659.2173343713732
+  CO    bridge002        converged   (uma) steps=491 E=-1649.4970449827736
+  CO    metal_bridge001  converged   (uma) steps=190 E=-1648.4291773784448
+  CO    metal_bridge005  converged   (uma) steps=139 E=-1647.8323027604888
+  CO    metal_hollow002  converged   (uma) steps=356 E=-1649.2979175591413
+  CO    metal_top005     converged   (uma) steps=365 E=-1649.6902920456762
+  CO    top002           converged   (uma) steps=436 E=-1649.6088967226447
+  CO    top009           converged   (uma) steps=599 E=-1649.9340254420536
+  H     bridge002        converged   (uma) steps=228 E=-1640.386164109063
+  H     metal_bridge001  converged   (uma) steps=300 E=-1638.271095092991
+  H     metal_bridge005  converged   (uma) steps=286 E=-1638.3098992796265
+  H     metal_hollow002  converged   (uma) steps=181 E=-1639.7840450863696
+  H     metal_top005     converged   (uma) steps=196 E=-1636.746356831791
+  H     top002           converged   (uma) steps=375 E=-1636.1872582062904
+  H     top009           converged   (uma) steps=268 E=-1635.9055204151284
+  OH    bridge002        converged   (uma) steps=350 E=-1643.1180095877155
+  OH    metal_bridge001  converged   (uma) steps=178 E=-1644.78500737455
+  OH    metal_bridge005  converged   (uma) steps=435 E=-1644.1459824344686
+  OH    metal_hollow002  converged   (uma) steps=315 E=-1645.9127078977106
+  OH    metal_top005     converged   (uma) steps=215 E=-1644.9332523770295
+  OH    top002           converged   (uma) steps=388 E=-1644.6011352307617
+  OH    top009           converged   (uma) steps=424 E=-1645.1439027035365
+  O     bridge002        converged   (uma) steps=1988 E=-1639.9465243291136
+  O     metal_bridge001  converged   (uma) steps=313 E=-1639.9135023811696
+  O     metal_bridge005  converged   (uma) steps=348 E=-1640.0633811628336
+  O     metal_hollow002  converged   (uma) steps=362 E=-1641.0173665030147
+  O     metal_top005     converged   (uma) steps=244 E=-1639.9457462568935
+  O     top002           converged   (uma) steps=302 E=-1637.185809994983
+  O     top009           converged   (uma) steps=425 E=-1640.837194800414
+  OOH   bridge002        converged   (uma) steps=512 E=-1648.1409429611108
+  OOH   metal_bridge001  converged   (uma) steps=229 E=-1648.9826361795938
+  OOH   metal_bridge005  converged   (uma) steps=412 E=-1648.2557314755466
+  OOH   metal_hollow002  converged   (mace->uma) steps=166 E=-1650.0797494581961
+  OOH   metal_top005     converged   (uma) steps=291 E=-1649.085362989828
+  OOH   top002           converged   (uma) steps=495 E=-1648.1897276718628
+  OOH   top009           converged   (uma) steps=359 E=-1648.969208768296
+
+=== TiO2_f101_MnOx: clean surface converged (uma), E=-1554.5774081250302
+  CO2   bridge003        converged   (uma) steps=310 E=-1576.6436935726792
+  CO2   metal_bridge001  converged   (uma) steps=160 E=-1576.4882604797156
+  CO2   metal_bridge002  converged   (uma) steps=139 E=-1575.7917212395232
+  CO2   metal_top001     converged   (uma) steps=191 E=-1576.6349313226347
+  CO2   top003           converged   (uma) steps=350 E=-1578.3901048543366
+  COOH  bridge003        converged   (uma) steps=360 E=-1581.4308924825275
+  COOH  metal_bridge001  converged   (uma) steps=162 E=-1578.6024937017187
+  COOH  metal_bridge002  converged   (uma) steps=167 E=-1578.5211743886464
+  COOH  metal_top001     converged   (uma) steps=254 E=-1579.9888005666046
+  COOH  top003           converged   (uma) steps=392 E=-1582.8824072137377
+  CO    bridge003        converged   (uma) steps=326 E=-1568.6402941583992
+  CO    metal_bridge001  converged   (uma) steps=130 E=-1568.029798482226
+  CO    metal_bridge002  converged   (uma) steps=255 E=-1568.739128675289
+  CO    metal_top001     converged   (uma) steps=246 E=-1569.6401405980287
+  CO    top003           converged   (uma) steps=221 E=-1569.0949252286102
+  H     bridge003        converged   (uma) steps=157 E=-1555.386168849278
+  H     metal_bridge001  converged   (uma) steps=207 E=-1558.0050515612497
+  H     metal_bridge002  converged   (uma) steps=117 E=-1557.572519559348
+  H     metal_top001     converged   (uma) steps=70 E=-1556.883797861492
+  H     top003           converged   (uma) steps=133 E=-1558.9307816963208
+  OH    bridge003        converged   (uma) steps=320 E=-1563.1490887498574
+  OH    metal_bridge001  converged   (uma) steps=152 E=-1564.6441252620293
+  OH    metal_bridge002  converged   (uma) steps=125 E=-1564.6429206861485
+  OH    metal_top001     converged   (uma) steps=224 E=-1565.1159479513017
+  OH    top003           converged   (uma) steps=244 E=-1563.9445471632566
+  O     bridge003        converged   (uma) steps=294 E=-1557.8928973568786
+  O     metal_bridge001  converged   (uma) steps=126 E=-1558.7974602280533
+  O     metal_bridge002  converged   (uma) steps=87 E=-1558.0576207301365
+  O     metal_top001     converged   (uma) steps=115 E=-1559.1234444119586
+  O     top003           converged   (uma) steps=441 E=-1560.7923090971842
+  OOH   bridge003        converged   (uma) steps=376 E=-1567.7115023384154
+  OOH   metal_bridge001  converged   (uma) steps=170 E=-1568.7168231699013
+  OOH   metal_bridge002  converged   (uma) steps=193 E=-1568.5754055630528
+  OOH   metal_top001     converged   (uma) steps=235 E=-1569.0950538672694
+  OOH   top003           converged   (uma) steps=479 E=-1569.2594399875768
+
+=== TiO2_f101_NiO: clean surface converged (uma), E=-1446.2036923245278
+  CO2   bridge001        converged   (uma) steps=136 E=-1468.384824136471
+  CO2   bridge003        converged   (uma) steps=144 E=-1468.4552325208294
+  CO2   top001           converged   (uma) steps=188 E=-1468.6381730451812
+  CO2   top005           converged   (uma) steps=176 E=-1469.0236281182408
+  COOH  bridge001        converged   (uma) steps=190 E=-1471.564317487239
+  COOH  bridge003        converged   (uma) steps=152 E=-1475.0683414608952
+  COOH  top001           converged   (uma) steps=206 E=-1472.0716431867181
+  COOH  top005           converged   (uma) steps=259 E=-1477.0405993841925
+  CO    bridge001        converged   (uma) steps=129 E=-1461.2391654333696
+  CO    bridge003        converged   (uma) steps=169 E=-1460.4537615768072
+  CO    top001           converged   (uma) steps=142 E=-1461.570815278866
+  CO    top005           converged   (uma) steps=144 E=-1461.2389435776756
+  H     bridge001        converged   (uma) steps=100 E=-1449.1268496711677
+  H     bridge003        converged   (uma) steps=142 E=-1447.142320533845
+  H     top001           converged   (uma) steps=132 E=-1449.1674131129134
+  H     top005           converged   (uma) steps=127 E=-1449.1269648459538
+  OH    bridge001        converged   (uma) steps=184 E=-1457.022204160213
+  OH    bridge003        converged   (uma) steps=171 E=-1455.816322899389
+  OH    top001           converged   (uma) steps=219 E=-1457.9553066439291
+  OH    top005           converged   (uma) steps=190 E=-1457.022056882168
+  O     bridge001        converged   (uma) steps=169 E=-1452.567359930256
+  O     bridge003        converged   (uma) steps=218 E=-1449.4622723688326
+  O     top001           converged   (uma) steps=161 E=-1453.733000196741
+  O     top005           converged   (uma) steps=974 E=-1452.4909024924514
+  OOH   bridge001        converged   (uma) steps=188 E=-1461.6243620012283
+  OOH   bridge003        converged   (uma) steps=228 E=-1460.1427480109994
+  OOH   top001           converged   (uma) steps=338 E=-1462.0080342047972
+  OOH   top005           converged   (uma) steps=216 E=-1461.6246509480598
+
+=== TiO2_f101_Pt: clean surface converged (uma), E=-1352.0475772723728
+  CO2   bridge027        converged   (uma) steps=185 E=-1374.5336612439612
+  CO2   bridge029        converged   (uma) steps=113 E=-1373.31687990299
+  CO2   hollow013        converged   (uma) steps=154 E=-1373.4786691313357
+  CO2   top011           converged   (uma) steps=181 E=-1374.9058458724885
+  COOH  bridge027        converged   (uma) steps=165 E=-1378.5453075984324
+  COOH  bridge029        converged   (uma) steps=159 E=-1377.3777625960547
+  COOH  hollow013        converged   (uma) steps=128 E=-1377.3300349156739
+  COOH  top011           converged   (uma) steps=152 E=-1378.8230687148955
+  CO    bridge027        converged   (uma) steps=135 E=-1369.012760634874
+  CO    bridge029        converged   (uma) steps=157 E=-1367.7525596619478
+  CO    hollow013        converged   (uma) steps=107 E=-1368.4839394298576
+  CO    top011           converged   (uma) steps=164 E=-1368.910974260412
+  H     bridge027        converged   (uma) steps=76 E=-1356.148070888007
+  H     bridge029        converged   (uma) steps=118 E=-1355.6534434261455
+  H     hollow013        converged   (uma) steps=101 E=-1355.8890711957408
+  H     top011           converged   (uma) steps=115 E=-1356.3698647899964
+  OH    bridge027        converged   (uma) steps=177 E=-1362.8037467157174
+  OH    bridge029        converged   (uma) steps=125 E=-1361.5000156829228
+  OH    hollow013        converged   (uma) steps=89 E=-1361.8262325110973
+  OH    top011           converged   (uma) steps=163 E=-1362.2383799482116
+  O     bridge027        converged   (uma) steps=81 E=-1358.4836145433828
+  O     bridge029        converged   (uma) steps=111 E=-1357.1006708642342
+  O     hollow013        converged   (uma) steps=91 E=-1358.2279093809238
+  O     top011           converged   (uma) steps=144 E=-1358.8355033004068
+  OOH   bridge027        converged   (uma) steps=244 E=-1367.0360196444228
+  OOH   bridge029        converged   (uma) steps=183 E=-1365.7728318660402
+  OOH   hollow013        converged   (uma) steps=117 E=-1366.0908677948757
+  OOH   top011           converged   (uma) steps=239 E=-1366.5474738392013
+  [energy test] TiO2_f101_Ag-on-Cr2O3/COOH/metal_top002: passed, dE +0.020 eV
+  [energy test] TiO2_f101_Ag-on-Cr2O3/O/metal_top002: passed, dE -0.009 eV
+  [energy test] TiO2_f101_Ag-on-Cr2O3/OH/metal_top002: passed, dE +0.019 eV
+  [energy test] TiO2_f101_Au-on-Cr2O3/CO/metal_bridge008: passed, dE +0.000 eV
+  [energy test] TiO2_f101_Au-on-Cr2O3/COOH/metal_top008: passed, dE +0.000 eV
+  [energy test] TiO2_f101_Au-on-Cr2O3/O/metal_top008: passed, dE -0.041 eV
+  [energy test] TiO2_f101_Au-on-Cr2O3/OOH/metal_top008: passed, dE +0.091 eV
+  [energy test] TiO2_f101_CoOx/CO/metal_hollow001: rejected, dE -1.063 eV
+  [energy test] TiO2_f101_CoOx/CO/metal_top009: passed, dE -0.041 eV
+  [energy test] TiO2_f101_CoOx/COOH/metal_top009: rejected, dE -0.746 eV
+  [energy test] TiO2_f101_CoOx/COOH/metal_bridge006: passed, dE -0.014 eV
+  [energy test] TiO2_f101_CoOx/H/top001: passed, dE -0.045 eV
+  [energy test] TiO2_f101_CoOx/O/metal_top009: rejected, dE -0.193 eV
+  [energy test] TiO2_f101_CoOx/O/metal_bridge006: passed, dE -0.043 eV
+  [energy test] TiO2_f101_CoOx/OOH/metal_top009: passed, dE +0.029 eV
+  [energy test] TiO2_f101_Cu/CO2/hollow001: rejected, dE -0.185 eV
+  [energy test] TiO2_f101_Cu/COOH/hollow001: passed, dE +0.011 eV
+  [energy test] TiO2_f101_Cu/O/hollow001: passed, dE +0.055 eV
+  [energy test] TiO2_f101_Cu/OH/hollow001: rejected, dE -0.185 eV
+  [energy test] TiO2_f101_Cu/OOH/hollow001: rejected, dE -0.185 eV
+  [energy test] TiO2_f101_FeOOH/CO/top009: rejected, dE -0.361 eV
+  [energy test] TiO2_f101_FeOOH/CO/metal_top005: rejected, dE -0.361 eV
+  [energy test] TiO2_f101_FeOOH/CO/top002: rejected, dE -0.361 eV
+  [energy test] TiO2_f101_FeOOH/CO/bridge002: rejected, dE -0.361 eV
+  [energy test] TiO2_f101_FeOOH/CO2/top002: rejected, dE -0.361 eV
+  [energy test] TiO2_f101_FeOOH/CO2/top009: rejected, dE -0.361 eV
+  [energy test] TiO2_f101_FeOOH/CO2/bridge002: rejected, dE -0.360 eV
+  [energy test] TiO2_f101_FeOOH/CO2/metal_top005: rejected, dE -0.360 eV
+  [energy test] TiO2_f101_FeOOH/CO2/metal_hollow002: rejected, dE -0.275 eV
+  [energy test] TiO2_f101_FeOOH/COOH/metal_top005: passed, dE -0.085 eV
+  [energy test] TiO2_f101_FeOOH/O/metal_hollow002: rejected, dE -2.119 eV
+  [energy test] TiO2_f101_FeOOH/O/metal_bridge005: rejected, dE -0.344 eV
+  [energy test] TiO2_f101_FeOOH/O/metal_top005: rejected, dE -0.360 eV
+  [energy test] TiO2_f101_FeOOH/OH/metal_hollow002: rejected, dE -2.167 eV
+  [energy test] TiO2_f101_FeOOH/OH/metal_top005: rejected, dE -0.361 eV
+  [energy test] TiO2_f101_FeOOH/OOH/metal_hollow002: rejected, dE -2.148 eV
+  [energy test] TiO2_f101_FeOOH/OOH/metal_top005: rejected, dE -0.142 eV
+  [energy test] TiO2_f101_NiO/COOH/top001: passed, dE +0.038 eV
+  [energy test] TiO2_f101_NiO/O/top001: rejected, dE -0.330 eV
+energy test: 39 surface relaxation(s)
+
+TiO2: 917 candidates -> C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\ads\candidates.csv; 208 of 210 surface x adsorbate -> C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\ads\best_sites.csv
+##### exit 0
+
+##### 2026-12-05 12:24:08 C:\Users\DCE_M\anaconda3\envs\uma_env\python.exe C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\03b_relax_adsorption.py --substrates TiO2 --stale-only
+  gas CO2: converged (uma), E=-22.54927979119469
+  gas H2: converged (uma), E=-6.132800429759051
+  gas H2O: converged (uma), E=-12.811711618179448
+[stale] TiO2_f101_CoOx: computed from TiO2/loaded_md/TiO2_f101_CoOx/final.traj, now TiO2/loaded_md/TiO2_f101_CoOx/final.traj; removing C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\ads\TiO2_f101_CoOx
+[stale] TiO2_f101_Cu: computed from TiO2/loaded_md/TiO2_f101_Cu/final.traj, now TiO2/loaded_md/TiO2_f101_Cu/final.traj; removing C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\ads\TiO2_f101_Cu
+[stale] TiO2_f101_FeOOH: computed from TiO2/loaded_md/TiO2_f101_FeOOH/final.traj, now TiO2/loaded_md/TiO2_f101_FeOOH/final.traj; removing C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\ads\TiO2_f101_FeOOH
+[stale] TiO2_f101_NiO: computed from TiO2/loaded_md/TiO2_f101_NiO/final.traj, now TiO2/loaded_md/TiO2_f101_NiO/final.traj; removing C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\ads\TiO2_f101_NiO
+--stale-only: 4 surface(s) to compute: TiO2_f101_CoOx, TiO2_f101_Cu, TiO2_f101_FeOOH, TiO2_f101_NiO
+TiO2: 140 adsorption structure(s) on 4 surface(s)
+W1205 12:24:13.227000 42716 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Warp 1.18.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.3
+   Devices:
+     "cpu"      : "AMD64 Family 26 Model 8 Stepping 1, AuthenticAMD"
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (32 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\DCE_M\AppData\Local\NVIDIA\warp\Cache\1.18.0
+
+=== TiO2_f101_CoOx: clean surface converged (uma), E=-1579.1903621764877
+  CO2   metal_bridge002  converged   (uma) steps=207 E=-1599.8419003586046
+  CO2   metal_bridge004  converged   (uma) steps=240 E=-1599.6854610285604
+  CO2   metal_top001     converged   (uma) steps=210 E=-1601.0052608987312
+  CO2   top002           converged   (uma) steps=365 E=-1602.2189627639877
+  COOH  metal_bridge002  converged   (uma) steps=190 E=-1603.824996121985
+  COOH  metal_bridge004  converged   (uma) steps=181 E=-1603.9349130849316
+  COOH  metal_top001     converged   (uma) steps=375 E=-1606.886136613625
+  COOH  top002           converged   (uma) steps=279 E=-1606.5240937854098
+  CO    metal_bridge002  converged   (uma) steps=314 E=-1593.78232334883
+  CO    metal_bridge004  converged   (uma) steps=163 E=-1593.923345365434
+  CO    metal_top001     converged   (uma) steps=212 E=-1596.1861311062687
+  CO    top002           converged   (uma) steps=380 E=-1593.7688594798483
+  H     metal_bridge002  converged   (uma) steps=274 E=-1581.5527232343813
+  H     metal_bridge004  converged   (uma) steps=287 E=-1583.7605018814138
+  H     metal_top001     converged   (uma) steps=238 E=-1583.946358585551
+  H     top002           converged   (uma) steps=337 E=-1583.8674712012312
+  OH    metal_bridge002  converged   (uma) steps=242 E=-1589.3081518870217
+  OH    metal_bridge004  converged   (uma) steps=231 E=-1588.863513099374
+  OH    metal_top001     converged   (uma) steps=218 E=-1588.2721094662245
+  OH    top002           converged   (uma) steps=1353 E=-1588.5815367822202
+  O     metal_bridge002  converged   (uma) steps=253 E=-1584.0748950369893
+  O     metal_bridge004  converged   (uma) steps=156 E=-1583.81534251775
+  O     metal_top001     converged   (uma) steps=189 E=-1582.7278821590387
+  O     top002           converged   (uma) steps=213 E=-1584.1491729501997
+  OOH   metal_bridge002  converged   (uma) steps=290 E=-1593.5905252701743
+  OOH   metal_bridge004  converged   (uma) steps=185 E=-1593.2429939525516
+  OOH   metal_top001     converged   (uma) steps=197 E=-1592.4960483383222
+  OOH   top002           converged   (uma) steps=252 E=-1592.9679425931413
+
+=== TiO2_f101_Cu: clean surface converged (uma), E=-1318.3301572428559
+  CO2   bridge006        converged   (uma) steps=107 E=-1340.5788178595378
+  CO2   bridge014        converged   (uma) steps=135 E=-1340.6463323911614
+  CO2   hollow002        converged   (uma) steps=119 E=-1340.0450682455428
+  CO2   top005           converged   (uma) steps=141 E=-1340.7583999125288
+  COOH  bridge006        converged   (uma) steps=118 E=-1344.123388785144
+  COOH  bridge014        converged   (uma) steps=204 E=-1344.3934260743913
+  COOH  hollow002        converged   (uma) steps=262 E=-1344.3791961491027
+  COOH  top005           converged   (uma) steps=206 E=-1344.3989767711682
+  CO    bridge006        converged   (uma) steps=95 E=-1333.6453910165296
+  CO    bridge014        converged   (uma) steps=145 E=-1334.0053040485816
+  CO    hollow002        converged   (uma) steps=60 E=-1333.7811214896235
+  CO    top005           converged   (uma) steps=198 E=-1334.0056194919132
+  H     bridge006        converged   (uma) steps=86 E=-1321.9347024511198
+  H     bridge014        converged   (uma) steps=66 E=-1321.9360082786259
+  H     hollow002        converged   (uma) steps=60 E=-1321.7446997271545
+  H     top005           converged   (uma) steps=106 E=-1321.9359015727214
+  OH    bridge006        converged   (uma) steps=119 E=-1328.700439905168
+  OH    bridge014        converged   (uma) steps=109 E=-1329.2411100749873
+  OH    hollow002        converged   (uma) steps=291 E=-1329.7045682016822
+  OH    top005           converged   (uma) steps=130 E=-1329.2411000838074
+  O     bridge006        converged   (uma) steps=88 E=-1325.4893073787975
+  O     bridge014        converged   (uma) steps=198 E=-1325.8059764031957
+  O     hollow002        converged   (uma) steps=237 E=-1325.7245667920513
+  O     top005           converged   (uma) steps=225 E=-1325.812121401468
+  OOH   bridge006        converged   (uma) steps=110 E=-1333.857279182675
+  OOH   bridge014        converged   (uma) steps=161 E=-1333.3104378880344
+  OOH   hollow002        converged   (uma) steps=250 E=-1333.7210238089178
+  OOH   top005           converged   (uma) steps=134 E=-1333.3103455602304
+
+=== TiO2_f101_FeOOH: clean surface converged (uma), E=-1636.9133863298944
+  CO2   bridge002        converged   (uma) steps=204 E=-1659.3607571103266
+  CO2   metal_bridge005  converged   (mace->uma) steps=169 E=-1656.9605765437518
+  CO2   metal_bridge007  converged   (uma) steps=256 E=-1657.7858822619519
+  CO2   metal_hollow001  converged   (mace->uma) steps=151 E=-1656.0931245578906
+  CO2   metal_top005     converged   (uma) steps=275 E=-1658.711724952155
+  CO2   top001           converged   (uma) steps=414 E=-1659.4922308732139
+  CO2   top002           converged   (uma) steps=520 E=-1659.6922949906132
+  COOH  bridge002        converged   (uma) steps=454 E=-1664.6966035412206
+  COOH  metal_bridge005  converged   (mace->uma) steps=181 E=-1659.9039306899824
+  COOH  metal_bridge007  converged   (uma) steps=2437 E=-1660.3745041017792
+  COOH  metal_hollow001  converged   (mace->uma) steps=249 E=-1658.930017437192
+  COOH  metal_top005     converged   (uma) steps=167 E=-1661.4257073548965
+  COOH  top001           converged   (uma) steps=465 E=-1664.696442105046
+  COOH  top002           converged   (uma) steps=630 E=-1664.1313944028925
+  CO    bridge002        converged   (uma) steps=223 E=-1651.1586580109115
+  CO    metal_bridge005  converged   (mace->uma) steps=153 E=-1649.2236084075573
+  CO    metal_bridge007  converged   (uma) steps=142 E=-1650.1986660966727
+  CO    metal_hollow001  converged   (uma) steps=250 E=-1649.3707201047412
+  CO    metal_top005     converged   (uma) steps=398 E=-1651.4101648979442
+  CO    top001           converged   (uma) steps=257 E=-1651.219908055047
+  CO    top002           converged   (uma) steps=340 E=-1651.7389548212243
+  H     bridge002        converged   (uma) steps=140 E=-1638.0135623544468
+  H     metal_bridge005  converged   (uma) steps=145 E=-1640.2866496519905
+  H     metal_bridge007  converged   (uma) steps=186 E=-1640.4755495741315
+  H     metal_hollow001  converged   (uma) steps=211 E=-1639.8876393770142
+  H     metal_top005     converged   (uma) steps=249 E=-1640.9217768844424
+  H     top001           converged   (uma) steps=133 E=-1638.034099486581
+  H     top002           converged   (uma) steps=160 E=-1638.0134924611793
+  OH    bridge002        converged   (uma) steps=176 E=-1644.9713653799674
+  OH    metal_bridge005  converged   (mace->uma) steps=189 E=-1645.6193165834284
+  OH    metal_bridge007  converged   (uma) steps=197 E=-1646.0578615910379
+  OH    metal_hollow001  converged   (uma) steps=195 E=-1645.7936546541264
+  OH    metal_top005     converged   (uma) steps=215 E=-1646.7620713679864
+  OH    top001           converged   (uma) steps=159 E=-1644.9717652371482
+  OH    top002           converged   (uma) steps=668 E=-1647.0128660565974
+  O     bridge002        converged   (uma) steps=407 E=-1640.8940357094768
+  O     metal_bridge005  converged   (uma) steps=175 E=-1640.462725473685
+  O     metal_bridge007  converged   (uma) steps=2035 E=-1642.079910908015
+  O     metal_hollow001  converged   (uma) steps=163 E=-1640.4075415582406
+  O     metal_top005     converged   (uma) steps=186 E=-1640.8543622876634
+  O     top001           converged   (uma) steps=169 E=-1638.8437493608958
+  O     top002           converged   (uma) steps=276 E=-1639.3558662124844
+  OOH   bridge002        converged   (uma) steps=226 E=-1649.8459591308824
+  OOH   metal_bridge005  converged   (mace->uma) steps=233 E=-1650.411917625224
+  OOH   metal_bridge007  converged   (uma) steps=2054 E=-1650.5011508978962
+  OOH   metal_hollow001  converged   (mace->uma) steps=173 E=-1649.9732500613034
+  OOH   metal_top005     converged   (uma) steps=235 E=-1650.887436731216
+  OOH   top001           converged   (uma) steps=257 E=-1649.8411605747508
+  OOH   top002           converged   (uma) steps=348 E=-1650.4397028549163
+
+=== TiO2_f101_NiO: clean surface converged (uma), E=-1446.5335177260254
+  CO2   bridge001        converged   (uma) steps=142 E=-1468.8251259645126
+  CO2   bridge002        converged   (uma) steps=135 E=-1468.257861537679
+  CO2   bridge003        converged   (uma) steps=163 E=-1468.8524555693907
+  CO2   top001           converged   (uma) steps=215 E=-1469.3200472625592
+  CO2   top004           converged   (uma) steps=176 E=-1469.4047049296494
+  COOH  bridge001        converged   (uma) steps=155 E=-1475.5905204283226
+  COOH  bridge002        converged   (uma) steps=158 E=-1475.4386303573413
+  COOH  bridge003        converged   (uma) steps=201 E=-1472.498433614557
+  COOH  top001           converged   (uma) steps=233 E=-1473.3386518853738
+  COOH  top004           converged   (uma) steps=1268 E=-1477.721678174143
+  CO    bridge001        converged   (uma) steps=116 E=-1460.869251047453
+  CO    bridge002        converged   (uma) steps=163 E=-1461.502918297762
+  CO    bridge003        converged   (uma) steps=137 E=-1461.6147564619264
+  CO    top001           converged   (uma) steps=213 E=-1461.9266243380348
+  CO    top004           converged   (uma) steps=154 E=-1461.614524475071
+  H     bridge001        converged   (uma) steps=138 E=-1448.077882355193
+  H     bridge002        converged   (uma) steps=300 E=-1453.519362589295
+  H     bridge003        converged   (uma) steps=124 E=-1449.714707247736
+  H     top001           converged   (uma) steps=134 E=-1450.202209305832
+  H     top004           converged   (uma) steps=146 E=-1449.714627213308
+  OH    bridge001        converged   (uma) steps=234 E=-1456.3349263691234
+  OH    bridge002        converged   (uma) steps=150 E=-1455.4928206926247
+  OH    bridge003        converged   (uma) steps=142 E=-1457.8207180075033
+  OH    top001           converged   (uma) steps=184 E=-1458.66530811082
+  OH    top004           converged   (uma) steps=155 E=-1457.8207833238753
+  O     bridge001        converged   (uma) steps=165 E=-1450.4880731650042
+  O     bridge002        converged   (uma) steps=104 E=-1450.35617377834
+  O     bridge003        converged   (uma) steps=190 E=-1453.8608265289374
+  O     top001           converged   (uma) steps=145 E=-1453.835108943619
+  O     top004           converged   (uma) steps=166 E=-1453.950381984051
+  OOH   bridge001        converged   (uma) steps=243 E=-1460.936631567431
+  OOH   bridge002        converged   (uma) steps=164 E=-1460.3253605536763
+  OOH   bridge003        converged   (uma) steps=196 E=-1462.0495015471413
+  OOH   top001           converged   (uma) steps=360 E=-1462.6851850161172
+  OOH   top004           converged   (uma) steps=228 E=-1462.0494675216357
+  [energy test] TiO2_f101_CoOx/CO2/top002: rejected, dE -0.283 eV
+  [energy test] TiO2_f101_CoOx/COOH/metal_bridge004: rejected, dE -0.242 eV
+  [energy test] TiO2_f101_CoOx/COOH/metal_bridge002: rejected, dE -0.254 eV
+  [energy test] TiO2_f101_CoOx/H/metal_top001: rejected, dE -0.346 eV
+  [energy test] TiO2_f101_CoOx/H/top002: rejected, dE -0.229 eV
+  [energy test] TiO2_f101_CoOx/H/metal_bridge004: rejected, dE -0.667 eV
+  [energy test] TiO2_f101_CoOx/H/metal_bridge002: rejected, dE -0.148 eV
+  [energy test] TiO2_f101_CoOx/O/metal_bridge002: rejected, dE -0.148 eV
+  [energy test] TiO2_f101_CoOx/OH/metal_bridge002: rejected, dE -0.148 eV
+  [energy test] TiO2_f101_CoOx/OH/metal_bridge004: rejected, dE -0.242 eV
+  [energy test] TiO2_f101_CoOx/OOH/metal_bridge002: rejected, dE -0.102 eV
+  [energy test] TiO2_f101_CoOx/OOH/metal_bridge004: rejected, dE -0.242 eV
+  [energy test] TiO2_f101_Cu/O/top005: rejected, dE -0.272 eV
+  [energy test] TiO2_f101_Cu/O/bridge014: rejected, dE -0.272 eV
+  [energy test] TiO2_f101_Cu/O/hollow002: rejected, dE -0.341 eV
+  [energy test] TiO2_f101_Cu/OH/hollow002: rejected, dE -0.441 eV
+  [energy test] TiO2_f101_FeOOH/H/metal_top005: rejected, dE -0.128 eV
+  [energy test] TiO2_f101_FeOOH/O/metal_bridge007: passed, dE +0.252 eV
+  [energy test] TiO2_f101_NiO/H/bridge002: rejected, dE -3.194 eV
+energy test: 19 surface relaxation(s)
+
+TiO2: 910 candidates -> C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\ads\candidates.csv; 207 of 210 surface x adsorbate -> C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\ads\best_sites.csv
+##### exit 0
+
+##### 2026-12-05 14:10:58 C:\Users\DCE_M\anaconda3\envs\uma_env\python.exe C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\03b_relax_adsorption.py --substrates TiO2 --stale-only
+  gas CO2: converged (uma), E=-22.54927979119469
+  gas H2: converged (uma), E=-6.132800429759051
+  gas H2O: converged (uma), E=-12.811711618179448
+[stale] TiO2_f101_CoOx: computed from TiO2/loaded_md/TiO2_f101_CoOx/final.traj, now TiO2/loaded_md/TiO2_f101_CoOx/final.traj; removing C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\ads\TiO2_f101_CoOx
+[stale] TiO2_f101_Cu: computed from TiO2/loaded_md/TiO2_f101_Cu/final.traj, now TiO2/loaded_md/TiO2_f101_Cu/final.traj; removing C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\ads\TiO2_f101_Cu
+[stale] TiO2_f101_FeOOH: computed from TiO2/loaded_md/TiO2_f101_FeOOH/final.traj, now TiO2/loaded_md/TiO2_f101_FeOOH/final.traj; removing C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\ads\TiO2_f101_FeOOH
+[stale] TiO2_f101_NiO: computed from TiO2/loaded_md/TiO2_f101_NiO/final.traj, now TiO2/loaded_md/TiO2_f101_NiO/final.traj; removing C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\ads\TiO2_f101_NiO
+--stale-only: 4 surface(s) to compute: TiO2_f101_CoOx, TiO2_f101_Cu, TiO2_f101_FeOOH, TiO2_f101_NiO
+TiO2: 154 adsorption structure(s) on 4 surface(s)
+W1205 14:11:03.580000 72816 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Warp 1.18.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.3
+   Devices:
+     "cpu"      : "AMD64 Family 26 Model 8 Stepping 1, AuthenticAMD"
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (32 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\DCE_M\AppData\Local\NVIDIA\warp\Cache\1.18.0
+
+=== TiO2_f101_CoOx: clean surface converged (uma), E=-1579.8578128216573
+  CO2   metal_bridge006  converged   (uma) steps=363 E=-1600.04177668581
+  CO2   metal_bridge009  converged   (uma) steps=235 E=-1600.5710576800902
+  CO2   metal_hollow001  converged   (uma) steps=260 E=-1598.9901090315384
+  CO2   metal_hollow002  converged   (uma) steps=139 E=-1599.6824472166718
+  CO2   metal_top004     converged   (uma) steps=164 E=-1601.5485740994181
+  CO2   top002           converged   (uma) steps=362 E=-1602.4043823858613
+  CO2   top003           converged   (uma) steps=260 E=-1602.717415110599
+  COOH  metal_bridge006  converged   (uma) steps=460 E=-1604.2736975729727
+  COOH  metal_bridge009  converged   (uma) steps=186 E=-1604.3360614874705
+  COOH  metal_hollow001  converged   (uma) steps=229 E=-1603.464675208812
+  COOH  metal_hollow002  converged   (uma) steps=1142 E=-1603.913788365415
+  COOH  metal_top004     converged   (uma) steps=367 E=-1605.0712454128682
+  COOH  top002           converged   (uma) steps=281 E=-1607.031635093908
+  COOH  top003           converged   (uma) steps=363 E=-1604.3337066910285
+  CO    metal_bridge006  converged   (uma) steps=193 E=-1594.5780447624884
+  CO    metal_bridge009  converged   (uma) steps=367 E=-1594.459630124547
+  CO    metal_hollow001  converged   (uma) steps=339 E=-1593.3381440079909
+  CO    metal_hollow002  converged   (uma) steps=173 E=-1594.1885041741075
+  CO    metal_top004     converged   (uma) steps=276 E=-1594.7735986156733
+  CO    top002           converged   (uma) steps=347 E=-1594.9126970563739
+  CO    top003           converged   (uma) steps=357 E=-1594.7324675814045
+  H     metal_bridge006  converged   (uma) steps=104 E=-1583.8254917265376
+  H     metal_bridge009  converged   (uma) steps=330 E=-1582.2888048312002
+  H     metal_hollow001  converged   (uma) steps=129 E=-1583.0990322011849
+  H     metal_hollow002  converged   (uma) steps=89 E=-1582.864106108901
+  H     metal_top004     converged   (uma) steps=148 E=-1584.1097285400897
+  H     top002           converged   (uma) steps=178 E=-1584.146718671354
+  H     top003           converged   (uma) steps=140 E=-1581.0332827002192
+  OH    metal_bridge006  converged   (uma) steps=295 E=-1589.5804110252723
+  OH    metal_bridge009  converged   (uma) steps=287 E=-1589.6084281743288
+  OH    metal_hollow001  converged   (uma) steps=330 E=-1589.2134201331746
+  OH    metal_hollow002  converged   (uma) steps=144 E=-1586.7620700958648
+  OH    metal_top004     converged   (uma) steps=404 E=-1588.9888756795217
+  OH    top002           converged   (uma) steps=448 E=-1589.0941185898905
+  OH    top003           converged   (uma) steps=1661 E=-1589.509424182326
+  O     metal_bridge006  converged   (uma) steps=161 E=-1583.3506369333386
+  O     metal_bridge009  converged   (uma) steps=403 E=-1585.4233820927082
+  O     metal_hollow001  converged   (uma) steps=560 E=-1585.2179914489197
+  O     metal_hollow002  converged   (uma) steps=115 E=-1582.3019939920155
+  O     metal_top004     converged   (uma) steps=184 E=-1583.3578781768015
+  O     top002           converged   (uma) steps=224 E=-1584.4224510538497
+  O     top003           converged   (uma) steps=150 E=-1582.6113975286526
+  OOH   metal_bridge006  converged   (uma) steps=1972 E=-1593.721723654438
+  OOH   metal_bridge009  converged   (uma) steps=218 E=-1593.8430495153189
+  OOH   metal_hollow001  converged   (uma) steps=303 E=-1593.351610262309
+  OOH   metal_hollow002  converged   (uma) steps=245 E=-1594.4079192409824
+  OOH   metal_top004     converged   (uma) steps=1754 E=-1593.7646626023893
+  OOH   top002           converged   (uma) steps=293 E=-1593.772796877887
+  OOH   top003           converged   (uma) steps=439 E=-1593.471567901426
+
+=== TiO2_f101_Cu: clean surface converged (uma), E=-1318.7709837965833
+  CO2   bridge003        converged   (uma) steps=221 E=-1341.7204116449584
+  CO2   bridge011        converged   (uma) steps=195 E=-1341.333315228713
+  CO2   hollow001        converged   (uma) steps=253 E=-1341.2301318287923
+  CO2   top006           converged   (uma) steps=340 E=-1341.2858804796376
+  COOH  bridge003        converged   (uma) steps=216 E=-1345.3449714318836
+  COOH  bridge011        converged   (uma) steps=277 E=-1345.027287664029
+  COOH  hollow001        converged   (uma) steps=232 E=-1344.892305239621
+  COOH  top006           converged   (uma) steps=201 E=-1344.9702286912716
+  CO    bridge003        converged   (uma) steps=161 E=-1334.6692856344991
+  CO    bridge011        converged   (uma) steps=148 E=-1334.1800417814864
+  CO    hollow001        converged   (uma) steps=78 E=-1334.4083981116069
+  CO    top006           converged   (uma) steps=213 E=-1334.2926049898756
+  H     bridge003        converged   (uma) steps=101 E=-1322.6168842078735
+  H     bridge011        converged   (uma) steps=157 E=-1322.2600180933368
+  H     hollow001        converged   (uma) steps=95 E=-1322.4369463518826
+  H     top006           converged   (uma) steps=190 E=-1322.5327108518084
+  OH    bridge003        converged   (uma) steps=132 E=-1330.2036271106688
+  OH    bridge011        converged   (uma) steps=168 E=-1330.2332023239117
+  OH    hollow001        converged   (uma) steps=161 E=-1329.8814387953455
+  OH    top006           converged   (uma) steps=318 E=-1330.120128770437
+  O     bridge003        converged   (uma) steps=119 E=-1326.0157784792525
+  O     bridge011        converged   (uma) steps=136 E=-1325.9007713411963
+  O     hollow001        converged   (uma) steps=177 E=-1325.8941417419371
+  O     top006           converged   (uma) steps=153 E=-1326.1551994298509
+  OOH   bridge003        converged   (uma) steps=180 E=-1334.3225039085103
+  OOH   bridge011        converged   (uma) steps=147 E=-1334.2747080621336
+  OOH   hollow001        converged   (uma) steps=198 E=-1333.8996507305778
+  OOH   top006           converged   (uma) steps=267 E=-1334.0308738090791
+
+=== TiO2_f101_FeOOH: clean surface converged (uma), E=-1637.041051568371
+  CO2   bridge002        converged   (uma) steps=211 E=-1659.4902909469697
+  CO2   metal_bridge004  converged   (mace->uma) steps=169 E=-1656.9605683998275
+  CO2   metal_bridge007  converged   (uma) steps=238 E=-1657.8828747496655
+  CO2   metal_hollow001  converged   (mace->uma) steps=151 E=-1656.0931144067315
+  CO2   metal_top005     converged   (uma) steps=277 E=-1658.711834257716
+  CO2   top001           converged   (uma) steps=367 E=-1659.615406732218
+  CO2   top002           converged   (uma) steps=553 E=-1659.8184414472141
+  COOH  bridge002        converged   (uma) steps=1686 E=-1664.6764478911946
+  COOH  metal_bridge004  converged   (mace->uma) steps=181 E=-1659.9039295401344
+  COOH  metal_bridge007  converged   (uma) steps=279 E=-1662.1652142567475
+  COOH  metal_hollow001  converged   (mace->uma) steps=158 E=-1658.899289406231
+  COOH  metal_top005     converged   (uma) steps=188 E=-1661.4669897591705
+  COOH  top001           converged   (uma) steps=505 E=-1664.5030505562295
+  COOH  top002           converged   (uma) steps=754 E=-1664.3126804632918
+  CO    bridge002        converged   (uma) steps=239 E=-1651.2865588382683
+  CO    metal_bridge004  converged   (mace->uma) steps=153 E=-1649.2236108972284
+  CO    metal_bridge007  converged   (uma) steps=144 E=-1650.2219809943758
+  CO    metal_hollow001  converged   (uma) steps=159 E=-1649.1827871773646
+  CO    metal_top005     converged   (uma) steps=267 E=-1651.3716986991626
+  CO    top001           converged   (uma) steps=262 E=-1651.3453621706033
+  CO    top002           converged   (uma) steps=342 E=-1651.8651951454258
+  H     bridge002        converged   (uma) steps=128 E=-1638.1371799625979
+  H     metal_bridge004  converged   (uma) steps=338 E=-1640.696180627228
+  H     metal_bridge007  converged   (uma) steps=1640 E=-1640.6189990475789
+  H     metal_hollow001  converged   (uma) steps=221 E=-1640.0197504707128
+  H     metal_top005     converged   (uma) steps=260 E=-1640.9217836435496
+  H     top001           converged   (uma) steps=142 E=-1638.1584005819461
+  H     top002           converged   (uma) steps=146 E=-1638.1371939257533
+  OH    bridge002        converged   (uma) steps=161 E=-1645.111145030683
+  OH    metal_bridge004  converged   (mace->uma) steps=189 E=-1645.6192922016492
+  OH    metal_bridge007  converged   (uma) steps=212 E=-1646.0782657557365
+  OH    metal_hollow001  converged   (uma) steps=180 E=-1645.8372161323446
+  OH    metal_top005     converged   (uma) steps=215 E=-1646.718357962337
+  OH    top001           converged   (uma) steps=153 E=-1645.1126461173958
+  OH    top002           converged   (uma) steps=549 E=-1645.368065515103
+  O     bridge002        converged   (uma) steps=405 E=-1641.0085659905244
+  O     metal_bridge004  converged   (uma) steps=183 E=-1640.592130009908
+  O     metal_bridge007  converged   (uma) steps=758 E=-1642.2269441680603
+  O     metal_hollow001  converged   (uma) steps=170 E=-1640.561045723507
+  O     metal_top005     converged   (uma) steps=103 E=-1641.0737621958888
+  O     top001           converged   (uma) steps=463 E=-1641.0089433381784
+  O     top002           converged   (uma) steps=259 E=-1639.494009881806
+  OOH   bridge002        converged   (uma) steps=233 E=-1649.9765192719549
+  OOH   metal_bridge004  converged   (mace->uma) steps=247 E=-1650.412074312026
+  OOH   metal_bridge007  converged   (uma) steps=281 E=-1650.3185525633432
+  OOH   metal_hollow001  converged   (mace->uma) steps=173 E=-1649.9732350707836
+  OOH   metal_top005     converged   (uma) steps=235 E=-1650.8875947778388
+  OOH   top001           converged   (uma) steps=258 E=-1649.9739096741716
+  OOH   top002           converged   (uma) steps=343 E=-1650.5810237295423
+
+=== TiO2_f101_NiO: clean surface converged (uma), E=-1449.7274477692424
+  CO2   bridge003        converged   (uma) steps=169 E=-1472.6305619779482
+  CO2   bridge004        converged   (uma) steps=115 E=-1471.779967655263
+  CO2   top002           converged   (uma) steps=134 E=-1471.9459658051283
+  CO2   top004           converged   (uma) steps=169 E=-1472.6091906010145
+  COOH  bridge003        converged   (uma) steps=168 E=-1476.2093148132724
+  COOH  bridge004        converged   (uma) steps=149 E=-1476.6797943399713
+  COOH  top002           converged   (uma) steps=203 E=-1475.0227822040754
+  COOH  top004           converged   (uma) steps=198 E=-1477.7803295390531
+  CO    bridge003        converged   (uma) steps=265 E=-1464.748481692938
+  CO    bridge004        converged   (uma) steps=90 E=-1464.671194437249
+  CO    top002           converged   (uma) steps=139 E=-1464.885922142652
+  CO    top004           converged   (uma) steps=139 E=-1464.6720287970336
+  H     bridge003        converged   (uma) steps=197 E=-1453.5084689532969
+  H     bridge004        converged   (uma) steps=127 E=-1453.9224415643132
+  H     top002           converged   (uma) steps=65 E=-1451.643811101498
+  H     top004           converged   (uma) steps=141 E=-1454.470330140613
+  OH    bridge003        converged   (uma) steps=150 E=-1459.849516367054
+  OH    bridge004        converged   (uma) steps=98 E=-1458.4075062653237
+  OH    top002           converged   (uma) steps=213 E=-1459.1541088198699
+  OH    top004           converged   (uma) steps=794 E=-1458.6160819933764
+  O     bridge003        converged   (uma) steps=140 E=-1454.0303530602198
+  O     bridge004        converged   (uma) steps=142 E=-1454.6659975393457
+  O     top002           converged   (uma) steps=945 E=-1454.0562500143444
+  O     top004           converged   (uma) steps=116 E=-1454.0703752109673
+  OOH   bridge003        converged   (uma) steps=154 E=-1464.0084368652965
+  OOH   bridge004        converged   (uma) steps=174 E=-1463.3968181424727
+  OOH   top002           converged   (uma) steps=242 E=-1463.5577010055456
+  OOH   top004           converged   (uma) steps=235 E=-1463.415549593129
+  [energy test] TiO2_f101_CoOx/CO/top002: passed, dE -0.042 eV
+  [energy test] TiO2_f101_CoOx/COOH/metal_top004: passed, dE -0.095 eV
+  [energy test] TiO2_f101_CoOx/O/metal_hollow001: rejected, dE -0.453 eV
+  [energy test] TiO2_f101_CoOx/OH/metal_bridge009: rejected, dE -0.260 eV
+  [energy test] TiO2_f101_CoOx/OH/metal_bridge006: rejected, dE -0.342 eV
+  [energy test] TiO2_f101_CoOx/OH/metal_hollow001: passed, dE -0.092 eV
+  [energy test] TiO2_f101_CoOx/OOH/metal_hollow002: passed, dE +0.647 eV
+  [energy test] TiO2_f101_Cu/OH/bridge011: passed, dE -0.098 eV
+  [energy test] TiO2_f101_FeOOH/H/metal_top005: passed, dE +0.000 eV
+  [energy test] TiO2_f101_FeOOH/O/metal_bridge007: passed, dE +0.069 eV
+energy test: 10 surface relaxation(s)
+
+TiO2: 924 candidates -> C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\ads\candidates.csv; 209 of 210 surface x adsorbate -> C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\ads\best_sites.csv
+##### exit 0

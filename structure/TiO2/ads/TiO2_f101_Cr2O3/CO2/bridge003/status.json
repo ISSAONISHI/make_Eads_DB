@@ -1,0 +1,46 @@
+{
+  "name": "TiO2_f101_Cr2O3/CO2/bridge003",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 6.677975654602051,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 164,
+      "hessian_resets": 0,
+      "energy_eV": -1582.1649528868465,
+      "fmax_eV_ang": 0.001986919902265072,
+      "elapsed_s": 20.513377904891968,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 20.583662271499634,
+  "energy_eV": -1582.1649528868465,
+  "fmax_eV_ang": 0.001986919902265072,
+  "steps": 164,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.15327778694546046,
+  "junction_leash_max_strain_ang": 0.041902565911095646,
+  "substrate_tether_max_strain_ang": 0.028859118105071246
+}

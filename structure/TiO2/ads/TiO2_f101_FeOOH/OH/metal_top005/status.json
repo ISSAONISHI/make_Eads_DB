@@ -1,0 +1,46 @@
+{
+  "name": "TiO2_f101_FeOOH/OH/metal_top005",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 8.371460914611816,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 215,
+      "hessian_resets": 0,
+      "energy_eV": -1646.718357962337,
+      "fmax_eV_ang": 0.0019725612364709377,
+      "elapsed_s": 32.37906098365784,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 32.45608854293823,
+  "energy_eV": -1646.718357962337,
+  "fmax_eV_ang": 0.0019725612364709377,
+  "steps": 215,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.0,
+  "junction_leash_max_strain_ang": 0.09115555000487152,
+  "substrate_tether_max_strain_ang": 0.0
+}

@@ -1,0 +1,46 @@
+{
+  "name": "TiO2_f101_Rh-on-Cr2O3/OH/metal_top003",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 5.676170825958252,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 161,
+      "hessian_resets": 0,
+      "energy_eV": -1750.26802820686,
+      "fmax_eV_ang": 0.0019487664103507996,
+      "elapsed_s": 24.018426179885864,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 24.09994912147522,
+  "energy_eV": -1750.26802820686,
+  "fmax_eV_ang": 0.0019487664103507996,
+  "steps": 161,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.0,
+  "junction_leash_max_strain_ang": 0.07658147368419055,
+  "substrate_tether_max_strain_ang": 0.0
+}

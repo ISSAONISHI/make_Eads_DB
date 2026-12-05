@@ -1,0 +1,17 @@
+
+##### 2026-12-04 20:05:30 C:\Users\DCE_M\anaconda3\envs\uma_env\python.exe C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\00b_relax_bulk.py --substrates TiO2
+
+=== TiO2 (O8Ti4, 4 f.u.), task oc22: MP lengths [3.7825, 3.7825, 9.615] A
+W1204 20:05:35.368000 85976 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Warp 1.18.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.3
+   Devices:
+     "cpu"      : "AMD64 Family 26 Model 8 Stepping 1, AuthenticAMD"
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (32 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\DCE_M\AppData\Local\NVIDIA\warp\Cache\1.18.0
+  -> converged (uma): lengths [3.8146, 3.8146, 9.6818] A, volume +2.41% vs MP
+
+TiO2: comparison -> C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\bulk\compare_tasks.csv
+  oc22  a b c = 3.8146 3.8146 9.6818 A (+2.41% volume vs MP mp-390)
+##### exit 0

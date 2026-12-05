@@ -1,0 +1,46 @@
+{
+  "name": "TiO2_f101_Ag/CO2/hollow007",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 34.225032806396484,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 114,
+      "hessian_resets": 0,
+      "energy_eV": -1329.0684850886912,
+      "fmax_eV_ang": 0.001985992770642042,
+      "elapsed_s": 12.756907224655151,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 12.8229079246521,
+  "energy_eV": -1329.0684850886912,
+  "fmax_eV_ang": 0.001985992770642042,
+  "steps": 114,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.10721262285563249,
+  "junction_leash_max_strain_ang": 0.027166473772242128,
+  "substrate_tether_max_strain_ang": 0.0
+}

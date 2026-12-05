@@ -5,11 +5,11 @@
   "status": "converged",
   "adopt": true,
   "oxide_surface": true,
-  "chosen": "md4000",
+  "chosen": "03b-stripped:COOH/metal_bridge001",
   "chosen_relax_route": "uma",
-  "energy_eV": -1682.10967057148,
+  "energy_eV": -1682.48694603753,
   "energy_02b_relaxed_eV": -1675.8203983545156,
-  "dE_vs_02b_relaxed_eV": -6.289272216964264,
+  "dE_vs_02b_relaxed_eV": -6.666547683014414,
   "candidates": {
     "02b": {
       "status": "converged",
@@ -70,6 +70,11 @@
       "steps": 191,
       "junction_leash_max_strain_ang": 0.06698954943773172,
       "substrate_tether_max_strain_ang": 0.0
+    },
+    "03b-stripped:COOH/metal_bridge001": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -1682.48694603753
     }
   },
   "settings": {
@@ -636,5 +641,7 @@
     "k": 20.0
   },
   "source": "loaded/TiO2_f101_Au-on-Cr2O3/final.traj",
-  "elapsed_s": 811.0494530200958
+  "elapsed_s": 811.0494530200958,
+  "replaced": "02c md4000",
+  "dE_vs_replaced_eV": -0.3772754660501505
 }

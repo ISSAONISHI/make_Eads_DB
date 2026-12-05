@@ -1,0 +1,48 @@
+{
+  "name": "TiO2_f101_Ag-on-Cr2O3/surface",
+  "surface": "TiO2_f101_Ag-on-Cr2O3",
+  "source": "TiO2/loaded_md/TiO2_f101_Ag-on-Cr2O3/final.traj",
+  "source_fingerprint": "c94b52c566e02a00",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 0.0019234343199059367,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 0,
+      "hessian_resets": 0,
+      "energy_eV": -1671.8060885097507,
+      "fmax_eV_ang": 0.0019234343199059367,
+      "elapsed_s": 0.005516529083251953,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 11.600530862808228,
+  "energy_eV": -1671.8060885097507,
+  "fmax_eV_ang": 0.0019234343199059367,
+  "steps": 0,
+  "hessian_resets": 0,
+  "junction_leash_max_strain_ang": 0.05011752982552853,
+  "substrate_tether_max_strain_ang": 0.0
+}

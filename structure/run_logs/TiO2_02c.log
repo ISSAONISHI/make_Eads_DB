@@ -1,0 +1,268 @@
+
+##### 2026-12-04 20:30:11 C:\Users\DCE_M\anaconda3\envs\uma_env\python.exe C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\02c_equilibrate_oxides.py --substrates TiO2
+TiO2: 18 surface(s): TiO2_f101_None, TiO2_f101_CoOx, TiO2_f101_MnOx, TiO2_f101_FeOOH, TiO2_f101_NiO, TiO2_f101_Cu2O, TiO2_f101_Cr2O3, TiO2_f101_IrOx, TiO2_f101_RuO2, TiO2_f101_CrOx-on-Rh, TiO2_f101_Cr2O3-on-Rh, TiO2_f101_Rh-on-Cr2O3, TiO2_f101_CrOx-on-Au, TiO2_f101_Cr2O3-on-Au, TiO2_f101_Au-on-Cr2O3, TiO2_f101_CrOx-on-Ag, TiO2_f101_Cr2O3-on-Ag, TiO2_f101_Ag-on-Cr2O3
+
+=== TiO2_f101_None (144 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+W1204 20:30:15.537000 49128 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\02c_equilibrate_oxides.py:110: DeprecationWarning: Use thermalize_momenta
+  MaxwellBoltzmannDistribution(atoms, temperature_K=args.temperature,
+Warp 1.18.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.3
+   Devices:
+     "cpu"      : "AMD64 Family 26 Model 8 Stepping 1, AuthenticAMD"
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (32 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\DCE_M\AppData\Local\NVIDIA\warp\Cache\1.18.0
+  MD step 1000: T = 277 K
+  MD step 2000: T = 299 K
+  MD step 3000: T = 302 K
+  MD step 4000: T = 303 K
+  MD step 5000: T = 273 K
+  02b     converged   (uma) E=-1275.1507806315585
+  md1000  converged   (uma) E=-1275.1507636138065
+  md2000  converged   (uma) E=-1275.15076631345
+  md3000  converged   (uma) E=-1275.1507899703251
+  md4000  converged   (uma) E=-1275.1507749923032
+  md5000  converged   (uma) E=-1275.1507885305152
+  -> md3000: E = -1275.1508 eV (-0.0000 eV vs 02b relaxed), 344 s
+
+=== TiO2_f101_CoOx (199 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 304 K
+  MD step 2000: T = 278 K
+  MD step 3000: T = 294 K
+  MD step 4000: T = 285 K
+  MD step 5000: T = 267 K
+  02b     converged   (uma) E=-1566.971936864888
+  md1000  converged   (uma) E=-1572.3783670689463
+  md2000  converged   (uma) E=-1573.2216368216757
+  md3000  converged   (uma) E=-1573.5823971768004
+  md4000  converged   (uma) E=-1573.5622603267905
+  md5000  converged   (uma) E=-1575.283535238853
+  -> md5000: E = -1575.2835 eV (-8.3116 eV vs 02b relaxed), 1208 s
+
+=== TiO2_f101_MnOx (184 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 312 K
+  MD step 2000: T = 289 K
+  MD step 3000: T = 299 K
+  MD step 4000: T = 271 K
+  MD step 5000: T = 313 K
+  02b     converged   (uma) E=-1551.6194477287472
+  md1000  converged   (uma) E=-1551.6310393525443
+  md2000  converged   (uma) E=-1551.6309463398309
+  md3000  converged   (uma) E=-1551.619502966451
+  md4000  converged   (uma) E=-1551.6311601865825
+  md5000  converged   (uma) E=-1551.6195053811318
+  -> md4000: E = -1551.6312 eV (-0.0117 eV vs 02b relaxed), 402 s
+
+=== TiO2_f101_FeOOH (208 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 295 K
+  MD step 2000: T = 281 K
+  MD step 3000: T = 329 K
+  MD step 4000: T = 306 K
+  MD step 5000: T = 309 K
+  02b     converged   (uma) E=-1613.6374603210963
+  md1000  converged   (uma) E=-1632.2881525456821
+  md2000  converged   (uma) E=-1630.8079723785518
+  md3000  converged   (uma) E=-1631.8466349707357
+  md4000  converged   (uma) E=-1632.127342013055
+  md5000  converged   (uma) E=-1632.130584632219
+  -> md1000: E = -1632.2882 eV (-18.6507 eV vs 02b relaxed), 745 s
+
+=== TiO2_f101_NiO (184 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 286 K
+  MD step 2000: T = 307 K
+  MD step 3000: T = 325 K
+  MD step 4000: T = 265 K
+  MD step 5000: T = 306 K
+  02b     converged   (uma) E=-1434.4652824424747
+  md1000  converged   (uma) E=-1439.096564855189
+  md2000  converged   (uma) E=-1439.096582320382
+  md3000  converged   (uma) E=-1439.1003432885745
+  md4000  converged   (uma) E=-1443.3140528183521
+  md5000  converged   (uma) E=-1443.1960474963425
+  -> md4000: E = -1443.3141 eV (-8.8488 eV vs 02b relaxed), 438 s
+
+=== TiO2_f101_Cu2O (168 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 295 K
+  MD step 2000: T = 271 K
+  MD step 3000: T = 316 K
+  MD step 4000: T = 292 K
+  MD step 5000: T = 286 K
+  02b     converged   (uma) E=-1376.9314653332265
+  md1000  converged   (uma) E=-1377.3918657813276
+  md2000  converged   (uma) E=-1377.3919634184301
+  md3000  converged   (uma) E=-1377.3921508486715
+  md4000  converged   (uma) E=-1378.0880735453068
+  md5000  converged   (uma) E=-1378.9336789695037
+  -> md5000: E = -1378.9337 eV (-2.0022 eV vs 02b relaxed), 393 s
+
+=== TiO2_f101_Cr2O3 (184 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 301 K
+  MD step 2000: T = 265 K
+  MD step 3000: T = 285 K
+  MD step 4000: T = 283 K
+  MD step 5000: T = 287 K
+  02b     converged   (uma) E=-1557.2206012967306
+  md1000  converged   (uma) E=-1559.5597842033314
+  md2000  converged   (uma) E=-1559.5596239569993
+  md3000  converged   (uma) E=-1559.559693795274
+  md4000  converged   (uma) E=-1559.5596576000553
+  md5000  converged   (uma) E=-1559.5597603339845
+  -> md1000: E = -1559.5598 eV (-2.3392 eV vs 02b relaxed), 398 s
+
+=== TiO2_f101_IrOx (180 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 319 K
+  MD step 2000: T = 255 K
+  MD step 3000: T = 303 K
+  MD step 4000: T = 318 K
+  MD step 5000: T = 285 K
+  02b     converged   (uma) E=-1514.080672572772
+  md1000  converged   (uma) E=-1514.0805357083514
+  md2000  converged   (uma) E=-1514.0807156170863
+  md3000  converged   (uma) E=-1514.0806661911154
+  md4000  converged   (uma) E=-1514.0805570230361
+  md5000  converged   (uma) E=-1514.0806316956719
+  -> md2000: E = -1514.0807 eV (-0.0000 eV vs 02b relaxed), 402 s
+
+=== TiO2_f101_RuO2 (180 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 321 K
+  MD step 2000: T = 268 K
+  MD step 3000: T = 310 K
+  MD step 4000: T = 303 K
+  MD step 5000: T = 294 K
+  02b     converged   (uma) E=-1527.81614659098
+  md1000  converged   (uma) E=-1527.8160487189084
+  md2000  converged   (uma) E=-1528.5815242854121
+  md3000  converged   (uma) E=-1528.9002802691311
+  md4000  converged   (uma) E=-1529.0906594658666
+  md5000  converged   (uma) E=-1529.3981429036403
+  -> md5000: E = -1529.3981 eV (-1.5820 eV vs 02b relaxed), 404 s
+
+=== TiO2_f101_CrOx-on-Rh (176 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 276 K
+  MD step 2000: T = 306 K
+  MD step 3000: T = 320 K
+  MD step 4000: T = 286 K
+  MD step 5000: T = 313 K
+  02b     converged   (uma) E=-1466.8917471470784
+  md1000  converged   (uma) E=-1466.8462538365475
+  md2000  converged   (uma) E=-1466.8625334060869
+  md3000  converged   (uma) E=-1466.8463187454731
+  md4000  converged   (uma) E=-1466.8461936644958
+  md5000  converged   (uma) E=-1466.8462771934621
+  -> 02b: E = -1466.8917 eV (+0.0000 eV vs 02b relaxed), 448 s
+
+=== TiO2_f101_Cr2O3-on-Rh (170 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 320 K
+  MD step 2000: T = 316 K
+  MD step 3000: T = 312 K
+  MD step 4000: T = 324 K
+  MD step 5000: T = 310 K
+  02b     converged   (uma) E=-1436.771666889576
+  md1000  converged   (uma) E=-1436.8901979646355
+  md2000  converged   (uma) E=-1436.8901555227421
+  md3000  converged   (uma) E=-1436.7878634225842
+  md4000  converged   (uma) E=-1436.8901468338897
+  md5000  converged   (uma) E=-1436.8901845339099
+  -> md1000: E = -1436.8902 eV (-0.1185 eV vs 02b relaxed), 392 s
+
+=== TiO2_f101_Rh-on-Cr2O3 (210 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 313 K
+  MD step 2000: T = 315 K
+  MD step 3000: T = 278 K
+  MD step 4000: T = 299 K
+  MD step 5000: T = 295 K
+  02b     converged   (uma) E=-1736.2728883024408
+  md1000  converged   (uma) E=-1736.2734941074168
+  md2000  converged   (uma) E=-1738.558244644297
+  md3000  converged   (uma) E=-1739.4962027291092
+  md4000  converged   (uma) E=-1739.5390189882673
+  md5000  converged   (uma) E=-1739.5263071599447
+  -> md4000: E = -1739.5390 eV (-3.2661 eV vs 02b relaxed), 497 s
+
+=== TiO2_f101_CrOx-on-Au (176 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 257 K
+  MD step 2000: T = 301 K
+  MD step 3000: T = 278 K
+  MD step 4000: T = 290 K
+  MD step 5000: T = 282 K
+  02b     converged   (uma) E=-1415.0295909808822
+  md1000  converged   (uma) E=-1415.005827179977
+  md2000  converged   (uma) E=-1415.0296455636717
+  md3000  converged   (uma) E=-1415.029553190874
+  md4000  converged   (uma) E=-1415.0296269111357
+  md5000  converged   (uma) E=-1415.0082328322005
+  -> md2000: E = -1415.0296 eV (-0.0001 eV vs 02b relaxed), 507 s
+
+=== TiO2_f101_Cr2O3-on-Au (170 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 262 K
+  MD step 2000: T = 304 K
+  MD step 3000: T = 317 K
+  MD step 4000: T = 303 K
+  MD step 5000: T = 315 K
+  02b     converged   (uma) E=-1384.9920914298264
+  md1000  converged   (uma) E=-1384.992088760179
+  md2000  converged   (uma) E=-1384.9922471192608
+  md3000  converged   (uma) E=-1384.9921682696765
+  md4000  converged   (uma) E=-1384.9922171932135
+  md5000  converged   (uma) E=-1384.9921681196959
+  -> md2000: E = -1384.9922 eV (-0.0002 eV vs 02b relaxed), 457 s
+
+=== TiO2_f101_Au-on-Cr2O3 (210 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 326 K
+  MD step 2000: T = 323 K
+  MD step 3000: T = 292 K
+  MD step 4000: T = 302 K
+  MD step 5000: T = 319 K
+  02b     converged   (uma) E=-1675.8203983545156
+  md1000  converged   (uma) E=-1680.1179738059693
+  md2000  converged   (uma) E=-1682.0541825262096
+  md3000  converged   (uma) E=-1682.0542676349673
+  md4000  converged   (uma) E=-1682.10967057148
+  md5000  converged   (uma) E=-1682.0541000821001
+  -> md4000: E = -1682.1097 eV (-6.2893 eV vs 02b relaxed), 811 s
+
+=== TiO2_f101_CrOx-on-Ag (176 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 252 K
+  MD step 2000: T = 280 K
+  MD step 3000: T = 278 K
+  MD step 4000: T = 259 K
+  MD step 5000: T = 290 K
+  02b     converged   (uma) E=-1409.31167459514
+  md1000  converged   (uma) E=-1409.3116906380208
+  md2000  converged   (uma) E=-1409.3117993211638
+  md3000  converged   (uma) E=-1409.4431295330132
+  md4000  converged   (uma) E=-1409.443085673807
+  md5000  converged   (uma) E=-1409.2838053740425
+  -> md3000: E = -1409.4431 eV (-0.1315 eV vs 02b relaxed), 602 s
+
+=== TiO2_f101_Cr2O3-on-Ag (170 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 258 K
+  MD step 2000: T = 303 K
+  MD step 3000: T = 313 K
+  MD step 4000: T = 300 K
+  MD step 5000: T = 303 K
+  02b     converged   (uma) E=-1379.4416817096812
+  md1000  converged   (uma) E=-1379.441267436905
+  md2000  converged   (uma) E=-1379.4415918340537
+  md3000  converged   (uma) E=-1379.441493214581
+  md4000  converged   (uma) E=-1379.4394729964426
+  md5000  converged   (uma) E=-1379.4395817845725
+  -> 02b: E = -1379.4417 eV (+0.0000 eV vs 02b relaxed), 408 s
+
+=== TiO2_f101_Ag-on-Cr2O3 (210 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 258 K
+  MD step 2000: T = 307 K
+  MD step 3000: T = 312 K
+  MD step 4000: T = 299 K
+  MD step 5000: T = 308 K
+  02b     converged   (uma) E=-1668.0523550216362
+  md1000  converged   (uma) E=-1668.0524092744697
+  md2000  converged   (uma) E=-1671.450335058236
+  md3000  converged   (uma) E=-1671.4513981703037
+  md4000  converged   (uma) E=-1671.4501266457662
+  md5000  converged   (uma) E=-1671.4501496027337
+  -> md3000: E = -1671.4514 eV (-3.3990 eV vs 02b relaxed), 472 s
+
+Manifest: C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\loaded_md\manifest.csv
+##### exit 0

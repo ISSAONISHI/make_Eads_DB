@@ -1,0 +1,45 @@
+{
+  "name": "TiO2_f101_Cr2O3-on-Ag/md1000",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 2.0689234733581543,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 266,
+      "hessian_resets": 0,
+      "energy_eV": -1379.441267436905,
+      "fmax_eV_ang": 0.001988765085116029,
+      "elapsed_s": 27.20618176460266,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 27.26518177986145,
+  "energy_eV": -1379.441267436905,
+  "fmax_eV_ang": 0.001988765085116029,
+  "steps": 266,
+  "hessian_resets": 0,
+  "junction_leash_max_strain_ang": 0.02553131035612033,
+  "substrate_tether_max_strain_ang": 0.0
+}

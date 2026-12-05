@@ -1,0 +1,114 @@
+
+##### 2026-12-04 20:06:17 C:\Users\DCE_M\anaconda3\envs\uma_env\python.exe C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\02b_relax_loaded.py --substrates TiO2
+
+=== TiO2_f101_None (144 atoms, junction leash pairs 0, substrate tether atoms 72)
+W1204 20:06:21.932000 31024 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Warp 1.18.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.3
+   Devices:
+     "cpu"      : "AMD64 Family 26 Model 8 Stepping 1, AuthenticAMD"
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (32 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\DCE_M\AppData\Local\NVIDIA\warp\Cache\1.18.0
+  -> converged (uma): E=-1275.15077759196, fmax=0.0016795294359326363, steps=0, 14 s
+
+=== TiO2_f101_Fe (160 atoms, junction leash pairs 16, substrate tether atoms 72)
+  -> converged (uma): E=-1337.2712334437738, fmax=0.0016066079260781407, steps=214, 31 s
+
+=== TiO2_f101_Co (164 atoms, junction leash pairs 20, substrate tether atoms 72)
+  -> converged (uma): E=-1344.1808474675918, fmax=0.0017662651371210814, steps=237, 36 s
+
+=== TiO2_f101_Ni (164 atoms, junction leash pairs 20, substrate tether atoms 72)
+  -> converged (uma): E=-1291.8282331605583, fmax=0.0016053849831223488, steps=235, 34 s
+
+=== TiO2_f101_Cu (160 atoms, junction leash pairs 16, substrate tether atoms 72)
+  -> converged (uma): E=-1317.7400239868948, fmax=0.0018400829285383224, steps=213, 31 s
+
+=== TiO2_f101_Ru (160 atoms, junction leash pairs 16, substrate tether atoms 72)
+  -> converged (uma): E=-1383.618963616936, fmax=0.0019525057869032025, steps=209, 29 s
+
+=== TiO2_f101_Rh (160 atoms, junction leash pairs 16, substrate tether atoms 72)
+  -> converged (uma): E=-1362.009880587236, fmax=0.001294537098146975, steps=234, 33 s
+
+=== TiO2_f101_Pd (160 atoms, junction leash pairs 16, substrate tether atoms 72)
+  -> converged (uma): E=-1338.7481179272102, fmax=0.001770920236594975, steps=213, 31 s
+
+=== TiO2_f101_Ag (160 atoms, junction leash pairs 16, substrate tether atoms 72)
+  -> converged (uma): E=-1309.0175979306841, fmax=0.0017118281684815884, steps=144, 21 s
+
+=== TiO2_f101_Os (160 atoms, junction leash pairs 16, substrate tether atoms 72)
+  -> converged (uma): E=-1407.477580458518, fmax=0.001665007323026657, steps=132, 19 s
+
+=== TiO2_f101_Ir (160 atoms, junction leash pairs 16, substrate tether atoms 72)
+  -> converged (uma): E=-1378.799269868006, fmax=0.001960688503459096, steps=161, 22 s
+
+=== TiO2_f101_Pt (160 atoms, junction leash pairs 16, substrate tether atoms 72)
+  -> converged (uma): E=-1350.605078810153, fmax=0.0018805523868650198, steps=177, 26 s
+
+=== TiO2_f101_Au (160 atoms, junction leash pairs 16, substrate tether atoms 72)
+  -> converged (uma): E=-1314.7111909969306, fmax=0.001751529867760837, steps=153, 22 s
+
+=== TiO2_f101_CoOx (199 atoms, junction leash pairs 20, substrate tether atoms 72)
+  [WARNING] free atom moved 3.94 A along z
+  -> converged (uma): E=-1566.971911003304, fmax=0.001826287480071187, steps=611, 109 s
+
+=== TiO2_f101_MnOx (184 atoms, junction leash pairs 16, substrate tether atoms 72)
+  [WARNING] free atom moved 2.53 A along z
+  -> converged (uma): E=-1551.619425731653, fmax=0.001824918668717146, steps=254, 41 s
+
+=== TiO2_f101_FeOOH (208 atoms, junction leash pairs 16, substrate tether atoms 72)
+  [WARNING] free atom moved 2.80 A along z
+  -> converged (uma): E=-1613.6374680125805, fmax=0.001933043822646141, steps=281, 53 s
+
+=== TiO2_f101_NiO (184 atoms, junction leash pairs 20, substrate tether atoms 72)
+  [WARNING] free atom moved 2.18 A along z
+  -> converged (uma): E=-1434.4652936334967, fmax=0.001620750525034964, steps=427, 72 s
+
+=== TiO2_f101_Cu2O (168 atoms, junction leash pairs 16, substrate tether atoms 72)
+  -> converged (uma): E=-1376.9314633134936, fmax=0.001873049302957952, steps=171, 27 s
+
+=== TiO2_f101_Cr2O3 (184 atoms, junction leash pairs 16, substrate tether atoms 72)
+  [WARNING] free atom moved 3.26 A along z
+  -> converged (uma): E=-1557.2206083308015, fmax=0.001845897058956325, steps=346, 57 s
+
+=== TiO2_f101_IrOx (180 atoms, junction leash pairs 6, substrate tether atoms 72)
+  -> converged (uma): E=-1514.0806765972404, fmax=0.001503098988905549, steps=314, 50 s
+
+=== TiO2_f101_RuO2 (180 atoms, junction leash pairs 6, substrate tether atoms 72)
+  -> converged (uma): E=-1527.8161570246018, fmax=0.0018599453615024686, steps=453, 74 s
+
+=== TiO2_f101_CrOx-on-Rh (176 atoms, junction leash pairs 16, substrate tether atoms 72)
+  [WARNING] free atom moved 2.42 A along z
+  -> converged (uma): E=-1466.8917367784484, fmax=0.0019949444103986025, steps=403, 61 s
+
+=== TiO2_f101_Cr2O3-on-Rh (170 atoms, junction leash pairs 16, substrate tether atoms 72)
+  -> converged (uma): E=-1436.7716468422238, fmax=0.001884550554677844, steps=274, 33 s
+
+=== TiO2_f101_Rh-on-Cr2O3 (210 atoms, junction leash pairs 16, substrate tether atoms 72)
+  [WARNING] free atom moved 3.03 A along z
+  -> converged (uma): E=-1736.2728969238024, fmax=0.0019293274963274598, steps=728, 113 s
+
+=== TiO2_f101_CrOx-on-Au (176 atoms, junction leash pairs 16, substrate tether atoms 72)
+  [WARNING] free atom moved 2.09 A along z
+  -> converged (uma): E=-1415.029573863143, fmax=0.0017992175417020917, steps=557, 67 s
+
+=== TiO2_f101_Cr2O3-on-Au (170 atoms, junction leash pairs 16, substrate tether atoms 72)
+  [WARNING] free atom moved 3.92 A along z
+  -> converged (uma): E=-1384.9920923597037, fmax=0.0019550269935280085, steps=397, 46 s
+
+=== TiO2_f101_Au-on-Cr2O3 (210 atoms, junction leash pairs 16, substrate tether atoms 72)
+  [WARNING] free atom moved 2.73 A along z
+  -> converged (uma): E=-1675.8203997768278, fmax=0.0019288238836452365, steps=481, 73 s
+
+=== TiO2_f101_CrOx-on-Ag (176 atoms, junction leash pairs 16, substrate tether atoms 72)
+  -> converged (uma): E=-1409.3116821841372, fmax=0.0019270748598501086, steps=413, 50 s
+
+=== TiO2_f101_Cr2O3-on-Ag (170 atoms, junction leash pairs 16, substrate tether atoms 72)
+  -> converged (uma): E=-1379.4416907084928, fmax=0.0019331224029883742, steps=448, 52 s
+
+=== TiO2_f101_Ag-on-Cr2O3 (210 atoms, junction leash pairs 16, substrate tether atoms 72)
+  [WARNING] free atom moved 2.54 A along z
+  -> converged (uma): E=-1668.0523611033332, fmax=0.0019463776843622327, steps=686, 104 s
+
+Manifest: C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\TiO2\loaded\manifest.csv
+##### exit 0

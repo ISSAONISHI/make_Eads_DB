@@ -1,0 +1,124 @@
+{
+  "surface": "TiO2_f101_RuO2",
+  "site_sets": {
+    "surface": {
+      "atoms": [
+        145,
+        149,
+        161
+      ],
+      "n_triangles": 6,
+      "counts_all": {
+        "top": 3,
+        "bridge": 9,
+        "hollow": 3
+      },
+      "n_dropped_long": 10,
+      "counts_unique": {
+        "top": 3,
+        "bridge": 2,
+        "hollow": 0
+      },
+      "symbols": [
+        "Ru",
+        "O",
+        "O"
+      ]
+    }
+  },
+  "site_mode": "most_exposed",
+  "n_symmetry_ops": 1,
+  "symprec_ang": 0.1,
+  "warnings": [],
+  "sites": [
+    {
+      "type": "top",
+      "set": "surface",
+      "atoms": [
+        145
+      ],
+      "xy": [
+        0.3404444649223384,
+        6.08049444517272
+      ],
+      "representative": 0,
+      "label": "top001"
+    },
+    {
+      "type": "top",
+      "set": "surface",
+      "atoms": [
+        149
+      ],
+      "xy": [
+        -1.3598535891910286,
+        6.074117369339868
+      ],
+      "representative": 1,
+      "label": "top002"
+    },
+    {
+      "type": "top",
+      "set": "surface",
+      "atoms": [
+        161
+      ],
+      "xy": [
+        1.6069006027379378,
+        6.742162194322324
+      ],
+      "representative": 2,
+      "label": "top003"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        145,
+        161
+      ],
+      "xy": [
+        0.9736725338301381,
+        6.411328319747522
+      ],
+      "representative": 3,
+      "label": "bridge001"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        145,
+        149
+      ],
+      "xy": [
+        -0.5097045621343451,
+        6.077305907256294
+      ],
+      "representative": 4,
+      "label": "bridge002"
+    }
+  ],
+  "groups": {
+    "surface/top/Ru": {
+      "members": [
+        "top001"
+      ],
+      "chosen": "top001"
+    },
+    "surface/top/O": {
+      "members": [
+        "top002",
+        "top003"
+      ],
+      "chosen": "top003"
+    },
+    "surface/bridge/O-Ru": {
+      "members": [
+        "bridge001",
+        "bridge002"
+      ],
+      "chosen": "bridge001"
+    }
+  }
+}

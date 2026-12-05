@@ -5,11 +5,11 @@
   "status": "converged",
   "adopt": true,
   "oxide_surface": true,
-  "chosen": "md1000",
+  "chosen": "03b-stripped:H/metal_top005",
   "chosen_relax_route": "uma",
-  "energy_eV": -1632.2881525456821,
+  "energy_eV": -1637.0410356579728,
   "energy_02b_relaxed_eV": -1613.6374603210963,
-  "dE_vs_02b_relaxed_eV": -18.650692224585782,
+  "dE_vs_02b_relaxed_eV": -23.40357533687643,
   "candidates": {
     "02b": {
       "status": "converged",
@@ -70,6 +70,21 @@
       "steps": 209,
       "junction_leash_max_strain_ang": 0.06065764650388772,
       "substrate_tether_max_strain_ang": 0.0
+    },
+    "03b-stripped:OH/metal_bridge004": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -1634.7458994254976
+    },
+    "03b-stripped:OH/metal_hollow002": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -1636.9133854250133
+    },
+    "03b-stripped:H/metal_top005": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -1637.0410356579728
     }
   },
   "settings": {
@@ -636,5 +651,7 @@
     "k": 20.0
   },
   "source": "loaded/TiO2_f101_FeOOH/final.traj",
-  "elapsed_s": 744.6804156303406
+  "elapsed_s": 744.6804156303406,
+  "replaced": "02c 03b-stripped:OH/metal_hollow002",
+  "dE_vs_replaced_eV": -0.12765023295946776
 }

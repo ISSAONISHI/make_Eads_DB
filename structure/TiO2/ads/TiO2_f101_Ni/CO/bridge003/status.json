@@ -1,0 +1,46 @@
+{
+  "name": "TiO2_f101_Ni/CO/bridge003",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 6.265007495880127,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 126,
+      "hessian_resets": 0,
+      "energy_eV": -1308.0257284063246,
+      "fmax_eV_ang": 0.0018341217655688524,
+      "elapsed_s": 13.803335905075073,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 13.869848251342773,
+  "energy_eV": -1308.0257284063246,
+  "fmax_eV_ang": 0.0018341217655688524,
+  "steps": 126,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.005964412211674208,
+  "junction_leash_max_strain_ang": 0.017593979832815076,
+  "substrate_tether_max_strain_ang": 0.0
+}

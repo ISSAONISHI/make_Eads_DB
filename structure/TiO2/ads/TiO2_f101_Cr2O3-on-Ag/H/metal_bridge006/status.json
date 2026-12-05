@@ -1,0 +1,46 @@
+{
+  "name": "TiO2_f101_Cr2O3-on-Ag/H/metal_bridge006",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 0.41888463497161865,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 338,
+      "hessian_resets": 0,
+      "energy_eV": -1382.8200099002306,
+      "fmax_eV_ang": 0.001935886568389833,
+      "elapsed_s": 39.51104283332825,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 39.57707071304321,
+  "energy_eV": -1382.8200099002306,
+  "fmax_eV_ang": 0.001935886568389833,
+  "steps": 338,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.0,
+  "junction_leash_max_strain_ang": 0.02778547450135438,
+  "substrate_tether_max_strain_ang": 0.0
+}

@@ -1,0 +1,45 @@
+{
+  "name": "TiO2_f101_Au/md3000",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 1.8150371313095093,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 105,
+      "hessian_resets": 0,
+      "energy_eV": -1314.7111772587457,
+      "fmax_eV_ang": 0.0016410801326856017,
+      "elapsed_s": 11.78635311126709,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 11.85268235206604,
+  "energy_eV": -1314.7111772587457,
+  "fmax_eV_ang": 0.0016410801326856017,
+  "steps": 105,
+  "hessian_resets": 0,
+  "junction_leash_max_strain_ang": 0.023976141014568242,
+  "substrate_tether_max_strain_ang": 0.0
+}
