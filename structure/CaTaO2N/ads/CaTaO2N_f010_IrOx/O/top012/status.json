@@ -1,0 +1,46 @@
+{
+  "name": "CaTaO2N_f010_IrOx/O/top012",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 2.1894359588623047,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 92,
+      "hessian_resets": 0,
+      "energy_eV": -1368.2944692490394,
+      "fmax_eV_ang": 0.0019216006621718407,
+      "elapsed_s": 10.572631597518921,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 10.640134334564209,
+  "energy_eV": -1368.2944692490394,
+  "fmax_eV_ang": 0.0019216006621718407,
+  "steps": 92,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.0,
+  "junction_leash_max_strain_ang": 0.008494533482366062,
+  "substrate_tether_max_strain_ang": 0.0
+}

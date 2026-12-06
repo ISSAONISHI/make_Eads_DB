@@ -1,0 +1,113 @@
+
+##### 2026-12-05 16:14:56 C:\Users\DCE_M\anaconda3\envs\uma_env\python.exe C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\02b_relax_loaded.py --substrates CaTaO2N
+
+=== CaTaO2N_f010_None (120 atoms, junction leash pairs 0, substrate tether atoms 80)
+W1205 16:15:01.370000 43572 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Warp 1.18.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.3
+   Devices:
+     "cpu"      : "AMD64 Family 26 Model 8 Stepping 1, AuthenticAMD"
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (32 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\DCE_M\AppData\Local\NVIDIA\warp\Cache\1.18.0
+  -> converged (uma): E=-1032.9726653180837, fmax=0.0019233172060921788, steps=0, 12 s
+
+=== CaTaO2N_f010_Fe (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1100.997206020939, fmax=0.0019334496464580297, steps=115, 11 s
+
+=== CaTaO2N_f010_Co (140 atoms, junction leash pairs 20, substrate tether atoms 80)
+  -> converged (uma): E=-1111.0313941320946, fmax=0.0016694332007318735, steps=156, 16 s
+
+=== CaTaO2N_f010_Ni (140 atoms, junction leash pairs 20, substrate tether atoms 80)
+  -> converged (uma): E=-1056.6746844773488, fmax=0.0015590242110192776, steps=158, 16 s
+
+=== CaTaO2N_f010_Cu (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1081.03739655526, fmax=0.001912667416036129, steps=326, 30 s
+
+=== CaTaO2N_f010_Ru (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1152.363433472415, fmax=0.001985409762710333, steps=1251, 119 s
+
+=== CaTaO2N_f010_Rh (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1126.266970436117, fmax=0.0014422821113839746, steps=97, 9 s
+
+=== CaTaO2N_f010_Pd (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1104.7944560741648, fmax=0.0016624729614704847, steps=100, 10 s
+
+=== CaTaO2N_f010_Ag (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1070.0162622034275, fmax=0.0013147136196494102, steps=129, 12 s
+
+=== CaTaO2N_f010_Os (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1175.059808311116, fmax=0.0017099634278565645, steps=301, 28 s
+
+=== CaTaO2N_f010_Ir (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1146.508538234104, fmax=0.001931832986883819, steps=204, 20 s
+
+=== CaTaO2N_f010_Pt (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1119.161014160219, fmax=0.0014449639711529016, steps=232, 22 s
+
+=== CaTaO2N_f010_Au (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1077.713422417157, fmax=0.0019250425975769758, steps=185, 17 s
+
+=== CaTaO2N_f010_CoOx (175 atoms, junction leash pairs 20, substrate tether atoms 80)
+  [WARNING] free atom moved 2.94 A along z
+  -> converged (uma): E=-1327.3855779141568, fmax=0.0019485987722873688, steps=492, 60 s
+
+=== CaTaO2N_f010_MnOx (160 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 2.39 A along z
+  -> converged (uma): E=-1319.5621260474059, fmax=0.0019729994237422943, steps=497, 56 s
+
+=== CaTaO2N_f010_FeOOH (184 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 2.37 A along z
+  -> converged (uma): E=-1395.5718577619439, fmax=0.0015223677037283778, steps=330, 42 s
+
+=== CaTaO2N_f010_NiO (170 atoms, junction leash pairs 25, substrate tether atoms 80)
+  [WARNING] free atom moved 2.81 A along z
+  -> converged (uma): E=-1221.2203611096393, fmax=0.0018651981372386217, steps=582, 67 s
+
+=== CaTaO2N_f010_Cu2O (144 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1142.9513110797125, fmax=0.0017166341422125697, steps=147, 14 s
+
+=== CaTaO2N_f010_Cr2O3 (160 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 2.27 A along z
+  -> converged (uma): E=-1306.1862861562768, fmax=0.0017228072974830866, steps=181, 20 s
+
+=== CaTaO2N_f010_IrOx (168 atoms, junction leash pairs 8, substrate tether atoms 80)
+  -> converged (uma): E=-1364.5794434042427, fmax=0.0019883119966834784, steps=180, 20 s
+
+=== CaTaO2N_f010_RuO2 (168 atoms, junction leash pairs 8, substrate tether atoms 80)
+  -> converged (uma): E=-1384.1903370099328, fmax=0.0016355366678908467, steps=176, 24 s
+
+=== CaTaO2N_f010_CrOx-on-Rh (152 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 2.83 A along z
+  -> converged (uma): E=-1233.30569672666, fmax=0.0017435031477361917, steps=355, 44 s
+
+=== CaTaO2N_f010_Cr2O3-on-Rh (146 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 2.04 A along z
+  -> converged (uma): E=-1203.271039272676, fmax=0.0019364407053217292, steps=199, 24 s
+
+=== CaTaO2N_f010_Rh-on-Cr2O3 (186 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 3.20 A along z
+  -> converged (uma): E=-1499.963217085497, fmax=0.0016931806458160281, steps=434, 58 s
+
+=== CaTaO2N_f010_CrOx-on-Au (152 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1178.8551067363246, fmax=0.0019807477947324514, steps=343, 36 s
+
+=== CaTaO2N_f010_Cr2O3-on-Au (146 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1148.7753662476132, fmax=0.0019625970162451267, steps=318, 32 s
+
+=== CaTaO2N_f010_Au-on-Cr2O3 (186 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 2.52 A along z
+  -> converged (uma): E=-1437.4177615342346, fmax=0.0019354646792635322, steps=514, 66 s
+
+=== CaTaO2N_f010_CrOx-on-Ag (152 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1170.7254565976352, fmax=0.001993955345824361, steps=381, 39 s
+
+=== CaTaO2N_f010_Cr2O3-on-Ag (146 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1140.9478491584605, fmax=0.0019480852643027902, steps=326, 33 s
+
+=== CaTaO2N_f010_Ag-on-Cr2O3 (186 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 2.20 A along z
+  -> converged (uma): E=-1432.6850125546584, fmax=0.0019077118486166, steps=469, 59 s
+
+Manifest: C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\CaTaO2N\loaded\manifest.csv
+##### exit 0

@@ -1,0 +1,45 @@
+{
+  "name": "CaTaO2N_f010_Au-on-Cr2O3/md1000",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 2.748020887374878,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 243,
+      "hessian_resets": 0,
+      "energy_eV": -1444.2448451186547,
+      "fmax_eV_ang": 0.001758049475029111,
+      "elapsed_s": 31.5992534160614,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 31.66925358772278,
+  "energy_eV": -1444.2448451186547,
+  "fmax_eV_ang": 0.001758049475029111,
+  "steps": 243,
+  "hessian_resets": 0,
+  "junction_leash_max_strain_ang": 0.09798624496832264,
+  "substrate_tether_max_strain_ang": 0.0
+}

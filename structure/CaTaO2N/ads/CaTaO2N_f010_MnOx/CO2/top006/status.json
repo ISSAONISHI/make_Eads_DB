@@ -1,0 +1,46 @@
+{
+  "name": "CaTaO2N_f010_MnOx/CO2/top006",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 5.07949686050415,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 157,
+      "hessian_resets": 0,
+      "energy_eV": -1347.9186515016781,
+      "fmax_eV_ang": 0.001983050024136901,
+      "elapsed_s": 18.070030450820923,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 18.13403034210205,
+  "energy_eV": -1347.9186515016781,
+  "fmax_eV_ang": 0.001983050024136901,
+  "steps": 157,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.038114381514794626,
+  "junction_leash_max_strain_ang": 0.08926210474770224,
+  "substrate_tether_max_strain_ang": 0.0
+}

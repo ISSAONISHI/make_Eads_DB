@@ -1,0 +1,73 @@
+{
+  "name": "CaTaO2N/bulk/oc22",
+  "substrate": "CaTaO2N",
+  "materials_project": {
+    "material_id": "mp-556340",
+    "energy_above_hull_eV_atom": 0.08271247070000598,
+    "spacegroup_symbol": "Pmc2_1",
+    "spacegroup_number": 26,
+    "crystal_system": "orthorhombic",
+    "n_sites": 20,
+    "formula": "CaTaO2N",
+    "database_version": "2026.09.28",
+    "selection": "lowest energy above hull",
+    "saved_cell": "conventional standard",
+    "lattice_abc_ang": [
+      5.596744,
+      5.715008,
+      7.857876
+    ],
+    "lattice_angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ]
+  },
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "initial_fmax_eV_ang": 0.2129768972033996,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 32,
+      "hessian_resets": 0,
+      "energy_eV": -175.6460114773822,
+      "fmax_eV_ang": 0.0017363055763442979,
+      "elapsed_s": 2.206496000289917,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 13.869424819946289,
+  "energy_eV": -175.6460114773822,
+  "fmax_eV_ang": 0.0017363055763442979,
+  "steps": 32,
+  "hessian_resets": 0
+}

@@ -1,0 +1,194 @@
+{
+  "surface": "CaTaO2N_f010_NiO",
+  "site_sets": {
+    "surface": {
+      "atoms": [
+        150
+      ],
+      "n_triangles": 2,
+      "counts_all": {
+        "top": 1,
+        "bridge": 3,
+        "hollow": 0
+      },
+      "n_dropped_long": 3,
+      "counts_unique": {
+        "top": 1,
+        "bridge": 0,
+        "hollow": 0
+      },
+      "symbols": [
+        "O"
+      ]
+    },
+    "metal": {
+      "atoms": [
+        121,
+        127,
+        128,
+        129
+      ],
+      "n_triangles": 8,
+      "counts_all": {
+        "top": 4,
+        "bridge": 12,
+        "hollow": 4
+      },
+      "n_dropped_long": 13,
+      "counts_unique": {
+        "top": 4,
+        "bridge": 3,
+        "hollow": 0
+      },
+      "symbols": [
+        "Ni",
+        "Ni",
+        "Ni",
+        "Ni"
+      ]
+    }
+  },
+  "site_mode": "most_exposed",
+  "n_symmetry_ops": 2,
+  "symprec_ang": 0.1,
+  "warnings": [],
+  "sites": [
+    {
+      "type": "top",
+      "set": "surface",
+      "atoms": [
+        150
+      ],
+      "xy": [
+        -1.2788446186716609,
+        -2.9174310888590416
+      ],
+      "representative": 0,
+      "label": "top001"
+    },
+    {
+      "type": "top",
+      "set": "metal",
+      "atoms": [
+        121
+      ],
+      "xy": [
+        0.09921618776412415,
+        1.386764798675866
+      ],
+      "representative": 1,
+      "label": "metal_top001"
+    },
+    {
+      "type": "top",
+      "set": "metal",
+      "atoms": [
+        127
+      ],
+      "xy": [
+        2.5039343533396226,
+        4.634780745629655
+      ],
+      "representative": 2,
+      "label": "metal_top002"
+    },
+    {
+      "type": "top",
+      "set": "metal",
+      "atoms": [
+        128
+      ],
+      "xy": [
+        2.8537376048993006,
+        7.4567212407621986
+      ],
+      "representative": 3,
+      "label": "metal_top003"
+    },
+    {
+      "type": "top",
+      "set": "metal",
+      "atoms": [
+        129
+      ],
+      "xy": [
+        3.246604710420219,
+        10.696928114062288
+      ],
+      "representative": 4,
+      "label": "metal_top004"
+    },
+    {
+      "type": "bridge",
+      "set": "metal",
+      "atoms": [
+        121,
+        129
+      ],
+      "xy": [
+        1.6729104490921716,
+        0.33228311103628083
+      ],
+      "representative": 5,
+      "label": "metal_bridge001"
+    },
+    {
+      "type": "bridge",
+      "set": "metal",
+      "atoms": [
+        128,
+        129
+      ],
+      "xy": [
+        3.0501711576597597,
+        9.076824677412244
+      ],
+      "representative": 6,
+      "label": "metal_bridge002"
+    },
+    {
+      "type": "bridge",
+      "set": "metal",
+      "atoms": [
+        127,
+        128
+      ],
+      "xy": [
+        13.877672969174636,
+        6.045750993195927
+      ],
+      "representative": 7,
+      "label": "metal_bridge003"
+    }
+  ],
+  "groups": {
+    "surface/top/O": {
+      "members": [
+        "top001"
+      ],
+      "chosen": "top001"
+    },
+    "metal/top/Ni": {
+      "members": [
+        "metal_top001",
+        "metal_top002",
+        "metal_top003",
+        "metal_top004"
+      ],
+      "chosen": "metal_top004"
+    },
+    "metal/bridge-long/Ni-Ni": {
+      "members": [
+        "metal_bridge001",
+        "metal_bridge002"
+      ],
+      "chosen": "metal_bridge002"
+    },
+    "metal/bridge/Ni-Ni": {
+      "members": [
+        "metal_bridge003"
+      ],
+      "chosen": "metal_bridge003"
+    }
+  }
+}
