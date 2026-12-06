@@ -1,0 +1,877 @@
+{
+  "surface": "SrTaO2N_f001_Ag",
+  "site_sets": {
+    "surface": {
+      "atoms": [
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68
+      ],
+      "n_triangles": 18,
+      "counts_all": {
+        "top": 9,
+        "bridge": 27,
+        "hollow": 17
+      },
+      "n_dropped_long": 0,
+      "counts_unique": {
+        "top": 9,
+        "bridge": 27,
+        "hollow": 17
+      },
+      "symbols": [
+        "Ag",
+        "Ag",
+        "Ag",
+        "Ag",
+        "Ag",
+        "Ag",
+        "Ag",
+        "Ag",
+        "Ag"
+      ]
+    }
+  },
+  "site_mode": "most_exposed",
+  "n_symmetry_ops": 1,
+  "symprec_ang": 0.1,
+  "warnings": [],
+  "sites": [
+    {
+      "type": "top",
+      "set": "surface",
+      "atoms": [
+        60
+      ],
+      "xy": [
+        -0.6889652467240045,
+        -0.06422413903573393
+      ],
+      "representative": 0,
+      "label": "top001"
+    },
+    {
+      "type": "top",
+      "set": "surface",
+      "atoms": [
+        61
+      ],
+      "xy": [
+        2.071504048238714,
+        0.5369785556231261
+      ],
+      "representative": 1,
+      "label": "top002"
+    },
+    {
+      "type": "top",
+      "set": "surface",
+      "atoms": [
+        62
+      ],
+      "xy": [
+        4.748204452633002,
+        -0.2748466500468431
+      ],
+      "representative": 2,
+      "label": "top003"
+    },
+    {
+      "type": "top",
+      "set": "surface",
+      "atoms": [
+        63
+      ],
+      "xy": [
+        0.38112248532511256,
+        2.582902060730957
+      ],
+      "representative": 3,
+      "label": "top004"
+    },
+    {
+      "type": "top",
+      "set": "surface",
+      "atoms": [
+        64
+      ],
+      "xy": [
+        3.0624888347560764,
+        3.207600652260186
+      ],
+      "representative": 4,
+      "label": "top005"
+    },
+    {
+      "type": "top",
+      "set": "surface",
+      "atoms": [
+        65
+      ],
+      "xy": [
+        5.8217701626053,
+        2.3294983058666587
+      ],
+      "representative": 5,
+      "label": "top006"
+    },
+    {
+      "type": "top",
+      "set": "surface",
+      "atoms": [
+        66
+      ],
+      "xy": [
+        -0.2437802533095436,
+        5.2394664377426885
+      ],
+      "representative": 6,
+      "label": "top007"
+    },
+    {
+      "type": "top",
+      "set": "surface",
+      "atoms": [
+        67
+      ],
+      "xy": [
+        2.505142907992162,
+        5.983383909532587
+      ],
+      "representative": 7,
+      "label": "top008"
+    },
+    {
+      "type": "top",
+      "set": "surface",
+      "atoms": [
+        68
+      ],
+      "xy": [
+        5.213918453884238,
+        5.057605784939975
+      ],
+      "representative": 8,
+      "label": "top009"
+    },
+    {
+      "type": "hollow",
+      "set": "surface",
+      "atoms": [
+        65,
+        63,
+        66
+      ],
+      "xy": [
+        7.462017557830539,
+        3.383955601446768
+      ],
+      "representative": 9,
+      "label": "hollow001"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        63,
+        65
+      ],
+      "xy": [
+        7.208181393682894,
+        2.456200183298808
+      ],
+      "representative": 10,
+      "label": "bridge001"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        65,
+        66
+      ],
+      "xy": [
+        6.895730024365566,
+        3.784482371804674
+      ],
+      "representative": 11,
+      "label": "bridge002"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        63,
+        66
+      ],
+      "xy": [
+        8.282141255443161,
+        3.9111842492368227
+      ],
+      "representative": 12,
+      "label": "bridge003"
+    },
+    {
+      "type": "hollow",
+      "set": "surface",
+      "atoms": [
+        61,
+        63,
+        60
+      ],
+      "xy": [
+        0.587887095613274,
+        1.0185521591061164
+      ],
+      "representative": 13,
+      "label": "hollow002"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        61,
+        63
+      ],
+      "xy": [
+        1.2263132667819132,
+        1.5599403081770415
+      ],
+      "representative": 14,
+      "label": "bridge004"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        60,
+        61
+      ],
+      "xy": [
+        0.6912694007573548,
+        0.2363772082936961
+      ],
+      "representative": 15,
+      "label": "bridge005"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        60,
+        63
+      ],
+      "xy": [
+        -0.15392138069944597,
+        1.2593389608476115
+      ],
+      "representative": 16,
+      "label": "bridge006"
+    },
+    {
+      "type": "hollow",
+      "set": "surface",
+      "atoms": [
+        68,
+        65,
+        66
+      ],
+      "xy": [
+        6.335126167538458,
+        4.208856842849774
+      ],
+      "representative": 17,
+      "label": "hollow003"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        65,
+        68
+      ],
+      "xy": [
+        5.517844308244769,
+        3.693552045403317
+      ],
+      "representative": 18,
+      "label": "bridge007"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        66,
+        68
+      ],
+      "xy": [
+        6.591804170005036,
+        5.148536111341332
+      ],
+      "representative": 19,
+      "label": "bridge008"
+    },
+    {
+      "type": "hollow",
+      "set": "surface",
+      "atoms": [
+        60,
+        68,
+        66
+      ],
+      "xy": [
+        6.902704410907148,
+        6.119675879374602
+      ],
+      "representative": 20,
+      "label": "hollow004"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        60,
+        68
+      ],
+      "xy": [
+        6.369211673297805,
+        6.559780600190558
+      ],
+      "representative": 21,
+      "label": "bridge009"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        60,
+        66
+      ],
+      "xy": [
+        7.747097389418602,
+        6.650710926591914
+      ],
+      "representative": 22,
+      "label": "bridge010"
+    },
+    {
+      "type": "hollow",
+      "set": "surface",
+      "atoms": [
+        68,
+        60,
+        62
+      ],
+      "xy": [
+        5.828875933076204,
+        6.990298034937048
+      ],
+      "representative": 23,
+      "label": "hollow005"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        62,
+        68
+      ],
+      "xy": [
+        4.98106145325862,
+        6.454469344685003
+      ],
+      "representative": 24,
+      "label": "bridge011"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        60,
+        62
+      ],
+      "xy": [
+        6.136354672672187,
+        7.9566441599355855
+      ],
+      "representative": 25,
+      "label": "bridge012"
+    },
+    {
+      "type": "hollow",
+      "set": "surface",
+      "atoms": [
+        60,
+        63,
+        65
+      ],
+      "xy": [
+        7.3136225600257205,
+        1.6160587425206272
+      ],
+      "representative": 26,
+      "label": "hollow006"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        60,
+        65
+      ],
+      "xy": [
+        6.673137527658335,
+        1.1326370834154624
+      ],
+      "representative": 27,
+      "label": "bridge013"
+    },
+    {
+      "type": "hollow",
+      "set": "surface",
+      "atoms": [
+        61,
+        64,
+        63
+      ],
+      "xy": [
+        1.8383717894399678,
+        2.109160422871423
+      ],
+      "representative": 28,
+      "label": "hollow007"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        61,
+        64
+      ],
+      "xy": [
+        2.566996441497395,
+        1.872289603941656
+      ],
+      "representative": 29,
+      "label": "bridge014"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        63,
+        64
+      ],
+      "xy": [
+        1.7218056600405944,
+        2.8952513564955717
+      ],
+      "representative": 30,
+      "label": "bridge015"
+    },
+    {
+      "type": "hollow",
+      "set": "surface",
+      "atoms": [
+        68,
+        64,
+        65
+      ],
+      "xy": [
+        4.699392483748539,
+        3.53156824768894
+      ],
+      "representative": 31,
+      "label": "hollow008"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        64,
+        68
+      ],
+      "xy": [
+        4.138203644320157,
+        4.132603218600081
+      ],
+      "representative": 32,
+      "label": "bridge016"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        64,
+        65
+      ],
+      "xy": [
+        4.442129498680688,
+        2.7685494790634224
+      ],
+      "representative": 33,
+      "label": "bridge017"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        64,
+        66
+      ],
+      "xy": [
+        1.4093542907232663,
+        4.2235335450014375
+      ],
+      "representative": 34,
+      "label": "bridge018"
+    },
+    {
+      "type": "hollow",
+      "set": "surface",
+      "atoms": [
+        62,
+        60,
+        65
+      ],
+      "xy": [
+        6.031493169316558,
+        0.6634758389280272
+      ],
+      "representative": 35,
+      "label": "hollow009"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        62,
+        65
+      ],
+      "xy": [
+        5.284987307619151,
+        1.0273258279099078
+      ],
+      "representative": 36,
+      "label": "bridge019"
+    },
+    {
+      "type": "hollow",
+      "set": "surface",
+      "atoms": [
+        64,
+        62,
+        65
+      ],
+      "xy": [
+        4.54415448333146,
+        1.7540841026933338
+      ],
+      "representative": 37,
+      "label": "hollow010"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        62,
+        64
+      ],
+      "xy": [
+        3.905346643694539,
+        1.4663770011066715
+      ],
+      "representative": 38,
+      "label": "bridge020"
+    },
+    {
+      "type": "hollow",
+      "set": "surface",
+      "atoms": [
+        62,
+        64,
+        61
+      ],
+      "xy": [
+        3.2940657785425973,
+        1.156577519278823
+      ],
+      "representative": 39,
+      "label": "hollow011"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        61,
+        62
+      ],
+      "xy": [
+        3.409854250435858,
+        0.1310659527881415
+      ],
+      "representative": 40,
+      "label": "bridge021"
+    },
+    {
+      "type": "hollow",
+      "set": "surface",
+      "atoms": [
+        67,
+        64,
+        68
+      ],
+      "xy": [
+        3.5938500655441588,
+        4.749530115577582
+      ],
+      "representative": 41,
+      "label": "hollow012"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        64,
+        67
+      ],
+      "xy": [
+        2.7838158713741192,
+        4.595492280896386
+      ],
+      "representative": 42,
+      "label": "bridge022"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        67,
+        68
+      ],
+      "xy": [
+        3.8595306809382004,
+        5.5204948472362805
+      ],
+      "representative": 43,
+      "label": "bridge023"
+    },
+    {
+      "type": "hollow",
+      "set": "surface",
+      "atoms": [
+        67,
+        62,
+        61
+      ],
+      "xy": [
+        3.1082838029546256,
+        7.499291641354206
+      ],
+      "representative": 44,
+      "label": "hollow013"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        62,
+        67
+      ],
+      "xy": [
+        3.6266736803125816,
+        6.917358406981309
+      ],
+      "representative": 45,
+      "label": "bridge024"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        61,
+        67
+      ],
+      "xy": [
+        2.288323478115438,
+        7.323271009816294
+      ],
+      "representative": 46,
+      "label": "bridge025"
+    },
+    {
+      "type": "hollow",
+      "set": "surface",
+      "atoms": [
+        67,
+        68,
+        62
+      ],
+      "xy": [
+        4.155755271503135,
+        6.297440866300864
+      ],
+      "representative": 47,
+      "label": "hollow014"
+    },
+    {
+      "type": "hollow",
+      "set": "surface",
+      "atoms": [
+        64,
+        67,
+        66
+      ],
+      "xy": [
+        1.7746171631462317,
+        4.810150333178487
+      ],
+      "representative": 48,
+      "label": "hollow015"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        66,
+        67
+      ],
+      "xy": [
+        1.1306813273413092,
+        5.611425173637638
+      ],
+      "representative": 49,
+      "label": "bridge026"
+    },
+    {
+      "type": "hollow",
+      "set": "surface",
+      "atoms": [
+        60,
+        67,
+        61
+      ],
+      "xy": [
+        1.2958939031689571,
+        7.569499145024576
+      ],
+      "representative": 50,
+      "label": "hollow016"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        60,
+        67
+      ],
+      "xy": [
+        0.9080888306340789,
+        7.022669662486864
+      ],
+      "representative": 51,
+      "label": "bridge027"
+    },
+    {
+      "type": "hollow",
+      "set": "surface",
+      "atoms": [
+        67,
+        60,
+        66
+      ],
+      "xy": [
+        0.524132469319538,
+        6.428268587572139
+      ],
+      "representative": 52,
+      "label": "hollow017"
+    }
+  ],
+  "groups": {
+    "surface/top/Ag": {
+      "members": [
+        "top001",
+        "top002",
+        "top003",
+        "top004",
+        "top005",
+        "top006",
+        "top007",
+        "top008",
+        "top009"
+      ],
+      "chosen": "top002"
+    },
+    "surface/hollow/Ag-Ag-Ag": {
+      "members": [
+        "hollow001",
+        "hollow002",
+        "hollow003",
+        "hollow006",
+        "hollow007",
+        "hollow008",
+        "hollow009",
+        "hollow012",
+        "hollow013",
+        "hollow014"
+      ],
+      "chosen": "hollow013"
+    },
+    "surface/bridge/Ag-Ag": {
+      "members": [
+        "bridge001",
+        "bridge002",
+        "bridge003",
+        "bridge004",
+        "bridge005",
+        "bridge006",
+        "bridge007",
+        "bridge008",
+        "bridge010",
+        "bridge011",
+        "bridge012",
+        "bridge013",
+        "bridge014",
+        "bridge015",
+        "bridge016",
+        "bridge017",
+        "bridge019",
+        "bridge021",
+        "bridge022",
+        "bridge023",
+        "bridge024",
+        "bridge025",
+        "bridge026"
+      ],
+      "chosen": "bridge005"
+    },
+    "surface/hollow-long/Ag-Ag-Ag": {
+      "members": [
+        "hollow004",
+        "hollow005",
+        "hollow010",
+        "hollow011",
+        "hollow015",
+        "hollow016",
+        "hollow017"
+      ],
+      "chosen": "hollow011"
+    },
+    "surface/bridge-long/Ag-Ag": {
+      "members": [
+        "bridge009",
+        "bridge018",
+        "bridge020",
+        "bridge027"
+      ],
+      "chosen": "bridge009"
+    }
+  }
+}

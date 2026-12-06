@@ -1,0 +1,45 @@
+{
+  "name": "SrTaO2N_f001_Cr2O3-on-Ag/md4000",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 2.1303865909576416,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 207,
+      "hessian_resets": 0,
+      "energy_eV": -604.6617203985636,
+      "fmax_eV_ang": 0.0019889515824615955,
+      "elapsed_s": 15.127292394638062,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 15.189297437667847,
+  "energy_eV": -604.6617203985636,
+  "fmax_eV_ang": 0.0019889515824615955,
+  "steps": 207,
+  "hessian_resets": 0,
+  "junction_leash_max_strain_ang": 0.014864745945636137,
+  "substrate_tether_max_strain_ang": 0.0
+}

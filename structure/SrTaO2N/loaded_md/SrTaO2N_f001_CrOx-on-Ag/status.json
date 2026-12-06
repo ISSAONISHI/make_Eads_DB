@@ -1,0 +1,418 @@
+{
+  "name": "SrTaO2N_f001_CrOx-on-Ag",
+  "substrate": "SrTaO2N",
+  "cocatalyst": "CrOx-on-Ag",
+  "status": "converged",
+  "adopt": true,
+  "oxide_surface": true,
+  "chosen": "03b-stripped:OH/metal_hollow002",
+  "chosen_relax_route": "uma",
+  "energy_eV": -637.7513250972884,
+  "energy_02b_relaxed_eV": -634.4896710401189,
+  "dE_vs_02b_relaxed_eV": -3.261654057169494,
+  "candidates": {
+    "02b": {
+      "status": "converged",
+      "relax_route": "uma",
+      "route_reason": null,
+      "energy_eV": -634.4896710401189,
+      "fmax_eV_ang": 0.0013445044169202447,
+      "steps": 0,
+      "junction_leash_max_strain_ang": 0.014658049996770561,
+      "substrate_tether_max_strain_ang": 0.0
+    },
+    "md1000": {
+      "status": "converged",
+      "relax_route": "uma",
+      "route_reason": null,
+      "energy_eV": -634.4896170022571,
+      "fmax_eV_ang": 0.0016916593303903937,
+      "steps": 263,
+      "junction_leash_max_strain_ang": 0.014671047653123992,
+      "substrate_tether_max_strain_ang": 0.0
+    },
+    "md2000": {
+      "status": "converged",
+      "relax_route": "uma",
+      "route_reason": null,
+      "energy_eV": -634.4952015745594,
+      "fmax_eV_ang": 0.0018655679887160659,
+      "steps": 317,
+      "junction_leash_max_strain_ang": 0.01594477764161173,
+      "substrate_tether_max_strain_ang": 0.0
+    },
+    "md3000": {
+      "status": "converged",
+      "relax_route": "uma",
+      "route_reason": null,
+      "energy_eV": -634.5270551593394,
+      "fmax_eV_ang": 0.001965899020433426,
+      "steps": 286,
+      "junction_leash_max_strain_ang": 0.013993730859639175,
+      "substrate_tether_max_strain_ang": 0.0
+    },
+    "md4000": {
+      "status": "converged",
+      "relax_route": "uma",
+      "route_reason": null,
+      "energy_eV": -634.5479610352639,
+      "fmax_eV_ang": 0.0019687230233103037,
+      "steps": 237,
+      "junction_leash_max_strain_ang": 0.012922318035307523,
+      "substrate_tether_max_strain_ang": 0.0
+    },
+    "md5000": {
+      "status": "converged",
+      "relax_route": "uma",
+      "route_reason": null,
+      "energy_eV": -635.7569185972222,
+      "fmax_eV_ang": 0.001863609068095684,
+      "steps": 495,
+      "junction_leash_max_strain_ang": 0.024084068893527988,
+      "substrate_tether_max_strain_ang": 0.0
+    },
+    "03b-stripped:OOH/metal_hollow003": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -635.9876166230152
+    },
+    "03b-stripped:OH/metal_hollow002": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -637.7513250972884
+    }
+  },
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax": 0.002,
+    "max_steps": 3000,
+    "md": {
+      "thermostat": "Langevin",
+      "temperature_K": 298.0,
+      "timestep_fs": 1.0,
+      "steps": 5000,
+      "friction_per_fs": 0.01,
+      "snapshots": 5,
+      "seed": 0
+    }
+  },
+  "junction_leash": {
+    "pairs": [
+      [
+        60,
+        48,
+        2.0,
+        3.0
+      ],
+      [
+        61,
+        57,
+        2.0,
+        3.0
+      ],
+      [
+        62,
+        58,
+        2.0,
+        3.0
+      ],
+      [
+        63,
+        51,
+        2.0,
+        3.0
+      ],
+      [
+        64,
+        52,
+        2.0,
+        3.0
+      ],
+      [
+        65,
+        50,
+        2.0,
+        3.0
+      ],
+      [
+        66,
+        51,
+        2.0,
+        3.0
+      ],
+      [
+        67,
+        49,
+        2.0,
+        3.0
+      ],
+      [
+        68,
+        55,
+        2.0,
+        3.0
+      ]
+    ],
+    "k": 20.0
+  },
+  "substrate_tether": {
+    "entries": [
+      [
+        20,
+        11.620490436920905,
+        -1.0,
+        1.0
+      ],
+      [
+        21,
+        11.619269828863386,
+        -1.0,
+        1.0
+      ],
+      [
+        22,
+        11.619279617993424,
+        -1.0,
+        1.0
+      ],
+      [
+        23,
+        11.62047726772508,
+        -1.0,
+        1.0
+      ],
+      [
+        24,
+        11.630204505476541,
+        -1.0,
+        1.0
+      ],
+      [
+        25,
+        11.540486237262927,
+        -1.0,
+        1.0
+      ],
+      [
+        26,
+        11.540483663718556,
+        -1.0,
+        1.0
+      ],
+      [
+        27,
+        11.63020252753242,
+        -1.0,
+        1.0
+      ],
+      [
+        28,
+        13.424049317291397,
+        -1.0,
+        1.0
+      ],
+      [
+        29,
+        13.58472926597251,
+        -1.0,
+        1.0
+      ],
+      [
+        30,
+        13.683612222219153,
+        -1.0,
+        1.0
+      ],
+      [
+        31,
+        13.424036641855443,
+        -1.0,
+        1.0
+      ],
+      [
+        32,
+        13.651331056192527,
+        -1.0,
+        1.0
+      ],
+      [
+        33,
+        13.537520581654297,
+        -1.0,
+        1.0
+      ],
+      [
+        34,
+        13.876972981539407,
+        -1.0,
+        1.0
+      ],
+      [
+        35,
+        13.876958159581687,
+        -1.0,
+        1.0
+      ],
+      [
+        36,
+        13.572835070010964,
+        -1.0,
+        1.0
+      ],
+      [
+        37,
+        13.576002578922024,
+        -1.0,
+        1.0
+      ],
+      [
+        38,
+        13.576016566933426,
+        -1.0,
+        1.0
+      ],
+      [
+        39,
+        13.572819979332,
+        -1.0,
+        1.0
+      ],
+      [
+        40,
+        15.639184280228548,
+        -1.0,
+        1.0
+      ],
+      [
+        41,
+        15.640201848137758,
+        -1.0,
+        1.0
+      ],
+      [
+        42,
+        15.640194585659495,
+        -1.0,
+        1.0
+      ],
+      [
+        43,
+        15.639167704467358,
+        -1.0,
+        1.0
+      ],
+      [
+        44,
+        15.664168441747915,
+        -1.0,
+        1.0
+      ],
+      [
+        45,
+        15.823275060675284,
+        -1.0,
+        1.0
+      ],
+      [
+        46,
+        15.82323065226712,
+        -1.0,
+        1.0
+      ],
+      [
+        47,
+        15.66419428875682,
+        -1.0,
+        1.0
+      ],
+      [
+        48,
+        17.629771893585627,
+        -1.0,
+        1.0
+      ],
+      [
+        49,
+        17.57735126294984,
+        -1.0,
+        1.0
+      ],
+      [
+        50,
+        17.577345415785075,
+        -1.0,
+        1.0
+      ],
+      [
+        51,
+        17.70689483495493,
+        -1.0,
+        1.0
+      ],
+      [
+        52,
+        17.791044317088165,
+        -1.0,
+        1.0
+      ],
+      [
+        53,
+        17.506426224170582,
+        -1.0,
+        1.0
+      ],
+      [
+        54,
+        17.447052679990442,
+        -1.0,
+        1.0
+      ],
+      [
+        55,
+        17.79096639362696,
+        -1.0,
+        1.0
+      ],
+      [
+        56,
+        17.53607702138676,
+        -1.0,
+        1.0
+      ],
+      [
+        57,
+        17.5372832344569,
+        -1.0,
+        1.0
+      ],
+      [
+        58,
+        17.537176878927916,
+        -1.0,
+        1.0
+      ],
+      [
+        59,
+        17.536195741545043,
+        -1.0,
+        1.0
+      ]
+    ],
+    "k": 20.0
+  },
+  "source": "loaded/SrTaO2N_f001_CrOx-on-Ag/final.traj",
+  "elapsed_s": 414.06070041656494,
+  "replaced": "02c 03b-stripped:OOH/metal_hollow003",
+  "dE_vs_replaced_eV": -1.7637084742731304
+}

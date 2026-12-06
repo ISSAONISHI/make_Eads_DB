@@ -1,0 +1,184 @@
+
+##### 2026-12-06 11:34:13 C:\Users\DCE_M\anaconda3\envs\uma_env\python.exe C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\02c_equilibrate_oxides.py --substrates SrTaO2N --include-metals --cocatalysts Fe Co Ni Cu Ru Rh Pd Ag Os Ir Pt Au
+SrTaO2N: 12 surface(s): SrTaO2N_f001_Fe, SrTaO2N_f001_Co, SrTaO2N_f001_Ni, SrTaO2N_f001_Cu, SrTaO2N_f001_Ru, SrTaO2N_f001_Rh, SrTaO2N_f001_Pd, SrTaO2N_f001_Ag, SrTaO2N_f001_Os, SrTaO2N_f001_Ir, SrTaO2N_f001_Pt, SrTaO2N_f001_Au
+
+=== SrTaO2N_f001_Fe (69 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+W1206 11:34:17.970000 89568 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\02c_equilibrate_oxides.py:110: DeprecationWarning: Use thermalize_momenta
+  MaxwellBoltzmannDistribution(atoms, temperature_K=args.temperature,
+Warp 1.18.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.3
+   Devices:
+     "cpu"      : "AMD64 Family 26 Model 8 Stepping 1, AuthenticAMD"
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (32 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\DCE_M\AppData\Local\NVIDIA\warp\Cache\1.18.0
+  MD step 1000: T = 305 K
+  MD step 2000: T = 337 K
+  MD step 3000: T = 319 K
+  MD step 4000: T = 309 K
+  MD step 5000: T = 329 K
+  02b     converged   (uma) E=-551.005052781133
+  md1000  converged   (uma) E=-551.0050272395068
+  md2000  converged   (uma) E=-551.0208529240027
+  md3000  converged   (uma) E=-551.0050454221052
+  md4000  converged   (uma) E=-551.0208312318681
+  md5000  converged   (uma) E=-551.0050328237692
+  -> md2000: E = -551.0209 eV (-0.0158 eV vs 02b relaxed), 355 s -> not adopted (03a / 03b keep the 02b structure)
+
+=== SrTaO2N_f001_Co (69 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 313 K
+  MD step 2000: T = 329 K
+  MD step 3000: T = 294 K
+  MD step 4000: T = 304 K
+  MD step 5000: T = 277 K
+  02b     converged   (uma) E=-547.9453376934518
+  md1000  converged   (uma) E=-548.0237884204518
+  md2000  converged   (uma) E=-548.0232743983518
+  md3000  converged   (uma) E=-548.0232536460929
+  md4000  converged   (uma) E=-548.0237947246188
+  md5000  converged   (uma) E=-548.0237875055725
+  -> md4000: E = -548.0238 eV (-0.0785 eV vs 02b relaxed), 342 s -> not adopted (03a / 03b keep the 02b structure)
+
+=== SrTaO2N_f001_Ni (69 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 306 K
+  MD step 2000: T = 340 K
+  MD step 3000: T = 319 K
+  MD step 4000: T = 341 K
+  MD step 5000: T = 302 K
+  02b     converged   (uma) E=-523.8598293344945
+  md1000  converged   (uma) E=-523.8755789540382
+  md2000  converged   (uma) E=-523.7995045331387
+  md3000  converged   (uma) E=-523.859853601289
+  md4000  converged   (uma) E=-523.8755646759244
+  md5000  converged   (uma) E=-523.875571385038
+  -> md1000: E = -523.8756 eV (-0.0157 eV vs 02b relaxed), 337 s -> not adopted (03a / 03b keep the 02b structure)
+
+=== SrTaO2N_f001_Cu (69 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 324 K
+  MD step 2000: T = 349 K
+  MD step 3000: T = 314 K
+  MD step 4000: T = 342 K
+  MD step 5000: T = 321 K
+  02b     converged   (uma) E=-540.2733663519656
+  md1000  converged   (uma) E=-540.4913011762222
+  md2000  converged   (uma) E=-540.611153514249
+  md3000  converged   (uma) E=-540.6487999088238
+  md4000  converged   (uma) E=-540.6487924373107
+  md5000  converged   (uma) E=-540.636422876276
+  -> md3000: E = -540.6488 eV (-0.3754 eV vs 02b relaxed), 350 s
+
+=== SrTaO2N_f001_Ru (69 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 346 K
+  MD step 2000: T = 371 K
+  MD step 3000: T = 270 K
+  MD step 4000: T = 329 K
+  MD step 5000: T = 305 K
+  02b     converged   (uma) E=-581.0757199955525
+  md1000  converged   (uma) E=-581.2132905080855
+  md2000  converged   (uma) E=-581.2132456640092
+  md3000  converged   (uma) E=-581.2131659145438
+  md4000  converged   (uma) E=-581.213213158303
+  md5000  converged   (uma) E=-581.2132328956958
+  -> md1000: E = -581.2133 eV (-0.1376 eV vs 02b relaxed), 332 s
+
+=== SrTaO2N_f001_Rh (69 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 339 K
+  MD step 2000: T = 340 K
+  MD step 3000: T = 305 K
+  MD step 4000: T = 332 K
+  MD step 5000: T = 340 K
+  02b     converged   (uma) E=-569.708468653432
+  md1000  converged   (uma) E=-570.4611652754784
+  md2000  converged   (uma) E=-570.4611433883697
+  md3000  converged   (uma) E=-570.4611071331589
+  md4000  converged   (uma) E=-570.4611614759802
+  md5000  converged   (uma) E=-570.4611662753463
+  -> md5000: E = -570.4612 eV (-0.7527 eV vs 02b relaxed), 331 s
+
+=== SrTaO2N_f001_Pd (69 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 309 K
+  MD step 2000: T = 348 K
+  MD step 3000: T = 318 K
+  MD step 4000: T = 331 K
+  MD step 5000: T = 346 K
+  02b     converged   (uma) E=-555.7065508093664
+  md1000  converged   (uma) E=-555.8669462918198
+  md2000  converged   (uma) E=-555.7777785604901
+  md3000  converged   (uma) E=-555.86699724009
+  md4000  converged   (uma) E=-555.867022001819
+  md5000  converged   (uma) E=-555.86694424709
+  -> md4000: E = -555.8670 eV (-0.1605 eV vs 02b relaxed), 344 s
+
+=== SrTaO2N_f001_Ag (69 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 331 K
+  MD step 2000: T = 367 K
+  MD step 3000: T = 302 K
+  MD step 4000: T = 348 K
+  MD step 5000: T = 356 K
+  02b     converged   (uma) E=-533.9177463881766
+  md1000  converged   (uma) E=-533.9177620836033
+  md2000  converged   (uma) E=-533.9337281245587
+  md3000  converged   (uma) E=-533.9336766513578
+  md4000  converged   (uma) E=-533.9286901350551
+  md5000  converged   (uma) E=-533.9337222353366
+  -> md2000: E = -533.9337 eV (-0.0160 eV vs 02b relaxed), 381 s -> not adopted (03a / 03b keep the 02b structure)
+
+=== SrTaO2N_f001_Os (69 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 352 K
+  MD step 2000: T = 338 K
+  MD step 3000: T = 304 K
+  MD step 4000: T = 317 K
+  MD step 5000: T = 284 K
+  02b     converged   (uma) E=-595.9070120482389
+  md1000  converged   (uma) E=-595.9070895280045
+  md2000  converged   (uma) E=-595.9008991257294
+  md3000  converged   (uma) E=-595.9070414743521
+  md4000  converged   (uma) E=-595.9069458969773
+  md5000  converged   (uma) E=-595.9070094785784
+  -> md1000: E = -595.9071 eV (-0.0001 eV vs 02b relaxed), 374 s -> not adopted (03a / 03b keep the 02b structure)
+
+=== SrTaO2N_f001_Ir (69 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 338 K
+  MD step 2000: T = 356 K
+  MD step 3000: T = 312 K
+  MD step 4000: T = 307 K
+  MD step 5000: T = 295 K
+  02b     converged   (uma) E=-580.9311471932531
+  md1000  converged   (uma) E=-580.931276691147
+  md2000  converged   (uma) E=-580.9312122746561
+  md3000  converged   (uma) E=-580.9312095150207
+  md4000  converged   (uma) E=-580.9312400309897
+  md5000  converged   (uma) E=-580.9312486648487
+  -> md1000: E = -580.9313 eV (-0.0001 eV vs 02b relaxed), 391 s -> not adopted (03a / 03b keep the 02b structure)
+
+=== SrTaO2N_f001_Pt (69 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 319 K
+  MD step 2000: T = 354 K
+  MD step 3000: T = 279 K
+  MD step 4000: T = 325 K
+  MD step 5000: T = 303 K
+  02b     converged   (uma) E=-563.5215305890936
+  md1000  converged   (uma) E=-563.5829046718436
+  md2000  converged   (uma) E=-563.582945336472
+  md3000  converged   (uma) E=-563.582900962334
+  md4000  converged   (uma) E=-563.5829647939021
+  md5000  converged   (uma) E=-563.5828919635223
+  -> md4000: E = -563.5830 eV (-0.0614 eV vs 02b relaxed), 357 s -> not adopted (03a / 03b keep the 02b structure)
+
+=== SrTaO2N_f001_Au (69 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 340 K
+  MD step 2000: T = 368 K
+  MD step 3000: T = 308 K
+  MD step 4000: T = 349 K
+  MD step 5000: T = 335 K
+  02b     converged   (uma) E=-538.5331311438008
+  md1000  converged   (uma) E=-538.530814169863
+  md2000  converged   (uma) E=-538.5307978420199
+  md3000  converged   (uma) E=-538.5307639065026
+  md4000  converged   (uma) E=-538.5307629666268
+  md5000  converged   (uma) E=-538.5307722953945
+  -> 02b: E = -538.5331 eV (+0.0000 eV vs 02b relaxed), 348 s -> not adopted (03a / 03b keep the 02b structure)
+
+Manifest: C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\SrTaO2N\loaded_md\manifest.csv
+##### exit 0

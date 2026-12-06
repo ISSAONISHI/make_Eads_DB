@@ -1,0 +1,144 @@
+{
+  "surface": "SrTaO2N_f001_Cu2O",
+  "site_sets": {
+    "surface": {
+      "atoms": [
+        60,
+        63,
+        69
+      ],
+      "n_triangles": 6,
+      "counts_all": {
+        "top": 3,
+        "bridge": 9,
+        "hollow": 3
+      },
+      "n_dropped_long": 9,
+      "counts_unique": {
+        "top": 3,
+        "bridge": 3,
+        "hollow": 0
+      },
+      "symbols": [
+        "Cu",
+        "Cu",
+        "O"
+      ]
+    }
+  },
+  "site_mode": "most_exposed",
+  "n_symmetry_ops": 1,
+  "symprec_ang": 0.1,
+  "warnings": [],
+  "sites": [
+    {
+      "type": "top",
+      "set": "surface",
+      "atoms": [
+        60
+      ],
+      "xy": [
+        -0.8711935173111588,
+        0.5027721432243105
+      ],
+      "representative": 0,
+      "label": "top001"
+    },
+    {
+      "type": "top",
+      "set": "surface",
+      "atoms": [
+        63
+      ],
+      "xy": [
+        1.827006649967886,
+        0.27874010298953045
+      ],
+      "representative": 1,
+      "label": "top002"
+    },
+    {
+      "type": "top",
+      "set": "surface",
+      "atoms": [
+        69
+      ],
+      "xy": [
+        0.5113407240191511,
+        1.324671774720059
+      ],
+      "representative": 2,
+      "label": "top003"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        60,
+        69
+      ],
+      "xy": [
+        8.033543742789373,
+        0.9137219589721848
+      ],
+      "representative": 3,
+      "label": "bridge001"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        60,
+        63
+      ],
+      "xy": [
+        0.47790656632836365,
+        8.516935677583795
+      ],
+      "representative": 4,
+      "label": "bridge002"
+    },
+    {
+      "type": "bridge",
+      "set": "surface",
+      "atoms": [
+        63,
+        69
+      ],
+      "xy": [
+        1.1691736869935185,
+        0.8017059388547947
+      ],
+      "representative": 5,
+      "label": "bridge003"
+    }
+  ],
+  "groups": {
+    "surface/top/Cu": {
+      "members": [
+        "top001",
+        "top002"
+      ],
+      "chosen": "top001"
+    },
+    "surface/top/O": {
+      "members": [
+        "top003"
+      ],
+      "chosen": "top003"
+    },
+    "surface/bridge/Cu-O": {
+      "members": [
+        "bridge001",
+        "bridge003"
+      ],
+      "chosen": "bridge001"
+    },
+    "surface/bridge/Cu-Cu": {
+      "members": [
+        "bridge002"
+      ],
+      "chosen": "bridge002"
+    }
+  }
+}

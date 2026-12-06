@@ -1,0 +1,46 @@
+{
+  "name": "SrTaO2N_f001_NiO/CO/bridge010",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 10.366890907287598,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 115,
+      "hessian_resets": 0,
+      "energy_eV": -610.0791784147261,
+      "fmax_eV_ang": 0.0018851535860449076,
+      "elapsed_s": 9.926786184310913,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 9.995299816131592,
+  "energy_eV": -610.0791784147261,
+  "fmax_eV_ang": 0.0018851535860449076,
+  "steps": 115,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.03639172110073563,
+  "junction_leash_max_strain_ang": 0.03913737934102546,
+  "substrate_tether_max_strain_ang": 0.0
+}

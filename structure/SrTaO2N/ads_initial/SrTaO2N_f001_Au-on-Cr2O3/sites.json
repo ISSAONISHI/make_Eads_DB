@@ -1,0 +1,119 @@
+{
+  "surface": "SrTaO2N_f001_Au-on-Cr2O3",
+  "site_sets": {
+    "metal": {
+      "atoms": [
+        83,
+        84,
+        89
+      ],
+      "n_triangles": 6,
+      "counts_all": {
+        "top": 3,
+        "bridge": 9,
+        "hollow": 3
+      },
+      "n_dropped_long": 10,
+      "counts_unique": {
+        "top": 3,
+        "bridge": 2,
+        "hollow": 0
+      },
+      "symbols": [
+        "Au",
+        "Au",
+        "Au"
+      ]
+    }
+  },
+  "site_mode": "most_exposed",
+  "n_symmetry_ops": 1,
+  "symprec_ang": 0.1,
+  "warnings": [],
+  "sites": [
+    {
+      "type": "top",
+      "set": "metal",
+      "atoms": [
+        83
+      ],
+      "xy": [
+        1.3954703485381352,
+        -1.356318459612303
+      ],
+      "representative": 0,
+      "label": "metal_top001"
+    },
+    {
+      "type": "top",
+      "set": "metal",
+      "atoms": [
+        84
+      ],
+      "xy": [
+        3.9243179845093272,
+        -0.8377097973393096
+      ],
+      "representative": 1,
+      "label": "metal_top002"
+    },
+    {
+      "type": "top",
+      "set": "metal",
+      "atoms": [
+        89
+      ],
+      "xy": [
+        -0.11911545446403567,
+        4.696708973212781
+      ],
+      "representative": 2,
+      "label": "metal_top003"
+    },
+    {
+      "type": "bridge",
+      "set": "metal",
+      "atoms": [
+        83,
+        89
+      ],
+      "xy": [
+        0.6381774470370498,
+        5.733285034038676
+      ],
+      "representative": 3,
+      "label": "metal_bridge001"
+    },
+    {
+      "type": "bridge",
+      "set": "metal",
+      "atoms": [
+        83,
+        84
+      ],
+      "xy": [
+        2.6598941665237312,
+        7.029165426001068
+      ],
+      "representative": 4,
+      "label": "metal_bridge002"
+    }
+  ],
+  "groups": {
+    "metal/top/Au": {
+      "members": [
+        "metal_top001",
+        "metal_top002",
+        "metal_top003"
+      ],
+      "chosen": "metal_top001"
+    },
+    "metal/bridge/Au-Au": {
+      "members": [
+        "metal_bridge001",
+        "metal_bridge002"
+      ],
+      "chosen": "metal_bridge002"
+    }
+  }
+}

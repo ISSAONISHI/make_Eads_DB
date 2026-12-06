@@ -1,0 +1,63 @@
+{
+  "substrate": "SrTaO2N",
+  "task": "oc22",
+  "status": "converged",
+  "relax_route": "uma",
+  "route_reason": null,
+  "energy_eV": -349.1398016973212,
+  "energy_per_fu_eV": -43.64247521216515,
+  "n_formula_units": 8,
+  "lattice_mp_ang": [
+    8.04267605,
+    8.21228289,
+    8.11027685
+  ],
+  "lattice_ang": [
+    8.034811433999785,
+    8.213470139435376,
+    8.126179554476874
+  ],
+  "cell_angles_deg": [
+    90.0,
+    90.0,
+    90.0
+  ],
+  "volume_change_vs_mp_pct": 0.11257428748818743,
+  "stress_voigt_GPa": [
+    -0.00412101482382124,
+    -0.006184855305643388,
+    0.002936750267634813,
+    -0.004606301625887452,
+    1.3503173309205384e-05,
+    5.833842745456932e-07
+  ],
+  "fmax_eV_ang": 0.0017457244331122862,
+  "steps": 60,
+  "materials_project": "mp-2583419",
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ]
+  }
+}
