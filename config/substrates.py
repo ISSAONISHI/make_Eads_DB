@@ -17,7 +17,11 @@ Keys
   bulk_cell          "orthogonal": the bulk cell must have 90 degree angles
                      (cubic / tetragonal / orthorhombic); 00b relaxes the
                      three lattice lengths and the atoms (FrechetCellFilter,
-                     mask [T, T, T, F, F, F], as the previous 00)
+                     mask [T, T, T, F, F, F], as the previous 00).
+                     "near_orthogonal": 00b first takes the cell of the
+                     same volume closest to orthogonal and sets its angles
+                     (within bulk_angle_tol_deg, default 1.5, of 90) to 90
+                     (monoclinic BiVO4), then as "orthogonal"
   facet              facet label (pseudo-cubic for the perovskites)
   facet_source       reference for the facet
   slab               slab construction of 01a:
@@ -175,15 +179,46 @@ SUBSTRATES["TiO2"] = {
     "termination": "stoichiometric",
     "termination_source": "specification table 3-2 (Lazzeri et al. 2001)"}
 
+# BiVO4 (set 2026-12-07): monoclinic clinobisvanite (C2/c, 15; decided
+# 2026-11-30; the lowest Materials Project entry is the tetragonal
+# scheelite I4_1/a, mp-23044), computed on its near-orthogonal I2/b-type
+# cell (about 5.2 x 5.1 x 11.7 A; bulk_cell "near_orthogonal": the
+# monoclinic angle, 90.4 degrees in experiment, is set to 90 and not
+# relaxed; decided 2026-12-07). Semilocal DFT relaxes the monoclinic
+# structure towards the tetragonal one (Kweon & Hwang (2012) Phys. Rev. B
+# 86, 165209; Liu et al. (2022) Chem. Mater. 34, 5334); whether UMA oc22
+# does is seen from the 00b result.
+# Facet: normal to the long axis ("001" in the I2/b-type cell; the long
+# axis is b in the C2/c and I2/a settings, where this facet is (010)), the
+# facet on which photogenerated electrons accumulate (Li et al. (2013)
+# Nat. Commun. 4, 1432, {010}; that their {010} is this facet is the
+# usual reading of their setting and was not checked in the paper).
+# Along the long axis the structure is a stack of four BiVO4 layers per
+# period (Bi and V in one plane, the O of the VO4 tetrahedra about 0.9 A
+# above and below it; spacing about 2.9 A), so a cut between two layers
+# breaks no V-O bond and every layer is stoichiometric: one termination.
+# 2 x 2 in plane (about 10.4 x 10.2 A), 4 layers (about 10.5 A), 2 fixed:
+# 96 atoms. Low-index stoichiometric surfaces of this phase by DFT: Zhao,
+# Li & Zou (2011) RSC Adv. 1, 874.
+SUBSTRATES["BiVO4"] = {
+    "formula": "BiVO4", "mp_spacegroup": 15,
+    "bulk_cell": "near_orthogonal",
+    "facet": "001",
+    "facet_source": "Li et al. (2013) Nat. Commun. 4, 1432 ({010} in the "
+                    "setting with the long axis b)",
+    "slab": {"normal_axis": "longest", "inplane_repeat": [2, 2],
+             "planes_per_period": 4, "anchor_element": "V",
+             "plane_tol_frac": 0.40,
+             "layer_types": {"BiVO4": {"Bi": 1, "V": 1, "O": 4}},
+             "top": "BiVO4", "bottom": "BiVO4",
+             "n_layers": 4, "n_fixed_layers": 2, "vacuum_total_ang": 15.0},
+    "termination": "stoichiometric",
+    "termination_source": "cut between two BiVO4 layers (no V-O bond "
+                          "broken); decided 2026-12-07"}
+
 # Substrates whose bulk is fetched by 00a but whose slab construction is not
-# implemented yet.
-PENDING = {
-    # monoclinic clinobisvanite (C2/c, 15; decided 2026-11-30); the lowest
-    # entry is tetragonal I4_1/a (mp-23044)
-    "BiVO4": {"formula": "BiVO4", "mp_spacegroup": 15,
-              "facet": "001", "termination": "auto",
-              "termination_source": "01c: UMA surface energies"},
-}
+# implemented yet (none at present).
+PENDING = {}
 
 # order of the calculation (specification 3.9; decided 2026-11-30)
 ORDER = ["NaTaO3", "SrTiO3", "CaTiO3", "BaTiO3", "KTaO3", "TiO2",

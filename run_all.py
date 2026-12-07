@@ -15,7 +15,8 @@ Steps per substrate (each a separate process; a finished structure is
 skipped and an interrupted one resumes, so the whole command can simply be
 started again after a stop):
   00c  rutile cocatalyst bulks (once, mace_env)
-  00a  substrate bulk from the Materials Project (mace_env)
+  00a  substrate bulk from the Materials Project (mace_env); also when
+       the saved entry has another space group than config mp_spacegroup
   00b  bulk relaxation
   01c  termination from UMA surface energies (termination "auto" only)
   01a  slab
@@ -104,18 +105,29 @@ def md_state(sub):
     return out
 
 
-def need_key(path):
-    if not os.path.isfile(path) and not os.environ.get("MP_API_KEY"):
+def need_key(path, refetch=False):
+    if (refetch or not os.path.isfile(path)) and \
+            not os.environ.get("MP_API_KEY"):
         sys.exit(f"{path} has to be fetched from the Materials Project: set "
                  f"MP_API_KEY first (set MP_API_KEY=<key> in the Anaconda "
                  f"Prompt)")
 
 
+def other_spacegroup(sub):
+    """True if the saved bulk entry has another space group than config
+    mp_spacegroup asks for (00a then fetches the right one)."""
+    want = cfg.get(sub).get("mp_spacegroup")
+    meta = os.path.join(step_dir(sub, "bulk"), f"{sub}_mp.json")
+    return want is not None and os.path.isfile(meta) and \
+        read_json(meta).get("spacegroup_number") != want
+
+
 def run_substrate(sub, args):
     s = ["--substrates", sub]
     bulk_cif = os.path.join(step_dir(sub, "bulk"), f"{sub}_mp.cif")
-    if not os.path.isfile(bulk_cif):
-        need_key(bulk_cif)
+    refetch = other_spacegroup(sub)
+    if not os.path.isfile(bulk_cif) or refetch:
+        need_key(bulk_cif, refetch)
         if run("00a", mace_python() + [os.path.join(ROOT, "00a_fetch_bulk.py")]
                + s, f"{sub}_00a"):
             return "00a"

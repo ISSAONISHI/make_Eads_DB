@@ -19,6 +19,16 @@ Settings
   start: structure/<substrate>/bulk/<substrate>_mp.cif (00a), rebuilt on
     an exactly diagonal cell with the same fractional coordinates
     (bulk_cell "orthogonal": the three angles must be 90 +- 0.5 degrees).
+    bulk_cell "near_orthogonal" (added 2026-12-07, monoclinic BiVO4): the
+    Materials Project cell is first replaced by the cell of the same
+    volume (integer combinations of its vectors, coefficients -2..2) whose
+    angles are closest to 90 degrees, e.g. the C2/c cell of clinobisvanite
+    (beta about 135 degrees) by its I2/b-type cell (about 5.2 x 5.1 x
+    11.7 A, 90.4 degrees); the angles must then be within config
+    bulk_angle_tol_deg (default 1.5) of 90 and are set to exactly 90, so
+    the monoclinic angle is not relaxed (the atomic positions keep the
+    monoclinic arrangement at the start). The transformation and the
+    angles dropped are printed and recorded (start_cell in the json).
   FrechetCellFilter, mask [True, True, True, False, False, False]: the
     three lattice lengths and all atomic positions relax, the cell stays
     orthogonal (zero pressure), as the previous 00.
@@ -52,19 +62,86 @@ from calculators import (MAX_STEPS, UMA_FMAX, Calculators,  # noqa: E402
 from common import read_json, step_dir, write_csv, write_json  # noqa: E402
 
 ANGLE_TOL_DEG = 0.5
+NEAR_ANGLE_TOL_DEG = 1.5    # bulk_cell "near_orthogonal"
 ORTHO_MASK = [True, True, True, False, False, False]
 
 
+def near_orthogonal_cell(cell, tol_deg):
+    """Integer matrix M (rows: new cell vectors in units of the old ones,
+    |det| = 1, entries -2..2) of the cell of the same volume whose three
+    angles are closest to 90 degrees, all within tol_deg; None if there is
+    none. Ties: the shortest vectors. The new vectors are ordered by
+    length (shortest first) and right-handed."""
+    cell = np.array(cell, dtype=float)
+    rng = range(-2, 3)
+    combos = [(i, j, k) for i in rng for j in rng for k in rng
+              if (i, j, k) != (0, 0, 0)]
+    # one of v / -v
+    combos = [c for c in combos if c > tuple(-x for x in c)]
+    vecs = np.array(combos) @ cell
+    lens = np.linalg.norm(vecs, axis=1)
+    unit = vecs / lens[:, None]
+    cos = unit @ unit.T
+    lim = np.sin(np.deg2rad(tol_deg))
+    ok = np.abs(cos) < lim
+    best, best_key = None, None
+    n = len(combos)
+    for a in range(n):
+        for b in range(a + 1, n):
+            if not ok[a, b]:
+                continue
+            for c in range(b + 1, n):
+                if not (ok[a, c] and ok[b, c]):
+                    continue
+                m = np.array([combos[a], combos[b], combos[c]])
+                if abs(round(np.linalg.det(m))) != 1:
+                    continue
+                dev = float(np.rad2deg(np.arcsin(max(
+                    abs(cos[a, b]), abs(cos[a, c]), abs(cos[b, c])))))
+                key = (round(dev, 3), round(float(lens[[a, b, c]].sum()), 4))
+                if best_key is None or key < best_key:
+                    best, best_key = m, key
+    if best is None:
+        return None
+    best = best[np.argsort(np.linalg.norm(best @ cell, axis=1),
+                           kind="stable")]
+    if np.linalg.det(best) < 0:
+        best[2] = -best[2]
+    return best
+
+
 def load_start(path, conf):
+    """(start structure on an exactly diagonal cell, info). bulk_cell
+    "orthogonal": the cell of the file; "near_orthogonal": the cell of the
+    same volume closest to orthogonal (near_orthogonal_cell)."""
     atoms = read(path)
-    if conf["bulk_cell"] != "orthogonal":
-        raise SystemExit(f"bulk_cell {conf['bulk_cell']!r} not implemented")
+    mode = conf["bulk_cell"]
+    info = {"bulk_cell": mode,
+            "cell_mp_abc_ang": atoms.cell.lengths().tolist(),
+            "cell_mp_angles_deg": atoms.cell.angles().tolist()}
+    if mode == "orthogonal":
+        tol = ANGLE_TOL_DEG
+    elif mode == "near_orthogonal":
+        tol = float(conf.get("bulk_angle_tol_deg", NEAR_ANGLE_TOL_DEG))
+        m = near_orthogonal_cell(atoms.cell, tol)
+        if m is None:
+            raise SystemExit(f"{path}: no cell of the same volume with "
+                             f"angles within {tol} degrees of 90 (cell "
+                             f"{atoms.cell.cellpar().round(3).tolist()})")
+        new_cell = m @ np.array(atoms.cell)
+        frac = atoms.positions @ np.linalg.inv(new_cell)
+        atoms = Atoms(atoms.get_chemical_symbols(),
+                      scaled_positions=frac % 1.0, cell=new_cell, pbc=True)
+        info["cell_transformation"] = m.tolist()
+    else:
+        raise SystemExit(f"bulk_cell {mode!r} not implemented")
     angles = atoms.cell.angles()
-    if np.max(np.abs(angles - 90.0)) > ANGLE_TOL_DEG:
+    if np.max(np.abs(angles - 90.0)) > tol:
         raise SystemExit(f"{path}: cell is not orthogonal ({angles})")
+    info["angles_set_to_90_deg"] = angles.tolist()
     return Atoms(atoms.get_chemical_symbols(),
                  scaled_positions=atoms.get_scaled_positions(),
-                 cell=np.diag(atoms.cell.lengths()), pbc=True)
+                 cell=np.diag(atoms.cell.lengths()), pbc=True), info
 
 
 def n_formula_units(atoms, formula):
@@ -85,12 +162,27 @@ def relax_one(name, conf, task, calcs, args):
         print(f"[skip] {name}: {mp_cif} not found (run 00a in mace_env)")
         return None
     base = os.path.join(bdir, f"{name}_bulk_{task}")
-    atoms = load_start(mp_cif, conf)
+    want = conf.get("mp_spacegroup")
+    have = read_json(mp_meta).get("spacegroup_number") \
+        if os.path.isfile(mp_meta) else None
+    if want is not None and have is not None and have != want:
+        raise SystemExit(f"{mp_cif} is space group {have}, config asks for "
+                         f"{want}: run 00a_fetch_bulk.py --substrates "
+                         f"{name} in mace_env first (MP_API_KEY needed)")
+    atoms, start_info = load_start(mp_cif, conf)
     lengths0 = atoms.cell.lengths().tolist()
     nfu = n_formula_units(atoms, conf["formula"])
     print(f"\n=== {name} ({atoms.get_chemical_formula()}, {nfu} f.u.), "
           f"task {task}: MP lengths {np.round(lengths0, 4).tolist()} A",
           flush=True)
+    if "cell_transformation" in start_info:
+        print(f"  near-orthogonal cell: MP cell "
+              f"{np.round(start_info['cell_mp_abc_ang'], 4).tolist()} A, "
+              f"{np.round(start_info['cell_mp_angles_deg'], 3).tolist()} "
+              f"deg -> transformation {start_info['cell_transformation']}, "
+              f"angles "
+              f"{np.round(start_info['angles_set_to_90_deg'], 3).tolist()} "
+              f"deg set to 90", flush=True)
     mp = read_json(mp_meta) if os.path.isfile(mp_meta) else {}
     st = relax_with_route(
         atoms, os.path.join(bdir, f"relax_{task}"), calcs,
@@ -134,6 +226,7 @@ def relax_one(name, conf, task, calcs, args):
         "n_formula_units": nfu,
         "lattice_mp_ang": lengths0, "lattice_ang": lengths,
         "cell_angles_deg": final.cell.angles().tolist(),
+        "start_cell": start_info,
         "volume_change_vs_mp_pct": vol_pct,
         "stress_voigt_GPa": stress,
         "fmax_eV_ang": st.get("fmax_eV_ang"), "steps": st.get("steps"),
