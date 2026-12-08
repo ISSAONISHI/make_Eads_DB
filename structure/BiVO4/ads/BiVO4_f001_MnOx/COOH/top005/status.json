@@ -1,0 +1,46 @@
+{
+  "name": "BiVO4_f001_MnOx/COOH/top005",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 4.780571460723877,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 499,
+      "hessian_resets": 0,
+      "energy_eV": -960.185828891052,
+      "fmax_eV_ang": 0.001941900933161378,
+      "elapsed_s": 62.62602138519287,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 62.70165514945984,
+  "energy_eV": -960.185828891052,
+  "fmax_eV_ang": 0.001941900933161378,
+  "steps": 499,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.0,
+  "junction_leash_max_strain_ang": 0.04750106423862732,
+  "substrate_tether_max_strain_ang": 0.0
+}

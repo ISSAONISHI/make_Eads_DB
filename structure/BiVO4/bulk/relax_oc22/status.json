@@ -1,0 +1,73 @@
+{
+  "name": "BiVO4/bulk/oc22",
+  "substrate": "BiVO4",
+  "materials_project": {
+    "material_id": "mp-23506",
+    "energy_above_hull_eV_atom": 0.019423813333331985,
+    "spacegroup_symbol": "C2/c",
+    "spacegroup_number": 15,
+    "crystal_system": "monoclinic",
+    "n_sites": 12,
+    "formula": "BiVO4",
+    "database_version": "2026.09.28",
+    "selection": "lowest energy above hull with space group 15",
+    "saved_cell": "conventional standard",
+    "lattice_abc_ang": [
+      7.337902,
+      11.747726,
+      5.177447781268489
+    ],
+    "lattice_angles_deg": [
+      90.0,
+      134.8770044142263,
+      90.0
+    ]
+  },
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "initial_fmax_eV_ang": 0.0634590539282462,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 36,
+      "hessian_resets": 0,
+      "energy_eV": -163.99199110716614,
+      "fmax_eV_ang": 0.0012222559911006033,
+      "elapsed_s": 2.61547589302063,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 17.439942121505737,
+  "energy_eV": -163.99199110716614,
+  "fmax_eV_ang": 0.0012222559911006033,
+  "steps": 36,
+  "hessian_resets": 0
+}

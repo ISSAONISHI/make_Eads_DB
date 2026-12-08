@@ -1,0 +1,46 @@
+{
+  "name": "BiVO4_f001_NiO/md1000",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 3.116579055786133,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 159,
+      "hessian_resets": 0,
+      "energy_eV": -788.7216168804913,
+      "fmax_eV_ang": 0.0018249243730679154,
+      "elapsed_s": 18.45450520515442,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 18.530503511428833,
+  "energy_eV": -788.7216168804913,
+  "fmax_eV_ang": 0.0018249243730679154,
+  "steps": 159,
+  "hessian_resets": 0,
+  "junction_leash_max_strain_ang": 0.030523631892494407,
+  "substrate_tether_max_strain_ang": 0.0,
+  "layer_restraint_max_strain_ang": null
+}

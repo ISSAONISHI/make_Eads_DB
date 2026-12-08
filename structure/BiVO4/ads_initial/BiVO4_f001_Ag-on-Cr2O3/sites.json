@@ -1,0 +1,52 @@
+{
+  "surface": "BiVO4_f001_Ag-on-Cr2O3",
+  "site_sets": {
+    "metal": {
+      "atoms": [
+        140
+      ],
+      "n_triangles": 2,
+      "counts_all": {
+        "top": 1,
+        "bridge": 3,
+        "hollow": 0
+      },
+      "n_dropped_long": 3,
+      "counts_unique": {
+        "top": 1,
+        "bridge": 0,
+        "hollow": 0
+      },
+      "symbols": [
+        "Ag"
+      ]
+    }
+  },
+  "site_mode": "most_exposed",
+  "n_symmetry_ops": 1,
+  "symprec_ang": 0.1,
+  "warnings": [],
+  "sites": [
+    {
+      "type": "top",
+      "set": "metal",
+      "atoms": [
+        140
+      ],
+      "xy": [
+        2.160261145024091,
+        2.039602761867354
+      ],
+      "representative": 0,
+      "label": "metal_top001"
+    }
+  ],
+  "groups": {
+    "metal/top/Ag": {
+      "members": [
+        "metal_top001"
+      ],
+      "chosen": "metal_top001"
+    }
+  }
+}

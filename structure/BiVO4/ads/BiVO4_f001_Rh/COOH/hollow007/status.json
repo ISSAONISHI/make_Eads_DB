@@ -1,0 +1,46 @@
+{
+  "name": "BiVO4_f001_Rh/COOH/hollow007",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 33.688987731933594,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 190,
+      "hessian_resets": 0,
+      "energy_eV": -769.550836436269,
+      "fmax_eV_ang": 0.0019888372626155615,
+      "elapsed_s": 19.19802737236023,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 19.26902985572815,
+  "energy_eV": -769.550836436269,
+  "fmax_eV_ang": 0.0019888372626155615,
+  "steps": 190,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.08122447553419576,
+  "junction_leash_max_strain_ang": 0.03873486716630836,
+  "substrate_tether_max_strain_ang": 0.0
+}

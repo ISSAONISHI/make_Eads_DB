@@ -1,0 +1,46 @@
+{
+  "name": "BiVO4_f001_Co/CO2/bridge032",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 29.58190155029297,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 235,
+      "hessian_resets": 0,
+      "energy_eV": -731.6841435188122,
+      "fmax_eV_ang": 0.0017088931053876877,
+      "elapsed_s": 40.497304916381836,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 40.64430332183838,
+  "energy_eV": -731.6841435188122,
+  "fmax_eV_ang": 0.0017088931053876877,
+  "steps": 235,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.054156183976990846,
+  "junction_leash_max_strain_ang": 0.009270512445558765,
+  "substrate_tether_max_strain_ang": 0.00581611809826299
+}

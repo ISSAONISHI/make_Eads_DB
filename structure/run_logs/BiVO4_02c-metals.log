@@ -1,0 +1,184 @@
+
+##### 2026-12-08 14:56:05 C:\Users\DCE_M\anaconda3\envs\uma_env\python.exe C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\02c_equilibrate_oxides.py --substrates BiVO4 --include-metals --cocatalysts Fe Co Ni Cu Ru Rh Pd Ag Os Ir Pt Au
+BiVO4: 12 surface(s): BiVO4_f001_Fe, BiVO4_f001_Co, BiVO4_f001_Ni, BiVO4_f001_Cu, BiVO4_f001_Ru, BiVO4_f001_Rh, BiVO4_f001_Pd, BiVO4_f001_Ag, BiVO4_f001_Os, BiVO4_f001_Ir, BiVO4_f001_Pt, BiVO4_f001_Au
+
+=== BiVO4_f001_Fe (112 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+W1208 14:56:11.336000 90552 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\02c_equilibrate_oxides.py:110: DeprecationWarning: Use thermalize_momenta
+  MaxwellBoltzmannDistribution(atoms, temperature_K=args.temperature,
+Warp 1.18.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.3
+   Devices:
+     "cpu"      : "AMD64 Family 26 Model 8 Stepping 1, AuthenticAMD"
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (32 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\DCE_M\AppData\Local\NVIDIA\warp\Cache\1.18.0
+  MD step 1000: T = 336 K
+  MD step 2000: T = 265 K
+  MD step 3000: T = 286 K
+  MD step 4000: T = 266 K
+  MD step 5000: T = 309 K
+  02b     converged   (uma) E=-716.7192076875111
+  md1000  converged   (uma) E=-718.1337426935823
+  md2000  converged   (uma) E=-718.5186329462522
+  md3000  converged   (uma) E=-718.5338840891425
+  md4000  converged   (uma) E=-719.355948040566
+  md5000  converged   (uma) E=-719.4033577554486
+  -> md5000: E = -719.4034 eV (-2.6842 eV vs 02b relaxed), 486 s
+
+=== BiVO4_f001_Co (112 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 344 K
+  MD step 2000: T = 311 K
+  MD step 3000: T = 319 K
+  MD step 4000: T = 287 K
+  MD step 5000: T = 318 K
+  02b     converged   (uma) E=-706.5042233387845
+  md1000  converged   (uma) E=-708.1022629096998
+  md2000  converged   (uma) E=-708.1332198979163
+  md3000  converged   (uma) E=-708.1724418743639
+  md4000  converged   (uma) E=-708.1725038061829
+  md5000  converged   (uma) E=-708.1427010055025
+  -> md4000: E = -708.1725 eV (-1.6683 eV vs 02b relaxed), 616 s
+
+=== BiVO4_f001_Ni (112 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 321 K
+  MD step 2000: T = 331 K
+  MD step 3000: T = 314 K
+  MD step 4000: T = 250 K
+  MD step 5000: T = 318 K
+  02b     converged   (uma) E=-663.99154269925
+  md1000  converged   (uma) E=-665.1096775884889
+  md2000  converged   (uma) E=-665.056271123251
+  md3000  converged   (uma) E=-664.4825463622994
+  md4000  converged   (uma) E=-664.4825332590302
+  md5000  converged   (uma) E=-664.5782777840944
+  -> md1000: E = -665.1097 eV (-1.1181 eV vs 02b relaxed), 619 s
+
+=== BiVO4_f001_Cu (112 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 339 K
+  MD step 2000: T = 346 K
+  MD step 3000: T = 355 K
+  MD step 4000: T = 288 K
+  MD step 5000: T = 283 K
+  02b     converged   (uma) E=-695.0666834321029
+  md1000  converged   (uma) E=-695.9910954562906
+  md2000  converged   (uma) E=-696.0400138043896
+  md3000  converged   (uma) E=-696.1057109910764
+  md4000  converged   (uma) E=-696.0626797303191
+  md5000  converged   (uma) E=-696.3389261893619
+  -> md5000: E = -696.3389 eV (-1.2722 eV vs 02b relaxed), 544 s
+
+=== BiVO4_f001_Ru (112 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 332 K
+  MD step 2000: T = 319 K
+  MD step 3000: T = 324 K
+  MD step 4000: T = 250 K
+  MD step 5000: T = 300 K
+  02b     converged   (uma) E=-766.2818234382577
+  md1000  converged   (uma) E=-767.3008826899577
+  md2000  converged   (uma) E=-768.2724281355253
+  md3000  converged   (uma) E=-768.271055139392
+  md4000  converged   (uma) E=-768.2993425402495
+  md5000  converged   (uma) E=-768.2993894140577
+  -> md5000: E = -768.2994 eV (-2.0176 eV vs 02b relaxed), 497 s
+
+=== BiVO4_f001_Rh (112 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 357 K
+  MD step 2000: T = 302 K
+  MD step 3000: T = 303 K
+  MD step 4000: T = 266 K
+  MD step 5000: T = 290 K
+  02b     converged   (uma) E=-742.5432514347976
+  md1000  converged   (uma) E=-742.7605526702483
+  md2000  converged   (uma) E=-742.7605686031437
+  md3000  converged   (uma) E=-742.9736420995606
+  md4000  converged   (uma) E=-743.0239145612868
+  md5000  converged   (uma) E=-743.0239829122579
+  -> md5000: E = -743.0240 eV (-0.4807 eV vs 02b relaxed), 483 s
+
+=== BiVO4_f001_Pd (112 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 376 K
+  MD step 2000: T = 303 K
+  MD step 3000: T = 323 K
+  MD step 4000: T = 292 K
+  MD step 5000: T = 277 K
+  02b     converged   (uma) E=-717.2948554404052
+  md1000  converged   (uma) E=-717.35426522763
+  md2000  converged   (uma) E=-717.3543311239258
+  md3000  converged   (uma) E=-717.3373451826944
+  md4000  converged   (uma) E=-717.3373795331573
+  md5000  converged   (uma) E=-717.3373513618786
+  -> md2000: E = -717.3543 eV (-0.0595 eV vs 02b relaxed), 547 s -> not adopted (03a / 03b keep the 02b structure)
+
+=== BiVO4_f001_Ag (112 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 314 K
+  MD step 2000: T = 289 K
+  MD step 3000: T = 317 K
+  MD step 4000: T = 287 K
+  MD step 5000: T = 287 K
+  02b     converged   (uma) E=-684.2254749728422
+  md1000  converged   (uma) E=-684.4681823322545
+  md2000  converged   (uma) E=-684.4276095967367
+  md3000  converged   (uma) E=-684.4276440271886
+  md4000  converged   (uma) E=-684.4156305491165
+  md5000  converged   (uma) E=-684.4578461426198
+  -> md1000: E = -684.4682 eV (-0.2427 eV vs 02b relaxed), 731 s
+
+=== BiVO4_f001_Os (112 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 343 K
+  MD step 2000: T = 304 K
+  MD step 3000: T = 327 K
+  MD step 4000: T = 262 K
+  MD step 5000: T = 249 K
+  02b     converged   (uma) E=-792.0660708324093
+  md1000  converged   (uma) E=-793.8849536308938
+  md2000  converged   (uma) E=-793.8851560791514
+  md3000  converged   (uma) E=-793.8851080854911
+  md4000  converged   (uma) E=-793.8850326629542
+  md5000  converged   (uma) E=-793.8849977375676
+  -> md2000: E = -793.8852 eV (-1.8191 eV vs 02b relaxed), 588 s
+
+=== BiVO4_f001_Ir (112 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 360 K
+  MD step 2000: T = 321 K
+  MD step 3000: T = 317 K
+  MD step 4000: T = 259 K
+  MD step 5000: T = 293 K
+  02b     converged   (uma) E=-761.3445817818946
+  md1000  converged   (uma) E=-761.8679273702161
+  md2000  converged   (uma) E=-761.8679668325034
+  md3000  converged   (uma) E=-761.8680093993805
+  md4000  converged   (uma) E=-761.8679635804332
+  md5000  converged   (uma) E=-761.8680245748758
+  -> md5000: E = -761.8680 eV (-0.5234 eV vs 02b relaxed), 676 s
+
+=== BiVO4_f001_Pt (112 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 343 K
+  MD step 2000: T = 294 K
+  MD step 3000: T = 315 K
+  MD step 4000: T = 269 K
+  MD step 5000: T = 337 K
+  02b     converged   (uma) E=-729.0561987940074
+  md1000  converged   (uma) E=-729.0561487606169
+  md2000  converged   (uma) E=-729.0010153285028
+  md3000  converged   (uma) E=-729.0561396368219
+  md4000  converged   (uma) E=-729.0561552247627
+  md5000  converged   (uma) E=-729.0561765819415
+  -> 02b: E = -729.0562 eV (+0.0000 eV vs 02b relaxed), 598 s -> not adopted (03a / 03b keep the 02b structure)
+
+=== BiVO4_f001_Au (112 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 318 K
+  MD step 2000: T = 305 K
+  MD step 3000: T = 283 K
+  MD step 4000: T = 280 K
+  MD step 5000: T = 282 K
+  02b     converged   (uma) E=-689.7142531742409
+  md1000  converged   (uma) E=-689.8109140507596
+  md2000  converged   (uma) E=-689.66806090104
+  md3000  converged   (uma) E=-689.810940967204
+  md4000  converged   (uma) E=-689.8109350829808
+  md5000  converged   (uma) E=-689.9085963273551
+  -> md5000: E = -689.9086 eV (-0.1943 eV vs 02b relaxed), 717 s
+
+Manifest: C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\BiVO4\loaded_md\manifest.csv
+##### exit 0

@@ -1,0 +1,18 @@
+
+##### 2026-12-08 12:10:10 C:\Users\DCE_M\anaconda3\envs\uma_env\python.exe C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\00b_relax_bulk.py --substrates BiVO4
+
+=== BiVO4 (Bi4O16V4, 4 f.u.), task oc22: MP lengths [5.1774, 5.1998, 11.7477] A
+  near-orthogonal cell: MP cell [7.3379, 11.7477, 5.1774] A, [90.0, 134.877, 90.0] deg -> transformation [[0, 0, 1], [1, 0, 1], [0, 1, 0]], angles [90.0, 90.0, 90.001] deg set to 90
+W1208 12:10:14.902000 97476 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Warp 1.18.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.3
+   Devices:
+     "cpu"      : "AMD64 Family 26 Model 8 Stepping 1, AuthenticAMD"
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (32 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\DCE_M\AppData\Local\NVIDIA\warp\Cache\1.18.0
+  -> converged (uma): lengths [5.1943, 5.1953, 11.7072] A, volume -0.11% vs MP
+
+BiVO4: comparison -> C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\BiVO4\bulk\compare_tasks.csv
+  oc22  a b c = 5.1943 5.1953 11.7072 A (-0.11% volume vs MP mp-23506)
+##### exit 0

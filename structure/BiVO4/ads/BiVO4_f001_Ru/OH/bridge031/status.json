@@ -1,0 +1,46 @@
+{
+  "name": "BiVO4_f001_Ru/OH/bridge031",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 8.35025691986084,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 116,
+      "hessian_resets": 0,
+      "energy_eV": -779.526212786063,
+      "fmax_eV_ang": 0.0018836810486391187,
+      "elapsed_s": 10.923999071121216,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 10.99700403213501,
+  "energy_eV": -779.526212786063,
+  "fmax_eV_ang": 0.0018836810486391187,
+  "steps": 116,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.024599238259505274,
+  "junction_leash_max_strain_ang": 0.040768720354613874,
+  "substrate_tether_max_strain_ang": 0.0
+}

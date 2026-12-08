@@ -1,0 +1,54 @@
+{
+  "surface": "BiVO4_f001_Rh-on-Cr2O3",
+  "site_sets": {
+    "metal": {
+      "atoms": [
+        140
+      ],
+      "n_triangles": 2,
+      "counts_all": {
+        "top": 1,
+        "bridge": 4,
+        "hollow": 0
+      },
+      "n_dropped_long": 4,
+      "counts_unique": {
+        "top": 1,
+        "bridge": 0,
+        "hollow": 0
+      },
+      "symbols": [
+        "Rh"
+      ]
+    }
+  },
+  "site_mode": "most_exposed",
+  "n_symmetry_ops": 1,
+  "symprec_ang": 0.1,
+  "warnings": [
+    "metal sites: triangulation not closed: vertices 1 - edges 4 + triangles 2 != 0"
+  ],
+  "sites": [
+    {
+      "type": "top",
+      "set": "metal",
+      "atoms": [
+        140
+      ],
+      "xy": [
+        -0.37082516428002155,
+        3.47329258196072
+      ],
+      "representative": 0,
+      "label": "metal_top001"
+    }
+  ],
+  "groups": {
+    "metal/top/Rh": {
+      "members": [
+        "metal_top001"
+      ],
+      "chosen": "metal_top001"
+    }
+  }
+}

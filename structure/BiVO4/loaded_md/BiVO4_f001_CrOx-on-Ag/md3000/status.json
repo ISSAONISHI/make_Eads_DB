@@ -1,0 +1,46 @@
+{
+  "name": "BiVO4_f001_CrOx-on-Ag/md3000",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 2.9981677532196045,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 333,
+      "hessian_resets": 0,
+      "energy_eV": -784.5122743011017,
+      "fmax_eV_ang": 0.001932130311615765,
+      "elapsed_s": 38.39903259277344,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 38.45560002326965,
+  "energy_eV": -784.5122743011017,
+  "fmax_eV_ang": 0.001932130311615765,
+  "steps": 333,
+  "hessian_resets": 0,
+  "junction_leash_max_strain_ang": 0.010394984036383725,
+  "substrate_tether_max_strain_ang": 0.0,
+  "layer_restraint_max_strain_ang": null
+}

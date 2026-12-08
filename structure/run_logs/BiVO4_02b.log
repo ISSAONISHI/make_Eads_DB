@@ -1,0 +1,110 @@
+
+##### 2026-12-08 12:10:45 C:\Users\DCE_M\anaconda3\envs\uma_env\python.exe C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\02b_relax_loaded.py --substrates BiVO4
+
+=== BiVO4_f001_None (96 atoms, junction leash pairs 0, substrate tether atoms 48)
+W1208 12:10:49.532000 70600 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Warp 1.18.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.3
+   Devices:
+     "cpu"      : "AMD64 Family 26 Model 8 Stepping 1, AuthenticAMD"
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (32 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\DCE_M\AppData\Local\NVIDIA\warp\Cache\1.18.0
+  -> converged (uma): E=-649.9603286012564, fmax=0.0015175946755334735, steps=0, 13 s
+
+=== BiVO4_f001_Fe (112 atoms, junction leash pairs 16, substrate tether atoms 48)
+  -> converged (uma): E=-716.7191983137494, fmax=0.0010779047152027488, steps=73, 10 s
+
+=== BiVO4_f001_Co (112 atoms, junction leash pairs 16, substrate tether atoms 48)
+  -> converged (uma): E=-706.5042157747839, fmax=0.0016862672055140138, steps=85, 11 s
+
+=== BiVO4_f001_Ni (112 atoms, junction leash pairs 16, substrate tether atoms 48)
+  -> converged (uma): E=-663.9915380998576, fmax=0.0013665526639670134, steps=81, 11 s
+
+=== BiVO4_f001_Cu (112 atoms, junction leash pairs 16, substrate tether atoms 48)
+  -> converged (uma): E=-695.0666914760404, fmax=0.001894728746265173, steps=85, 8 s
+
+=== BiVO4_f001_Ru (112 atoms, junction leash pairs 16, substrate tether atoms 48)
+  -> converged (uma): E=-766.2818308672762, fmax=0.0018403108697384596, steps=63, 6 s
+
+=== BiVO4_f001_Rh (112 atoms, junction leash pairs 16, substrate tether atoms 48)
+  -> converged (uma): E=-742.5432462354843, fmax=0.0016083648661151528, steps=54, 4 s
+
+=== BiVO4_f001_Pd (112 atoms, junction leash pairs 16, substrate tether atoms 48)
+  -> converged (uma): E=-717.2948476614328, fmax=0.001445644535124302, steps=62, 5 s
+
+=== BiVO4_f001_Ag (112 atoms, junction leash pairs 16, substrate tether atoms 48)
+  -> converged (uma): E=-684.2254733630548, fmax=0.001836361363530159, steps=94, 7 s
+
+=== BiVO4_f001_Os (112 atoms, junction leash pairs 16, substrate tether atoms 48)
+  -> converged (uma): E=-792.0660850505312, fmax=0.0017197465058416128, steps=53, 4 s
+
+=== BiVO4_f001_Ir (112 atoms, junction leash pairs 16, substrate tether atoms 48)
+  -> converged (uma): E=-761.3445794447035, fmax=0.0016070565907284617, steps=50, 4 s
+
+=== BiVO4_f001_Pt (112 atoms, junction leash pairs 16, substrate tether atoms 48)
+  -> converged (uma): E=-729.0562018536037, fmax=0.0018288538558408618, steps=224, 19 s
+
+=== BiVO4_f001_Au (112 atoms, junction leash pairs 16, substrate tether atoms 48)
+  -> converged (uma): E=-689.7142446153715, fmax=0.0018646825337782502, steps=63, 5 s
+
+=== BiVO4_f001_CoOx (140 atoms, junction leash pairs 16, substrate tether atoms 48)
+  [WARNING] free atom moved 2.15 A along z
+  -> converged (uma): E=-883.3364635909224, fmax=0.0018753628246486187, steps=382, 36 s
+
+=== BiVO4_f001_MnOx (136 atoms, junction leash pairs 16, substrate tether atoms 48)
+  -> converged (uma): E=-932.7135360779631, fmax=0.0017126050079241395, steps=572, 50 s
+
+=== BiVO4_f001_FeOOH (160 atoms, junction leash pairs 16, substrate tether atoms 48)
+  [WARNING] free atom moved 3.84 A along z
+  -> converged (uma): E=-1003.6710030322231, fmax=0.0019934417214244604, steps=819, 102 s
+
+=== BiVO4_f001_NiO (128 atoms, junction leash pairs 16, substrate tether atoms 48)
+  -> converged (uma): E=-788.5142459632885, fmax=0.0018672979203984141, steps=130, 16 s
+
+=== BiVO4_f001_Cu2O (120 atoms, junction leash pairs 16, substrate tether atoms 48)
+  -> converged (uma): E=-751.7202748573822, fmax=0.0019315144745633006, steps=135, 16 s
+
+=== BiVO4_f001_Cr2O3 (136 atoms, junction leash pairs 16, substrate tether atoms 48)
+  [WARNING] free atom moved 2.21 A along z
+  -> converged (uma): E=-929.3346428261158, fmax=0.0017173647647723556, steps=1216, 145 s
+
+=== BiVO4_f001_IrOx (132 atoms, junction leash pairs 6, substrate tether atoms 48)
+  -> converged (uma): E=-885.811616562678, fmax=0.001832079840824008, steps=208, 18 s
+
+=== BiVO4_f001_RuO2 (132 atoms, junction leash pairs 6, substrate tether atoms 48)
+  -> converged (uma): E=-904.393948986948, fmax=0.0015258024213835597, steps=311, 27 s
+
+=== BiVO4_f001_CrOx-on-Rh (128 atoms, junction leash pairs 16, substrate tether atoms 48)
+  -> converged (uma): E=-846.9637783181057, fmax=0.001858492731116712, steps=256, 23 s
+
+=== BiVO4_f001_Cr2O3-on-Rh (122 atoms, junction leash pairs 16, substrate tether atoms 48)
+  -> converged (uma): E=-816.8813450925943, fmax=0.0018896990222856402, steps=202, 17 s
+
+=== BiVO4_f001_Rh-on-Cr2O3 (162 atoms, junction leash pairs 16, substrate tether atoms 48)
+  [WARNING] free atom moved 3.73 A along z
+  -> converged (uma): E=-1110.9832436300514, fmax=0.0015398466493934393, steps=331, 34 s
+
+=== BiVO4_f001_CrOx-on-Au (128 atoms, junction leash pairs 16, substrate tether atoms 48)
+  -> converged (uma): E=-789.7768583125783, fmax=0.001905502169393003, steps=332, 29 s
+
+=== BiVO4_f001_Cr2O3-on-Au (122 atoms, junction leash pairs 16, substrate tether atoms 48)
+  [WARNING] free atom moved 2.74 A along z
+  -> converged (uma): E=-759.9843846196723, fmax=0.001986401155591011, steps=439, 36 s
+
+=== BiVO4_f001_Au-on-Cr2O3 (162 atoms, junction leash pairs 16, substrate tether atoms 48)
+  [WARNING] free atom moved 3.19 A along z
+  -> converged (uma): E=-1047.6484455650052, fmax=0.0018680294742807746, steps=738, 77 s
+
+=== BiVO4_f001_CrOx-on-Ag (128 atoms, junction leash pairs 16, substrate tether atoms 48)
+  -> converged (uma): E=-784.2751704214941, fmax=0.001719435560517013, steps=236, 21 s
+
+=== BiVO4_f001_Cr2O3-on-Ag (122 atoms, junction leash pairs 16, substrate tether atoms 48)
+  -> converged (uma): E=-754.4164828551528, fmax=0.0018871009815484285, steps=236, 21 s
+
+=== BiVO4_f001_Ag-on-Cr2O3 (162 atoms, junction leash pairs 16, substrate tether atoms 48)
+  [WARNING] free atom moved 3.09 A along z
+  -> converged (uma): E=-1034.884365499375, fmax=0.001959197223186493, steps=428, 45 s
+
+Manifest: C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\BiVO4\loaded\manifest.csv
+##### exit 0

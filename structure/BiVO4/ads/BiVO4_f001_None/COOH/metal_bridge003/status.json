@@ -1,0 +1,46 @@
+{
+  "name": "BiVO4_f001_None/COOH/metal_bridge003",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 6.469793319702148,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 663,
+      "hessian_resets": 1,
+      "energy_eV": -672.7656482987176,
+      "fmax_eV_ang": 0.0014671583194285631,
+      "elapsed_s": 64.39556765556335,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 64.47257232666016,
+  "energy_eV": -672.7656482987176,
+  "fmax_eV_ang": 0.0014671583194285631,
+  "steps": 663,
+  "hessian_resets": 1,
+  "leash_max_strain_ang": 0.2182452165414115,
+  "junction_leash_max_strain_ang": null,
+  "substrate_tether_max_strain_ang": 0.016561760194349517
+}

@@ -1,0 +1,46 @@
+{
+  "name": "BiVO4_f001_Cu/H/top007",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 1.965185523033142,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 131,
+      "hessian_resets": 0,
+      "energy_eV": -700.5345175230008,
+      "fmax_eV_ang": 0.0018097200663760304,
+      "elapsed_s": 12.857241868972778,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 12.927752494812012,
+  "energy_eV": -700.5345175230008,
+  "fmax_eV_ang": 0.0018097200663760304,
+  "steps": 131,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.0,
+  "junction_leash_max_strain_ang": 0.028401274503526253,
+  "substrate_tether_max_strain_ang": 0.007950121000497745
+}
