@@ -268,13 +268,14 @@ def spread_by_kind(subs, cocs, e, out):
         print(f"  {k:12s} mean SD {v:.3f} eV (n = {m} surfaces)")
 
 
-def heat(ax, fig, v, xlabels, ylabels, vlim):
+def heat(ax, fig, v, xlabels, ylabels, vlim, font=FONT, cell_font=CELL_FONT):
     norm = TwoSlopeNorm(vcenter=0.0, vmin=-vlim, vmax=vlim)
     im = ax.imshow(v, cmap="coolwarm", norm=norm, aspect="auto")
     ax.set_xticks(range(len(xlabels)))
-    ax.set_xticklabels(xlabels)
+    ax.set_xticklabels(xlabels, fontsize=font)
     ax.set_yticks(range(len(ylabels)))
-    ax.set_yticklabels(ylabels)
+    ax.set_yticklabels(ylabels, fontsize=font)
+    ax.set_xlabel("Adsorbate", fontsize=font)
     ax.tick_params(length=0)
     for sp in ax.spines.values():
         sp.set_visible(False)
@@ -282,12 +283,13 @@ def heat(ax, fig, v, xlabels, ylabels, vlim):
         for j in range(v.shape[1]):
             if not np.isnan(v[i, j]):
                 ax.text(j, i, f"{v[i, j]:.2f}", ha="center", va="center",
-                        fontsize=CELL_FONT,
+                        fontsize=cell_font,
                         color="white" if abs(v[i, j]) > 0.65 * vlim else INK)
     cb = fig.colorbar(im, ax=ax, fraction=0.05, pad=0.03)
-    cb.set_label("Mean E$_{\\mathrm{ads}}$ over the photocatalysts (eV)",
-                 fontsize=FONT)
-    cb.ax.tick_params(labelsize=FONT)
+    # two lines: one line is longer than a map of four rows is high
+    cb.set_label("Mean E$_{\\mathrm{ads}}$ over the\nphotocatalysts (eV)",
+                 fontsize=font)
+    cb.ax.tick_params(labelsize=font)
     cb.outline.set_visible(False)
 
 
@@ -298,9 +300,10 @@ def mean_maps(subs, cocs, e, vlim, out_kind, out_all):
     groups = [(BARE, ["None"])] + [(k, [c for c in cocs if kind_of(c) == k])
                                    for k in KINDS]
     v = np.array([[mean(sel, a) for a in ADS] for _, sel in groups])
-    fig, ax = plt.subplots(figsize=(1.25 * len(ADS) + 5.2, 0.8 * 4 + 1.6))
-    heat(ax, fig, v, [sub(a) for a in ADS], [g for g, _ in groups], vlim)
-    ax.set_xlabel("Adsorbate")
+    # the small map is shown large on a slide: text 4 pt above the others
+    fig, ax = plt.subplots(figsize=(1.55 * len(ADS) + 6.4, 1.15 * 4 + 1.8))
+    heat(ax, fig, v, [sub(a) for a in ADS], [g for g, _ in groups], vlim,
+         font=FONT + 4, cell_font=CELL_FONT + 4)
     fig.savefig(out_kind, dpi=150, facecolor="white", bbox_inches="tight",
                 pad_inches=0.1)
     plt.close(fig)
@@ -314,7 +317,6 @@ def mean_maps(subs, cocs, e, vlim, out_kind, out_all):
                                     0.55 * len(names) + 1.6))
     heat(ax, fig, v, [sub(a) for a in ADS],
          [BARE if c == "None" else sub(c) for c in names], vlim)
-    ax.set_xlabel("Adsorbate")
     kinds = ["Bare" if c == "None" else kind_of(c) for c in names]
     for i in range(1, len(names)):
         if kinds[i] != kinds[i - 1]:
