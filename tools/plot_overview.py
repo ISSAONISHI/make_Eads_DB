@@ -38,6 +38,10 @@ Output (folder --out, default figs/):
         substrate (its mean over the cocatalysts) and to the specific
         combination (the rest): sums of squares of a two-way layout with one
         value per cell
+  overview_collapse_by_cocatalyst.png   for every oxide and Cr-modified
+        cocatalyst the number of substrates on which its layer collapsed
+        (04 column layer_collapsed; ranked bars, colour = kind), if the CSV
+        has that column
 The numbers behind the figures are printed.
 """
 
@@ -442,6 +446,50 @@ def variance_share(subs, cocs, e, out):
         print(f"    within {k:12s} {m[0]:5.1f} {m[1]:5.1f} {m[2]:5.1f}")
 
 
+def collapse_by_cocatalyst(subs, cocs, collapsed, out):
+    if not collapsed:
+        print("no layer_collapsed column: collapse figure skipped")
+        return
+    count = {c: sum(collapsed.get((s, c), False) for s in subs)
+             for c in cocs if kind_of(c)}
+    names = [c for c in count if kind_of(c) != "Metal"]
+    names.sort(key=lambda c: (count[c], c))
+    fig, ax = plt.subplots(figsize=(11.5, 0.5 * len(names) + 2.0))
+    y = np.arange(len(names))
+    ax.barh(y, [count[c] for c in names], height=0.66,
+            color=[KIND_COLOR[kind_of(c)] for c in names],
+            edgecolor="white", linewidth=1.5)
+    for yi, c in zip(y, names):
+        ax.text(count[c] + 0.12, yi, str(count[c]), va="center", ha="left",
+                fontsize=CELL_FONT, color=INK)
+    ax.set_yticks(y)
+    ax.set_yticklabels([sub(c) for c in names])
+    ax.set_ylim(-0.7, len(names) - 0.3)
+    ax.set_xlim(0, len(subs) + 0.9)
+    ax.set_xticks(range(0, len(subs) + 1, 3))
+    ax.set_xlabel(f"Photocatalysts on which the layer collapsed "
+                  f"(of {len(subs)})")
+    kinds = [k for k in KINDS if k != "Metal"]
+    ax.legend([Rectangle((0, 0), 1, 1, color=KIND_COLOR[k]) for k in kinds],
+              kinds, frameon=False, loc="lower right")
+    ax.xaxis.grid(True, color=GRID, linewidth=0.8)
+    ax.set_axisbelow(True)
+    ax.tick_params(axis="y", length=0)
+    clean_axes(ax)
+    fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
+                pad_inches=0.1)
+    plt.close(fig)
+    print("saved", out)
+    total = len(subs) * (len(count) + 1)
+    n_all = sum(count.values())
+    print(f"  collapsed: {n_all} of {total} surfaces "
+          f"({100.0 * n_all / total:.0f} %)")
+    for k in KINDS:
+        v = [count[c] for c in count if kind_of(c) == k]
+        print(f"    {k:12s} {sum(v)} of {len(v) * len(subs)} "
+              f"({100.0 * sum(v) / (len(v) * len(subs)):.0f} %)")
+
+
 def bare_surface(subs, e, src, vlim, out):
     v = np.array([[e.get((s, "None", a), np.nan) for a in ADS]
                   for s in subs])
@@ -513,6 +561,8 @@ def main():
         args.out, "overview_spread_by_adsorbate.png"))
     spread_by_kind(subs, cocs, e,
                    os.path.join(args.out, "overview_spread_by_kind.png"))
+    collapse_by_cocatalyst(subs, cocs, collapsed, os.path.join(
+        args.out, "overview_collapse_by_cocatalyst.png"))
     bare_surface(subs, e, src, args.vlim,
                  os.path.join(args.out, "overview_bare_surface.png"))
 
