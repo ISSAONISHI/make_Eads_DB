@@ -32,6 +32,11 @@ Output (folder --out, default figs/)
   band_reach.png   for each substrate the number of loaded surfaces (of 29)
                    whose HER, CO2 -> CO and OER limiting potentials are
                    within reach of its band edges
+  band_cb_vs_eads.png   for each adsorbate of --adsorbates (default H
+                   COOH) the mean E_ads over the loaded surfaces of each
+                   substrate against its CB; the bars are the standard
+                   deviation over the cocatalysts, the dashed line the mean
+                   over all substrates
 The numbers are printed.
 """
 
@@ -46,7 +51,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from plot_db import CELL_FONT, sub  # noqa: E402
+from plot_db import ADS, CELL_FONT, sub  # noqa: E402
 
 INK = "#191919"
 GRID = "#d9d9d9"
@@ -168,11 +173,56 @@ def reach(names, band, rows, out):
               + ", ".join(f"{k} {count[k][i]}/{total[i]}" for k in COLOR))
 
 
+def cb_vs_eads(names, subs, band, rows, ads, out):
+    def values(s, a):
+        return np.array([float(r[f"E_{a}"]) for r in rows
+                         if r["substrate"] == s and r["cocatalyst"] != "None"
+                         and r.get(f"E_{a}") not in (None, "")])
+    x = np.array([band[s][0] for s in names])
+    span = x.max() - x.min()
+    fig, axes = plt.subplots(1, len(ads), figsize=(8.6 * len(ads), 7.4),
+                             squeeze=False)
+    for ax, a in zip(axes[0], ads):
+        mean = np.array([values(s, a).mean() for s in names])
+        sd = np.array([values(s, a).std() for s in names])
+        every = np.mean([values(s, a).mean() for s in subs])
+        ax.axhline(every, color=MUTED, lw=1.5, ls=(0, (5, 4)), zorder=1)
+        ax.errorbar(x, mean, yerr=sd, fmt="none", ecolor=MUTED,
+                    elinewidth=2, capsize=6, zorder=2)
+        ax.scatter(x, mean, s=150, color=COLOR["HER"], edgecolor="white",
+                   linewidth=2, zorder=3)
+        for xi, yi, si, s in zip(x, mean, sd, names):
+            ax.text(xi, yi + si + 0.06, sub(s), ha="center", va="bottom",
+                    fontsize=CELL_FONT, color=INK, rotation=90)
+        ax.set_xlim(x.min() - 0.10 * span, x.max() + 0.10 * span)
+        ax.set_ylim((mean - sd).min() - 0.15, (mean + sd).max() + 1.25)
+        ax.set_xlabel("CB of the photocatalyst (V vs RHE)")
+        ax.set_ylabel(f"E$_{{\\mathrm{{ads}}}}$ of {sub(a)}, loaded "
+                      "surfaces (eV)")
+        ax.grid(True, color=GRID, linewidth=0.8)
+        ax.set_axisbelow(True)
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+        r = np.corrcoef(x, mean)[0, 1]
+        print(f"  {a:5s} mean over the loaded surfaces: "
+              + ", ".join(f"{s} {m:+.2f}" for s, m in zip(names, mean)))
+        print(f"        range {mean.max() - mean.min():.2f} eV, SD over the "
+              f"cocatalysts {sd.min():.2f}-{sd.max():.2f} eV, r with CB = "
+              f"{r:+.2f} (n = {len(names)})")
+    fig.tight_layout(w_pad=3.0)
+    fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
+                pad_inches=0.1)
+    plt.close(fig)
+    print("saved", out)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--db", default=os.path.join("db", "descriptor_db.csv"))
     p.add_argument("--bands", default=os.path.join(
         HERE, "band_edge_reference.csv"))
+    p.add_argument("--adsorbates", nargs="+", default=["H", "COOH"],
+                   choices=ADS)
     p.add_argument("--out", default="figs")
     args = p.parse_args()
     os.makedirs(args.out, exist_ok=True)
@@ -194,6 +244,8 @@ def main():
                 f"{k} {u[k]:+.2f}" for k in COLOR if u[k] is not None))
     band_diagram(names, band, os.path.join(args.out, "band_edges.png"))
     reach(names, band, rows, os.path.join(args.out, "band_reach.png"))
+    cb_vs_eads(names, subs, band, rows, args.adsorbates,
+               os.path.join(args.out, "band_cb_vs_eads.png"))
 
 
 if __name__ == "__main__":
