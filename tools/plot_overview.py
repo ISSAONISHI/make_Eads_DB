@@ -25,6 +25,19 @@ Output (folder --out, default figs/):
   overview_bare_surface.png   E_ads on the bare substrates (substrate x
         adsorbate); a black frame marks a value from a candidate that
         reacted (src "reacted")
+  overview_mean_by_kind.png   E_ads averaged over the substrates and over
+        the surfaces of each kind (4 kinds x 7 adsorbates)
+  overview_mean_eads.png      E_ads averaged over the substrates for every
+        surface (30 surfaces x 7 adsorbates)
+  overview_scaling.png        E_OH against E_O and E_OOH against E_OH for all
+        surfaces (colour = kind), with the fitted line; the second panel
+        also shows E_OOH = E_OH + 3.2 eV
+  overview_variance_share.png for each adsorbate the share of the variance
+        of E_ads over the loaded surfaces (substrates x cocatalysts) that
+        belongs to the cocatalyst (its mean over the substrates), to the
+        substrate (its mean over the cocatalysts) and to the specific
+        combination (the rest): sums of squares of a two-way layout with one
+        value per cell
 The numbers behind the figures are printed.
 """
 
@@ -41,13 +54,16 @@ from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm  # noqa: E40
 from matplotlib.patches import Rectangle  # noqa: E402
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from plot_db import ADS, CELL_FONT, FONT, METALS, sub  # noqa: E402
+from plot_db import ADS, ALL, CELL_FONT, FONT, METALS, sub  # noqa: E402
 
 KINDS = ["Metal", "Oxide", "Cr-modified"]
 KIND_COLOR = {"Metal": "#257de0", "Oxide": "#f47230",
               "Cr-modified": "#00b894"}
 BARE = "Bare surface"
 BARE_COLOR = "#8a8a8a"
+SHARE = [("Cocatalyst", "#257de0"), ("Combination", "#b5b5b5"),
+         ("Photocatalyst", "#f47230")]
+OOH_OH_OFFSET = 3.2     # eV, E_OOH = E_OH + 3.2 (universal scaling)
 SEQ = LinearSegmentedColormap.from_list(
     "seq_blue", ["#cce3fd", "#6aabf1", "#257de0", "#0e3d7e"])
 INK = "#191919"
@@ -252,6 +268,178 @@ def spread_by_kind(subs, cocs, e, out):
         print(f"  {k:12s} mean SD {v:.3f} eV (n = {m} surfaces)")
 
 
+def heat(ax, fig, v, xlabels, ylabels, vlim):
+    norm = TwoSlopeNorm(vcenter=0.0, vmin=-vlim, vmax=vlim)
+    im = ax.imshow(v, cmap="coolwarm", norm=norm, aspect="auto")
+    ax.set_xticks(range(len(xlabels)))
+    ax.set_xticklabels(xlabels)
+    ax.set_yticks(range(len(ylabels)))
+    ax.set_yticklabels(ylabels)
+    ax.tick_params(length=0)
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    for i in range(v.shape[0]):
+        for j in range(v.shape[1]):
+            if not np.isnan(v[i, j]):
+                ax.text(j, i, f"{v[i, j]:.2f}", ha="center", va="center",
+                        fontsize=CELL_FONT,
+                        color="white" if abs(v[i, j]) > 0.65 * vlim else INK)
+    cb = fig.colorbar(im, ax=ax, fraction=0.05, pad=0.03)
+    cb.set_label("Mean E$_{\\mathrm{ads}}$ over the photocatalysts (eV)",
+                 fontsize=FONT)
+    cb.ax.tick_params(labelsize=FONT)
+    cb.outline.set_visible(False)
+
+
+def mean_maps(subs, cocs, e, vlim, out_kind, out_all):
+    def mean(sel, a):
+        v = [e[(s, c, a)] for s in subs for c in sel if (s, c, a) in e]
+        return float(np.nanmean(v)) if v else np.nan
+    groups = [(BARE, ["None"])] + [(k, [c for c in cocs if kind_of(c) == k])
+                                   for k in KINDS]
+    v = np.array([[mean(sel, a) for a in ADS] for _, sel in groups])
+    fig, ax = plt.subplots(figsize=(1.25 * len(ADS) + 5.2, 0.8 * 4 + 1.6))
+    heat(ax, fig, v, [sub(a) for a in ADS], [g for g, _ in groups], vlim)
+    ax.set_xlabel("Adsorbate")
+    fig.savefig(out_kind, dpi=150, facecolor="white", bbox_inches="tight",
+                pad_inches=0.1)
+    plt.close(fig)
+    print("saved", out_kind)
+    for (g, _), row in zip(groups, v):
+        print(f"  {g:12s} " + "  ".join(f"{a} {x:+.2f}"
+                                        for a, x in zip(ADS, row)))
+    names = [c for c in ALL if c in cocs]
+    v = np.array([[mean([c], a) for a in ADS] for c in names])
+    fig, ax = plt.subplots(figsize=(1.25 * len(ADS) + 5.6,
+                                    0.55 * len(names) + 1.6))
+    heat(ax, fig, v, [sub(a) for a in ADS],
+         [BARE if c == "None" else sub(c) for c in names], vlim)
+    ax.set_xlabel("Adsorbate")
+    kinds = ["Bare" if c == "None" else kind_of(c) for c in names]
+    for i in range(1, len(names)):
+        if kinds[i] != kinds[i - 1]:
+            ax.axhline(i - 0.5, color="white", lw=6)
+    fig.savefig(out_all, dpi=150, facecolor="white", bbox_inches="tight",
+                pad_inches=0.1)
+    plt.close(fig)
+    print("saved", out_all)
+
+
+def scaling(subs, cocs, e, out):
+    pairs = [("O", "OH", None), ("OH", "OOH", OOH_OH_OFFSET)]
+    fig, axes = plt.subplots(1, 2, figsize=(17.0, 7.6))
+    for ax, (xa, ya, offset) in zip(axes, pairs):
+        allx, ally = [], []
+        for k, colour in [("Bare", BARE_COLOR)] + list(KIND_COLOR.items()):
+            sel = ["None"] if k == "Bare" else \
+                [c for c in cocs if kind_of(c) == k]
+            x = [e[(s, c, xa)] for s in subs for c in sel]
+            y = [e[(s, c, ya)] for s in subs for c in sel]
+            ax.scatter(x, y, s=70, color=colour, edgecolor="white",
+                       linewidth=1.0, zorder=3,
+                       label=BARE if k == "Bare" else k)
+            allx += x
+            ally += y
+        x, y = np.array(allx), np.array(ally)
+        slope, icpt = np.polyfit(x, y, 1)
+        r = np.corrcoef(x, y)[0, 1]
+        xs = np.array([x.min(), x.max()])
+        ax.plot(xs, slope * xs + icpt, color=INK, lw=2.5, zorder=4,
+                label=f"fit: slope {slope:.2f}")
+        if offset is not None:
+            ax.plot(xs, xs + offset, color=INK, lw=2.5, ls=(0, (5, 4)),
+                    zorder=4, label=f"E$_{{\\mathrm{{{xa}}}}}$ + {offset}")
+        ax.set_xlabel(f"E$_{{\\mathrm{{ads}}}}$ of {sub(xa)} (eV)")
+        ax.set_ylabel(f"E$_{{\\mathrm{{ads}}}}$ of {sub(ya)} (eV)")
+        ax.grid(True, color=GRID, linewidth=0.8)
+        ax.set_axisbelow(True)
+        clean_axes(ax)
+        ax.legend(frameon=False, loc="upper left", fontsize=CELL_FONT,
+                  handlelength=1.4)
+        print(f"  E_{ya} vs E_{xa}: slope {slope:.2f}, intercept "
+              f"{icpt:+.2f} eV, r = {r:.2f}, n = {len(x)}; mean "
+              f"(E_{ya} - E_{xa}) = {np.mean(y - x):+.2f} +- "
+              f"{np.std(y - x):.2f} eV")
+        for k in KINDS:
+            sel = [c for c in cocs if kind_of(c) == k]
+            xk = np.array([e[(s, c, xa)] for s in subs for c in sel])
+            yk = np.array([e[(s, c, ya)] for s in subs for c in sel])
+            sk = np.polyfit(xk, yk, 1)[0]
+            print(f"    {k:12s} slope {sk:.2f}, mean difference "
+                  f"{np.mean(yk - xk):+.2f} +- {np.std(yk - xk):.2f} eV "
+                  f"(n = {len(xk)})")
+    fig.tight_layout(w_pad=3.0)
+    fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
+                pad_inches=0.1)
+    plt.close(fig)
+    print("saved", out)
+
+
+def shares(subs, sel, e, a):
+    """% of the sum of squares: cocatalyst, combination, substrate"""
+    m = np.array([[e[(s, c, a)] for c in sel] for s in subs])
+    g = m.mean()
+    row = m.mean(axis=1) - g
+    col = m.mean(axis=0) - g
+    rest = m - g - row[:, None] - col[None, :]
+    ss = np.array([len(subs) * (col ** 2).sum(), (rest ** 2).sum(),
+                   len(sel) * (row ** 2).sum()])
+    return 100.0 * ss / ss.sum(), col.std(), row.std(), rest.std()
+
+
+def variance_share(subs, cocs, e, out):
+    loaded = [c for c in cocs if kind_of(c)]
+    rows, sds = [], []
+    for a in ADS:
+        sh, sc, sr, si = shares(subs, loaded, e, a)
+        rows.append(sh)
+        sds.append((sc, sr, si))
+    rows.append(np.mean(rows, axis=0))
+    labels = [sub(a) for a in ADS] + ["Mean"]
+    fig, ax = plt.subplots(figsize=(13.5, 0.78 * len(labels) + 2.2))
+    y = np.arange(len(labels))[::-1]
+    left = np.zeros(len(labels))
+    for j, (name, colour) in enumerate(SHARE):
+        v = np.array([r[j] for r in rows])
+        ax.barh(y, v, left=left, height=0.66, color=colour,
+                edgecolor="white", linewidth=1.5, label=name)
+        for yi, li, vi in zip(y, left, v):
+            if j < 2 and vi >= 8:
+                ax.text(li + vi / 2, yi, f"{vi:.0f}", ha="center",
+                        va="center", fontsize=CELL_FONT,
+                        color="white" if j == 0 else INK)
+            elif j == 2:
+                ax.text(101.5, yi, f"{vi:.1f}", ha="left", va="center",
+                        fontsize=CELL_FONT, color=INK)
+        left += v
+    ax.set_yticks(y)
+    ax.set_yticklabels(labels)
+    ax.set_xlim(0, 108)
+    ax.set_xticks([0, 25, 50, 75, 100])
+    ax.set_xlabel("Share of the variance of E$_{\\mathrm{ads}}$ (%)")
+    ax.legend(frameon=False, loc="lower center", ncol=3,
+              bbox_to_anchor=(0.46, 1.0), columnspacing=1.5,
+              handlelength=1.2)
+    ax.tick_params(axis="y", length=0)
+    clean_axes(ax)
+    fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
+                pad_inches=0.1)
+    plt.close(fig)
+    print("saved", out)
+    print(f"  loaded surfaces: {len(subs)} substrates x {len(loaded)} "
+          "cocatalysts; share (%) cocatalyst / combination / substrate; "
+          "SD (eV) of the cocatalyst means / substrate means / rest")
+    for lab, r, sd in zip(ADS, rows, sds):
+        print(f"    {lab:5s} {r[0]:5.1f} {r[1]:5.1f} {r[2]:5.1f}   "
+              f"{sd[0]:.2f} {sd[1]:.2f} {sd[2]:.2f}")
+    print(f"    mean  {rows[-1][0]:5.1f} {rows[-1][1]:5.1f} "
+          f"{rows[-1][2]:5.1f}")
+    for k in KINDS:
+        sel = [c for c in cocs if kind_of(c) == k]
+        m = np.mean([shares(subs, sel, e, a)[0] for a in ADS], axis=0)
+        print(f"    within {k:12s} {m[0]:5.1f} {m[1]:5.1f} {m[2]:5.1f}")
+
+
 def bare_surface(subs, e, src, vlim, out):
     v = np.array([[e.get((s, "None", a), np.nan) for a in ADS]
                   for s in subs])
@@ -309,6 +497,12 @@ def main():
     os.makedirs(args.out, exist_ok=True)
     subs, cocs, e, src, collapsed = load(args.db)
     print(f"{len(subs)} substrates, {len(cocs)} surfaces each")
+    mean_maps(subs, cocs, e, args.vlim,
+              os.path.join(args.out, "overview_mean_by_kind.png"),
+              os.path.join(args.out, "overview_mean_eads.png"))
+    scaling(subs, cocs, e, os.path.join(args.out, "overview_scaling.png"))
+    variance_share(subs, cocs, e, os.path.join(
+        args.out, "overview_variance_share.png"))
     pairwise_mae(subs, cocs, e,
                  os.path.join(args.out, "overview_pairwise_mae.png"))
     spread_by_cocatalyst(subs, cocs, e, collapsed, os.path.join(
