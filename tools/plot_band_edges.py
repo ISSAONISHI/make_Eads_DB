@@ -1,0 +1,200 @@
+# -*- coding: utf-8 -*-
+"""
+tools/plot_band_edges.py -- band-edge positions of the substrates (literature)
+against the limiting potentials of the reactions on the surfaces of the
+descriptor DB (seminar slides; added 2026-12-09). Reads CSV files only (numpy
+and matplotlib; default font, all text 20 pt, labels in English, as
+tools/plot_db.py).
+
+  python tools\\plot_band_edges.py
+  python tools\\plot_band_edges.py --db C:\\path\\to\\descriptor_db.csv --out figs
+
+Input
+  --db     db/descriptor_db.csv (06_build_descriptor_db.py)
+  --bands  CSV with the columns substrate, CB_V_RHE, VB_V_RHE (default
+           tools/band_edge_reference.csv). That file states for every value
+           the method, the source and how far it was checked; substrates
+           without a value are left out of the figures.
+
+Limiting potentials (V vs RHE; computational hydrogen electrode, from the
+energies of the DB: no zero-point, entropy or solvation terms)
+  HER       U_L = -|E_H|            (both steps downhill below U_L)
+  CO2 -> CO U_L = -CO2RR_dEmax      (max(E_COOH - E_CO2, E_CO - E_COOH))
+  OER       U_L = +OER_dEmax4       (largest of the four steps)
+A reduction counts as within reach of the conduction-band electrons when
+U_L > CB, the OER as within reach of the valence-band holes when U_L < VB.
+This compares energies only: it says nothing about rates, band bending,
+recombination or the transfer between substrate and cocatalyst.
+
+Output (folder --out, default figs/)
+  band_edges.png   CB and VB of each substrate with the H+/H2 (0 V) and
+                   O2/H2O (1.23 V) levels
+  band_reach.png   for each substrate the number of loaded surfaces (of 29)
+                   whose HER, CO2 -> CO and OER limiting potentials are
+                   within reach of its band edges
+The numbers are printed.
+"""
+
+import argparse
+import csv
+import os
+import sys
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from plot_db import CELL_FONT, sub  # noqa: E402
+
+INK = "#191919"
+GRID = "#d9d9d9"
+MUTED = "#8a8a8a"
+COLOR = {"HER": "#257de0", "CO2RR": "#00b894", "OER": "#f47230"}
+NAME = {"HER": "HER", "CO2RR": "CO$_2$ $\\rightarrow$ CO", "OER": "OER"}
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def load_bands(path):
+    out = {}
+    with open(path, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r.get("CB_V_RHE") not in (None, "") and \
+                    r.get("VB_V_RHE") not in (None, ""):
+                out[r["substrate"]] = (float(r["CB_V_RHE"]),
+                                       float(r["VB_V_RHE"]))
+    return out
+
+
+def load_db(path):
+    with open(path, newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    subs = list(dict.fromkeys(r["substrate"] for r in rows))
+    return subs, rows
+
+
+def limits(r):
+    """{reaction: U_L (V vs RHE)}; None where a value is missing"""
+    def num(k):
+        return float(r[k]) if r.get(k) not in (None, "") else None
+    h, c, o = num("HER_absE"), num("CO2RR_dEmax"), num("OER_dEmax4")
+    return {"HER": None if h is None else -h,
+            "CO2RR": None if c is None else -c,
+            "OER": o}
+
+
+def band_diagram(names, band, out):
+    fig, ax = plt.subplots(figsize=(1.75 * len(names) + 3.2, 7.6))
+    w = 0.34
+    for i, s in enumerate(names):
+        cb, vb = band[s]
+        ax.plot([i, i], [cb, vb], color=MUTED, lw=1.2, zorder=1)
+        ax.plot([i - w, i + w], [cb, cb], color=INK, lw=5,
+                solid_capstyle="butt", zorder=3)
+        ax.plot([i - w, i + w], [vb, vb], color=INK, lw=5,
+                solid_capstyle="butt", zorder=3)
+        ax.text(i, cb - 0.10, f"{cb:+.2f}", ha="center", va="bottom",
+                fontsize=CELL_FONT, color=INK)
+        ax.text(i, vb + 0.10, f"{vb:+.2f}", ha="center", va="top",
+                fontsize=CELL_FONT, color=INK)
+    for u, lab in ((0.0, "H$^+$/H$_2$"), (1.23, "O$_2$/H$_2$O")):
+        ax.axhline(u, color=MUTED, lw=1.5, ls=(0, (5, 4)), zorder=0)
+        ax.text(len(names) - 0.42, u - 0.05, lab, ha="left", va="bottom",
+                fontsize=CELL_FONT, color=INK)
+    ax.set_xlim(-0.6, len(names) + 0.45)
+    lo = min(b[0] for b in band.values())
+    hi = max(b[1] for b in band.values())
+    ax.set_ylim(hi + 0.55, lo - 0.55)           # negative potentials on top
+    ax.set_xticks(range(len(names)))
+    ax.set_xticklabels([sub(s) for s in names], rotation=45, ha="right")
+    ax.set_ylabel("Potential (V vs RHE)")
+    ax.text(-0.5, lo - 0.42, "CB", fontsize=CELL_FONT, color=INK,
+            va="center")
+    ax.text(-0.5, hi + 0.42, "VB", fontsize=CELL_FONT, color=INK,
+            va="center")
+    ax.tick_params(axis="x", length=0)
+    for side in ("top", "right", "bottom"):
+        ax.spines[side].set_visible(False)
+    fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
+                pad_inches=0.1)
+    plt.close(fig)
+    print("saved", out)
+
+
+def reach(names, band, rows, out):
+    count = {k: [] for k in COLOR}
+    total = []
+    for s in names:
+        cb, vb = band[s]
+        loaded = [limits(r) for r in rows
+                  if r["substrate"] == s and r["cocatalyst"] != "None"]
+        total.append(len(loaded))
+        count["HER"].append(sum(u["HER"] is not None and u["HER"] > cb
+                                for u in loaded))
+        count["CO2RR"].append(sum(u["CO2RR"] is not None and u["CO2RR"] > cb
+                                  for u in loaded))
+        count["OER"].append(sum(u["OER"] is not None and u["OER"] < vb
+                                for u in loaded))
+    fig, ax = plt.subplots(figsize=(1.9 * len(names) + 2.8, 7.2))
+    x = np.arange(len(names))
+    w = 0.27
+    for j, k in enumerate(COLOR):
+        xs = x + (j - 1) * w
+        ax.bar(xs, count[k], width=w, color=COLOR[k], edgecolor="white",
+               linewidth=1.5, label=NAME[k])
+        for xi, v in zip(xs, count[k]):
+            ax.text(xi, v + 0.4, str(v), ha="center", va="bottom",
+                    fontsize=CELL_FONT, color=INK)
+    n = max(total)
+    ax.set_ylim(0, n * 1.22)
+    ax.set_xticks(x)
+    ax.set_xticklabels([sub(s) for s in names], rotation=45, ha="right")
+    ax.set_ylabel(f"Loaded surfaces within reach\nof the band edge (of {n})")
+    ax.legend(frameon=False, loc="upper right", ncol=3,
+              columnspacing=1.2, handlelength=1.2)
+    ax.yaxis.grid(True, color=GRID, linewidth=0.8)
+    ax.set_axisbelow(True)
+    ax.tick_params(axis="x", length=0)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
+                pad_inches=0.1)
+    plt.close(fig)
+    print("saved", out)
+    for i, s in enumerate(names):
+        cb, vb = band[s]
+        print(f"  {s:8s} CB {cb:+.2f} VB {vb:+.2f} V | within reach: "
+              + ", ".join(f"{k} {count[k][i]}/{total[i]}" for k in COLOR))
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--db", default=os.path.join("db", "descriptor_db.csv"))
+    p.add_argument("--bands", default=os.path.join(
+        HERE, "band_edge_reference.csv"))
+    p.add_argument("--out", default="figs")
+    args = p.parse_args()
+    os.makedirs(args.out, exist_ok=True)
+    band = load_bands(args.bands)
+    subs, rows = load_db(args.db)
+    names = [s for s in subs if s in band]
+    missing = [s for s in subs if s not in band]
+    if missing:
+        print("no band edges (left out):", ", ".join(missing))
+    if not names:
+        sys.exit(f"no substrate of {args.db} has band edges in {args.bands}")
+    print("bare surfaces, limiting potentials (V vs RHE):")
+    for s in subs:
+        r = [x for x in rows if x["substrate"] == s
+             and x["cocatalyst"] == "None"]
+        if r:
+            u = limits(r[0])
+            print(f"  {s:8s} " + "  ".join(
+                f"{k} {u[k]:+.2f}" for k in COLOR if u[k] is not None))
+    band_diagram(names, band, os.path.join(args.out, "band_edges.png"))
+    reach(names, band, rows, os.path.join(args.out, "band_reach.png"))
+
+
+if __name__ == "__main__":
+    main()
