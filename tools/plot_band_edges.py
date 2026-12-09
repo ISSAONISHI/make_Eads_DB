@@ -37,6 +37,10 @@ Output (folder --out, default figs/)
                    substrate against its CB; the bars are the standard
                    deviation over the cocatalysts, the dashed line the mean
                    over all substrates
+  band_summary.png one wide figure for a slide: the band diagram on the
+                   left and the panels of band_cb_vs_eads.png on the right
+                   (shared axis of E_ads; text 24 / 20 pt because the figure
+                   is shown at about half its size)
 The numbers are printed.
 """
 
@@ -216,6 +220,111 @@ def cb_vs_eads(names, subs, band, rows, ads, out):
     print("saved", out)
 
 
+def spread_apart(x, gap):
+    """label positions: x, neighbours pushed apart to at least `gap`"""
+    order = np.argsort(x)
+    p = np.array(x, dtype=float)[order]
+    for _ in range(50):
+        moved = False
+        for i in range(len(p) - 1):
+            lack = gap - (p[i + 1] - p[i])
+            if lack > 1e-9:
+                p[i] -= lack / 2
+                p[i + 1] += lack / 2
+                moved = True
+        if not moved:
+            break
+    out = np.empty(len(p))
+    out[order] = p
+    return out
+
+
+def summary(names, subs, band, rows, ads, out, big=24, small=20):
+    def values(s, a):
+        return np.array([float(r[f"E_{a}"]) for r in rows
+                         if r["substrate"] == s and r["cocatalyst"] != "None"
+                         and r.get(f"E_{a}") not in (None, "")])
+    panel = 6.4                                   # inches, each E_ads panel
+    left = 1.25 * len(names) + 2.6
+    space = 1.9                 # inches, room for the axis label of panel 1
+    fig = plt.figure(figsize=(left + space + panel * len(ads) + 1.6, 9.0))
+    grid = fig.add_gridspec(1, 2 + len(ads), wspace=0.10,
+                            width_ratios=[left, space] + [panel] * len(ads))
+    # --- band diagram
+    ax = fig.add_subplot(grid[0])
+    w = 0.36
+    for i, s in enumerate(names):
+        cb, vb = band[s]
+        ax.plot([i, i], [cb, vb], color=MUTED, lw=1.5, zorder=1)
+        for u in (cb, vb):
+            ax.plot([i - w, i + w], [u, u], color=INK, lw=6,
+                    solid_capstyle="butt", zorder=3)
+        ax.text(i, cb - 0.10, f"{cb:+.2f}", ha="center", va="bottom",
+                fontsize=small, color=INK)
+        ax.text(i, vb + 0.10, f"{vb:+.2f}", ha="center", va="top",
+                fontsize=small, color=INK)
+    lo = min(band[s][0] for s in names)
+    hi = max(band[s][1] for s in names)
+    for u, lab in ((0.0, "H$^+$/H$_2$"), (1.23, "O$_2$/H$_2$O")):
+        ax.axhline(u, color=MUTED, lw=1.5, ls=(0, (5, 4)), zorder=0)
+        ax.text(len(names) - 0.42, u - 0.05, lab, ha="left", va="bottom",
+                fontsize=small, color=INK)
+    ax.set_xlim(-0.6, len(names) + 0.75)
+    ax.set_ylim(hi + 0.55, lo - 0.55)           # negative potentials on top
+    ax.set_xticks(range(len(names)))
+    ax.set_xticklabels([sub(s) for s in names], rotation=45, ha="right",
+                       fontsize=big)
+    ax.set_ylabel("Potential (V vs RHE)", fontsize=big)
+    ax.tick_params(axis="y", labelsize=big)
+    ax.tick_params(axis="x", length=0)
+    ax.text(-0.5, lo - 0.40, "CB", fontsize=small, color=INK, va="center")
+    ax.text(-0.5, hi + 0.40, "VB", fontsize=small, color=INK, va="center")
+    for side in ("top", "right", "bottom"):
+        ax.spines[side].set_visible(False)
+    # --- mean E_ads of the loaded surfaces against the CB
+    x = np.array([band[s][0] for s in names])
+    span = x.max() - x.min()
+    stat = {a: (np.array([values(s, a).mean() for s in names]),
+                np.array([values(s, a).std() for s in names])) for a in ads}
+    ylo = min((m - d).min() for m, d in stat.values()) - 0.15
+    yhi = max((m + d).max() for m, d in stat.values()) + 1.55
+    xlim = (x.min() - 0.10 * span, x.max() + 0.10 * span)
+    # a rotated label is about 1.3 x its font size wide
+    gap = 1.3 * small / 72.0 / panel * (xlim[1] - xlim[0]) / 0.80
+    first = None
+    for k, a in enumerate(ads):
+        ax = fig.add_subplot(grid[2 + k], sharey=first)
+        first = first or ax
+        mean, sd = stat[a]
+        every = np.mean([values(s, a).mean() for s in subs])
+        ax.axhline(every, color=MUTED, lw=1.5, ls=(0, (5, 4)), zorder=1)
+        ax.errorbar(x, mean, yerr=sd, fmt="none", ecolor=MUTED,
+                    elinewidth=2.5, capsize=7, zorder=2)
+        ax.scatter(x, mean, s=190, color=COLOR["HER"], edgecolor="white",
+                   linewidth=2, zorder=3)
+        for xi, xt, top, s in zip(x, spread_apart(x, gap), mean + sd, names):
+            ax.text(xt, top + 0.08, sub(s), ha="center", va="bottom",
+                    fontsize=small, color=INK, rotation=90)
+        ax.set_xlim(*xlim)
+        ax.set_ylim(ylo, yhi)
+        ax.set_title(sub(a), fontsize=big, loc="left", color=INK)
+        ax.set_xlabel("CB (V vs RHE)", fontsize=big)
+        ax.tick_params(labelsize=big)
+        if k == 0:
+            ax.set_ylabel("Mean E$_{\\mathrm{ads}}$ on the loaded "
+                          "surfaces (eV)", fontsize=big)
+        else:
+            ax.tick_params(axis="y", labelleft=False, length=0)
+        ax.grid(True, color=GRID, linewidth=0.8)
+        ax.set_axisbelow(True)
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+    fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
+                pad_inches=0.1)
+    plt.close(fig)
+    print("saved", out)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--db", default=os.path.join("db", "descriptor_db.csv"))
@@ -246,6 +355,8 @@ def main():
     reach(names, band, rows, os.path.join(args.out, "band_reach.png"))
     cb_vs_eads(names, subs, band, rows, args.adsorbates,
                os.path.join(args.out, "band_cb_vs_eads.png"))
+    summary(names, subs, band, rows, args.adsorbates,
+            os.path.join(args.out, "band_summary.png"))
 
 
 if __name__ == "__main__":
