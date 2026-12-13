@@ -11,9 +11,11 @@ separate into O + OH when the leash is taken away?
 
 Run in uma_env (as 03b):
   python tools\\release_adsorbate.py
-  python tools\\release_adsorbate.py --substrate NaTaO3 --cocatalysts Fe Pt Au
-  python tools\\release_adsorbate.py --substrate SrTiO3 --cocatalysts Ru --adsorbate OOH --release oo
-  python tools\\release_adsorbate.py --summary-only
+  python tools\\release_adsorbate.py --substrates NaTaO3 --cocatalysts Fe Pt Au
+  python tools\\release_adsorbate.py --substrates SrTiO3 --cocatalysts Ru --adsorbate OOH --release oo
+  python tools\\release_adsorbate.py --all --cocatalysts all
+  python tools\\release_adsorbate.py --substrates NaTaO3 SrTiO3 --cocatalysts all
+  python tools\\release_adsorbate.py --all --cocatalysts all --summary-only
 
 What is computed
   For every surface (<slab>_<cocatalyst>) the most stable site of
@@ -44,12 +46,23 @@ Output: structure/<substrate>/ads_release/<surface>/<adsorbate>/<site>/
                               the same reference as OOH), for OOH only
     bonds_final               adsorbate atom - surface atom bonds (1.2 x)
     across_vacuum             contact across the vacuum (surface.py)
-  The table is printed; finished runs are skipped (--redo recomputes).
+  The table is printed; finished runs are skipped (--redo recomputes), so
+  an interrupted run can simply be started again. A surface whose input
+  files are missing is reported and skipped.
+
+  For OOH, db/ooh_release.csv (all substrates found, one row per surface):
+    ooh_class   "kept"   O-O bonded after both variants
+                "split"  O-O broken after both variants
+                "depends" the two variants differ
+                (empty if a variant is missing or not converged)
+    d_OO_start, leash_strain_start, d_OO_oo, d_OO_all, e_ads_start_eV,
+    e_ads_oo_eV, e_ads_all_eV, e_ads_O_plus_OH_eV
 """
 
 import argparse
 import os
 import sys
+import time
 
 import numpy as np
 from ase.constraints import FixAtoms
@@ -64,8 +77,8 @@ from adsorbates import (ADSORBATE_ORDER, BondWindowLeash,  # noqa: E402
                         adsorption_energy)
 from calculators import (MAX_STEPS, UMA_FMAX, Calculators,  # noqa: E402
                          relax_with_route)
-from common import (GAS_DIR, STRUCTURE_DIR, read_csv, read_json,  # noqa: E402
-                    step_dir, substrate_dir, write_csv)
+from common import (DB_DIR, GAS_DIR, STRUCTURE_DIR, read_csv,  # noqa: E402
+                    read_json, step_dir, substrate_dir, write_csv)
 from surface import recorded_constraints, z_image_text  # noqa: E402
 
 BOND_SCALE = 1.2
@@ -75,7 +88,11 @@ FIELDS = ["substrate", "surface", "cocatalyst", "adsorbate", "site",
           "d_OO_start", "d_OO_final", "oo_bonded_final", "d_OH_final",
           "leash_strain_start", "leash_strain_kept_final", "dE_release_eV",
           "e_ads_start_eV", "e_ads_final_eV", "e_ads_O_plus_OH_eV",
-          "bonds_final", "across_vacuum", "failure"]
+          "bonds_final", "across_vacuum", "elapsed_s", "failure"]
+CLASS_FIELDS = ["substrate", "surface", "cocatalyst", "site", "ooh_class",
+                "d_OO_start", "leash_strain_start", "d_OO_oo", "d_OO_all",
+                "e_ads_start_eV", "e_ads_oo_eV", "e_ads_all_eV",
+                "e_ads_O_plus_OH_eV"]
 
 
 def release_dir(substrate):
@@ -125,21 +142,26 @@ def fmt(x, nd=3):
 
 
 def targets(substrate, args):
-    """[(surface, cocatalyst, best row)] of the requested surfaces."""
-    best = read_csv(os.path.join(step_dir(substrate, "ads"),
-                                 "best_sites.csv"))
+    """(best rows of the requested surfaces, all best rows)."""
+    path = os.path.join(step_dir(substrate, "ads"), "best_sites.csv")
+    if not os.path.isfile(path):
+        print(f"[skip] {substrate}: {path} not found")
+        return [], []
+    best = read_csv(path)
     rows = [r for r in best if r["adsorbate"] == args.adsorbate]
     if args.surfaces:
         want = set(args.surfaces)
         rows = [r for r in rows if r["surface"] in want]
         missing = want - {r["surface"] for r in rows}
+    elif "all" in args.cocatalysts:
+        missing = set()
     else:
         want = set(args.cocatalysts)
         rows = [r for r in rows if r["cocatalyst"] in want]
         missing = want - {r["cocatalyst"] for r in rows}
     if missing:
-        sys.exit(f"{substrate}: no best site of {args.adsorbate} for "
-                 f"{sorted(missing)} in best_sites.csv")
+        print(f"[missing] {substrate}: no best site of {args.adsorbate} "
+              f"for {sorted(missing)} in best_sites.csv")
     return rows, best
 
 
@@ -201,6 +223,7 @@ def summary_row(substrate, row, best, variant, args):
            "leash_strain_kept_final":
                fmt(st.get("leash_strain_kept_final")),
            "e_ads_start_eV": fmt(float(row["e_ads_eV"])),
+           "elapsed_s": fmt(st.get("elapsed_s"), 1),
            "failure": st.get("failure")}
     if ads == "OOH":
         parts = {r["adsorbate"]: float(r["e_ads_eV"]) for r in best
@@ -244,13 +267,68 @@ def print_table(rows):
                  else ""))
 
 
+def classify(substrates):
+    """db/ooh_release.csv from the summaries of `substrates` (OOH only)."""
+    out = []
+    for sub in substrates:
+        path = os.path.join(release_dir(sub), "summary.csv")
+        if not os.path.isfile(path):
+            continue
+        runs = {}
+        for r in read_csv(path):
+            if r["adsorbate"] == "OOH":
+                runs.setdefault(r["surface"], {})[r["variant"]] = r
+        for surface, v in runs.items():
+            any_run = next(iter(v.values()))
+            row = {"substrate": sub, "surface": surface,
+                   "cocatalyst": any_run["cocatalyst"],
+                   "site": any_run["site"],
+                   "d_OO_start": any_run["d_OO_start"],
+                   "leash_strain_start": any_run["leash_strain_start"],
+                   "e_ads_start_eV": any_run["e_ads_start_eV"],
+                   "e_ads_O_plus_OH_eV": any_run["e_ads_O_plus_OH_eV"],
+                   "ooh_class": ""}
+            state = []
+            for name in VARIANTS:
+                r = v.get(name)
+                if r is None:
+                    continue
+                row[f"d_OO_{name}"] = r["d_OO_final"]
+                row[f"e_ads_{name}_eV"] = r["e_ads_final_eV"]
+                if r["status"] == "converged" and \
+                        r["oo_bonded_final"] in ("True", "False"):
+                    state.append(r["oo_bonded_final"] == "True")
+            if len(state) == len(VARIANTS):
+                row["ooh_class"] = "kept" if all(state) else \
+                    "split" if not any(state) else "depends"
+            out.append(row)
+    if not out:
+        return
+    os.makedirs(DB_DIR, exist_ok=True)
+    path = os.path.join(DB_DIR, "ooh_release.csv")
+    write_csv(path, out, CLASS_FIELDS)
+    count = {}
+    for r in out:
+        count[r["ooh_class"] or "incomplete"] = \
+            count.get(r["ooh_class"] or "incomplete", 0) + 1
+    print(f"\nOOH after the release, {len(out)} surfaces: "
+          + ", ".join(f"{k} {n}" for k, n in sorted(count.items())))
+    print(f"saved {path}")
+
+
 def main():
     p = argparse.ArgumentParser(
         description="Relax adopted adsorption structures without the "
                     "adsorbate leash (diagnosis)")
-    p.add_argument("--substrate", default="NaTaO3")
+    target = p.add_mutually_exclusive_group()
+    target.add_argument("--all", action="store_true",
+                        help="every ready substrate of config/substrates.py")
+    target.add_argument("--substrates", "--substrate", nargs="+",
+                        default=["NaTaO3"])
     sel = p.add_mutually_exclusive_group()
-    sel.add_argument("--cocatalysts", nargs="+", default=["Fe", "Pt", "Au"])
+    sel.add_argument("--cocatalysts", nargs="+", default=["Fe", "Pt", "Au"],
+                     help='cocatalyst names, or "all" for every surface '
+                          '(the bare surface included)')
     sel.add_argument("--surfaces", nargs="+", default=None,
                      help="surface names (<slab>_<cocatalyst>) instead of "
                           "--cocatalysts")
@@ -262,38 +340,64 @@ def main():
     p.add_argument("--max-steps", type=int, default=MAX_STEPS)
     p.add_argument("--redo", action="store_true")
     p.add_argument("--summary-only", action="store_true",
-                   help="no relaxations: only rebuild and print summary.csv")
+                   help="no relaxations: only rebuild and print the "
+                        "summaries")
     args = p.parse_args()
-    cfg.get(args.substrate)
-    rows, best = targets(args.substrate, args)
-    if not args.summary_only:
-        calcs = Calculators(device=args.device)
-        for row in rows:
-            for variant in args.release:
-                s = run_one(args.substrate, row, variant, calcs, args)
-                print(f"  {row['surface']:28s} {variant:4s} {s['status']:11s}"
-                      f" ({s.get('relax_route')}) steps={s.get('steps')} "
-                      f"E={s.get('energy_eV')}", flush=True)
-                if s["status"] == "failed":
-                    print(f"    [FAILED] {s.get('failure')}", flush=True)
-    # summary of every run found below ads_release for this adsorbate
-    all_best = [r for r in best if r["adsorbate"] == args.adsorbate]
-    out = []
-    for row in all_best:
-        for variant in VARIANTS:
-            r = summary_row(args.substrate, row, best, variant, args)
-            if r is not None:
-                out.append(r)
-    if not out:
-        print("no finished run below", release_dir(args.substrate))
-        return
-    path = os.path.join(release_dir(args.substrate), "summary.csv")
-    old = [r for r in read_csv(path)
-           if r["adsorbate"] != args.adsorbate] if os.path.isfile(path) \
-        else []
-    write_csv(path, old + out, FIELDS)
-    print_table(out)
-    print(f"\nsaved {path}")
+    substrates = cfg.ready_in_order() if args.all else args.substrates
+    calcs = None if args.summary_only else Calculators(device=args.device)
+    t0 = time.time()
+    n_run = 0
+    for sub in substrates:
+        cfg.get(sub)
+        rows, best = targets(sub, args)
+        if calcs is not None:
+            print(f"=== {sub}: {len(rows)} surface(s) x "
+                  f"{len(args.release)} variant(s)", flush=True)
+            for row in rows:
+                for variant in args.release:
+                    try:
+                        s = run_one(sub, row, variant, calcs, args)
+                    except (FileNotFoundError, RuntimeError) as exc:
+                        print(f"  [skip] {row['surface']} {variant}: "
+                              f"{type(exc).__name__}: {exc}", flush=True)
+                        continue
+                    n_run += 1
+                    print(f"  {row['surface']:28s} {variant:4s} "
+                          f"{s['status']:11s} ({s.get('relax_route')}) "
+                          f"steps={s.get('steps')} "
+                          f"E={s.get('energy_eV')}", flush=True)
+                    if s["status"] == "failed":
+                        print(f"    [FAILED] {s.get('failure')}", flush=True)
+        if not best:
+            continue
+        # summary of every run found below ads_release for this adsorbate
+        out = []
+        for row in [r for r in best if r["adsorbate"] == args.adsorbate]:
+            for variant in VARIANTS:
+                try:
+                    r = summary_row(sub, row, best, variant, args)
+                except FileNotFoundError as exc:
+                    print(f"  [skip] summary of {row['surface']} {variant}: "
+                          f"{exc}", flush=True)
+                    continue
+                if r is not None:
+                    out.append(r)
+        if not out:
+            print("no finished run below", release_dir(sub))
+            continue
+        path = os.path.join(release_dir(sub), "summary.csv")
+        old = [r for r in read_csv(path)
+               if r["adsorbate"] != args.adsorbate] \
+            if os.path.isfile(path) else []
+        write_csv(path, old + out, FIELDS)
+        if len(out) <= 12:
+            print_table(out)
+        print(f"saved {path} ({len(out)} runs)")
+    if calcs is not None:
+        dt = time.time() - t0
+        print(f"\n{n_run} run(s) visited in {dt / 60:.1f} min")
+    if args.adsorbate == "OOH":
+        classify(cfg.ready_in_order())
 
 
 if __name__ == "__main__":
