@@ -1,0 +1,50 @@
+{
+  "name": "Pt bulk",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "initial_fmax_eV_ang": 0.07724813999851066,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 5,
+      "hessian_resets": 0,
+      "energy_eV": -21.911176252203195,
+      "fmax_eV_ang": 0.0003765915976308755,
+      "elapsed_s": 0.304004430770874,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 11.889323234558105,
+  "energy_eV": -21.911176252203195,
+  "fmax_eV_ang": 0.0003765915976308755,
+  "steps": 5,
+  "hessian_resets": 0
+}

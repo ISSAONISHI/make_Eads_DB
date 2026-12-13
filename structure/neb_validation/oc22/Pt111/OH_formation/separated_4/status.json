@@ -1,0 +1,43 @@
+{
+  "name": "Pt111/OH_formation/separated_4",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 0.45332685112953186,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 40,
+      "hessian_resets": 0,
+      "energy_eV": -203.83528173697948,
+      "fmax_eV_ang": 0.0018753320910036564,
+      "elapsed_s": 3.53104305267334,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 3.6190402507781982,
+  "energy_eV": -203.83528173697948,
+  "fmax_eV_ang": 0.0018753320910036564,
+  "steps": 40,
+  "hessian_resets": 0
+}

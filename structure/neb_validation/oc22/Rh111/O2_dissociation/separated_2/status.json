@@ -1,0 +1,43 @@
+{
+  "name": "Rh111/O2_dissociation/separated_2",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 3.66961932182312,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 74,
+      "hessian_resets": 0,
+      "energy_eV": -243.10273528042183,
+      "fmax_eV_ang": 0.001988680101931095,
+      "elapsed_s": 5.958699941635132,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 6.027697324752808,
+  "energy_eV": -243.10273528042183,
+  "fmax_eV_ang": 0.001988680101931095,
+  "steps": 74,
+  "hessian_resets": 0
+}

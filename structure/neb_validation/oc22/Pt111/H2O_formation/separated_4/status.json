@@ -1,0 +1,43 @@
+{
+  "name": "Pt111/H2O_formation/separated_4",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 0.6632238626480103,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 64,
+      "hessian_resets": 0,
+      "energy_eV": -208.006848019223,
+      "fmax_eV_ang": 0.001990140648558736,
+      "elapsed_s": 4.589972734451294,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 4.652971982955933,
+  "energy_eV": -208.006848019223,
+  "fmax_eV_ang": 0.001990140648558736,
+  "steps": 64,
+  "hessian_resets": 0
+}
