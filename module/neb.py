@@ -69,6 +69,9 @@ from common import read_json, write_csv, write_json
 
 BOND_SCALE = 1.2          # bond: d < BOND_SCALE x sum of covalent radii
 ATTACHED_ANG = 3.0        # a fragment farther from every surface atom left
+# a closed-shell product molecule (H2O) is only physisorbed: on Pt(111) UMA
+# oc22 puts it 3.12 A above the surface (validation 2026-12-13)
+ATTACHED_MOLECULE_ANG = 4.0
 R_OH = 0.97
 ANGLE_HOH_DEG = 104.5
 R_OO_START = 1.25         # start O-O distance of adsorbed O2 (A)
@@ -94,7 +97,7 @@ def _bond_limit(numbers, i, j):
     return BOND_SCALE * (covalent_radii[numbers[i]] + covalent_radii[numbers[j]])
 
 
-def adsorbate_state(atoms, n_surface):
+def adsorbate_state(atoms, n_surface, attached=None):
     """Bonds of the adsorbate atoms (indices n_surface..):
       bonds          set of (i, j) local index pairs bonded to each other
       surface_bonds  ["H121-O87 0.98 A", ...]: adsorbate atoms bonded to a
@@ -132,17 +135,17 @@ def adsorbate_state(atoms, n_surface):
     detached = []
     for root in {find(a) for a in range(len(ads))}:
         members = [a for a in range(len(ads)) if find(a) == root]
-        if min(dmin[a] for a in members) > ATTACHED_ANG:
+        if min(dmin[a] for a in members) > (attached or ATTACHED_ANG):
             detached += members
     return {"bonds": bonds, "surface_bonds": surface_bonds,
             "detached": sorted(detached)}
 
 
-def check_state(atoms, n_surface, expected_bonds):
+def check_state(atoms, n_surface, expected_bonds, attached=None):
     """'' if the adsorbate atoms are bonded exactly as `expected_bonds`
     (set of local index pairs), none is bonded to a surface O / H and no
     fragment left the surface; else the reasons."""
-    st = adsorbate_state(atoms, n_surface)
+    st = adsorbate_state(atoms, n_surface, attached)
     sym = atoms.get_chemical_symbols()
     expected = {tuple(sorted(p)) for p in expected_bonds}
     reasons = []

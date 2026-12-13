@@ -51,10 +51,11 @@ fmax 0.002 eV/A; no adsorbate leash)
   A state is valid if the adsorbate atoms are bonded exactly as the state
   requires (bond: distance below 1.2 x the sum of the covalent radii),
   none is bonded to a surface O / H (the 03b reaction rule) and no
-  fragment is farther than 3 A from the surface. If the O2 start
-  dissociates during its relaxation the reaction is reported as
-  "bound_state_invalid" (no molecular O2 state found from this start; this
-  does not prove that there is none).
+  fragment is farther than 3 A from the surface (4 A for the H2O product,
+  which is only physisorbed; changed 2026-12-13). If the O2 start
+  separates into two O during its relaxation the reaction is reported as
+  "spontaneous" (no molecular O2 state found from this start, no barrier;
+  this does not prove that there is no molecular state at all).
 NEB: module/neb.py (IDPP start, improved tangent, climbing image, FIRE;
   --images 7, --k 0.1 eV/A^2, --fmax 0.05 eV/A, stage 1 without the
   climbing image to --fmax-pre 0.2 or --steps-pre 300, then at most --steps
@@ -432,12 +433,24 @@ def run_reaction(ctx, reaction, calcs, args):
         nebmod.lift_until_clear(start, [n, n + 1], n, build03a.SEAT_DIST_ANG)
     st, bound = relax_state(ctx, start, os.path.join(work, "bound"),
                             f"{ctx.name}/{reaction}/bound", calcs, args)
-    reason = (nebmod.check_state(bound, n, spec["bound"])
+    attached = nebmod.ATTACHED_MOLECULE_ANG \
+        if reaction == "H2O_formation" else None
+    reason = (nebmod.check_state(bound, n, spec["bound"], attached)
               if bound is not None else st.get("failure") or "failed")
     if st["status"] != "converged" and not reason:
         reason = st["status"]
     print(f"  bound {st['status']:11s} E={st.get('energy_eV')}"
           + (f"  [{reason}]" if reason else ""), flush=True)
+    if reason and reaction == "O2_dissociation" and bound is not None \
+            and st["status"] == "converged" and \
+            not nebmod.check_state(bound, n, spec["separated"]):
+        # the O2 placed on the surface separated into two O during the
+        # relaxation: no molecular state from this start, no barrier
+        out.update({"pair_dist_final_ang": float(bound.get_distance(
+            n, n + 1, mic=True))})
+        return finish("spontaneous",
+                      "O2 separates into 2 O during the relaxation of the "
+                      "bound state (no molecular state from this start)")
     if reason:
         return finish("bound_state_invalid", reason)
 
