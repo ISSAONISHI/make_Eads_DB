@@ -487,6 +487,11 @@ def run_neb(initial, final, constrain, calc, work, *, pair=None,
                 "pair_dist_final_ang": float(images[-1].get_distance(
                     *pair, mic=True))})
     except Exception as exc:
+        import traceback
+        text = traceback.format_exc()
+        with open(os.path.join(work, "traceback.txt"), "w") as f:
+            f.write(text)
+        print(text, flush=True)
         status.update({"status": "failed",
                        "failure": f"{type(exc).__name__}: {exc}",
                        "elapsed_s": float(time.time() - t0)})
