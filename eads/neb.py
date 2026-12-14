@@ -1,52 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-neb.py -- geometry helpers and the nudged elastic band (NEB) runner of
-05_neb_barriers.py (added 2026-12-03). ASE / numpy only; the calculator is
-passed in.
-
-Method (ASE implementation, ase.mep):
-  NEB            Jonsson, Mills and Jacobsen, in Classical and Quantum
-                 Dynamics in Condensed Phase Simulations (World Scientific,
-                 1998), p. 385
-  tangent        "improvedtangent": Henkelman and Jonsson, J. Chem. Phys.
-                 113, 9978 (2000)
-  climbing image Henkelman, Uberuaga and Jonsson, J. Chem. Phys. 113, 9901
-                 (2000): after a first stage without it, the highest image
-                 climbs to the saddle point
-  initial path   IDPP: Smidstrup, Pedersen, Stokbro and Jonsson, J. Chem.
-                 Phys. 140, 214106 (2014), minimum-image convention
-  optimizer      FIRE (ase.optimize.FIRE) on the whole band
-
-run_neb()
----------
-  images: initial state, n_images interior images, final state; every
-  image carries the same constraints (FixAtoms and the surface leashes /
-  tether / layer restraint of the pipeline; no adsorbate leash, because
-  bonds form and break along the path). One calculator is shared by the
-  interior images (NEB allow_shared_calculator); the end points are
-  evaluated once and frozen.
-  stage 1: no climbing image, until fmax_pre or steps_pre
-  stage 2: climbing image, until fmax or steps
-  "converged": the largest NEB force of the interior images is below fmax
-  after stage 2.
-  Energies reported are model energies (no constraint energy term), as
-  everywhere in the pipeline; inside the optimization the constraint terms
-  are included in both forces and energies (they are zero while every
-  leash is inside its window).
-  Barrier: Ea_forward = E(highest image) - E(initial), Ea_reverse =
-  E(highest image) - E(final), dE = E(final) - E(initial). If the highest
-  image is an end point the status is "no_barrier" (no saddle point between
-  the two states along the path). The saddle point is not verified by a
-  vibrational analysis.
-Files (in `work`): band.traj (checkpoint of the band, every 10 steps; a
-  run that was stopped resumes from it, and an "unconverged" one continues
-  from it when called again with a larger `steps`), progress.json, neb.log
-  (FIRE), neb.traj (final band, with energies and forces), path.csv (per
-  image: path length, energy, the distance of the reacting pair, and the
-  largest force on an atom with the constraints applied -- the full force,
-  not the NEB projection, so it is small only at the end points and at the
-  saddle point), status.json.
-"""
+# NEB 法（nudged elastic band）の実行と、そのための構造の補助関数（ASE と numpy のみ。計算機は引数で受け取る）
 
 import os
 import time
@@ -62,48 +15,63 @@ from ase.optimize import FIRE
 try:
     from ase.mep import NEB
     from ase.mep.neb import idpp_interpolate, interpolate
-except ImportError:                      # ASE < 3.23
+except ImportError:                      # ASE 3.23 より前
     from ase.neb import NEB, idpp_interpolate, interpolate
 
 from .paths import read_json, write_csv, write_json
 
-BOND_SCALE = 1.2          # bond: d < BOND_SCALE x sum of covalent radii
-ATTACHED_ANG = 3.0        # a fragment farther from every surface atom left
-# a closed-shell product molecule (H2O) is only physisorbed: on Pt(111) UMA
-# oc22 puts it 3.12 A above the surface (validation 2026-12-13)
+BOND_SCALE = 1.2          # 結合の判定: 距離 < BOND_SCALE x 共有結合半径の和
+ATTACHED_ANG = 3.0        # どの表面原子からもこれより遠い断片は、表面から離れたとみなす [Å]
+# 閉殻の生成物の分子（H2O）は物理吸着しかしない: Pt(111) では UMA oc22 で
+# 表面から 3.12 Å の高さになる
 ATTACHED_MOLECULE_ANG = 4.0
-R_OH = 0.97
-ANGLE_HOH_DEG = 104.5
-R_OO_START = 1.25         # start O-O distance of adsorbed O2 (A)
+R_OH = 0.97               # O-H の距離 [Å]
+ANGLE_HOH_DEG = 104.5     # H-O-H の角度 [度]
+R_OO_START = 1.25         # 吸着した O2 の開始構造の O-O の距離 [Å]
 
-DEFAULT_IMAGES = 7
-DEFAULT_K = 0.1
-DEFAULT_FMAX = 0.05
-DEFAULT_FMAX_PRE = 0.2
-DEFAULT_STEPS_PRE = 300
-DEFAULT_STEPS = 1000
-CHECKPOINT_EVERY = 10
-PRINT_EVERY = 50
+DEFAULT_IMAGES = 7        # 中間イメージの数
+DEFAULT_K = 0.1           # ばね定数 [eV/Å^2]
+DEFAULT_FMAX = 0.05       # NEB を終える力のしきい値 [eV/Å]
+DEFAULT_FMAX_PRE = 0.2    # 第1段階（climbing image なし）を終える力のしきい値 [eV/Å]
+DEFAULT_STEPS_PRE = 300   # 第1段階の最大ステップ数
+DEFAULT_STEPS = 1000      # 第2段階（climbing image あり）の最大ステップ数
+CHECKPOINT_EVERY = 10     # バンドを band.traj に保存する間隔（ステップ数）
+PRINT_EVERY = 50          # 途中経過を表示する間隔（ステップ数）
 
 PATH_FIELDS = ["image", "path_length_ang", "energy_eV", "rel_energy_eV",
                "pair_dist_ang", "fmax_eV_ang"]
 
 
 # --------------------------------------------------------------------------
-# states: which adsorbate atoms are bonded
+# 状態: 吸着種のどの原子どうしが結合しているか
 # --------------------------------------------------------------------------
 
 def _bond_limit(numbers, i, j):
+    """原子 i と j が結合しているとみなす距離の上限を返す"""
     return BOND_SCALE * (covalent_radii[numbers[i]] + covalent_radii[numbers[j]])
 
 
 def adsorbate_state(atoms, n_surface, attached=None):
-    """Bonds of the adsorbate atoms (indices n_surface..):
-      bonds          set of (i, j) local index pairs bonded to each other
-      surface_bonds  ["H121-O87 0.98 A", ...]: adsorbate atoms bonded to a
-                     surface O or H (the 03b reaction rule)
-      detached       local indices of fragments farther than ATTACHED_ANG
-                     from every surface atom"""
+    """
+    吸着種の原子（番号 n_surface 以降）の結合を調べる
+
+    Parameters
+    ----------
+    atoms : ase.Atoms
+        表面 + 吸着種の構造
+    n_surface : int
+        表面の原子の数
+    attached : float or None
+        表面から離れたとみなす距離 [Å]。None なら ATTACHED_ANG
+
+    Returns
+    -------
+    state : dict
+        bonds: 互いに結合している吸着種の原子の組（吸着種の中での番号）の集合,
+        surface_bonds: 表面の O または H と結合している吸着種の原子（["H121-O87 0.98 A", ...]。
+        吸着エネルギーの計算で「反応した」と判定するのと同じ規則）,
+        detached: どの表面原子からも attached より遠い断片の原子（吸着種の中での番号）
+    """
     num = atoms.numbers
     sym = atoms.get_chemical_symbols()
     ads = list(range(n_surface, len(atoms)))
@@ -121,7 +89,7 @@ def adsorbate_state(atoms, n_surface, attached=None):
             j = ads[b]
             if atoms.get_distance(i, j, mic=True) < _bond_limit(num, i, j):
                 bonds.add((a, b))
-    # connected fragments of the adsorbate atoms
+    # 吸着種の原子を、結合でつながった断片に分ける
     parent = list(range(len(ads)))
 
     def find(x):
@@ -142,9 +110,26 @@ def adsorbate_state(atoms, n_surface, attached=None):
 
 
 def check_state(atoms, n_surface, expected_bonds, attached=None):
-    """'' if the adsorbate atoms are bonded exactly as `expected_bonds`
-    (set of local index pairs), none is bonded to a surface O / H and no
-    fragment left the surface; else the reasons."""
+    """
+    吸着種の状態が期待どおりかどうかを調べる
+
+    Parameters
+    ----------
+    atoms : ase.Atoms
+        表面 + 吸着種の構造
+    n_surface : int
+        表面の原子の数
+    expected_bonds : set
+        結合しているはずの吸着種の原子の組（吸着種の中での番号）の集合
+    attached : float or None
+        表面から離れたとみなす距離 [Å]。None なら ATTACHED_ANG
+
+    Returns
+    -------
+    reasons : str
+        吸着種の原子が expected_bonds のとおりに結合し、表面の O / H と結合せず、
+        表面から離れた断片も無ければ ''。そうでなければその理由
+    """
     st = adsorbate_state(atoms, n_surface, attached)
     sym = atoms.get_chemical_symbols()
     expected = {tuple(sorted(p)) for p in expected_bonds}
@@ -167,21 +152,44 @@ def check_state(atoms, n_surface, expected_bonds, attached=None):
 
 
 # --------------------------------------------------------------------------
-# placement
+# 原子の配置
 # --------------------------------------------------------------------------
 
 def min_ads_distance(i, j, numbers):
-    """Smallest start distance of two adsorbate atoms that must not be
-    bonded: max(1.5 A, 1.3 x the sum of the covalent radii)."""
+    """結合してはいけない吸着種の原子2つの、開始構造での最小距離を返す:
+    max(1.5 Å, 1.3 x 共有結合半径の和)"""
     return max(1.5, 1.3 * (covalent_radii[numbers[i]]
                            + covalent_radii[numbers[j]]))
 
 
 def lift_until_clear(atoms, moved, n_surface, d_surface, step=0.05,
                      max_lift=5.0):
-    """Lift the atoms `moved` together along z (in `atoms`, in place) until
-    each is at least d_surface from every surface atom and at least
-    min_ads_distance from every other adsorbate atom. Returns the lift."""
+    """
+    原子 moved をまとめて z 方向に持ち上げる（atoms を直接書き換える）
+
+    どの原子も、すべての表面原子から d_surface 以上、ほかの吸着種の原子から
+    min_ads_distance 以上離れるまで持ち上げる
+
+    Parameters
+    ----------
+    atoms : ase.Atoms
+        表面 + 吸着種の構造
+    moved : list of int
+        持ち上げる原子の番号
+    n_surface : int
+        表面の原子の数
+    d_surface : float
+        表面原子との最小距離 [Å]
+    step : float
+        1回に持ち上げる高さ [Å]
+    max_lift : float
+        持ち上げる高さの上限 [Å]
+
+    Returns
+    -------
+    lift : float
+        持ち上げた高さ [Å]
+    """
     num = atoms.numbers
     surf = list(range(n_surface))
     others = [k for k in range(n_surface, len(atoms)) if k not in moved]
@@ -207,19 +215,38 @@ def lift_until_clear(atoms, moved, n_surface, d_surface, step=0.05,
 
 
 def lateral_distance(atoms, xy_a, xy_b):
-    """Minimum-image in-plane distance of two x-y points."""
+    """x-y 面内の2点の距離（周期境界で最も近い像との距離）を返す"""
     v = np.array([[xy_b[0] - xy_a[0], xy_b[1] - xy_a[1], 0.0]])
     _, d = find_mic(v, atoms.cell, [True, True, False])
     return float(d[0])
 
 
 def neighbour_sites(atoms, sites, xy0, d_low, d_high, n):
-    """The n sites nearest to the point xy0 with an in-plane distance in
-    [d_low, d_high], nearest first. A site is left out if one already
-    taken has the same type and a distance within 0.1 A (on a symmetric
-    surface: the equivalent sites around xy0; this also merges different
-    sites of one type that happen to lie at the same distance) or lies
-    within 0.3 A of it. Returns [(distance, site), ...]."""
+    """
+    点 xy0 からの面内距離が d_low〜d_high のサイトを、近い順に n 個まで選ぶ
+
+    すでに選んだサイトと種類が同じで距離の差が 0.1 Å 以内のサイト（対称な表面では xy0 の
+    まわりの等価なサイト。同じ種類の別のサイトがたまたま同じ距離にある場合もまとめられる）と、
+    すでに選んだサイトから 0.3 Å 以内にあるサイトは選ばない
+
+    Parameters
+    ----------
+    atoms : ase.Atoms
+        構造（セルを使う）
+    sites : list of dict
+        サイトの一覧
+    xy0 : array-like
+        基準の点の x, y 座標
+    d_low, d_high : float
+        面内距離の範囲 [Å]
+    n : int
+        選ぶサイトの数の上限
+
+    Returns
+    -------
+    out : list of tuple
+        [(距離, サイト), ...]
+    """
     cand = sorted(((lateral_distance(atoms, xy0, s["xy"]), k)
                    for k, s in enumerate(sites)), key=lambda x: x[0])
     out = []
@@ -237,11 +264,27 @@ def neighbour_sites(atoms, sites, xy0, d_low, d_high, n):
 
 
 def oh_h_position(atoms, o, clear=1.6):
-    """H of an OH on the O atom `o` (O-H R_OH): the 03a *OH geometry (H
-    tilted 17 degrees off +z towards +x) if that H is at least `clear`
-    from every other atom; else the first direction, going through tilts
-    of 17, 45, 75 and 100 degrees and azimuths in 30 degree steps, that
-    is; if none is, the direction farthest from every other atom."""
+    """
+    O 原子 o に付けて OH にする H の位置を返す（O-H の距離は R_OH）
+
+    吸着構造の *OH と同じ向き（+z から +x の側に 17 度傾ける）の H がほかのすべての原子から
+    clear 以上離れていれば、その位置。そうでなければ、傾き 17, 45, 75, 100 度、方位角 30 度刻みの
+    順に調べて最初に clear 以上離れる向き。どれも満たさなければ、ほかの原子から最も遠い向き
+
+    Parameters
+    ----------
+    atoms : ase.Atoms
+        構造
+    o : int
+        O 原子の番号
+    clear : float
+        H とほかの原子の最小距離 [Å]
+
+    Returns
+    -------
+    position : numpy.array
+        H の位置
+    """
     others = [k for k in range(len(atoms)) if k != o]
     best, best_d = None, -1.0
     for tilt in np.deg2rad([17.2, 45.0, 75.0, 100.0]):
@@ -259,9 +302,26 @@ def oh_h_position(atoms, o, clear=1.6):
 
 
 def water_h_position(atoms, o, h):
-    """Second H on the O atom `o` of an OH (H atom `h`): O-H R_OH, H-O-H
-    ANGLE_HOH_DEG; of the directions on that cone (30 degree steps) the one
-    farthest from every other atom."""
+    """
+    OH の O 原子 o に付けて H2O にする2つ目の H の位置を返す
+
+    O-H の距離は R_OH、H-O-H の角度は ANGLE_HOH_DEG。その条件を満たす円錐上の向き
+    （30 度刻み）のうち、ほかの原子から最も遠いものを選ぶ
+
+    Parameters
+    ----------
+    atoms : ase.Atoms
+        構造
+    o : int
+        OH の O 原子の番号
+    h : int
+        OH の H 原子の番号
+
+    Returns
+    -------
+    position : numpy.array
+        2つ目の H の位置
+    """
     vec, _ = find_mic(np.array([atoms.positions[h] - atoms.positions[o]]),
                       atoms.cell, atoms.pbc)
     u = vec[0] / np.linalg.norm(vec[0])
@@ -283,9 +343,24 @@ def water_h_position(atoms, o, h):
 
 
 def o2_positions(atoms, a, b):
-    """Positions of a side-on O2 (R_OO_START) centred between the atoms a
-    and b (minimum image) and directed from a to b in the x-y plane, at the
-    height of the higher of the two."""
+    """
+    横向きに置く O2 の2つの O の位置を返す
+
+    原子 a と b の中間（周期境界で最も近い像）を中心に、x-y 面内で a から b の向きに、
+    O-O の距離 R_OO_START で置く。高さは a と b の高い方
+
+    Parameters
+    ----------
+    atoms : ase.Atoms
+        構造
+    a, b : int
+        2つの O 原子の番号
+
+    Returns
+    -------
+    position_a, position_b : numpy.array
+        2つの O の位置
+    """
     vec, _ = find_mic(np.array([atoms.positions[b] - atoms.positions[a]]),
                       atoms.cell, atoms.pbc)
     v = vec[0]
@@ -297,8 +372,7 @@ def o2_positions(atoms, a, b):
 
 
 def surface_displacement(a, b, n_surface, fixed):
-    """Largest minimum-image displacement (A) of a free surface atom
-    between the structures a and b."""
+    """構造 a と b の間で、固定していない表面原子が動いた距離の最大値 [Å] を返す"""
     disp, _ = find_mic(b.positions[:n_surface] - a.positions[:n_surface],
                        a.cell, a.pbc)
     free = np.ones(n_surface, dtype=bool)
@@ -311,8 +385,8 @@ def surface_displacement(a, b, n_surface, fixed):
 # --------------------------------------------------------------------------
 
 def _plain(atoms, energy=None, forces=None):
-    """Copy with FixAtoms only (the other constraints cannot be written to
-    a trajectory) and, if given, a single-point calculator."""
+    """拘束を FixAtoms だけにした複写を返す（ほかの拘束は traj に書けない）。
+    energy と forces を渡すと、その値を持たせる"""
     out = atoms.copy()
     out.calc = None
     out.set_constraint([c for c in atoms.constraints
@@ -324,6 +398,7 @@ def _plain(atoms, energy=None, forces=None):
 
 
 def _path_length(images):
+    """始状態から各イメージまでの経路の長さ [Å] のリストを返す"""
     s = [0.0]
     for a, b in zip(images, images[1:]):
         d, _ = find_mic(b.positions - a.positions, a.cell, a.pbc)
@@ -332,6 +407,7 @@ def _path_length(images):
 
 
 def _band_fmax(neb):
+    """中間イメージにかかる NEB の力の最大値 [eV/Å] を返す"""
     f = neb.get_forces()
     return float(np.sqrt((f ** 2).sum(axis=1).max()))
 
@@ -340,12 +416,70 @@ def run_neb(initial, final, constrain, calc, work, *, pair=None,
             n_images=DEFAULT_IMAGES, k=DEFAULT_K, fmax=DEFAULT_FMAX,
             fmax_pre=DEFAULT_FMAX_PRE, steps_pre=DEFAULT_STEPS_PRE,
             steps=DEFAULT_STEPS, grad_context=None, redo=False, info=None):
-    """NEB between the relaxed structures `initial` and `final` (same atom
-    order) in `work` (see the module docstring). constrain(atoms) sets the
-    constraints and pbc of an image in place; `pair`: two atom indices
-    whose distance is recorded along the path (the bond that forms or
-    breaks); grad_context: context manager factory wrapped around every
-    calculator call (torch.no_grad for UMA). Returns the status dict."""
+    """
+    緩和済みの2つの構造の間で NEB 法の計算を行い、エネルギー障壁を求める
+
+    方法（ASE の ase.mep を使う）:
+        NEB             Jonsson, Mills and Jacobsen, in Classical and Quantum Dynamics in
+                        Condensed Phase Simulations (World Scientific, 1998), p. 385
+        接線            improvedtangent: Henkelman and Jonsson, J. Chem. Phys. 113, 9978 (2000)
+        climbing image  Henkelman, Uberuaga and Jonsson, J. Chem. Phys. 113, 9901 (2000)
+        初期経路        IDPP: Smidstrup, Pedersen, Stokbro and Jonsson, J. Chem. Phys. 140,
+                        214106 (2014)。周期境界で最も近い像を使う
+        最適化          FIRE（ase.optimize.FIRE）でバンド全体を動かす
+    イメージは 始状態 + 中間イメージ n_images 個 + 終状態。どのイメージにも同じ拘束を付ける
+    （経路の途中で結合が生成・切断するので、吸着種の拘束は付けない）。中間イメージは1つの計算機を
+    共有し、両端は最初に1回だけ計算する。
+        第1段階: climbing image なしで、fmax_pre または steps_pre まで
+        第2段階: climbing image あり（最もエネルギーの高いイメージが鞍点に登る）で、fmax または steps まで
+    第2段階のあと、中間イメージの NEB の力の最大値が fmax 未満なら "converged"。
+    障壁: Ea_forward = E(最も高いイメージ) - E(始状態), Ea_reverse = E(最も高いイメージ) - E(終状態),
+    dE = E(終状態) - E(始状態)。最も高いイメージが端の状態なら "no_barrier"（経路上の2つの状態の
+    間に鞍点が無い）。鞍点であることを振動解析では確かめていない。
+    出力するエネルギーはモデルのエネルギー（拘束のエネルギーの項は含まない）。最適化の中では
+    拘束の項を力とエネルギーの両方に含める（拘束が効いていない間は 0）。
+    出力（work の中）: band.traj（10 ステップごとに保存するバンド。中断した計算はここから再開し、
+    "unconverged" の計算は steps を増やして呼ぶと続きから計算する）, progress.json, neb.log（FIRE）,
+    neb.traj（最後のバンド。エネルギーと力つき）, path.csv（イメージごとの経路の長さ、エネルギー、
+    pair の距離、拘束を適用した力の最大値。NEB の射影をしていない力なので、小さくなるのは両端と
+    鞍点だけ）, status.json
+
+    Parameters
+    ----------
+    initial, final : ase.Atoms
+        始状態と終状態の緩和済みの構造（原子の順番は同じ）
+    constrain : function
+        constrain(atoms) でイメージに拘束と周期境界条件を設定する関数
+    calc : ase.calculators.calculator.Calculator
+        計算機
+    work : str
+        計算のフォルダ
+    pair : tuple of int or None
+        経路に沿って距離を記録する2つの原子の番号（生成または切断する結合）
+    n_images : int
+        中間イメージの数
+    k : float
+        ばね定数 [eV/Å^2]
+    fmax : float
+        NEB を終える力のしきい値 [eV/Å]
+    fmax_pre : float
+        第1段階を終える力のしきい値 [eV/Å]
+    steps_pre : int
+        第1段階の最大ステップ数
+    steps : int
+        第2段階の最大ステップ数
+    grad_context : function or None
+        計算機を呼ぶ処理を包むコンテキストマネージャを返す関数（UMA では torch.no_grad）
+    redo : bool
+        True なら以前の結果を無視して計算し直す
+    info : dict or None
+        status.json に足す項目
+
+    Returns
+    -------
+    status : dict
+        結果（status.json の内容）
+    """
     import contextlib
     grad_context = grad_context or contextlib.nullcontext
     os.makedirs(work, exist_ok=True)
@@ -377,10 +511,9 @@ def run_neb(initial, final, constrain, calc, work, *, pair=None,
             + [final.copy()]
         for im in images:
             im.calc = None
-            # the fairchem calculator compares atoms.info of consecutive
-            # structures with "!=": an array value in it raises "truth
-            # value of an array is ambiguous" (seen for the O2 start,
-            # 2026-12-13/14). Only plain values are kept.
+            # fairchem の計算機は続けて計算する構造の atoms.info を "!=" で比べるので、
+            # 配列の値があると "truth value of an array is ambiguous" のエラーになる
+            # （O2 の開始構造で起きた）。単純な値だけを残す
             im.info = {key: v for key, v in im.info.items()
                        if isinstance(v, (str, bool, int, float))}
             constrain(im)
@@ -430,10 +563,10 @@ def run_neb(initial, final, constrain, calc, work, *, pair=None,
                     if opt.nsteps and opt.nsteps % CHECKPOINT_EVERY == 0:
                         checkpoint()
                     if opt.nsteps and opt.nsteps % PRINT_EVERY == 0:
-                        print(f"    stage {number} step {prog[key]}: "
+                        print(f"    第{number}段階 ステップ {prog[key]}: "
                               f"E_max - E_IS = "
                               f"{neb.emax - neb.energies[0]:+.3f} eV, "
-                              f"residual {neb.get_residual():.3f} eV/A",
+                              f"残差 {neb.get_residual():.3f} eV/A",
                               flush=True)
 
                 opt.attach(watch, interval=1)
@@ -449,9 +582,8 @@ def run_neb(initial, final, constrain, calc, work, *, pair=None,
             checkpoint()
         stage(2, fmax, steps)
 
-        # every image is evaluated once more, one by one: with a shared
-        # calculator the per-image results NEB keeps can point to the same
-        # arrays
+        # 全イメージを1つずつ計算し直す: 計算機を共有していると、NEB が持つ
+        # イメージごとの結果が同じ配列を指していることがある
         energies, real_f, cons_f = [], [], []
         with grad_context():
             fmax_now = _band_fmax(neb)
