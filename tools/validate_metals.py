@@ -19,7 +19,13 @@ Reference
           comparable to static energies
     PBE, RPBE   Table 3 (calculated, no ZPE)
   Used here: the 18 reactions of CO, O2 and H2 on single-metal surfaces
-  (reactions 1-9 and 14-22 of the paper).
+  (reactions 1-9 and 14-22 of the paper) and H2O on Pt(111) (reaction 38,
+  Table 4b). For the four O2 reactions a second comparison follows Table 6
+  of the paper, which replaces O2(g) by H2O(g) - H2(g) (the reference of
+  the pipeline for *O, and free of the O2 molecule):
+    2 H2O + M -> 2 O/M + 2 H2,  exp = dE_exp - dZPE - dE_react of Table 6,
+    PBE / RPBE = that value + the error listed there
+  (adsorbate label "O/H2O" in the output).
 
 Calculation (as in the paper where it says so: 4 layers, the two bottom
 layers fixed in their bulk positions, lattice constant of the method itself)
@@ -31,10 +37,13 @@ layers fixed in their bulk positions, lattice constant of the method itself)
            lowest valid one counts. Valid: CO still bonded (C-O below 1.2 x
            the sum of the covalent radii) and the adsorbate within 3 A of a
            surface atom
-  gas      CO, H2, O2 relaxed in a 14 A box without periodicity, with the
-           same model and task (as the gas references of 03b)
-  energy   CO:   E(slab + CO) - E(slab) - E(CO)
+  gas      CO, H2, O2, H2O relaxed in a 14 A box without periodicity, with
+           the same model and task (as the gas references of 03b)
+  energy   CO, H2O:  E(slab + A) - E(slab) - E(A)
            X2 -> 2 X:  2 [E(slab + X) - E(slab)] - E(X2)
+           O/H2O:    2 [E(slab + O) - E(slab)] - 2 [E(H2O) - E(H2)]
+  H2O counts as attached within 4 A of the surface (physisorbed) and must
+  keep both O-H bonds.
   Relaxations: calculators.relax_with_route (UMA, fmax and steps as 03b).
 Limits: UMA has no spin, so O2 is not treated as a triplet and Ni / Co are
 not spin-polarised; the oc20 / oc22 tasks were trained on slabs with
@@ -90,15 +99,21 @@ REACTIONS = [
     (20, "Ni", "100", "H", 2, -87, -85, -68),
     (21, "Rh", "111", "H", 2, -72, -112, -84),
     (22, "Pd", "111", "H", 2, -90, -91, -88),
+    (38, "Pt", "111", "H2O", 2, -55, -19, -5),
 ]
+# Table 6 of the paper: no. -> (exp, PBE, RPBE) with H2O(g) - H2(g) for O
+O_H2O_REFERENCE = {14: (44, 39, 63), 15: (-2, 18, 12), 16: (321, 299, 297),
+                   17: (174, 115, 101)}
 HCP = {"Ru", "Co"}
 SITES = {"111": ["ontop", "bridge", "fcc", "hcp"],
          "0001": ["ontop", "bridge", "fcc", "hcp"],
          "100": ["ontop", "bridge", "hollow"]}
 HEIGHT = {"CO": {"ontop": 1.85}, "O": {"ontop": 1.8}, "H": {"ontop": 1.55}}
-HEIGHT_DEFAULT = {"CO": 1.4, "O": 1.3, "H": 1.0}
-GAS = {"CO": "CO", "O": "O2", "H": "H2"}
+HEIGHT_DEFAULT = {"CO": 1.4, "O": 1.3, "H": 1.0, "H2O": 2.4}
+GAS = {"CO": "CO", "O": "O2", "H": "H2", "H2O": "H2O"}
 GAS_BOND = {"CO": 1.14, "O2": 1.21, "H2": 0.74}
+ATTACHED_MOLECULE_ANG = 4.0
+R_OH, HOH_DEG = 0.97, 104.5
 FIELDS = ["task", "no", "surface", "adsorbate", "status", "best_site",
           "sites_valid", "uma_kJ_mol", "exp_kJ_mol", "PBE_kJ_mol",
           "RPBE_kJ_mol", "uma_minus_exp", "uma_minus_PBE", "uma_minus_RPBE",
@@ -116,8 +131,14 @@ def final(work):
 
 
 def gas_energy(name, root, calcs, task, args):
-    a, b = ("C", "O") if name == "CO" else (name[0], name[0])
-    mol = Atoms(a + b, positions=[[0, 0, 0], [0, 0, GAS_BOND[name]]])
+    if name == "H2O":
+        half = np.radians(HOH_DEG / 2)
+        mol = Atoms("OH2", positions=[
+            [0, 0, 0], [R_OH * np.sin(half), 0, R_OH * np.cos(half)],
+            [-R_OH * np.sin(half), 0, R_OH * np.cos(half)]])
+    else:
+        a, b = ("C", "O") if name == "CO" else (name[0], name[0])
+        mol = Atoms(a + b, positions=[[0, 0, 0], [0, 0, GAS_BOND[name]]])
     mol.set_cell([GAS_BOX_ANG] * 3)
     mol.center()
     mol.pbc = False
@@ -160,10 +181,18 @@ def clean_slab(metal, facet, size, a, c):
 
 def with_adsorbate(slab, ads, site):
     out = slab.copy()
-    h = HEIGHT[ads].get(site, HEIGHT_DEFAULT[ads])
+    h = HEIGHT.get(ads, {}).get(site, HEIGHT_DEFAULT[ads])
     if ads == "CO":
         add_adsorbate(out, "C", h, site)
         add_adsorbate(out, "O", h + GAS_BOND["CO"], site)
+    elif ads == "H2O":
+        # flat molecule: O at the site, the two H in the plane just above
+        add_adsorbate(out, "O", h, site)
+        o = out.positions[-1].copy()
+        half = np.radians(HOH_DEG / 2)
+        for sign in (1, -1):
+            out += Atoms("H", positions=[o + R_OH * np.array(
+                [sign * np.sin(half), np.cos(half), 0.1])])
     else:
         add_adsorbate(out, ads, h, site)
     out.set_constraint(slab.constraints)
@@ -175,8 +204,14 @@ def invalid(atoms, n, ads):
     """'' or the reason the relaxed adsorbate is not the wanted state."""
     d_min = min(float(atoms.get_distances(i, list(range(n)), mic=True).min())
                 for i in range(n, len(atoms)))
-    if d_min > ATTACHED_ANG:
+    if d_min > (ATTACHED_MOLECULE_ANG if ads == "H2O" else ATTACHED_ANG):
         return f"left the surface ({d_min:.2f} A)"
+    if ads == "H2O":
+        lim = BOND_SCALE * (covalent_radii[8] + covalent_radii[1])
+        for h in (n + 1, n + 2):
+            d = float(atoms.get_distance(n, h, mic=True))
+            if d > lim:
+                return f"O-H {d:.2f} A"
     if ads == "CO":
         d = float(atoms.get_distance(n, n + 1, mic=True))
         if d > BOND_SCALE * (covalent_radii[6] + covalent_radii[8]):
@@ -186,7 +221,7 @@ def invalid(atoms, n, ads):
 
 def one_task(task, calcs, args):
     root = os.path.join(OUT_DIR, task)
-    rows = []
+    rows, extra = [], []
     gas, lat, clean = {}, {}, {}
     for (no, metal, facet, ads, size, exp, pbe, rpbe) in REACTIONS:
         surface = f"{metal}({facet})"
@@ -233,7 +268,7 @@ def one_task(task, calcs, args):
                 row["detail"] = "no valid adsorption structure"
                 continue
             e_ads, site = min(found)
-            if ads == "CO":
+            if ads in ("CO", "H2O"):
                 de = e_ads - e_slab - gas[g]
             else:
                 de = 2.0 * (e_ads - e_slab) - gas[g]
@@ -243,13 +278,34 @@ def one_task(task, calcs, args):
                         "uma_minus_exp": f"{kj - exp:.1f}",
                         "uma_minus_PBE": f"{kj - pbe:.1f}",
                         "uma_minus_RPBE": f"{kj - rpbe:.1f}"})
+            if no in O_H2O_REFERENCE:
+                for name in ("H2O", "H2"):
+                    if name not in gas:
+                        gas[name] = gas_energy(name, root, calcs, task, args)
+                        print(f"  gas {name}: E = {gas[name]:.4f} eV",
+                              flush=True)
+                exp2, pbe2, rpbe2 = O_H2O_REFERENCE[no]
+                kj2 = (2.0 * (e_ads - e_slab)
+                       - 2.0 * (gas["H2O"] - gas["H2"])) * KJ_PER_EV
+                extra.append({**row, "adsorbate": "O/H2O",
+                              "exp_kJ_mol": exp2, "PBE_kJ_mol": pbe2,
+                              "RPBE_kJ_mol": rpbe2,
+                              "uma_eV": f"{kj2 / KJ_PER_EV:.4f}",
+                              "uma_kJ_mol": f"{kj2:.1f}",
+                              "uma_minus_exp": f"{kj2 - exp2:.1f}",
+                              "uma_minus_PBE": f"{kj2 - pbe2:.1f}",
+                              "uma_minus_RPBE": f"{kj2 - rpbe2:.1f}"})
         except Exception as exc:
             row["detail"] = f"{type(exc).__name__}: {exc}"
-        print(f"  {task} #{no:2d} {surface:9s} {ads:2s} {row['status']:6s} "
+        print(f"  {task} #{no:2d} {surface:9s} {ads:3s} {row['status']:6s} "
               f"UMA {row.get('uma_kJ_mol', ''):>7s}  exp {exp:5d}  "
               f"PBE {pbe:5d}  RPBE {rpbe:5d}  "
               f"[{row.get('best_site', row['detail'])}]", flush=True)
-    return rows
+    for r in extra:
+        print(f"  {task} #{r['no']:2d} {r['surface']:9s} O/H2O      UMA "
+              f"{r['uma_kJ_mol']:>7s}  exp {r['exp_kJ_mol']:5d}  PBE "
+              f"{r['PBE_kJ_mol']:5d}  RPBE {r['RPBE_kJ_mol']:5d}", flush=True)
+    return rows + extra
 
 
 def report(rows):
@@ -262,10 +318,10 @@ def report(rows):
             continue
         for label, sel in [("all", ok)] + [
                 (a, [r for r in ok if r["adsorbate"] == a])
-                for a in ("CO", "O", "H")]:
+                for a in ("CO", "O", "O/H2O", "H", "H2O")]:
             if not sel:
                 continue
-            line = f"  {label:3s} n={len(sel):2d}"
+            line = f"  {label:5s} n={len(sel):2d}"
             for ref in ("exp", "PBE", "RPBE"):
                 d = np.array([float(r[f"uma_minus_{ref}"]) for r in sel])
                 line += (f"  vs {ref}: mean {d.mean():+6.1f}, MAE "
