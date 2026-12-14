@@ -377,6 +377,12 @@ def run_neb(initial, final, constrain, calc, work, *, pair=None,
             + [final.copy()]
         for im in images:
             im.calc = None
+            # the fairchem calculator compares atoms.info of consecutive
+            # structures with "!=": an array value in it raises "truth
+            # value of an array is ambiguous" (seen for the O2 start,
+            # 2026-12-13/14). Only plain values are kept.
+            im.info = {key: v for key, v in im.info.items()
+                       if isinstance(v, (str, bool, int, float))}
             constrain(im)
         prog = read_json(prog_path) if os.path.isfile(prog_path) else {}
         saved = read(band_path, index=":") if os.path.isfile(band_path) \
