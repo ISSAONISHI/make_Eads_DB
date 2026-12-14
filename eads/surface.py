@@ -1,13 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-surface.py -- the 02b junction leash, substrate tether and (for the
-restrained surfaces, added 2026-12-03) layer restraint as recorded in a
-status.json (02b writes them, 02c copies them), rebuilt for 02c and 03b so
-that every step applies identical constraints; and the check for a contact
-across the vacuum (z_image_contact).
-
-ASE/numpy only.
-"""
+# status.json に記録された表面の拘束の復元と、真空をまたいだ接触の判定
 
 import numpy as np
 from ase.geometry import find_mic
@@ -15,24 +7,35 @@ from ase.geometry import find_mic
 from .adsorbates import BondWindowLeash, LayerRestraint, ZWindowTether
 from .paths import read_json
 
-# UMA graph cutoff: atoms farther apart do not interact (03b docstring)
+# UMA のグラフのカットオフ [Å]: これより離れた原子は相互作用しない
 Z_IMAGE_CUTOFF_ANG = 6.0
-ACROSS_VACUUM = "contact across the vacuum"   # reason text of 03b / 04
+ACROSS_VACUUM = "contact across the vacuum"   # 05_adsorption_energy.py が reason に書く文
 
 
 def z_image_contact(atoms, cutoff=Z_IMAGE_CUTOFF_ANG):
-    """Contact across the vacuum (added 2026-12-04): the closest pair of an
-    atom i and the periodic image of an atom j along the third cell vector
-    (in-plane minimum image), if closer than `cutoff`; else None. Returns
-    (distance, i, j). The relaxations use pbc in all three directions, so
-    an atom that left the surface through the vacuum (e.g. O2 released by
-    an oxide layer) ends up at the bottom face of the slab; such a
-    structure is not a model of the surface any more. Normal slabs keep
-    more than 10 A between the top atoms and the image of the bottom."""
+    """
+    真空をまたいだ接触を探す
+
+    原子 i と、3番目の格子ベクトルの方向にある原子 j の周期像との組のうち最も近いものを
+    調べる（面内は最小像）。緩和は3方向とも周期境界で行うので、真空を通って表面を
+    離れた原子（例: 酸化物の層から放出された O2）はスラブの下面に着く。そうなった構造は
+    もう表面のモデルではない。通常のスラブでは、最上部の原子と下面の周期像の間は 10 Å より離れている
+
+    Parameters
+    ----------
+    atoms : ase.Atoms
+        調べる構造
+    cutoff : float
+        接触とみなす距離 [Å]
+
+    Returns
+    -------
+    contact : tuple or None
+        (距離, i, j)。cutoff より近い組が無ければ None
+    """
     pos = atoms.positions
     c = np.array(atoms.cell[2])
-    # image of j shifted by +c against atom i: only pairs whose separation
-    # along c can be below the cutoff
+    # 原子 i と、+c だけずらした j の周期像: c 方向の間隔が cutoff より小さくなりうる組だけ
     proj = pos @ (c / np.linalg.norm(c))
     dz = (proj[None, :] + np.linalg.norm(c)) - proj[:, None]   # [i, j]
     ii, jj = np.where(np.abs(dz) < cutoff)
@@ -47,7 +50,7 @@ def z_image_contact(atoms, cutoff=Z_IMAGE_CUTOFF_ANG):
 
 
 def z_image_text(atoms, cutoff=Z_IMAGE_CUTOFF_ANG):
-    """'' or e.g. 'O163 - image of Ba3 3.05 A' (z_image_contact)."""
+    """真空をまたいだ接触を文字列にする（例: 'O163 - image of Ba3 3.05 A'。無ければ ''）"""
     hit = z_image_contact(atoms, cutoff)
     if hit is None:
         return ""
@@ -58,23 +61,45 @@ def z_image_text(atoms, cutoff=Z_IMAGE_CUTOFF_ANG):
 
 def recorded_constraints(status_path, no_junction_leash=False,
                          no_substrate_tether=False):
-    """(junction leash, substrate tether, layer restraint) of <status_path>
-    (keys "junction_leash" {pairs, k}, "substrate_tether" {entries, k} and,
-    optional, "layer_restraint" (module/layers.py restraint_spec)); None
-    where switched off, empty or absent."""
+    """
+    status.json に記録された表面の拘束を作り直す
+
+    助触媒担持スラブの緩和（03_cocatalyst.py）が記録した拘束を、後の段階（MD による平衡化、
+    吸着構造の緩和）でも同じものを使えるように復元する
+
+    Parameters
+    ----------
+    status_path : str
+        status.json のパス。キー "junction_leash" {pairs, k}、"substrate_tether" {entries, k}、
+        あれば "layer_restraint"（layers.py の restraint_spec）を読む
+    no_junction_leash : bool
+        True なら接合部の leash を使わない
+    no_substrate_tether : bool
+        True なら光触媒の原子の tether を使わない
+
+    Returns
+    -------
+    junction : BondWindowLeash or None
+        接合部の leash
+    tether : ZWindowTether or None
+        光触媒の原子の tether
+    layer : LayerRestraint or None
+        助触媒層の拘束
+        （いずれも、使わない・空・記録が無いときは None）
+    """
     st = read_json(status_path)
     junction = tether = layer = None
     if not no_junction_leash:
         if "junction_leash" not in st:
-            raise SystemExit(f"{status_path}: no junction_leash; run 02b "
-                             f"first")
+            raise SystemExit(f"{status_path}: junction_leash がありません。先に "
+                             f"03_cocatalyst.py を実行してください")
         jl = st["junction_leash"]
         if jl["pairs"]:
             junction = BondWindowLeash(jl["pairs"], jl["k"])
     if not no_substrate_tether:
         if "substrate_tether" not in st:
-            raise SystemExit(f"{status_path}: no substrate_tether; run 02b "
-                             f"first")
+            raise SystemExit(f"{status_path}: substrate_tether がありません。先に "
+                             f"03_cocatalyst.py を実行してください")
         tt = st["substrate_tether"]
         if tt["entries"]:
             tether = ZWindowTether(tt["entries"], tt["k"])

@@ -9,8 +9,7 @@ from ase.io import read, write
 
 from . import substrates as cfg
 from .calculators import MAX_STEPS, UMA_FMAX, relax_with_route
-from .paths import (read_csv, read_json, sidecar_path, step_dir, write_csv,
-                    write_json)
+from .paths import read_csv, read_json, sidecar_path, step_dir, write_csv
 
 VACUUM_MARGIN_WARN_ANG = 4.0    # z = 0 または z = L からこの距離より近い原子があれば警告 [Å]
 DZ_WARN_ANG = 2.0               # 固定していない原子が z 方向にこれより大きく動いたら警告 [Å]

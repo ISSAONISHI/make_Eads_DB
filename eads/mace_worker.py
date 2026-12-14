@@ -1,17 +1,6 @@
 # -*- coding: utf-8 -*-
-"""
-mace_worker.py -- the MACE stage of calculators.relax_with_route, run in
-mace_env when MACE cannot be imported in the calling environment (uma_env).
-
-  python module/mace_worker.py <stage folder>
-
-Reads <stage folder>/input.traj (start structure) and input.json
-(constraints, fmax, steps, cell mask, MACE settings), relaxes with MACE
-(calculators.run_stage, not inside torch.no_grad) and writes relax.traj,
-relax_bfgs.json, relax.log, final.traj, final.cif and status.json to the
-same folder. Started by calculators.run_stage_subprocess; not meant to be
-run by hand except for debugging.
-"""
+# MACE の緩和を mace_env で1段階実行する（eads/calculators.py の run_stage_subprocess から呼ばれる）
+# 実行: python eads/mace_worker.py <段階のフォルダ>（手で実行するのはデバッグのときだけ）
 
 import os
 import sys
@@ -25,8 +14,21 @@ from eads.paths import read_json  # noqa: E402
 
 
 def make_mace(settings):
+    """
+    MACE の計算機を作る
+
+    Parameters
+    ----------
+    settings : dict
+        input.json の "mace"（model, dtype, device）
+
+    Returns
+    -------
+    calculator : ase の計算機
+        MACE の計算機
+    """
     if os.environ.get("EADS_DB_TEST_CALCULATOR") == "emt":
-        # test hook only: lets the subprocess path be checked without MACE
+        # 確認用: MACE が無くても別プロセスの経路を確かめられるようにする
         from ase.calculators.emt import EMT
         return EMT()
     import torch
@@ -39,6 +41,14 @@ def make_mace(settings):
 
 
 def main():
+    """
+    段階のフォルダの input.traj（最初の構造）と input.json（拘束、fmax、ステップ数、
+    cell_mask、MACE の設定）を読み、MACE で緩和する
+
+    torch.no_grad() の外で calculators.run_stage を実行し、relax.traj, relax_bfgs.json,
+    relax.log, final.traj, final.cif, status.json を同じフォルダに書く。
+    画面への出力は呼び出し側が worker.log に記録する
+    """
     if len(sys.argv) != 2:
         sys.exit("usage: python mace_worker.py <stage folder>")
     work = sys.argv[1]

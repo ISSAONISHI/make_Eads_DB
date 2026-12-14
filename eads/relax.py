@@ -1,27 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-relax.py -- resumable BFGS that resets its Hessian when it stalls (02b,
-03b).
-
-ASE's BFGS skips the Hessian update when the step is below 1e-7 A
-(ase/optimize/bfgs.py). Once the Hessian estimate has gone bad (e.g. at
-the kink of a leash window) the steps can stay that small and the
-optimizer never moves again; in 02b three structures kept the same energy
-and fmax for 10000 steps and converged within 150 steps after the saved
-Hessian was deleted. Here, if no atom moves more than STALL_DISP_ANG
-between a step and the step STALL_STEPS earlier, the saved Hessian
-(restart file) is deleted and BFGS continues from the current positions
-with a fresh Hessian, at most MAX_HESSIAN_RESETS times per run.
-A restart file that cannot be read (e.g. the run was stopped while BFGS
-was writing it) is deleted, and BFGS starts with a fresh Hessian.
-
-ASE's BFGS writes the restart file (the 3N x 3N Hessian as JSON, about
-6 MB for 186 atoms) after every step. Here it is written only every
-HESS_SAVE_EVERY steps and when the run ends (to a temporary file, then
-renamed), which does not change the optimization itself; a run stopped
-in between resumes from the trajectory's last positions with the Hessian
-saved up to HESS_SAVE_EVERY steps earlier.
-"""
+# 途中から再開でき、進まなくなったらヘシアンを作り直す BFGS
 
 import hashlib
 import os
@@ -32,25 +10,29 @@ from ase.io.jsonio import read_json, write_json
 from ase.io.trajectory import Trajectory
 from ase.optimize import BFGS
 
-STALL_STEPS = 20
-STALL_DISP_ANG = 1e-6
-MAX_HESSIAN_RESETS = 10
-HESS_SAVE_EVERY = 50
+STALL_STEPS = 20  # このステップ数だけ前の位置と比べる
+STALL_DISP_ANG = 1e-6  # どの原子もこれより動いていなければ「進まない」とみなす [Å]
+MAX_HESSIAN_RESETS = 10  # 1回の実行でヘシアンを作り直す回数の上限
+HESS_SAVE_EVERY = 50  # ヘシアンを保存する間隔 [ステップ]
 
 
 def fingerprint(path):
-    """Short hash of the atomic positions of a structure file (detects a
-    surface rebuilt under the same path, e.g. by 02c)."""
+    """
+    構造ファイルの原子位置から短いハッシュ値を作る
+
+    同じパスの表面が作り直されたこと（例: 03_cocatalyst.py の MD による平衡化）を検出するのに使う
+    """
     pos = np.round(read(path).positions, 5)
     return hashlib.sha1(pos.tobytes()).hexdigest()[:16]
 
 
 class _Stalled(Exception):
+    """原子が動かなくなったことを run_bfgs の中で知らせる例外"""
     pass
 
 
 def _save_hessian(opt, hess_path):
-    """Write the BFGS state in the layout BFGS.read() expects."""
+    """BFGS の状態（ヘシアンなど）を、BFGS.read() が読める形で保存する（一時ファイルに書いてから名前を変える）"""
     state = getattr(opt, "state", None)
     hessian = state.hessian if state is not None else getattr(opt, "H", None)
     if hessian is None or opt.pos0 is None:
@@ -62,6 +44,7 @@ def _save_hessian(opt, hess_path):
 
 
 def _drop_unreadable(hess_path, log_path):
+    """読めない再開ファイル（書き込みの途中で止まったものなど）を消し、relax.log に記録する"""
     if not os.path.isfile(hess_path):
         return
     try:
@@ -76,10 +59,45 @@ def _drop_unreadable(hess_path, log_path):
 
 def run_bfgs(atoms, traj_path, hess_path, log_path, fmax, max_steps,
              append):
-    """BFGS on `atoms` (calculator and constraints already set) for at most
-    max_steps steps in total; the trajectory is appended to traj_path if
-    `append`, the Hessian is kept in hess_path (restart file) and the log
-    in log_path. Returns (steps, hessian_resets)."""
+    """
+    BFGS で構造緩和する（進まなくなったらヘシアンを作り直す）
+
+    ASE の BFGS は、ステップが 1e-7 Å より小さいとヘシアンを更新しない
+    （ase/optimize/bfgs.py）。ヘシアンの推定が悪くなると（例: leash の窓の端の折れ目）
+    ステップが小さいままになり、構造が動かなくなる。そこで、STALL_STEPS ステップ前と
+    比べてどの原子も STALL_DISP_ANG より動いていなければ、保存したヘシアン
+    （再開ファイル）を消し、今の位置から新しいヘシアンで続ける
+    （1回の実行で MAX_HESSIAN_RESETS 回まで）。
+    読めない再開ファイルは消して、新しいヘシアンで始める。
+    ASE の BFGS は再開ファイル（3N x 3N のヘシアンの JSON）を毎ステップ書くが、
+    ここでは HESS_SAVE_EVERY ステップごとと終了時だけ書く（最適化の中身は変わらない）。
+    途中で止めた計算は、trajectory の最後の位置と、最大 HESS_SAVE_EVERY ステップ前の
+    ヘシアンから再開する
+
+    Parameters
+    ----------
+    atoms : ase.Atoms または ase のフィルター
+        緩和する対象（計算機と拘束は設定済み）
+    traj_path : str
+        trajectory の保存先
+    hess_path : str
+        ヘシアンの保存先（再開ファイル）
+    log_path : str
+        ログの保存先
+    fmax : float
+        緩和を終える力のしきい値 [eV/Å]
+    max_steps : int
+        最大ステップ数（作り直しをまたいだ合計）
+    append : bool
+        True なら trajectory に追記する（再開のとき）
+
+    Returns
+    -------
+    steps : int
+        実行したステップ数
+    resets : int
+        ヘシアンを作り直した回数
+    """
     steps = resets = 0
     _drop_unreadable(hess_path, log_path)
     while True:
@@ -96,7 +114,7 @@ def run_bfgs(atoms, traj_path, hess_path, log_path, fmax, max_steps,
         with open(log_path, "a") as log:
             try:
                 opt = BFGS(atoms, restart=hess_path, logfile=log)
-                opt.dump = lambda data: None   # not after every step
+                opt.dump = lambda data: None   # 毎ステップは保存しない
                 opt.attach(traj.write, interval=1)
                 opt.attach(watch, interval=1)
                 opt.attach(_save_hessian, interval=HESS_SAVE_EVERY,

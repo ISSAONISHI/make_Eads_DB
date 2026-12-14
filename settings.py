@@ -34,16 +34,43 @@ bulk_uma_task = 'oc22'
 refetch_bulk = False
 
 # ----- 02_slab.py -----
-# (02 準備中)
+# True: 終端が決定済み（termination.json がある）でも、表面エネルギーから終端を決め直す（終端が 'auto' の光触媒のみ）
+redo_termination = False
+# True: 作成済みのスラブがあっても作り直す
+rebuild_slab = False
 
 # ----- 03_cocatalyst.py -----
 # (03 準備中)
 
 # ----- 04_adsorption_sites.py -----
-# (04 準備中)
+# 計算する表面の名前の一覧（例: ['NaTaO3_f001_Pt']）。None なら全部
+surfaces = None
+# 吸着種を置くサイトの選び方
+# 'most_exposed': サイトの組・種類・元素が同じサイトのうち、最も露出したサイトだけ, 'all': 対称性で区別されるすべてのサイト
+site_mode = 'most_exposed'
+# 使うサイトの種類（'top': 原子の真上, 'bridge': 2原子の間, 'hollow': 3原子の間）
+site_types = ['top', 'bridge', 'hollow']
+# 対称性で同じサイトとみなす位置のずれの許容値 [Å]
+site_symmetry_tolerance = 0.1
+# 作成済みの表面の吸着構造を作り直すかどうか
+adsorption_sites_changed_only = True  # True: 元にした表面の構造または site_mode が変わった表面だけ作り直す
+adsorption_sites_overwrite = False  # True: 作成済みの表面も作り直す（adsorption_sites_changed_only が False のとき）
+adsorption_sites_add = False  # True: 作成済みの表面のフォルダを残し、adsorbates のうちまだ無い構造だけを足す
+# True: 助触媒を載せた表面の緩和が未収束（unconverged）の表面にも吸着種を置く
+adsorption_sites_allow_unconverged = False
 
 # ----- 05_adsorption_energy.py -----
-# (05 準備中)
+# 計算する表面を絞るかどうか
+# True: 清浄表面が未計算か、元にした表面の構造が変わった表面（古い結果は削除する）と、計算が終わっていない表面だけを計算する
+adsorption_energy_stale_only = True
+# True: 計算をせず、吸着エネルギーの集計（candidates.csv, best_sites.csv）と DB の出力だけをやり直す
+adsorption_energy_summary_only = False
+# True: 吸着構造の緩和をせず、表面の再構成の検査（エネルギーの検査）と集計だけを行う
+adsorption_energy_check_only = False
+# True: retry_unconverged / retry_failed を True にした状態（未収束・失敗）の吸着構造だけを計算する
+adsorption_energy_only_retry = False
+# True: 吸着種の拘束を初期構造で満たせないサイト（吸着構造の leash_reachable が False）を計算しない
+adsorption_energy_skip_unreachable = False
 
 # ----- 06_features.py -----
 # (06 準備中)
