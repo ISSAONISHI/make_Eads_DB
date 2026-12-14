@@ -1,43 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-layers.py -- the cocatalyst layer of a loaded slab (02a sidecar): integrity
-checks and the layer restraint (added 2026-12-03 after the seminar
-feedback of 2026-12-03: keep the layer structure, physical validity first).
-
-Integrity (integrity(), used by tools/flag_layers.py, 04 and
-tools/restrain_surfaces.py; same bond criterion as tools/check_layers.py
-and the 03b reaction check: distance below BOND_SCALE (1.2) x the sum of
-the covalent radii):
-  order_kept   layered Cr-modified layers (lower / middle / upper parts):
-               max z of each part below min z of the next (None for a
-               single layer); strict, informative only (a metal layer
-               resting on the top O of a Cr2O3 layer already fails it)
-  n_crossings  layered layers: atoms of a part below the mean height of the
-               part underneath, plus atoms of a part above the mean height
-               of the part above (None for a single layer); the order test
-               used for "collapsed", the same reference as the part-order
-               restraint
-  n_oo_bonds   bonded O-O pairs with at least one layer O (peroxide-like
-               O-O, about 1.3-1.5 A, seen in FeOOH / CoOx)
-  n_detached   groups of layer O / H / C / N atoms bonded to no cation and
-               no substrate atom (e.g. H2O, H2O2 left on the surface)
-  collapsed    n_crossings > 0, or n_oo_bonds > 0, or n_detached > 0
-
-Layer restraint (restraint_spec(), applied by 02b to the surfaces listed in
-structure/<substrate>/layer_restraint.json, recorded in the 02b status.json
-and from there in 02c / 03b, adsorbates.LayerRestraint):
-  bond leash   every layer pair bonded in the 02a structure that is an
-               O - non-O pair (cation-O, O-H): distance window
-               [d0 (1 - tol), d0 (1 + tol)], tol 0.20
-  O-O leash    every pair of layer O closer than 5.0 A and not bonded in the
-               02a structure: window [2.2 A, inf) (no O-O bond can form)
-  part order   layered Cr-modified layers: every atom of a part stays at
-               least `gap` (0.5 A) above the mean height of the part below
-               and `gap` below the mean height of the part above
-  k 20 eV/A^2 for all (the junction leash / substrate tether value). Like
-  every leash, the force acts only outside the window and the energy term
-  is excluded from the recorded energies (adsorbates.model_energy).
-"""
+# 助触媒層が壊れていないかの判定と、助触媒層の形を保つ拘束
 
 import os
 from collections import Counter
@@ -47,23 +9,25 @@ from ase.data import covalent_radii
 
 from .paths import STRUCTURE_DIR, read_json, step_dir, write_json
 
-BOND_SCALE = 1.2
-LIGHT = {"O", "H", "C", "N"}
-PART_ORDER = ("lower", "middle", "upper")
+BOND_SCALE = 1.2  # 距離が共有結合半径の和のこの倍数より小さければ結合とみなす
+LIGHT = {"O", "H", "C", "N"}  # 表面から離れた原子の集まりを探す対象の元素
+PART_ORDER = ("lower", "middle", "upper")  # 積層型の層の部分（下から順）
 
-DEFAULT_BOND_TOL = 0.20
-DEFAULT_OO_MIN_ANG = 2.2
-DEFAULT_OO_CUTOFF_ANG = 5.0
-DEFAULT_ORDER_GAP_ANG = 0.5
-DEFAULT_K = 20.0
-OO_HIGH_ANG = 1.0e3     # "no upper limit" of the O-O window
+# 助触媒層の拘束の既定値
+DEFAULT_BOND_TOL = 0.20  # 結合の leash の窓の幅（結合長に対する割合）
+DEFAULT_OO_MIN_ANG = 2.2  # O-O の距離の下限 [Å]
+DEFAULT_OO_CUTOFF_ANG = 5.0  # O-O の leash を付ける距離の上限 [Å]
+DEFAULT_ORDER_GAP_ANG = 0.5  # 部分の順番の拘束で保つ高さの差 [Å]
+DEFAULT_K = 20.0  # 力の定数 [eV/Å^2]
+OO_HIGH_ANG = 1.0e3     # O-O の窓の「上限なし」を表す値 [Å]
 
 
 # --------------------------------------------------------------------------
-# geometry helpers
+# 構造を調べる補助関数
 # --------------------------------------------------------------------------
 
 def bond_matrix(atoms):
+    """原子の組が結合しているかどうかの行列を返す（距離が共有結合半径の和の BOND_SCALE 倍より小さければ結合）"""
     d = atoms.get_all_distances(mic=True)
     r = covalent_radii[atoms.numbers]
     b = d < BOND_SCALE * (r[:, None] + r[None, :])
@@ -72,9 +36,21 @@ def bond_matrix(atoms):
 
 
 def parts_of(sc):
-    """{part: indices} of the layer: lower / middle / upper for the layered
-    Cr-modified layers (02a layer n_lower, n_middle, n_upper), else
-    {"layer": layer_indices}."""
+    """
+    助触媒層を構成する部分ごとの原子番号を返す
+
+    Parameters
+    ----------
+    sc : dict
+        助触媒担持スラブの情報ファイル（03_cocatalyst.py が作る）の内容
+
+    Returns
+    -------
+    parts : dict
+        Cr で修飾した積層型の層（layer に n_lower, n_middle, n_upper がある）は
+        {"lower": [...], "middle": [...], "upper": [...]}（原子がある部分だけ）、
+        それ以外は {"layer": layer_indices}
+    """
     ns = sc["n_slab"]
     layer = sc.get("layer") or {}
     if "n_lower" in layer:
@@ -89,6 +65,13 @@ def parts_of(sc):
 
 
 def order_kept(atoms, parts):
+    """
+    積層型の層の上下の順番が完全に保たれているかを返す
+
+    各部分の最大の z が、その上の部分の最小の z より小さければ True。
+    厳しい判定なので参考値（Cr2O3 層の一番上の O に載った金属層でも False になる）。
+    層が1つだけのときは None
+    """
     keys = [k for k in PART_ORDER if k in parts]
     if len(keys) < 2:
         return None
@@ -98,8 +81,12 @@ def order_kept(atoms, parts):
 
 
 def order_crossings(atoms, parts):
-    """Atoms crossing the mean height of the neighbouring part (see the
-    module docstring); None for a single layer."""
+    """
+    積層型の層で、隣の部分の平均の高さを越えた原子の数を返す
+
+    下の部分の平均の高さより下にある原子と、上の部分の平均の高さより上にある原子を数える
+    （部分の順番の拘束と同じ基準）。層が1つだけのときは None
+    """
     keys = [k for k in PART_ORDER if k in parts]
     if len(keys) < 2:
         return None
@@ -112,8 +99,26 @@ def order_crossings(atoms, parts):
 
 
 def detached_groups(atoms, bonds, layer):
-    """Connected groups of layer O / H / C / N atoms bonded to no other
-    atom (cation, substrate atom)."""
+    """
+    表面から離れた原子の集まりを返す
+
+    助触媒層の O / H / C / N のうち、ほかの原子（陽イオン、光触媒の原子）と結合していない、
+    つながった集まり（例: 表面に残った H2O, H2O2）
+
+    Parameters
+    ----------
+    atoms : ase.Atoms
+        調べる構造
+    bonds : numpy.array
+        bond_matrix の結果
+    layer : list of int
+        助触媒層の原子番号
+
+    Returns
+    -------
+    groups : list of list
+        集まりごとの原子番号（小さい順）
+    """
     sym = atoms.get_chemical_symbols()
     cand = [i for i in layer if sym[i] in LIGHT]
     cand_set = set(cand)
@@ -140,7 +145,7 @@ def detached_groups(atoms, bonds, layer):
 
 
 def oo_bonds(atoms, bonds, layer):
-    """Bonded O-O pairs (i < j) with at least one layer O."""
+    """結合している O-O の組 (i, j)（i < j）のうち、少なくとも一方が助触媒層の O であるものを返す"""
     sym = atoms.get_chemical_symbols()
     layer = set(layer)
     o_all = [i for i in range(len(atoms)) if sym[i] == "O"]
@@ -153,13 +158,36 @@ def oo_bonds(atoms, bonds, layer):
 
 
 def formula(atoms, idx):
+    """原子番号 idx の原子の組成式を返す（例: 'H2O'）"""
     sym = atoms.get_chemical_symbols()
     return "".join(f"{e}{n if n > 1 else ''}"
                    for e, n in sorted(Counter(sym[k] for k in idx).items()))
 
 
 def integrity(atoms, sc):
-    """Integrity of the layer of `atoms` (layout of the 02a sidecar `sc`)."""
+    """
+    助触媒層が壊れていないかを調べる
+
+    結合の判定は、距離が共有結合半径の和の BOND_SCALE（1.2）倍より小さいこと
+
+    Parameters
+    ----------
+    atoms : ase.Atoms
+        調べる構造
+    sc : dict
+        助触媒担持スラブの情報ファイル（03_cocatalyst.py が作る）の内容
+
+    Returns
+    -------
+    result : dict
+        order_kept   積層型の層の上下の順番が完全に保たれているか（order_kept。参考値）
+        n_crossings  隣の部分の平均の高さを越えた原子の数（order_crossings）
+        n_oo_bonds   少なくとも一方が助触媒層の O である O-O 結合の数
+                     （過酸化物のような O-O、約 1.3〜1.5 Å。FeOOH / CoOx で見られた）
+        n_detached   表面から離れた原子の集まりの数（detached_groups）
+        detached     その集まりの組成式
+        collapsed    n_crossings, n_oo_bonds, n_detached のどれかが 0 より大きければ True
+    """
     bonds = bond_matrix(atoms)
     layer = list(sc["layer_indices"])
     parts = parts_of(sc)
@@ -174,14 +202,47 @@ def integrity(atoms, sc):
 
 
 # --------------------------------------------------------------------------
-# layer restraint
+# 助触媒層の拘束
 # --------------------------------------------------------------------------
 
 def restraint_spec(atoms, sc, tol=DEFAULT_BOND_TOL, oo_min=DEFAULT_OO_MIN_ANG,
                    oo_cutoff=DEFAULT_OO_CUTOFF_ANG,
                    gap=DEFAULT_ORDER_GAP_ANG, k=DEFAULT_K):
-    """JSON-ready layer restraint of the 02a structure `atoms` (see the
-    module docstring); the input of adsorbates.LayerRestraint."""
+    """
+    助触媒層の形を保つ拘束の内容を作る（adsorbates.LayerRestraint の入力。JSON に書ける形）
+
+    結合の leash: 助触媒を載せた直後の構造で結合している助触媒層の組のうち、
+    O と O 以外の組（陽イオン-O, O-H）。距離の窓は [d0 (1 - tol), d0 (1 + tol)]
+    O-O の leash: 助触媒層の O の組のうち、oo_cutoff より近く、結合していないもの。
+    窓は [oo_min, 上限なし)（O-O 結合ができないようにする）
+    部分の順番: Cr で修飾した積層型の層で、各部分の原子が、下の部分の平均の高さより
+    gap 以上高く、上の部分の平均の高さより gap 以上低い位置にとどまるようにする。
+    力の定数 k はすべて共通（接合部の leash、光触媒の原子の tether と同じ値）。
+    ほかの leash と同じく、力は窓の外でだけ働き、そのエネルギーは記録するエネルギーに
+    含めない（adsorbates.model_energy）
+
+    Parameters
+    ----------
+    atoms : ase.Atoms
+        助触媒を載せた直後（緩和前）の構造
+    sc : dict
+        その構造の情報ファイルの内容
+    tol : float
+        結合の leash の窓の幅（結合長に対する割合）
+    oo_min : float
+        O-O の距離の下限 [Å]
+    oo_cutoff : float
+        O-O の leash を付ける距離の上限 [Å]
+    gap : float
+        部分の順番の拘束で保つ高さの差 [Å]
+    k : float
+        力の定数 [eV/Å^2]
+
+    Returns
+    -------
+    spec : dict
+        bond_pairs, oo_pairs, groups, gap, k, settings
+    """
     sym = atoms.get_chemical_symbols()
     layer = sorted(int(i) for i in sc["layer_indices"])
     bonds = bond_matrix(atoms)
@@ -208,8 +269,12 @@ def restraint_spec(atoms, sc, tol=DEFAULT_BOND_TOL, oo_min=DEFAULT_OO_MIN_ANG,
 
 
 def used_surface_dir(substrate, name):
-    """The surface 03a / 03b use (as 03a surface_dir): 02c loaded_md/<name>
-    if its status is converged and adopted, else 02b loaded/<name>."""
+    """
+    吸着構造を作るとき・緩和するときに使う表面のフォルダを返す
+
+    MD で平衡化した表面（loaded_md/<name>）の status が converged で、採用されていれば
+    そのフォルダ、そうでなければ緩和後の助触媒担持スラブ（loaded/<name>）
+    """
     md = os.path.join(step_dir(substrate, "loaded_md"), name)
     st = os.path.join(md, "status.json")
     if os.path.isfile(st):
@@ -220,25 +285,26 @@ def used_surface_dir(substrate, name):
 
 
 def is_restrained(substrate, name):
-    """True if the 02b result of <name> was computed with the layer
-    restraint."""
+    """<name> の助触媒担持スラブの緩和が、助触媒層の拘束を付けて計算されていれば True を返す"""
     st = os.path.join(step_dir(substrate, "loaded"), name, "status.json")
     return bool(os.path.isfile(st) and read_json(st).get("layer_restraint"))
 
 
 # --------------------------------------------------------------------------
-# list of restrained surfaces (written by tools/restrain_surfaces.py, read
-# by 02b)
+# 拘束を付ける表面の一覧（tools/restrain_surfaces.py が書き、03_cocatalyst.py が読む）
 # --------------------------------------------------------------------------
 
 def marker_path(substrate):
+    """拘束を付ける表面の一覧 structure/<光触媒>/layer_restraint.json のパスを返す"""
     return os.path.join(STRUCTURE_DIR, substrate, "layer_restraint.json")
 
 
 def read_marker(substrate):
+    """拘束を付ける表面の一覧を読み込む（無ければ None）"""
     path = marker_path(substrate)
     return read_json(path) if os.path.isfile(path) else None
 
 
 def write_marker(substrate, data):
+    """拘束を付ける表面の一覧を書き出す"""
     write_json(marker_path(substrate), data)

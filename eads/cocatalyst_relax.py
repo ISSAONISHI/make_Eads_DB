@@ -12,8 +12,7 @@ from . import layers
 from . import substrates as cfg
 from .adsorbates import BondWindowLeash, LayerRestraint, ZWindowTether
 from .calculators import MAX_STEPS, UMA_FMAX, relax_with_route
-from .paths import (read_csv, read_json, sidecar_path, step_dir, write_csv,
-                    write_json)
+from .paths import read_csv, read_json, sidecar_path, step_dir, write_csv
 
 # 接合部の拘束: 層の原子と光触媒の原子の距離をこの窓 [Å] の中に保つ
 JUNCTION_WINDOW_ANG = (2.0, 3.0)
@@ -264,8 +263,10 @@ def rebuild_manifest(substrate, names):
     write_csv(os.path.join(out_dir, "manifest.csv"), rows, MANIFEST_FIELDS)
 
 
-def relax_loaded_slabs(substrate, calcs, cocatalysts=None, clean_failed=False,
-                       **relax_options):
+def relax_loaded_slabs(substrate, calcs, cocatalysts=None,
+                       force_threshold=UMA_FMAX, maximum_steps=MAX_STEPS,
+                       redo=False, retry_unconverged=False, retry_failed=False,
+                       clean_failed=False, **relax_options):
     """
     1つの光触媒について、助触媒を載せたスラブをすべて緩和する
 
@@ -280,12 +281,22 @@ def relax_loaded_slabs(substrate, calcs, cocatalysts=None, clean_failed=False,
     cocatalysts : list of str or None
         この助触媒だけ緩和する。None なら初期構造の一覧（loaded_initial/
         manifest.csv）にあるものすべて
+    force_threshold : float
+        緩和を終える力のしきい値 [eV/Å]
+    maximum_steps : int
+        緩和の最大ステップ数
+    redo : bool
+        True なら以前の結果を無視して計算し直す
+    retry_unconverged : bool
+        True なら未収束の構造を続きから計算する
+    retry_failed : bool
+        True なら失敗した構造を計算し直す
     clean_failed : bool
         True なら status が failed / unconverged の構造のフォルダを消して、
         最初から計算する
     **relax_options
-        relax_loaded に渡すキーワード引数（force_threshold, maximum_steps, redo,
-        retry_unconverged, retry_failed など）
+        relax_loaded に渡すそのほかのキーワード引数（検証用の no_junction_leash,
+        junction_window, no_substrate_tether, substrate_dz）
     """
     cfg.get(substrate)
     mpath = os.path.join(step_dir(substrate, "loaded_initial"), "manifest.csv")
@@ -307,6 +318,9 @@ def relax_loaded_slabs(substrate, calcs, cocatalysts=None, clean_failed=False,
                 shutil.rmtree(os.path.join(out_dir, name))
                 print(f"[clean] {name}: 削除しました")
     for name in names:
-        relax_loaded(substrate, name, calcs, **relax_options)
+        relax_loaded(substrate, name, calcs, force_threshold=force_threshold,
+                     maximum_steps=maximum_steps, redo=redo,
+                     retry_unconverged=retry_unconverged,
+                     retry_failed=retry_failed, **relax_options)
         rebuild_manifest(substrate, all_names)
     print(f"\n一覧: {os.path.join(out_dir, 'manifest.csv')}")

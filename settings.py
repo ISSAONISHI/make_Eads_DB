@@ -40,7 +40,16 @@ redo_termination = False
 rebuild_slab = False
 
 # ----- 03_cocatalyst.py -----
-# (03 準備中)
+# 助触媒を載せた初期構造を作り直すかどうか
+rebuild_loaded_slabs = False  # True: 作成済みの初期構造があっても、全部作り直す
+update_loaded_slabs = False  # True: cocatalysts に書いた助触媒の初期構造だけ作り直す（ほかの助触媒の構造は残す）
+# 表面をならす分子動力学（MD）計算の条件
+md_temperature = 298.0  # 温度 [K]
+md_time_step = 1.0  # 時間刻み [fs]
+md_number_of_steps = 5000  # ステップ数（md_number_of_snapshots の倍数にする）
+md_number_of_snapshots = 5  # MD の途中から等間隔に取り出して緩和する構造の数
+md_friction = 0.01  # Langevin 熱浴の摩擦係数 [1/fs]
+md_random_seed = 0  # 初速度と熱浴に使う乱数の種
 
 # ----- 04_adsorption_sites.py -----
 # 計算する表面の名前の一覧（例: ['NaTaO3_f001_Pt']）。None なら全部

@@ -1,52 +1,34 @@
 # -*- coding: utf-8 -*-
-"""
-substrates.py -- per-substrate settings (specification 3.1, 3.2).
+# 光触媒ごとの構造の設定（バルク、面、スラブ、終端）
 
-SUBSTRATES: substrates with a complete setting; PENDING: substrates whose
-bulk 00a can fetch but whose slab construction is not implemented yet.
-
-Keys
-----
-  formula            Materials Project formula (00a)
-  mp_spacegroup      None: the entry with the lowest energy above hull is
-                     used (chosen automatically, recorded in
-                     structure/<substrate>/bulk/<substrate>_mp.json); a
-                     space-group number restricts the choice to that space
-                     group (for polymorphs that are not the lowest, e.g.
-                     anatase)
-  bulk_cell          "orthogonal": the bulk cell must have 90 degree angles
-                     (cubic / tetragonal / orthorhombic); 00b relaxes the
-                     three lattice lengths and the atoms (FrechetCellFilter,
-                     mask [T, T, T, F, F, F], as the previous 00).
-                     "near_orthogonal": 00b first takes the cell of the
-                     same volume closest to orthogonal and sets its angles
-                     (within bulk_angle_tol_deg, default 1.5, of 90) to 90
-                     (monoclinic BiVO4), then as "orthogonal"
-  facet              facet label (pseudo-cubic for the perovskites)
-  facet_source       reference for the facet
-  slab               slab construction of 01a:
-    normal_axis        which conventional bulk axis is the surface normal:
-                       "longest" (Pnma perovskite (001): the long axis
-                       ~2 a_pc, as the previous 01a), "shortest", or
-                       0 / 1 / 2
-    inplane_repeat     repeats of the two in-plane axes (in the order they
-                       follow the normal axis cyclically)
-    planes_per_period  atomic planes per bulk period along the normal
-    anchor_element     ideal planes are anchored on the lowest atom of this
-                       element (previous 01a: Ta)
-    plane_tol_frac     largest |z - ideal plane| / plane spacing
-    layer_types        name -> element ratio of each plane type
-    top, bottom        plane types of the top (exposed termination) and
-                       bottom planes
-    n_layers           number of planes
-    n_fixed_layers     bottom planes fixed (FixAtoms)
-    vacuum_total_ang   vacuum in total along z (half per side)
-  termination        name of the exposed termination, or "auto": chosen by
-                     01c among termination_candidates (UMA surface
-                     energies); the slab's top / bottom then come from 01c
-  termination_source reference / reason for the termination
-"""
-
+# SUBSTRATES: 設定がそろった光触媒。PENDING: バルクは取得できるが、スラブの作り方がまだ決まっていない光触媒
+# 各光触媒のキー
+#   formula            Materials Project で検索する組成式
+#   mp_spacegroup      None: energy above hull が最も低い登録を使う（選ばれた登録は
+#                      structure/<光触媒>/bulk/<光触媒>_mp.json に記録される）。
+#                      空間群番号: その空間群の中から選ぶ（最も低くない多形に使う。例: アナターゼ）
+#   bulk_cell          "orthogonal": バルクのセルの角度がすべて90度であること（立方・正方・直方）。
+#                      格子の3辺の長さと原子位置を緩和する（FrechetCellFilter, mask [T, T, T, F, F, F]）
+#                      "near_orthogonal": 同じ体積で最も直交に近いセルを取り、その角度（90度から
+#                      bulk_angle_tol_deg 以内。既定 1.5）を90度にしてから "orthogonal" と同じに扱う
+#                      （単斜晶の BiVO4）
+#   facet              面の名前（ペロブスカイトは擬立方の指数）
+#   facet_source       面を選んだ根拠の文献
+#   slab               スラブの作り方
+#     normal_axis        慣用セルのどの軸を表面の法線にするか: "longest"（Pnma ペロブスカイトの (001):
+#                        約 2 a_pc の長い軸）、"shortest"、または 0 / 1 / 2
+#     inplane_repeat     面内の2つの軸の繰り返し数（法線の軸から循環する順）
+#     planes_per_period  法線方向のバルクの1周期に含まれる原子面の数
+#     anchor_element     理想的な原子面の位置を、この元素の最も低い原子に合わせる（例: Ta）
+#     plane_tol_frac     |z - 理想的な原子面| / 面間隔 の上限
+#     layer_types        原子面の種類の名前 -> 元素の比
+#     top, bottom        最上面（露出する終端）と最下面の原子面の種類
+#     n_layers           原子面の数
+#     n_fixed_layers     固定する下側の原子面の数（FixAtoms）
+#     vacuum_total_ang   z 方向の真空の厚さの合計 [Å]（上下に半分ずつ）
+#   termination        露出する終端の名前。"auto" のときは termination_candidates の中から
+#                      UMA の表面エネルギーで選び（02_slab.py）、スラブの top / bottom はその結果で決まる
+#   termination_source 終端を選んだ根拠
 SUBSTRATES = {
     "NaTaO3": {
         "formula": "NaTaO3",
@@ -79,8 +61,11 @@ SUBSTRATES = {
 
 def _perovskite_001(a_site, b_site, anion_b, normal_axis, ppp, inplane, top,
                     bottom):
-    """Slab settings of a (pseudo-cubic) perovskite (001): A-site planes
-    "<A>O" (A:O = 1:1) and B-site planes "<B><anions>"."""
+    """
+    （擬立方）ペロブスカイト (001) のスラブの設定を作る
+
+    A サイトの面は "<A>O"（A:O = 1:1）、B サイトの面は "<B><陰イオン>" という名前にする
+    """
     b_name = b_site + "".join(f"{e}{n if n > 1 else ''}"
                               for e, n in anion_b.items())
     return {
@@ -96,19 +81,15 @@ def _perovskite_001(a_site, b_site, anion_b, normal_axis, ppp, inplane, top,
     }
 
 
-# Added 2026-11-30 after checking the MP entries chosen by 00a (axes and
-# planes of the conventional cells; decisions of the same day):
-#   SrTiO3  mp-4651 I4/mcm: c (7.85 A = 2 a_pc) normal to (001)_pc, SrO/TiO2
-#   CaTiO3  mp-4019 Pnma:   c (7.64 A) normal, CaO/TiO2; termination by 01c
-#   BaTiO3  mp-5777 Amm2 (lowest E_hull, kept): c (3.98 A = a_pc), the
-#           shortest axis, normal; BaO/TiO2
-#   KTaO3   mp-3614 Pm-3m: any axis (2), 5-atom cell, 3 x 3 in plane
-#   CaTaO2N mp-556340 Pmc2_1 (no Pnma entry on the MP; E_hull 0.083
-#           eV/atom): c (7.86 A = 2 a_pc) normal = (010) of the Pnma setting
-#           with b long (Yue et al. 2026); CaO/TaON
-#   SrTaO2N mp-2583419 Ama2 (40 atoms, a, b, c ~ 2 a_pc): a (axis 0) normal,
-#           the only axis whose planes are SrO / TaON; 1 x 1 in plane
-#           (8.2 x 8.1 A, decided)
+# ペロブスカイト。Materials Project で選ばれる登録の慣用セルの軸と原子面から決めた設定:
+#   SrTiO3  mp-4651 I4/mcm: c 軸（7.85 Å = 2 a_pc）が (001)_pc の法線、SrO / TiO2
+#   CaTiO3  mp-4019 Pnma: c 軸（7.64 Å）が法線、CaO / TiO2。終端は 02_slab.py が表面エネルギーで選ぶ
+#   BaTiO3  mp-5777 Amm2（E_hull が最も低い登録）: 最も短い c 軸（3.98 Å = a_pc）が法線、BaO / TiO2
+#   KTaO3   mp-3614 Pm-3m: どの軸でも同じ（2 を使う）。5原子のセル、面内は 3 x 3
+#   CaTaO2N mp-556340 Pmc2_1（Materials Project に Pnma の登録が無い。E_hull 0.083 eV/atom）:
+#           c 軸（7.86 Å = 2 a_pc）が法線 = b が長い Pnma の設定での (010)（Yue et al. 2026）、CaO / TaON
+#   SrTaO2N mp-2583419 Ama2（40原子、a, b, c ~ 2 a_pc）: a 軸（0）が法線
+#           （原子面が SrO / TaON になる唯一の軸）。面内は 1 x 1（8.2 x 8.1 Å）
 SUBSTRATES.update({
     "SrTiO3": {
         "formula": "SrTiO3", "mp_spacegroup": None, "bulk_cell": "orthogonal",
@@ -162,12 +143,11 @@ SUBSTRATES.update({
                               "2018)"},
 })
 
-# TiO2 anatase (101) (added 2026-12-01): mp-390 (I4_1/amd, the lowest TiO2
-# entry anyway). ase.build.surface (1, 0, 1) of the conventional cell gives
-# a 10.33 x 3.78 A rectangular cell stacked in Ti4O8 units (O2 / Ti4O4 band
-# / O2, atoms within 0.73 A; units 1.18 A apart, period 3.52 A), so units
-# split at gaps > 1.0 A are stoichiometric and end with the two-fold O on
-# top. 1 x 3 in plane (10.3 x 11.3 A), 4 units (~12.9 A), 2 fixed.
+# TiO2 アナターゼ (101): mp-390（I4_1/amd。TiO2 の登録の中で E_hull も最も低い）。
+# 慣用セルの ase.build.surface (1, 0, 1) は 10.33 x 3.78 Å の長方形のセルで、Ti4O8 の単位
+# （O2 / Ti4O4 の帯 / O2。単位の中の原子は 0.73 Å 以内、単位の間は 1.18 Å、周期 3.52 Å）が
+# 積み重なっている。1.0 Å より大きいすき間で分けた単位は化学量論組成で、最上部は2配位の O になる。
+# 面内は 1 x 3（10.3 x 11.3 Å）、4単位（約 12.9 Å）、下の2単位を固定
 SUBSTRATES["TiO2"] = {
     "formula": "TiO2", "mp_spacegroup": 141, "bulk_cell": "orthogonal",
     "facet": "101", "facet_source": "Lazzeri et al. (2001) PRB 63, 155409",
@@ -179,27 +159,20 @@ SUBSTRATES["TiO2"] = {
     "termination": "stoichiometric",
     "termination_source": "specification table 3-2 (Lazzeri et al. 2001)"}
 
-# BiVO4 (set 2026-12-07): monoclinic clinobisvanite (C2/c, 15; decided
-# 2026-11-30; the lowest Materials Project entry is the tetragonal
-# scheelite I4_1/a, mp-23044), computed on its near-orthogonal I2/b-type
-# cell (about 5.2 x 5.1 x 11.7 A; bulk_cell "near_orthogonal": the
-# monoclinic angle, 90.4 degrees in experiment, is set to 90 and not
-# relaxed; decided 2026-12-07). Semilocal DFT relaxes the monoclinic
-# structure towards the tetragonal one (Kweon & Hwang (2012) Phys. Rev. B
-# 86, 165209; Liu et al. (2022) Chem. Mater. 34, 5334); whether UMA oc22
-# does is seen from the 00b result.
-# Facet: normal to the long axis ("001" in the I2/b-type cell; the long
-# axis is b in the C2/c and I2/a settings, where this facet is (010)), the
-# facet on which photogenerated electrons accumulate (Li et al. (2013)
-# Nat. Commun. 4, 1432, {010}; that their {010} is this facet is the
-# usual reading of their setting and was not checked in the paper).
-# Along the long axis the structure is a stack of four BiVO4 layers per
-# period (Bi and V in one plane, the O of the VO4 tetrahedra about 0.9 A
-# above and below it; spacing about 2.9 A), so a cut between two layers
-# breaks no V-O bond and every layer is stoichiometric: one termination.
-# 2 x 2 in plane (about 10.4 x 10.2 A), 4 layers (about 10.5 A), 2 fixed:
-# 96 atoms. Low-index stoichiometric surfaces of this phase by DFT: Zhao,
-# Li & Zou (2011) RSC Adv. 1, 874.
+# BiVO4: 単斜晶のクリノビスバナイト（C2/c, 15。Materials Project で最も低い登録は正方晶の
+# シーライト I4_1/a, mp-23044）。直交に近い I2/b 型のセル（約 5.2 x 5.1 x 11.7 Å）で計算する
+# （bulk_cell "near_orthogonal": 単斜晶の角度（実験値 90.4 度）は90度にして緩和しない）。
+# 半局所的な DFT では単斜晶の構造が正方晶のほうへ緩和する（Kweon & Hwang (2012) Phys. Rev. B
+# 86, 165209; Liu et al. (2022) Chem. Mater. 34, 5334）。UMA (oc22) でそうなるかどうかは
+# 01_bulk.py の結果から分かる。
+# 面: 長い軸に垂直な面（I2/b 型のセルでは "001"。C2/c と I2/a の設定では長い軸は b で、
+# この面は (010)）。光で生じた電子が集まる面（Li et al. (2013) Nat. Commun. 4, 1432 の {010}。
+# その {010} がこの面であることは、軸の取り方の通常の解釈によるもので、論文では確認していない）。
+# 長い軸の方向には、1周期に BiVO4 の層が4つ積み重なっている（Bi と V が同じ面にあり、
+# VO4 四面体の O がその上下の約 0.9 Å にある。層の間隔は約 2.9 Å）。層と層の間で切れば
+# V-O 結合は切れず、どの層も化学量論組成なので、終端は1通り。
+# 面内は 2 x 2（約 10.4 x 10.2 Å）、4層（約 10.5 Å）、下の2層を固定: 96 原子。
+# この相の低指数の化学量論的な表面の DFT 計算: Zhao, Li & Zou (2011) RSC Adv. 1, 874
 SUBSTRATES["BiVO4"] = {
     "formula": "BiVO4", "mp_spacegroup": 15,
     "bulk_cell": "near_orthogonal",
@@ -216,47 +189,44 @@ SUBSTRATES["BiVO4"] = {
     "termination_source": "cut between two BiVO4 layers (no V-O bond "
                           "broken); decided 2026-12-07"}
 
-# Substrates whose bulk is fetched by 00a but whose slab construction is not
-# implemented yet (none at present).
+# バルクは 01_bulk.py で取得できるが、スラブの作り方がまだ決まっていない光触媒（現在は無い）
 PENDING = {}
 
-# order of the calculation (specification 3.9; decided 2026-11-30)
+# 計算する順番
 ORDER = ["NaTaO3", "SrTiO3", "CaTiO3", "BaTiO3", "KTaO3", "TiO2",
          "CaTaO2N", "SrTaO2N", "BiVO4"]
 
-# 03a sites (decided 2026-11-30): "most_exposed" (the previous narrowing:
-# the most exposed site per site set / type / elements) or "all"
+# 吸着サイトの選び方（04_adsorption_sites.py）: "most_exposed"（サイトの集合・種類・元素ごとに
+# 最も露出したサイトだけに絞る）または "all"
 SITE_MODE = "most_exposed"
 
-# bulk relaxation task of open question 9: oc22 (decided 2026-11-30 after
-# the NaTaO3 comparison of 00b: oc22 a b c = 5.5323 5.5839 7.8694 A, omat
-# 5.5308 5.5827 7.8695 A; the whole pipeline stays on oc22). 00b relaxes
-# with BULK_TASK only, 01a uses <substrate>_bulk_oc22.cif by default.
-# None would make 00b relax with every task of BULK_TASKS_COMPARED and 01a
-# require --bulk-task.
+# バルクの緩和に使う UMA のタスク: oc22（パイプライン全体で oc22 を使う）。
+# NaTaO3 のバルクでの比較: oc22 は a b c = 5.5323 5.5839 7.8694 Å、omat は 5.5308 5.5827 7.8695 Å。
+# スラブは <光触媒>_bulk_oc22.cif から作る
 BULK_TASK = "oc22"
 BULK_TASKS_COMPARED = ("oc22", "omat")
 
 
 def get(substrate):
+    """設定がそろった光触媒の設定を返す（準備中・未登録のときは終了する）"""
     if substrate in PENDING:
-        raise SystemExit(f"substrate {substrate!r} is pending (only 00a "
-                         f"can fetch its bulk; its slab is not set yet)")
+        raise SystemExit(f"光触媒 {substrate!r} は準備中です（01_bulk.py でバルクを"
+                         f"取得できるだけで、スラブの設定がまだありません）")
     if substrate not in SUBSTRATES:
-        raise SystemExit(f"unknown substrate {substrate!r}; set in "
-                         f"config/substrates.py: {list(SUBSTRATES)}")
+        raise SystemExit(f"光触媒 {substrate!r} の設定がありません。"
+                         f"eads/substrates.py にあるもの: {list(SUBSTRATES)}")
     return SUBSTRATES[substrate]
 
 
 def get_any(substrate):
-    """Settings of a ready or pending substrate (00a)."""
+    """光触媒の設定を返す（準備中のものも含む。バルクの取得に使う）"""
     if substrate in SUBSTRATES:
         return SUBSTRATES[substrate]
     if substrate in PENDING:
         return PENDING[substrate]
-    raise SystemExit(f"unknown substrate {substrate!r}")
+    raise SystemExit(f"光触媒 {substrate!r} の設定がありません")
 
 
 def ready_in_order():
-    """Substrates with a complete setting, in the calculation order."""
+    """設定がそろった光触媒の名前を、計算する順番で返す"""
     return [s for s in ORDER if s in SUBSTRATES]
