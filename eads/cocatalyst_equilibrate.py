@@ -444,3 +444,29 @@ def equilibrate_surfaces(substrate, calcs, cocatalysts=None,
             adopt_03b_stripped(substrate, name)
         rebuild_manifest(substrate, names)
     print(f"\n一覧: {rebuild_manifest(substrate, names)}")
+
+
+def md_state(substrate):
+    """
+    表面ごとに、いま採用している構造の記録を返す（表面が差し替えられたかどうかの判定に使う）
+
+    Parameters
+    ----------
+    substrate : str
+        光触媒の名前
+
+    Returns
+    -------
+    state : dict
+        表面の名前 -> (chosen, energy_eV, adopt)。loaded_md/<表面>/status.json の値
+    """
+    d = step_dir(substrate, "loaded_md")
+    out = {}
+    if os.path.isdir(d):
+        for name in os.listdir(d):
+            st = os.path.join(d, name, "status.json")
+            if os.path.isfile(st):
+                s = read_json(st)
+                out[name] = (s.get("chosen"), s.get("energy_eV"),
+                             s.get("adopt"))
+    return out

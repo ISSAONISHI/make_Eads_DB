@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+# 吸着構造の緩和を同じ初期構造から数回やり直し、吸着エネルギーの再現性を調べる道具
+# 旧構成（module/, 番号付きの旧スクリプト 03b）向けのまま保管している。現在の eads/ では、import を直さないと動かない
 """
 tools/repro_check.py -- are the 03b adsorption relaxations reproducible?
 Reruns some 03b adsorption structures several times from the same 03a

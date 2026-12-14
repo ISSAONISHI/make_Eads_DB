@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+# 2つの光触媒の間の吸着エネルギーの差を、助触媒の層の構造の違いと比べる道具
+# 旧構成（module/）向けのまま保管している。現在の eads/ では、import を直さないと動かない
 """
 tools/compare_structures.py -- is the difference of E_ads between two
 substrates a difference of structure? (added 2026-12-03, seminar feedback).

@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+# つぶれた助触媒の層を、層の拘束（layer restraint）を付けて計算し直すために、結果のフォルダを退避して対象の表面を登録する道具
+# 旧構成（module/, config/, 番号付きの旧スクリプト）向けのまま保管している。現在の eads/ では、import を直さないと動かない
 """
 tools/restrain_surfaces.py -- recompute collapsed cocatalyst layers with
 the layer restraint (added 2026-12-03, seminar feedback: stronger leash,

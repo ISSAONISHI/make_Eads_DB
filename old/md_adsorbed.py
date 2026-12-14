@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+# 吸着種を載せたままの吸着構造で MD を行い、より安定な吸着構造が見つかるかを調べる道具
+# 旧構成（module/, config/, 番号付きの旧スクリプト）向けのまま保管している。現在の eads/ では、import を直さないと動かない
 """
 tools/md_adsorbed.py -- MD of adsorption structures with the adsorbate in
 place (added 2026-12-03, seminar feedback: what happens with different

@@ -80,6 +80,8 @@ adsorption_energy_check_only = False
 adsorption_energy_only_retry = False
 # True: 吸着種の拘束を初期構造で満たせないサイト（吸着構造の leash_reachable が False）を計算しない
 adsorption_energy_skip_unreachable = False
+# 吸着計算の途中でより安定な表面が見つかったときに、表面を差し替えて計算し直す回数の上限
+maximum_surface_update_loops = 3
 
 # ----- 06_features.py -----
 # この段階だけの設定は無い（対象は共通の photocatalysts。NEB の結果は 07_neb.py を実行済みの表面だけ入る）

@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+# DB の CSV にあるバルク（bulk_mp_id）のバンドギャップなどを Materials Project から取得する道具（plot_band_compare.py 用）
+# 現在の計算の流れでは使わないので保管している。module/, config/, eads/ のどれも import しないので、このままで動く（MP_API_KEY が必要）
 """
 tools/fetch_mp_bands.py -- band data of the bulk entries from the Materials
 Project (added 2026-12-09, for the comparison with the adsorption energies in

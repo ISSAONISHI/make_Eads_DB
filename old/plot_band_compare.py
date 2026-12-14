@@ -1,4 +1,7 @@
 # -*- coding: utf-8 -*-
+# 清浄な光触媒表面の吸着エネルギーを、光触媒のバンドギャップに対して描く道具
+# 現在の計算の流れでは使わないので保管している。module/, config/ は使わないが、同じフォルダの plot_db.py を import するので、
+# 動かすには tools/plot_db.py を import できるようにする（sys.path に tools/ を足す）必要がある。band_gap_reference.csv は同じフォルダから読む
 """
 tools/plot_band_compare.py -- adsorption energies on the bare substrates
 against the band gap of the substrate (seminar slides; added 2026-12-09).

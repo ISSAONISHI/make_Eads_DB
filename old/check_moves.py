@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+# 緩和（旧 02b または 01b）で大きく動いた原子と、孤立した原子を表面ごとに表示する道具
+# 旧構成（module/）向けのまま保管している。現在の eads/ では、import を直さないと動かない
 """
 tools/check_moves.py -- which atoms moved most during 02b (or 01b)?
 (previous tools/check_moves.py, new folder layout)
