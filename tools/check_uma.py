@@ -1,31 +1,8 @@
 # -*- coding: utf-8 -*-
-"""
-tools/check_uma.py -- can this uma_env run the UMA model and task of the
-database (uma-s-1p2, oc22)? Step 3 of the specification.
-
-Run in uma_env after `hf auth login` (facebook/UMA is a gated model):
-  python tools\\check_uma.py
-  python tools\\check_uma.py --model uma-s-1p2 --task oc22 --device cuda
-
-Prints
-------
-  1. torch / fairchem-core versions, CUDA device.
-  2. the tasks (datasets) of the checkpoint and, for --task, every property
-     it predicts and whether that property was trained ("trained") or is
-     added by fairchem as an untrained derivative ("untrained"; e.g. stress
-     of a task without stress data, auto_add_default_untrained_tasks).
-     Whether oc22 has a trained stress matters for the bulk cell
-     relaxation (open question 9 of the specification).
-  3. a small oxide slab, MgO(100) from the cubic rocksalt cell (a = 4.21 A,
-     test structure only), 4 cells thick (8 atomic layers), 2 x 2 in
-     plane, Mg64O64, 7.5 A vacuum per side, pbc (True, True, True) as the
-     slabs in 03b:
-     energy, largest force, stress (if available), time per evaluation,
-     CUDA capability and peak GPU memory (to compare calculation PCs).
-  4. the gas reference H2O in a 14 A box, pbc (False, False, False), as
-     in 03b: energy and largest force.
-Nothing is written to structure/.
-"""
+# この uma_env で、データベースに使う UMA のモデルとタスク（uma-s-1p2, oc22）を実行できるかを確かめる道具
+# 使い方（uma_env。facebook/UMA は申請が必要なモデルなので、先に hf auth login を行う）:
+#         python tools\check_uma.py
+#         python tools\check_uma.py --model uma-s-1p2 --task oc22 --device cuda
 
 import argparse
 import time
@@ -34,18 +11,29 @@ import numpy as np
 
 
 def parse_args():
-    p = argparse.ArgumentParser(description="UMA model / task check")
+    """コマンドラインの引数を読む"""
+    p = argparse.ArgumentParser(description="UMA のモデルとタスクの確認")
     p.add_argument("--model", default="uma-s-1p2")
     p.add_argument("--task", default="oc22")
     p.add_argument("--inference-settings", default="batch")
     p.add_argument("--device", default="cuda")
     p.add_argument("--repeat", type=int, default=5,
-                   help="evaluations for the timing")
+                   help="計算時間を測るときの計算の回数")
     return p.parse_args()
 
 
 def task_properties(predictor, task):
-    """[(task name, property, 'trained' | 'untrained')] of a dataset."""
+    """
+    1つのタスク（データセット）が予測する物性の一覧を返す
+
+    fairchem は、学習していない物性を微分で求めて足すことがある（例: stress のデータが無いタスクの stress。
+    auto_add_default_untrained_tasks）。そのような物性は 'untrained' とする
+
+    Returns
+    -------
+    properties : list of tuple
+        (タスクの名前, 物性, 'trained' または 'untrained')
+    """
     out = []
     for t in predictor.dataset_to_tasks[task]:
         untrained = bool(getattr(t, "inference_only", False))
@@ -55,6 +43,19 @@ def task_properties(predictor, task):
 
 
 def main():
+    """
+    UMA のモデルを読み込み、小さな構造で計算できることを確かめる（structure/ には何も書かない）
+
+    表示する内容
+    1. torch / fairchem-core の版と CUDA の装置
+    2. モデルが持つタスクの一覧と、--task のタスクが予測する物性（学習済みかどうか）。
+       oc22 の stress が学習済みかどうかは、バルクのセルの緩和に関わる
+    3. 小さな酸化物スラブ MgO(100)（立方の岩塩型セル a = 4.21 Å から作る確認用の構造。4 セルの厚さ = 8 原子層、
+       面内 2 x 2、Mg64O64、真空は片側 7.5 Å、周期境界は3方向とも True で、05_adsorption_energy.py のスラブと同じ）の
+       エネルギー、最大の力、stress（得られる場合）、1回の計算時間、CUDA の capability、GPU メモリの最大使用量
+       （計算機どうしの比較用）
+    4. 気体の基準 H2O（14 Å の箱、周期境界なし。05_adsorption_energy.py と同じ）のエネルギーと最大の力
+    """
     args = parse_args()
     from importlib.metadata import version
     import torch
@@ -73,7 +74,7 @@ def main():
     tasks = list(predictor.dataset_to_tasks.keys())
     print(f"\n{args.model}: tasks {tasks}")
     if args.task not in tasks:
-        raise SystemExit(f"task {args.task!r} is not in {args.model}")
+        raise SystemExit(f"タスク {args.task!r} は {args.model} にありません")
     print(f"{args.task}:")
     for name, prop, kind in task_properties(predictor, args.task):
         print(f"  {name:20s} {prop:10s} {kind}")
@@ -112,9 +113,9 @@ def main():
 
     import os
     import sys
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(
-        os.path.abspath(__file__))), "module"))
-    from adsorbates import build_gas_reference
+    sys.path.insert(0, os.path.dirname(os.path.dirname(
+        os.path.abspath(__file__))))
+    from eads.adsorbates import build_gas_reference
     h2o = build_gas_reference("H2O")
     h2o.calc = calc
     with torch.no_grad():

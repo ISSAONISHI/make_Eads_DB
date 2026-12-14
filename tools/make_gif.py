@@ -1,43 +1,8 @@
 # -*- coding: utf-8 -*-
-"""
-tools/make_gif.py -- animated GIF of a relaxation or an MD trajectory
-(added 2026-12-03, seminar feedback). Any environment with ASE, matplotlib
-and Pillow; reads files only.
-
-  python tools\\make_gif.py --traj structure\\SrTiO3\\loaded_md\\SrTiO3_f001_FeOOH\\md.traj
-  python tools\\make_gif.py --relax SrTiO3 SrTiO3_f001_Ir CO bridge009
-  python tools\\make_gif.py --md SrTiO3 SrTiO3_f001_FeOOH
-  python tools\\make_gif.py --ads-md SrTiO3 SrTiO3_f001_Ir CO bridge009
-  python tools\\make_gif.py --neb NaTaO3 NaTaO3_f001_Rh OH_formation --fps 3
-
-Inputs (one of):
-  --traj FILE [FILE ...]   any ASE trajectories, played one after another
-  --relax SUB SURFACE ADS SITE
-                           the 03b relaxation of an adsorption structure:
-                           the relax.traj of its route stages in order (uma,
-                           then mace and uma_after_mace if the MACE fallback
-                           was used)
-  --md SUB SURFACE         the 02c MD of a loaded surface (loaded_md md.traj,
-                           every 10 steps)
-  --ads-md SUB SURFACE ADS SITE
-                           the MD of tools/md_adsorbed.py (ads_md md.traj)
-  --neb SUB SURFACE REACTION
-                           the final NEB band of 05_neb_barriers.py
-                           (neb/<surface>/<reaction>/neb/neb.traj: initial
-                           state, images, final state; a few frames, so use
-                           a low --fps)
-Note: relax.traj / md.traj are not shared by tools/share.py (too large):
-make the GIF where the calculation ran, or share the file with
-share.py --paths <file> --max-mb 50.
-
-Options: --view side (default; looking along y) / top / both (side and
-top next to each other), --frames 60 (at most this many frames, evenly
-picked; the last frame is always kept), --repeat 2 2 (in-plane copies),
---radii 0.7 (scale of the covalent radii), --zmin -3 (hide atoms more than
-3 A below the topmost substrate atom; side view only; needs the 02a
-sidecar, else ignored), --fps 10, --out FILE (default: next to the first
-trajectory, <name>.gif).
-"""
+# 構造緩和・MD・NEB の軌跡（trajectory）から GIF アニメーションを作る道具（ファイルを読むだけ）
+# 使い方: python tools\make_gif.py --traj structure\SrTiO3\loaded_md\SrTiO3_f001_FeOOH\md.traj
+#         python tools\make_gif.py --relax SrTiO3 SrTiO3_f001_Ir CO bridge009
+#         python tools\make_gif.py --neb NaTaO3 NaTaO3_f001_Rh OH_formation --fps 3
 
 import argparse
 import io
@@ -53,15 +18,16 @@ from ase.visualize.plot import plot_atoms  # noqa: E402
 from PIL import Image  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "module"))
-from common import (STRUCTURE_DIR, read_json, sidecar_path,  # noqa: E402
-                    step_dir)
+sys.path.insert(0, ROOT)
+from eads.paths import (STRUCTURE_DIR, read_json, sidecar_path,  # noqa: E402
+                        step_dir)
 
-VIEWS = {"side": "-90x", "top": ""}
-STAGES = ("uma", "mace", "uma_after_mace")
+VIEWS = {"side": "-90x", "top": ""}  # 見る向き -> ase の plot_atoms の rotation（side: y 方向から見る）
+STAGES = ("uma", "mace", "uma_after_mace")  # 緩和の段階のフォルダ（実行される順）
 
 
 def relax_trajs(sub, surface, ads, site):
+    """吸着構造の緩和（05_adsorption_energy.py）の relax.traj を、段階の順に返す（MACE を使ったときは mace, uma_after_mace も）"""
     work = os.path.join(step_dir(sub, "ads"), surface, ads, site)
     st = os.path.join(work, "status.json")
     stages = list((read_json(st).get("stages") or {}).keys()) \
@@ -70,18 +36,18 @@ def relax_trajs(sub, surface, ads, site):
     out = [os.path.join(work, s, "relax.traj") for s in order
            if os.path.isfile(os.path.join(work, s, "relax.traj"))]
     if not out:
-        sys.exit(f"no relax.traj under {work}")
+        sys.exit(f"{work} の下に relax.traj がありません")
     return out
 
 
 def substrate_top(sub, surface):
-    """Height of the topmost substrate atom in the 02a structure layout
-    (n_slab of the sidecar), or None."""
+    """光触媒のスラブの原子数（03_cocatalyst.py が作る情報ファイルの n_slab）を返す。情報ファイルが無ければ None"""
     path = sidecar_path(step_dir(sub, "loaded_initial"), surface)
     return read_json(path)["n_slab"] if os.path.isfile(path) else None
 
 
 def load_frames(paths, n_max):
+    """軌跡のファイルを順につないで読み込む（n_max より多いときは等間隔に n_max 個選ぶ。最後の構造は必ず残る）"""
     frames = []
     for p in paths:
         frames += read(p, index=":")
@@ -92,6 +58,29 @@ def load_frames(paths, n_max):
 
 
 def render(atoms, views, repeat, radii, keep, size):
+    """
+    1つの構造を描いて画像にする
+
+    Parameters
+    ----------
+    atoms : ase.Atoms
+        構造
+    views : list of str
+        見る向き（"side", "top"）。2つなら横に並べる
+    repeat : list of int
+        面内の繰り返し数
+    radii : float
+        共有結合半径に掛ける倍率
+    keep : numpy.ndarray or None
+        横から見た図に描く原子（bool）。None なら全部
+    size : float
+        図の1辺 [inch]
+
+    Returns
+    -------
+    image : PIL.Image.Image
+        画像
+    """
     fig, axes = plt.subplots(1, len(views), figsize=(size * len(views),
                                                      size))
     axes = np.atleast_1d(axes)
@@ -111,27 +100,40 @@ def render(atoms, views, repeat, radii, keep, size):
 
 
 def main():
-    p = argparse.ArgumentParser(description="GIF of a trajectory")
+    """
+    軌跡を読み込んで GIF を保存する
+
+    relax.traj / md.traj は大きいので tools/share.py では共有されない。GIF は計算を実行した計算機で作るか、
+    share.py --paths <file> --max-mb 50 でファイルを共有する
+    """
+    p = argparse.ArgumentParser(description="軌跡から GIF アニメーションを作る")
     src = p.add_mutually_exclusive_group(required=True)
-    src.add_argument("--traj", nargs="+")
+    src.add_argument("--traj", nargs="+",
+                     help="ASE の軌跡のファイル（複数のときは順につなぐ）")
     src.add_argument("--relax", nargs=4,
-                     metavar=("SUB", "SURFACE", "ADS", "SITE"))
-    src.add_argument("--md", nargs=2, metavar=("SUB", "SURFACE"))
+                     metavar=("SUB", "SURFACE", "ADS", "SITE"),
+                     help="吸着構造の緩和（05_adsorption_energy.py）。段階ごとの relax.traj を順につなぐ")
+    src.add_argument("--md", nargs=2, metavar=("SUB", "SURFACE"),
+                     help="助触媒を載せた表面の MD（03_cocatalyst.py。loaded_md の md.traj、10 ステップごと）")
     src.add_argument("--ads-md", nargs=4,
-                     metavar=("SUB", "SURFACE", "ADS", "SITE"))
+                     metavar=("SUB", "SURFACE", "ADS", "SITE"),
+                     help="old/md_adsorbed.py の MD（ads_md の md.traj）")
     src.add_argument("--neb", nargs=3,
-                     metavar=("SUB", "SURFACE", "REACTION"))
-    p.add_argument("--view", choices=["side", "top", "both"], default="side")
-    p.add_argument("--frames", type=int, default=60)
-    p.add_argument("--repeat", type=int, nargs=2, default=[2, 2])
-    p.add_argument("--radii", type=float, default=0.7)
+                     metavar=("SUB", "SURFACE", "REACTION"),
+                     help="07_neb.py の最終の NEB（neb/<surface>/<reaction>/neb/neb.traj: 始状態、イメージ、終状態。"
+                          "構造の数が少ないので --fps を小さくする）")
+    p.add_argument("--view", choices=["side", "top", "both"], default="side",
+                   help="side: y 方向から見る, top: 上から見る, both: 両方を横に並べる")
+    p.add_argument("--frames", type=int, default=60,
+                   help="フレーム数の上限（等間隔に選ぶ。最後の構造は必ず残る）")
+    p.add_argument("--repeat", type=int, nargs=2, default=[2, 2], help="面内の繰り返し数")
+    p.add_argument("--radii", type=float, default=0.7, help="共有結合半径に掛ける倍率")
     p.add_argument("--zmin", type=float, default=-3.0,
-                   help="side view: hide atoms more than this far below "
-                        "the topmost substrate atom (A); needs the 02a "
-                        "sidecar")
-    p.add_argument("--size", type=float, default=5.0, help="inches")
-    p.add_argument("--fps", type=float, default=10.0)
-    p.add_argument("--out", default=None)
+                   help="横から見た図で、光触媒の最上位の原子よりこの値 [A] を超えて下にある原子を描かない"
+                        "（03_cocatalyst.py が作る情報ファイルが必要。無ければ無視する）")
+    p.add_argument("--size", type=float, default=5.0, help="図の1辺 [inch]")
+    p.add_argument("--fps", type=float, default=10.0, help="1秒あたりのフレーム数")
+    p.add_argument("--out", default=None, help="保存先（省略すると、最初の軌跡と同じフォルダの <名前>.gif）")
     args = p.parse_args()
 
     sub = surface = None
@@ -159,8 +161,8 @@ def main():
         name = f"adsmd_{surface}_{ads}_{site}"
     for path in paths:
         if not os.path.isfile(path):
-            sys.exit(f"{path} not found (relax.traj / md.traj are only "
-                     f"where the calculation ran)")
+            sys.exit(f"{path} がありません（relax.traj / md.traj は"
+                     f"計算を実行した計算機にしかありません）")
     frames = load_frames(paths, args.frames)
     views = ["side", "top"] if args.view == "both" else [args.view]
     keep = None
@@ -174,8 +176,8 @@ def main():
         paths[0])), f"{name}.gif")
     images[0].save(out, save_all=True, append_images=images[1:],
                    duration=int(1000 / args.fps), loop=0)
-    print(f"{len(images)} frames ({sum(len(read(p, index=':')) for p in paths)}"
-          f" in {len(paths)} file(s)) -> {out}")
+    print(f"{len(images)} フレーム（{sum(len(read(p, index=':')) for p in paths)}"
+          f" 構造、{len(paths)} ファイルから） -> {out}")
 
 
 if __name__ == "__main__":

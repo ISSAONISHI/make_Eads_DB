@@ -1,30 +1,7 @@
 # -*- coding: utf-8 -*-
-"""
-tools/plot_db.py -- figures from db/adsorption_energy_db.csv (seminar slides).
-
-  python tools\\plot_db.py --substrates NaTaO3 SrTiO3
-  python tools\\plot_db.py --db C:\\path\\to\\adsorption_energy_db.csv --out figs
-
-Reads the CSV only (any environment with numpy and matplotlib; default font,
-all text 20 pt, labels in English). Output (folder --out, default figs/):
-  heatmap_<substrate>_<group>.png  E_ads (eV, CHE) of surface x adsorbate,
-                           one figure per group (metals / oxides = bare
-                           substrate + oxides / crmod = Cr-modified), each
-                           about slide size so that 20 pt text stays large.
-                           A black frame marks a value that comes from a
-                           candidate that reacted (src "reacted").
-  parity_<A>_vs_<B>.png    E_ads on substrate B against substrate A for the
-                           same surface and adsorbate (first two substrates);
-                           marker by reaction (HER circle, OER star, CO2RR
-                           square), colour by adsorbate; no metrics in the
-                           figure
-  diff_<A>_vs_<B>_<group>.png  the difference B - A as a heatmap
-  crmod_bars_<substrate>_<M>.png   E_ads of the metal M (Rh, Au, Ag) alone and
-                           with the three Cr modifications (grouped bars)
-  crmod_diff_<substrate>.png  E_ads(Cr-modified) - E_ads(M alone) heatmap
-The numbers of the comparison (n, MAE, mean difference, Pearson r) are
-printed.
-"""
+# 吸着エネルギーのデータベース（db/adsorption_energy_db.csv）から図を作る道具（CSV を読むだけ）
+# 使い方: python tools\plot_db.py --substrates NaTaO3 SrTiO3
+#         python tools\plot_db.py --db C:\path\to\adsorption_energy_db.csv --out figs
 
 import argparse
 import csv
@@ -38,7 +15,7 @@ import numpy as np  # noqa: E402
 from matplotlib.colors import TwoSlopeNorm  # noqa: E402
 from matplotlib.patches import Rectangle  # noqa: E402
 
-FONT = 20
+FONT = 20  # 図の中の文字の大きさ [pt]（図の文字はすべて英語）
 plt.rcParams.update({"font.size": FONT, "axes.titlesize": FONT,
                      "axes.labelsize": FONT, "xtick.labelsize": FONT,
                      "ytick.labelsize": FONT, "legend.fontsize": FONT,
@@ -50,24 +27,28 @@ METALS = ["Fe", "Co", "Ni", "Cu", "Ru", "Rh", "Pd", "Ag", "Os", "Ir", "Pt",
 OXIDES = ["CoOx", "MnOx", "FeOOH", "NiO", "Cu2O", "Cr2O3", "IrOx", "RuO2"]
 CR = [n for m in ("Rh", "Au", "Ag")
       for n in (f"CrOx-on-{m}", f"Cr2O3-on-{m}", f"{m}-on-Cr2O3")]
-GROUPS = {"metals": METALS,                 # 12 rows
-          "oxides": ["None"] + OXIDES,      # bare substrate + 8 oxides
-          "crmod": CR}                      # 9 Cr-modified
+# 助触媒のグループ（ヒートマップはグループごとに1枚。スライドに載せたときに文字が小さくならない大きさにする）
+GROUPS = {"metals": METALS,                 # 金属 12 行
+          "oxides": ["None"] + OXIDES,      # 助触媒なしの光触媒 + 酸化物 8 種
+          "crmod": CR}                      # Cr で修飾した 9 種
 ALL = [n for g in GROUPS.values() for n in g]
 
-CELL_W, CELL_H = 1.05, 0.58         # inches per heatmap cell
-CELL_FONT = 16                      # numbers inside the cells (pt)
+CELL_W, CELL_H = 1.05, 0.58         # ヒートマップの1マスの大きさ [inch]
+CELL_FONT = 16                      # マスの中の数値の文字の大きさ [pt]
 
 
 def sub(text):
-    """Chemical formula with subscripts (matplotlib mathtext):
-    CO2 -> CO$_2$, Cr2O3-on-Rh -> Cr$_2$O$_3$-on-Rh, CoOx -> CoO$_x$."""
+    """
+    化学式の数字を下付きにした文字列（matplotlib の mathtext）を返す
+
+    CO2 -> CO$_2$, Cr2O3-on-Rh -> Cr$_2$O$_3$-on-Rh, CoOx -> CoO$_x$
+    """
     text = re.sub(r"(?<=[A-Za-z])(\d+)", r"$_{\1}$", text)
     return re.sub(r"(?<=O)x(?=$|-)", r"$_x$", text)
 
 
 def load(path):
-    """{(substrate, cocatalyst, adsorbate): (E_ads or nan, src)}"""
+    """DB の CSV を読み、{(光触媒, 助触媒, 吸着種): (E_ads または nan, src)} を返す"""
     out = {}
     with open(path, newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -78,7 +59,27 @@ def load(path):
 
 
 def matrix(db, sub, names, sub2=None):
-    """values (rows names x ADS); with sub2 the difference sub2 - sub."""
+    """
+    ヒートマップに描く値の行列を返す
+
+    Parameters
+    ----------
+    db : dict
+        load() の戻り値
+    sub : str
+        光触媒の名前
+    names : list of str
+        助触媒の名前（行）
+    sub2 : str or None
+        光触媒の名前。指定すると差 sub2 - sub を返す
+
+    Returns
+    -------
+    v : numpy.ndarray
+        値 [eV]（行 names x 列 ADS）
+    reacted : numpy.ndarray
+        吸着種が表面と反応した候補から得た値（src が "reacted"）かどうか
+    """
     v = np.full((len(names), len(ADS)), np.nan)
     reacted = np.zeros(v.shape, dtype=bool)
     for i, n in enumerate(names):
@@ -95,8 +96,14 @@ def matrix(db, sub, names, sub2=None):
 
 
 def heatmap_figure(vals, reacted, names, norm, cmap, cbar_label, out):
+    """
+    助触媒 x 吸着種のヒートマップを保存する
+
+    heatmap_<光触媒>_<グループ>.png: E_ads [eV]（CHE）。吸着種が表面と反応した候補から得た値を黒い枠で囲む
+    diff_<A>_vs_<B>_<グループ>.png: 2つの光触媒の差 B - A
+    """
     w_ax, h_ax = CELL_W * len(ADS), CELL_H * len(names)
-    lab = 0.9 + 0.17 * max(len(n) for n in names)     # tick labels + ylabel
+    lab = 0.9 + 0.17 * max(len(n) for n in names)     # 目盛りのラベルと y 軸のラベルの幅
     w, h = lab + w_ax + 2.0, h_ax + 1.4
     fig = plt.figure(figsize=(w, h))
     ax = fig.add_axes([lab / w, 0.95 / h, w_ax / w, h_ax / h])
@@ -131,10 +138,16 @@ def heatmap_figure(vals, reacted, names, norm, cmap, cbar_label, out):
     fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
                 pad_inches=0.1)
     plt.close(fig)
-    print("saved", out)
+    print("保存:", out)
 
 
 def parity(db, a, b, out):
+    """
+    2つの光触媒の E_ads を比べる図（parity_<A>_vs_<B>.png）を保存する
+
+    同じ助触媒・吸着種について、光触媒 a の E_ads を横軸、b の E_ads を縦軸に取る。印の形は反応
+    （HER: 丸, OER: 星, CO2RR: 四角）、色は吸着種。比較の数値（n, MAE, 差の平均, Pearson の r）は図に入れず、表示する
+    """
     pts = {ad: ([], []) for ad in ADS}
     xs, ys = [], []
     for n in ALL:
@@ -153,7 +166,7 @@ def parity(db, a, b, out):
           f"mean({b}-{a}) = {d.mean():+.3f} eV, Pearson r = {r:.3f}")
     fig, ax = plt.subplots(figsize=(10.5, 7.5))
     colors = plt.get_cmap("tab10")
-    # marker by reaction: HER circle, OER star, CO2RR square
+    # 印の形は反応で分ける（HER: 丸, OER: 星, CO2RR: 四角）
     marker = {"HER": ("o", 70), "OER": ("*", 190), "CO2RR": ("s", 70)}
     rname = {"CO2": "CO2RR", "COOH": "CO2RR", "CO": "CO2RR", "H": "HER",
              "OH": "OER", "O": "OER", "OOH": "OER"}
@@ -184,10 +197,11 @@ def parity(db, a, b, out):
     fig.savefig(out, dpi=120, facecolor="white", bbox_inches="tight",
                 pad_inches=0.15)
     plt.close(fig)
-    print("saved", out)
+    print("保存:", out)
 
 
 def crmod_bars(db, sub_name, metal, out):
+    """金属（Rh, Au, Ag）だけの表面と、Cr で修飾した3種の表面の E_ads の棒グラフ（crmod_bars_<光触媒>_<M>.png）を保存する"""
     names = [metal, f"CrOx-on-{metal}", f"Cr2O3-on-{metal}",
              f"{metal}-on-Cr2O3"]
     colors = ["#555555", "tab:blue", "tab:orange", "tab:green"]
@@ -206,10 +220,11 @@ def crmod_bars(db, sub_name, metal, out):
     fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
                 pad_inches=0.15)
     plt.close(fig)
-    print("saved", out)
+    print("保存:", out)
 
 
 def crmod_diff(db, sub_name, lim, out):
+    """E_ads(Cr で修飾した表面) - E_ads(金属だけの表面) のヒートマップ（crmod_diff_<光触媒>.png）を保存する"""
     names, vals = [], []
     for n in CR:
         base = n.split("-on-")[1] if n.split("-on-")[1] in METALS \
@@ -226,17 +241,20 @@ def crmod_diff(db, sub_name, lim, out):
 
 
 def main():
-    p = argparse.ArgumentParser()
+    """光触媒ごとの図と、最初の2つの光触媒を比べる図を保存する"""
+    p = argparse.ArgumentParser(description="吸着エネルギーのデータベースから図を作る")
     p.add_argument("--db", default=os.path.join("db",
-                                                "adsorption_energy_db.csv"))
-    p.add_argument("--out", default="figs")
-    p.add_argument("--substrates", nargs="+", default=["NaTaO3", "SrTiO3"])
+                                                "adsorption_energy_db.csv"),
+                   help="DB の CSV")
+    p.add_argument("--out", default="figs", help="図を保存するフォルダ")
+    p.add_argument("--substrates", nargs="+", default=["NaTaO3", "SrTiO3"],
+                   help="光触媒の名前（比較の図は最初の2つ）")
     p.add_argument("--cell-font", type=float, default=CELL_FONT,
-                   help="font size of the numbers inside the cells (pt)")
+                   help="マスの中の数値の文字の大きさ [pt]")
     p.add_argument("--vlim", type=float, default=3.0,
-                   help="color range of the E_ads heatmaps (+-eV)")
+                   help="E_ads のヒートマップの色の範囲 [+-eV]")
     p.add_argument("--dlim", type=float, default=1.5,
-                   help="color range of the difference heatmap (+-eV)")
+                   help="差のヒートマップの色の範囲 [+-eV]")
     args = p.parse_args()
     os.makedirs(args.out, exist_ok=True)
     globals()["CELL_FONT"] = args.cell_font

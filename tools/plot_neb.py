@@ -1,26 +1,8 @@
 # -*- coding: utf-8 -*-
-"""
-tools/plot_neb.py -- energy profiles of the NEB bands of 05_neb_barriers.py
-(added 2026-12-03). Reads files only (any environment with numpy and
-matplotlib; default font, all text 20 pt, labels in English).
-
-  python tools\\plot_neb.py --substrate NaTaO3
-  python tools\\plot_neb.py --substrate NaTaO3 --metals Rh --reactions OH_formation
-  python tools\\plot_neb.py --validate
-
-Input: structure/<substrate>/neb/<surface>/<reaction>/neb/path.csv and the
-reaction's status.json (--validate: structure/neb_validation/<task>/...).
-Output (folder --out, default figs/):
-  neb_<substrate>_<M>_<reaction>.png   energy relative to the initial state
-        against the path length, one line per surface of the Cr family of
-        the metal M (M alone, CrOx-on-M, Cr2O3-on-M, M-on-Cr2O3); the
-        marker of the highest image is filled; a dashed line marks a band
-        that is not converged, a dotted one a band whose surface changed
-        between the end points
-  neb_validation_<task>_<reaction>.png   the same for the clean fcc(111)
-        slabs of --validate
-The barriers are printed.
-"""
+# 07_neb.py の NEB の結果から、反応経路に沿ったエネルギーの図を作る道具（ファイルを読むだけ）
+# 使い方: python tools\plot_neb.py --substrate NaTaO3
+#         python tools\plot_neb.py --substrate NaTaO3 --metals Rh --reactions OH_formation
+#         python tools\plot_neb.py --validate
 
 import argparse
 import csv
@@ -35,12 +17,13 @@ import matplotlib.pyplot as plt  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STRUCTURE_DIR = os.path.join(ROOT, "structure")
 
-FONT = 20
+FONT = 20  # 図の中の文字の大きさ [pt]（図の文字はすべて英語）
 plt.rcParams.update({"font.size": FONT, "axes.titlesize": FONT,
                      "axes.labelsize": FONT, "xtick.labelsize": FONT,
                      "ytick.labelsize": FONT, "legend.fontsize": FONT,
                      "figure.titlesize": FONT})
 
+# 反応の名前 -> 図の題に書く反応式
 REACTIONS = {"OH_formation": "O* + H* $\\rightarrow$ OH*",
              "H2O_formation": "OH* + H* $\\rightarrow$ H$_2$O*",
              "O2_dissociation": "O$_2$* $\\rightarrow$ 2 O*"}
@@ -48,13 +31,26 @@ COLORS = ["#1f77b4", "#d62728", "#2ca02c", "#9467bd"]
 
 
 def sub(text):
-    """Chemical formula with subscripts (as tools/plot_db.py)."""
+    """化学式の数字を下付きにした文字列を返す（tools/plot_db.py と同じ）"""
     text = re.sub(r"(?<=[A-Za-z])(\d+)", r"$_{\1}$", text)
     return re.sub(r"(?<=O)x(?=$|-)", r"$_x$", text)
 
 
 def load(reaction_dir):
-    """(status dict, path length list, relative energy list) or None."""
+    """
+    1つの反応の NEB の結果を読み込む
+
+    Parameters
+    ----------
+    reaction_dir : str
+        反応のフォルダ（status.json と neb/path.csv がある）
+
+    Returns
+    -------
+    result : tuple or None
+        (status.json の内容, 経路の長さのリスト [Å], 始状態を基準にしたエネルギーのリスト [eV])。
+        ファイルが無ければ None
+    """
     st_path = os.path.join(reaction_dir, "status.json")
     path = os.path.join(reaction_dir, "neb", "path.csv")
     if not os.path.isfile(st_path) or not os.path.isfile(path):
@@ -68,7 +64,21 @@ def load(reaction_dir):
 
 
 def figure(entries, title, out):
-    """entries: [(label, status, s, e)]"""
+    """
+    経路の長さに対して、始状態を基準にしたエネルギーを描いて保存する
+
+    最もエネルギーの高いイメージの印を塗りつぶす。破線は収束していない NEB、点線は両端の構造の間で
+    表面が変わった NEB を表す
+
+    Parameters
+    ----------
+    entries : list of tuple
+        (凡例の名前, status.json の内容, 経路の長さのリスト, エネルギーのリスト)
+    title : str
+        図の題
+    out : str
+        保存先
+    """
     fig, ax = plt.subplots(figsize=(10, 7))
     for k, (label, st, s, e) in enumerate(entries):
         color = COLORS[k % len(COLORS)]
@@ -91,15 +101,24 @@ def figure(entries, title, out):
 
 
 def main():
-    p = argparse.ArgumentParser(description="NEB energy profiles")
+    """
+    NEB の結果を読み、図を保存して、障壁を表示する
+
+    入力: structure/<光触媒>/neb/<表面>/<反応>/neb/path.csv と、反応のフォルダの status.json
+    （--validate のときは structure/neb_validation/<タスク>/...）
+    出力: neb_<光触媒>_<M>_<反応>.png（金属 M の Cr 修飾の組: M だけ, CrOx-on-M, Cr2O3-on-M, M-on-Cr2O3 を1枚に描く）、
+    neb_validation_<タスク>_<反応>.png（--validate の清浄な fcc(111) スラブ）
+    """
+    p = argparse.ArgumentParser(description="NEB のエネルギーの図を作る")
     target = p.add_mutually_exclusive_group(required=True)
-    target.add_argument("--substrate")
-    target.add_argument("--validate", action="store_true")
-    p.add_argument("--metals", nargs="+", default=["Rh", "Au", "Ag"])
+    target.add_argument("--substrate", help="光触媒の名前")
+    target.add_argument("--validate", action="store_true",
+                        help="検証用の清浄な金属 fcc(111) 表面の結果を描く")
+    p.add_argument("--metals", nargs="+", default=["Rh", "Au", "Ag"], help="金属の名前")
     p.add_argument("--reactions", nargs="+", default=list(REACTIONS),
-                   choices=list(REACTIONS))
-    p.add_argument("--structure-dir", default=STRUCTURE_DIR)
-    p.add_argument("--out", default="figs")
+                   choices=list(REACTIONS), help="反応の名前")
+    p.add_argument("--structure-dir", default=STRUCTURE_DIR, help="structure フォルダの場所")
+    p.add_argument("--out", default="figs", help="図を保存するフォルダ")
     args = p.parse_args()
     os.makedirs(args.out, exist_ok=True)
     if args.validate:
@@ -145,7 +164,7 @@ def main():
                        os.path.join(args.out, f"neb_{tag}_{reaction}.png"))
                 n += 1
     if not n:
-        print("no NEB band found (run 05_neb_barriers.py first)")
+        print("NEB の結果が見つかりません（先に 07_neb.py を実行してください）")
 
 
 if __name__ == "__main__":

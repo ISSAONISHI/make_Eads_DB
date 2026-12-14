@@ -1,63 +1,9 @@
 # -*- coding: utf-8 -*-
-"""
-tools/release_adsorbate.py -- relax adopted adsorption structures again
-without (part of) the adsorbate leash (added 2026-12-13; a diagnosis, the
-03b results and the DB are not changed).
-
-Question (seminar 2026-12-10): on many metal and Cr-modified surfaces the
-O-O distance of adsorbed OOH ends above the upper edge of its 03b window
-(1.26-1.54 A, k 20 eV/A2), i.e. the leash holds the structure. Does OOH
-separate into O + OH when the leash is taken away?
-
-Run in uma_env (as 03b):
-  python tools\\release_adsorbate.py
-  python tools\\release_adsorbate.py --substrates NaTaO3 --cocatalysts Fe Pt Au
-  python tools\\release_adsorbate.py --substrates SrTiO3 --cocatalysts Ru --adsorbate OOH --release oo
-  python tools\\release_adsorbate.py --all --cocatalysts all
-  python tools\\release_adsorbate.py --substrates NaTaO3 SrTiO3 --cocatalysts all
-  python tools\\release_adsorbate.py --all --cocatalysts all --summary-only
-
-What is computed
-  For every surface (<slab>_<cocatalyst>) the most stable site of
-  --adsorbate in structure/<substrate>/ads/best_sites.csv. Start: its
-  final.traj. Calculator, optimiser, fmax, steps and route: as 03b
-  (calculators.relax_with_route). Constraints: FixAtoms (substrate bottom
-  planes), the 02b junction leash, the 02b substrate tether and a recorded
-  layer restraint, exactly as 03b; the adsorbate leash of the 03a sidecar is
-  changed according to --release (default: both variants):
-    oo    the anchor - site windows and the other intramolecular windows are
-          kept, only the windows between two O atoms of the adsorbate are
-          removed
-    all   no adsorbate leash at all
-  Recorded energies exclude every leash / tether term (as 03b).
-
-Output: structure/<substrate>/ads_release/<surface>/<adsorbate>/<site>/
-  <variant>/ (status.json, final.traj, final.cif, stage folders) and
-  structure/<substrate>/ads_release/summary.csv, one row per run:
-    d_OO_start / d_OO_final   distance between the two O of the adsorbate
-    oo_bonded_final           d_OO_final below BOND_SCALE (1.2) x the sum of
-                              the covalent radii (1.58 A)
-    d_OH_final                shortest H - O(adsorbate) distance
-    leash_strain_start        strain of the 03b adsorbate leash in the start
-    dE_release_eV             E(final) - E(start as recorded by 03b)
-    e_ads_start_eV / e_ads_final_eV   adsorption energy before / after
-    e_ads_O_plus_OH_eV        E_ads(O) + E_ads(OH) of the same surface
-                              (best sites; separately adsorbed O and OH have
-                              the same reference as OOH), for OOH only
-    bonds_final               adsorbate atom - surface atom bonds (1.2 x)
-    across_vacuum             contact across the vacuum (surface.py)
-  The table is printed; finished runs are skipped (--redo recomputes), so
-  an interrupted run can simply be started again. A surface whose input
-  files are missing is reported and skipped.
-
-  For OOH, db/ooh_release.csv (all substrates found, one row per surface):
-    ooh_class   "kept"   O-O bonded after both variants
-                "split"  O-O broken after both variants
-                "depends" the two variants differ
-                (empty if a variant is missing or not converged)
-    d_OO_start, leash_strain_start, d_OO_oo, d_OO_all, e_ads_start_eV,
-    e_ads_oo_eV, e_ads_all_eV, e_ads_O_plus_OH_eV
-"""
+# 採用された吸着構造を、吸着種の拘束（leash）の一部または全部を外してもう一度緩和する道具
+# （診断用。05_adsorption_energy.py の結果と DB は変えない）
+# 使い方（uma_env）: python tools\release_adsorbate.py --substrates NaTaO3 --cocatalysts Fe Pt Au
+#                    python tools\release_adsorbate.py --all --cocatalysts all
+#                    python tools\release_adsorbate.py --all --cocatalysts all --summary-only
 
 import argparse
 import os
@@ -70,25 +16,40 @@ from ase.data import covalent_radii
 from ase.io import read
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "module"))
-sys.path.insert(0, os.path.join(ROOT, "config"))
-import substrates as cfg  # noqa: E402
-from adsorbates import (ADSORBATE_ORDER, BondWindowLeash,  # noqa: E402
-                        adsorption_energy)
-from calculators import (MAX_STEPS, UMA_FMAX, Calculators,  # noqa: E402
-                         relax_with_route)
-from common import (DB_DIR, GAS_DIR, STRUCTURE_DIR, read_csv,  # noqa: E402
-                    read_json, step_dir, substrate_dir, write_csv)
-from surface import recorded_constraints, z_image_text  # noqa: E402
+sys.path.insert(0, ROOT)
+from eads import substrates as cfg  # noqa: E402
+from eads.adsorbates import (ADSORBATE_ORDER, BondWindowLeash,  # noqa: E402
+                             adsorption_energy)
+from eads.calculators import (MAX_STEPS, UMA_FMAX, Calculators,  # noqa: E402
+                              relax_with_route)
+from eads.paths import (DB_DIR, GAS_DIR, STRUCTURE_DIR, read_csv,  # noqa: E402
+                        read_json, step_dir, substrate_dir, write_csv)
+from eads.surface import recorded_constraints, z_image_text  # noqa: E402
 
-BOND_SCALE = 1.2
+BOND_SCALE = 1.2  # 距離が共有結合半径の和のこの倍数より小さければ結合とみなす（O-O では 1.58 Å）
+# 吸着種の leash の外し方
+#   oo   吸着種の2つの O の間の窓だけを外す（結合原子とサイトの間の窓、吸着種の中のほかの窓は残す）
+#   all  吸着種の leash をすべて外す
 VARIANTS = ("oo", "all")
+# structure/<光触媒>/ads_release/summary.csv の列（1回の緩和が1行）
+#   d_OO_start / d_OO_final   吸着種の2つの O の距離（緩和の前 / 後）
+#   oo_bonded_final           d_OO_final が BOND_SCALE x 共有結合半径の和より小さいか
+#   d_OH_final                吸着種の H と O の距離のうち最も短いもの
+#   leash_strain_start        出発構造での、05_adsorption_energy.py の吸着種の leash のひずみ
+#   dE_release_eV             E(緩和後) - E(出発構造。05_adsorption_energy.py が記録した値)
+#   e_ads_start_eV / e_ads_final_eV   緩和の前 / 後の吸着エネルギー
+#   e_ads_O_plus_OH_eV        同じ表面の E_ads(O) + E_ads(OH)（最安定サイト。別々に吸着した O と OH は OOH と同じ基準になる）。OOH のみ
+#   bonds_final               吸着種の原子と表面の原子の結合（1.2 x）
+#   across_vacuum             真空をまたいだ接触（eads/surface.py）
 FIELDS = ["substrate", "surface", "cocatalyst", "adsorbate", "site",
           "variant", "status", "relax_route", "steps", "fmax_eV_ang",
           "d_OO_start", "d_OO_final", "oo_bonded_final", "d_OH_final",
           "leash_strain_start", "leash_strain_kept_final", "dE_release_eV",
           "e_ads_start_eV", "e_ads_final_eV", "e_ads_O_plus_OH_eV",
           "bonds_final", "across_vacuum", "elapsed_s", "failure"]
+# db/ooh_release.csv の列（全光触媒、1表面が1行）
+#   ooh_class   "kept": どちらの外し方でも O-O が結合したまま, "split": どちらでも O-O が切れた,
+#               "depends": 外し方によって違う（どちらかが無い、または収束していないときは空）
 CLASS_FIELDS = ["substrate", "surface", "cocatalyst", "site", "ooh_class",
                 "d_OO_start", "leash_strain_start", "d_OO_oo", "d_OO_all",
                 "e_ads_start_eV", "e_ads_oo_eV", "e_ads_all_eV",
@@ -96,16 +57,34 @@ CLASS_FIELDS = ["substrate", "surface", "cocatalyst", "site", "ooh_class",
 
 
 def release_dir(substrate):
+    """structure/<光触媒>/ads_release/ のパスを返す"""
     return os.path.join(substrate_dir(substrate), "ads_release")
 
 
 def ads_oxygens(atoms, n_surface):
+    """吸着種の O 原子の番号を返す"""
     return [i for i in range(n_surface, len(atoms))
             if atoms.symbols[i] == "O"]
 
 
 def kept_pairs(sidecar, variant, symbols):
-    """Leash pairs of the 03a sidecar that stay in `variant`."""
+    """
+    吸着構造の情報ファイル（04_adsorption_sites.py が作る）の leash の組のうち、外し方 variant で残すものを返す
+
+    Parameters
+    ----------
+    sidecar : dict
+        吸着構造の情報ファイルの内容
+    variant : str
+        外し方（"oo" または "all"）
+    symbols : list of str
+        全原子の元素記号
+
+    Returns
+    -------
+    pairs : list of tuple
+        残す組 (i, j, 下限, 上限)
+    """
     n = sidecar["n_surface"]
     if variant == "all":
         return []
@@ -119,7 +98,18 @@ def kept_pairs(sidecar, variant, symbols):
 
 
 def geometry(atoms, n_surface):
-    """(d_OO or None, d_OH or None, bonds text) of the adsorbate."""
+    """
+    吸着種の形を返す
+
+    Returns
+    -------
+    d_oo : float or None
+        吸着種の2つの O の距離 [Å]（O が2つでなければ None）
+    d_oh : float or None
+        吸着種の H と O の距離のうち最も短いもの [Å]
+    bonds : str
+        吸着種の原子と表面の原子の結合の一覧
+    """
     o = ads_oxygens(atoms, n_surface)
     h = [i for i in range(n_surface, len(atoms)) if atoms.symbols[i] == "H"]
     d_oo = float(atoms.get_distance(o[0], o[1], mic=True)) \
@@ -138,14 +128,24 @@ def geometry(atoms, n_surface):
 
 
 def fmt(x, nd=3):
+    """数値を小数 nd 桁の文字列にする（None は空文字）"""
     return "" if x is None else f"{x:.{nd}f}"
 
 
 def targets(substrate, args):
-    """(best rows of the requested surfaces, all best rows)."""
+    """
+    計算する表面を選ぶ
+
+    Returns
+    -------
+    rows : list of dict
+        指定された表面の、--adsorbate の最安定サイトの行（best_sites.csv）
+    best : list of dict
+        best_sites.csv の全行
+    """
     path = os.path.join(step_dir(substrate, "ads"), "best_sites.csv")
     if not os.path.isfile(path):
-        print(f"[skip] {substrate}: {path} not found")
+        print(f"[skip] {substrate}: {path} がありません")
         return [], []
     best = read_csv(path)
     rows = [r for r in best if r["adsorbate"] == args.adsorbate]
@@ -160,19 +160,32 @@ def targets(substrate, args):
         rows = [r for r in rows if r["cocatalyst"] in want]
         missing = want - {r["cocatalyst"] for r in rows}
     if missing:
-        print(f"[missing] {substrate}: no best site of {args.adsorbate} "
-              f"for {sorted(missing)} in best_sites.csv")
+        print(f"[missing] {substrate}: best_sites.csv に {args.adsorbate} の"
+              f"最安定サイトがありません: {sorted(missing)}")
     return rows, best
 
 
 def run_one(substrate, row, variant, calcs, args):
+    """
+    1つの表面の最安定サイトの吸着構造を、leash を外して緩和する
+
+    出発構造は 05_adsorption_energy.py の final.traj。計算機、最適化の方法、力のしきい値、ステップ数、緩和の手順は
+    05_adsorption_energy.py と同じ（calculators.relax_with_route）。拘束は FixAtoms（光触媒の下側の原子面）、
+    表面の緩和で使った接合部の leash・光触媒の tether・記録された層の拘束で、05_adsorption_energy.py と同じ。
+    吸着種の leash だけを variant に従って変える。記録するエネルギーには leash / tether の項を含めない
+
+    Returns
+    -------
+    status : dict
+        status.json の内容
+    """
     surface, site, ads = row["surface"], row["best_site"], args.adsorbate
     sc = read_json(os.path.join(step_dir(substrate, "ads_initial"), surface,
                                 ads, f"{site}.json"))
     start_dir = os.path.join(step_dir(substrate, "ads"), surface, ads, site)
     atoms = read(os.path.join(start_dir, "final.traj"))
     if atoms.get_chemical_symbols() != sc["symbols"]:
-        raise RuntimeError(f"{start_dir}: symbols differ from the sidecar")
+        raise RuntimeError(f"{start_dir}: 元素記号が情報ファイルと違います")
     source = os.path.join(STRUCTURE_DIR, sc["surface_source"])
     surface_cons = recorded_constraints(
         os.path.join(os.path.dirname(source), "status.json"))
@@ -200,6 +213,7 @@ def run_one(substrate, row, variant, calcs, args):
 
 
 def summary_row(substrate, row, best, variant, args):
+    """1回の緩和の結果を summary.csv の1行（FIELDS の列）にまとめる。まだ計算していなければ None"""
     surface, site, ads = row["surface"], row["best_site"], args.adsorbate
     work = os.path.join(release_dir(substrate), surface, ads, site, variant)
     st_path = os.path.join(work, "status.json")
@@ -252,6 +266,7 @@ def summary_row(substrate, row, best, variant, args):
 
 
 def print_table(rows):
+    """緩和の結果の表を表示する"""
     print("\nsurface / variant: O-O start -> final (A), E_ads start -> "
           "final (eV), E_ads(O) + E_ads(OH)")
     for r in rows:
@@ -268,7 +283,7 @@ def print_table(rows):
 
 
 def classify(substrates):
-    """db/ooh_release.csv from the summaries of `substrates` (OOH only)."""
+    """各光触媒の summary.csv から、OOH の O-O 結合が残ったかどうかの分類（db/ooh_release.csv）を作る"""
     out = []
     for sub in substrates:
         path = os.path.join(release_dir(sub), "summary.csv")
@@ -311,37 +326,46 @@ def classify(substrates):
     for r in out:
         count[r["ooh_class"] or "incomplete"] = \
             count.get(r["ooh_class"] or "incomplete", 0) + 1
-    print(f"\nOOH after the release, {len(out)} surfaces: "
+    print(f"\nleash を外した後の OOH、{len(out)} 表面: "
           + ", ".join(f"{k} {n}" for k, n in sorted(count.items())))
-    print(f"saved {path}")
+    print(f"保存: {path}")
 
 
 def main():
+    """
+    指定された表面の吸着構造を leash を外して緩和し、結果をまとめる
+
+    調べること: 金属や Cr 修飾の表面の多くで、吸着した OOH の O-O 距離が 05_adsorption_energy.py の窓
+    （1.26-1.54 Å、k 20 eV/Å^2）の上限を超えて終わる（leash が構造を支えている）。leash を外すと OOH は O + OH に分かれるか。
+    出力: structure/<光触媒>/ads_release/<表面>/<吸着種>/<サイト>/<外し方>/（status.json, final.traj, final.cif,
+    段階のフォルダ）と structure/<光触媒>/ads_release/summary.csv。OOH のときは db/ooh_release.csv も作る。
+    計算済みの緩和は飛ばす（--redo でやり直す）ので、途中で止まった計算はそのまま実行し直せばよい。
+    入力のファイルが無い表面は、その旨を表示して飛ばす
+    """
     p = argparse.ArgumentParser(
-        description="Relax adopted adsorption structures without the "
-                    "adsorbate leash (diagnosis)")
+        description="採用された吸着構造を、吸着種の leash を外して緩和する（診断用）")
     target = p.add_mutually_exclusive_group()
     target.add_argument("--all", action="store_true",
-                        help="every ready substrate of config/substrates.py")
+                        help="eads/substrates.py の設定がそろった光触媒すべて")
     target.add_argument("--substrates", "--substrate", nargs="+",
-                        default=["NaTaO3"])
+                        default=["NaTaO3"], help="光触媒の名前")
     sel = p.add_mutually_exclusive_group()
     sel.add_argument("--cocatalysts", nargs="+", default=["Fe", "Pt", "Au"],
-                     help='cocatalyst names, or "all" for every surface '
-                          '(the bare surface included)')
+                     help='助触媒の名前。"all" で全表面'
+                          '（助触媒なしの表面も含む）')
     sel.add_argument("--surfaces", nargs="+", default=None,
-                     help="surface names (<slab>_<cocatalyst>) instead of "
-                          "--cocatalysts")
-    p.add_argument("--adsorbate", default="OOH", choices=ADSORBATE_ORDER)
+                     help="--cocatalysts の代わりに、表面の名前"
+                          "（<slab>_<cocatalyst>）で指定する")
+    p.add_argument("--adsorbate", default="OOH", choices=ADSORBATE_ORDER, help="吸着種")
     p.add_argument("--release", nargs="+", default=list(VARIANTS),
-                   choices=VARIANTS)
-    p.add_argument("--device", default="cuda")
-    p.add_argument("--fmax", type=float, default=UMA_FMAX)
-    p.add_argument("--max-steps", type=int, default=MAX_STEPS)
-    p.add_argument("--redo", action="store_true")
+                   choices=VARIANTS, help="leash の外し方（oo: O-O の窓だけ, all: すべて）")
+    p.add_argument("--device", default="cuda", help="計算に使う装置（cuda または cpu）")
+    p.add_argument("--fmax", type=float, default=UMA_FMAX, help="緩和を終える力のしきい値 [eV/A]")
+    p.add_argument("--max-steps", type=int, default=MAX_STEPS, help="緩和の最大ステップ数")
+    p.add_argument("--redo", action="store_true", help="計算済みの緩和もやり直す")
     p.add_argument("--summary-only", action="store_true",
-                   help="no relaxations: only rebuild and print the "
-                        "summaries")
+                   help="緩和をせず、まとめの作成と表示だけを"
+                        "行う")
     args = p.parse_args()
     substrates = cfg.ready_in_order() if args.all else args.substrates
     calcs = None if args.summary_only else Calculators(device=args.device)
@@ -351,8 +375,8 @@ def main():
         cfg.get(sub)
         rows, best = targets(sub, args)
         if calcs is not None:
-            print(f"=== {sub}: {len(rows)} surface(s) x "
-                  f"{len(args.release)} variant(s)", flush=True)
+            print(f"=== {sub}: {len(rows)} 表面 x "
+                  f"{len(args.release)} 通りの外し方", flush=True)
             for row in rows:
                 for variant in args.release:
                     try:
@@ -370,20 +394,20 @@ def main():
                         print(f"    [FAILED] {s.get('failure')}", flush=True)
         if not best:
             continue
-        # summary of every run found below ads_release for this adsorbate
+        # この吸着種について、ads_release の下にある全部の緩和の結果をまとめる
         out = []
         for row in [r for r in best if r["adsorbate"] == args.adsorbate]:
             for variant in VARIANTS:
                 try:
                     r = summary_row(sub, row, best, variant, args)
                 except FileNotFoundError as exc:
-                    print(f"  [skip] summary of {row['surface']} {variant}: "
+                    print(f"  [skip] {row['surface']} {variant} のまとめ: "
                           f"{exc}", flush=True)
                     continue
                 if r is not None:
                     out.append(r)
         if not out:
-            print("no finished run below", release_dir(sub))
+            print("計算済みの緩和がありません:", release_dir(sub))
             continue
         path = os.path.join(release_dir(sub), "summary.csv")
         old = [r for r in read_csv(path)
@@ -392,10 +416,10 @@ def main():
         write_csv(path, old + out, FIELDS)
         if len(out) <= 12:
             print_table(out)
-        print(f"saved {path} ({len(out)} runs)")
+        print(f"保存: {path} ({len(out)} 件)")
     if calcs is not None:
         dt = time.time() - t0
-        print(f"\n{n_run} run(s) visited in {dt / 60:.1f} min")
+        print(f"\n{n_run} 件の緩和を {dt / 60:.1f} 分で処理しました")
     if args.adsorbate == "OOH":
         classify(cfg.ready_in_order())
 

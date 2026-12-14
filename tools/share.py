@@ -1,35 +1,8 @@
 # -*- coding: utf-8 -*-
-"""
-tools/share.py -- push small result files (CIF, JSON, CSV, logs) to the
-"data-share" branch of the repository, so that they can be read without
-sending them by hand.
-
-  python tools\\share.py --bulk SrTiO3 CaTiO3 BaTiO3
-  python tools\\share.py --bulk all
-  python tools\\share.py --summary NaTaO3        (manifests, candidates,
-                                                 best_sites, run logs)
-  python tools\\share.py --paths structure/NaTaO3/loaded/NaTaO3_f001_NiO/final.cif
-  python tools\\share.py --db
-  python tools\\share.py --structures NaTaO3 SrTiO3 --dry-run   (count only)
-  python tools\\share.py --structures NaTaO3 SrTiO3
-
-How: the files are copied into a temporary clone of the data-share branch
-(created on the first use, with no code in it) under the same relative
-paths as in this folder, committed and pushed. This working folder (code,
-structure/, the running calculation) is not touched: no pull, no
-checkout. Files larger than --max-mb (default 5 MB) are skipped (e.g.
-trajectories); the git identity of this computer is used for the commit.
-
---structures (added 2026-12-01): every file under structure/<substrate>/
-(initial, relaxed and final structures as .traj / .cif, status.json,
-sidecar .json, every CSV) except the per-step working files
-STRUCTURES_EXCLUDED (BFGS trajectories and Hessians, MD trajectories,
-logs, MACE inputs, NEB checkpoints), plus structure/gas/,
-structure/cocatalyst_bulk/ and structure/neb_validation/ (05 --validate).
-The 05 results of a substrate (structure/<substrate>/neb/: end points,
-final bands neb.traj, path.csv, summary.csv) are part of its folder.
-With --dry-run nothing is pushed: only the number and size of the files.
-"""
+# 計算結果の小さいファイル（CIF, JSON, CSV, ログ）を、リポジトリの data-share ブランチに push して共有する道具
+# 使い方: python tools\share.py --db
+#         python tools\share.py --summary NaTaO3
+#         python tools\share.py --structures NaTaO3 SrTiO3 --dry-run
 
 import argparse
 import glob
@@ -40,16 +13,34 @@ import sys
 import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "config"))
-import substrates as cfg  # noqa: E402
+sys.path.insert(0, ROOT)
+from eads import substrates as cfg  # noqa: E402
 
-BRANCH = "data-share"
+BRANCH = "data-share"  # 共有先のブランチ（コードは入れない）
+# --structures で共有しない計算途中のファイル（BFGS の軌跡とヘシアン、MD の軌跡、ログ、MACE の入力、NEB の途中経過）
 STRUCTURES_EXCLUDED = {"relax.traj", "relax_bfgs.json", "relax.log",
                        "md.traj", "md.log", "worker.log", "input.traj",
                        "input.json", "band.traj"}
 
 
 def structure_files(subs):
+    """
+    --structures で共有するファイルの一覧を返す
+
+    structure/<光触媒>/ の下の全ファイル（初期構造・緩和後の構造の traj / cif、status.json、情報ファイル、CSV、
+    neb/ の NEB の結果）から STRUCTURES_EXCLUDED を除いたものと、structure/gas/, structure/cocatalyst_bulk/,
+    structure/neb_validation/（07_neb.py の検証）
+
+    Parameters
+    ----------
+    subs : list of str
+        光触媒の名前
+
+    Returns
+    -------
+    files : list of str
+        ファイルのパス
+    """
     roots = [os.path.join(ROOT, "structure", s) for s in subs]
     roots += [os.path.join(ROOT, "structure", "gas"),
               os.path.join(ROOT, "structure", "cocatalyst_bulk"),
@@ -63,6 +54,7 @@ def structure_files(subs):
 
 
 def git(args, cwd, check=True, capture=False):
+    """フォルダ cwd で git コマンドを実行する（check が True なら、失敗したときに終了する）"""
     r = subprocess.run(["git"] + args, cwd=cwd, text=True,
                        capture_output=capture)
     if check and r.returncode:
@@ -73,6 +65,7 @@ def git(args, cwd, check=True, capture=False):
 
 
 def collect(args):
+    """コマンドラインの指定（--bulk, --summary, --db, --structures, --paths）に当たるファイルの一覧を返す"""
     pats = []
     subs = []
     for group in (args.bulk, args.summary):
@@ -106,24 +99,30 @@ def collect(args):
 
 
 def main():
-    p = argparse.ArgumentParser(description="Push small result files to "
-                                            "the data-share branch")
+    """
+    指定されたファイルを data-share ブランチに push する
+
+    一時フォルダに data-share ブランチを clone し（最初の1回はコードの無い新しいブランチを作る）、ファイルを
+    このフォルダと同じ相対パスに複写して、commit と push を行う。作業中のフォルダ（コード、structure/、
+    実行中の計算）には触れない（pull も checkout もしない）。--max-mb（既定 5 MB）より大きいファイルは除く。
+    commit にはこの計算機の git の利用者名を使う。--dry-run のときは、ファイルの数と大きさを表示するだけで push しない
+    """
+    p = argparse.ArgumentParser(description="計算結果の小さいファイルを data-share ブランチに push する")
     p.add_argument("--bulk", nargs="+", metavar="SUBSTRATE",
-                   help="bulk folders (MP entry, relaxed bulk); 'all' for "
-                        "every substrate")
+                   help="バルクのフォルダ（Materials Project の登録構造、緩和後のバルク）。'all' で全光触媒")
     p.add_argument("--summary", nargs="+", metavar="SUBSTRATE",
-                   help="manifests, candidates, best sites and run logs")
+                   help="manifest.csv, candidates.csv, best_sites.csv と実行ログ")
     p.add_argument("--db", action="store_true",
-                   help="db/*.csv and the run_all logs")
+                   help="db/*.csv と structure/run_logs/all_*.log")
     p.add_argument("--paths", nargs="+",
-                   help="files or glob patterns relative to this folder")
+                   help="ファイルまたは glob のパターン（リポジトリの最上位からの相対パス）")
     p.add_argument("--structures", nargs="+", metavar="SUBSTRATE",
-                   help="every structure / status / CSV file of these "
-                        "substrates (see the module docstring); 'all'")
+                   help="指定した光触媒の構造・status・CSV のすべてのファイル"
+                        "（計算途中のファイル STRUCTURES_EXCLUDED は除く）。'all' で全光触媒")
     p.add_argument("--dry-run", action="store_true",
-                   help="only count the files and their size")
-    p.add_argument("--max-mb", type=float, default=5.0)
-    p.add_argument("--message", default=None)
+                   help="ファイルの数と大きさを表示するだけで、push しない")
+    p.add_argument("--max-mb", type=float, default=5.0, help="これより大きいファイル [MB] は共有しない")
+    p.add_argument("--message", default=None, help="commit の文")
     args = p.parse_args()
     files = collect(args)
     keep = []
@@ -150,7 +149,7 @@ def main():
             git(["clone", "--quiet", "--depth", "1", "--branch", BRANCH,
                  "--single-branch", url, tmp], ROOT)
         else:
-            # first use: a new branch with no history and no code
+            # 最初の1回: 履歴もコードも無い新しいブランチを作る
             git(["init", "--quiet", tmp], ROOT)
             git(["remote", "add", "origin", url], tmp)
             git(["checkout", "--quiet", "--orphan", BRANCH], tmp)

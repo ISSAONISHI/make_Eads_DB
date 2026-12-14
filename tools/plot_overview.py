@@ -1,49 +1,7 @@
 # -*- coding: utf-8 -*-
-"""
-tools/plot_overview.py -- overview figures over all substrates of
-db/adsorption_energy_db.csv (seminar slides; added 2026-12-09). Reads the
-CSV only (numpy and matplotlib; default font, all text 20 pt, labels in
-English, as tools/plot_db.py).
-
-  python tools\\plot_overview.py
-  python tools\\plot_overview.py --db C:\\path\\to\\adsorption_energy_db.csv --out figs
-
-Output (folder --out, default figs/):
-  overview_pairwise_mae.png   mean absolute difference of E_ads between
-        every two substrates (over the 30 surfaces x 7 adsorbates both
-        have), as a matrix
-  overview_spread_by_cocatalyst.png   for every cocatalyst surface the
-        standard deviation of E_ads over the substrates, averaged over the
-        7 adsorbates (ranked bars, colour = kind of cocatalyst); the text
-        at each bar gives in how many substrates the layer collapsed
-        (04 column layer_collapsed), if the CSV has that column
-  overview_spread_by_adsorbate.png    the same standard deviation averaged
-        over the cocatalysts of each kind, per adsorbate (grouped bars)
-  overview_spread_by_kind.png   the same standard deviation averaged over
-        the 7 adsorbates and the surfaces of each kind: bare surface, metal,
-        oxide, Cr-modified (4 bars)
-  overview_bare_surface.png   E_ads on the bare substrates (substrate x
-        adsorbate); a black frame marks a value from a candidate that
-        reacted (src "reacted")
-  overview_mean_by_kind.png   E_ads averaged over the substrates and over
-        the surfaces of each kind (4 kinds x 7 adsorbates)
-  overview_mean_eads.png      E_ads averaged over the substrates for every
-        surface (30 surfaces x 7 adsorbates)
-  overview_scaling.png        E_OH against E_O and E_OOH against E_OH for all
-        surfaces (colour = kind), with the fitted line; the second panel
-        also shows E_OOH = E_OH + 3.2 eV
-  overview_variance_share.png for each adsorbate the share of the variance
-        of E_ads over the loaded surfaces (substrates x cocatalysts) that
-        belongs to the cocatalyst (its mean over the substrates), to the
-        substrate (its mean over the cocatalysts) and to the specific
-        combination (the rest): sums of squares of a two-way layout with one
-        value per cell
-  overview_collapse_by_cocatalyst.png   for every oxide and Cr-modified
-        cocatalyst the number of substrates on which its layer collapsed
-        (04 column layer_collapsed; ranked bars, colour = kind), if the CSV
-        has that column
-The numbers behind the figures are printed.
-"""
+# 吸着エネルギーのデータベース（db/adsorption_energy_db.csv）の全光触媒を見渡す図を作る道具（CSV を読むだけ）
+# 使い方: python tools\plot_overview.py
+#         python tools\plot_overview.py --db C:\path\to\adsorption_energy_db.csv --out figs
 
 import argparse
 import csv
@@ -60,6 +18,7 @@ from matplotlib.patches import Rectangle  # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from plot_db import ADS, ALL, CELL_FONT, FONT, METALS, sub  # noqa: E402
 
+# 助触媒の種類と色（図の中の文字はすべて英語。文字の大きさなどは tools/plot_db.py と同じ）
 KINDS = ["Metal", "Oxide", "Cr-modified"]
 KIND_COLOR = {"Metal": "#257de0", "Oxide": "#f47230",
               "Cr-modified": "#00b894"}
@@ -67,7 +26,7 @@ BARE = "Bare surface"
 BARE_COLOR = "#8a8a8a"
 SHARE = [("Cocatalyst", "#257de0"), ("Combination", "#b5b5b5"),
          ("Photocatalyst", "#f47230")]
-OOH_OH_OFFSET = 3.2     # eV, E_OOH = E_OH + 3.2 (universal scaling)
+OOH_OH_OFFSET = 3.2     # E_OOH = E_OH + 3.2 の関係（universal scaling）の定数 [eV]
 SEQ = LinearSegmentedColormap.from_list(
     "seq_blue", ["#cce3fd", "#6aabf1", "#257de0", "#0e3d7e"])
 INK = "#191919"
@@ -75,6 +34,7 @@ GRID = "#d9d9d9"
 
 
 def kind_of(cocatalyst):
+    """助触媒の名前から種類（Metal, Oxide, Cr-modified）を返す。助触媒なしは None"""
     if cocatalyst == "None":
         return None
     if cocatalyst in METALS:
@@ -83,6 +43,23 @@ def kind_of(cocatalyst):
 
 
 def load(path):
+    """
+    DB の CSV を読み込む
+
+    Returns
+    -------
+    subs : list of str
+        光触媒の名前
+    cocs : list of str
+        助触媒の名前
+    e : dict
+        {(光触媒, 助触媒, 吸着種): E_ads [eV] または nan}
+    src : dict
+        {(光触媒, 助触媒, 吸着種): src の値}
+    collapsed : dict
+        {(光触媒, 助触媒): 助触媒の層がつぶれたかどうか}（05_adsorption_energy.py が書く列 layer_collapsed。
+        列が無ければ空）
+    """
     with open(path, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     subs = list(dict.fromkeys(r["substrate"] for r in rows))
@@ -99,6 +76,7 @@ def load(path):
 
 
 def clean_axes(ax):
+    """上と右の枠を消し、残りの枠と目盛りの色をそろえる"""
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
     for side in ("left", "bottom"):
@@ -107,6 +85,7 @@ def clean_axes(ax):
 
 
 def pairwise_mae(subs, cocs, e, out):
+    """光触媒の組ごとの E_ads の差の絶対値の平均（両方にある表面 x 吸着種について）を行列で描く（overview_pairwise_mae.png）"""
     n = len(subs)
     m = np.full((n, n), np.nan)
     for i, a in enumerate(subs):
@@ -140,7 +119,7 @@ def pairwise_mae(subs, cocs, e, out):
     fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
                 pad_inches=0.1)
     plt.close(fig)
-    print("saved", out)
+    print("保存:", out)
     off = m[~np.isnan(m)]
     print(f"  pairwise mean |dE_ads|: {off.min():.2f} - {off.max():.2f} eV "
           f"(mean {off.mean():.2f})")
@@ -149,7 +128,7 @@ def pairwise_mae(subs, cocs, e, out):
 
 
 def spread(subs, cocs, e):
-    """{cocatalyst: {adsorbate: SD over the substrates}}"""
+    """{助触媒: {吸着種: 光触媒についての E_ads の標準偏差}} を返す"""
     out = {}
     for c in cocs:
         out[c] = {}
@@ -161,6 +140,11 @@ def spread(subs, cocs, e):
 
 
 def spread_by_cocatalyst(subs, cocs, e, collapsed, out):
+    """
+    助触媒ごとに、光触媒についての E_ads の標準偏差（7 吸着種の平均）を小さい順に描く（overview_spread_by_cocatalyst.png）
+
+    色は助触媒の種類。CSV に列 layer_collapsed があれば、層がつぶれた光触媒の数を棒の横に書く
+    """
     sd = spread(subs, cocs, e)
     names = [c for c in cocs if kind_of(c)]
     mean = {c: float(np.nanmean(list(sd[c].values()))) for c in names}
@@ -195,7 +179,7 @@ def spread_by_cocatalyst(subs, cocs, e, collapsed, out):
     fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
                 pad_inches=0.1)
     plt.close(fig)
-    print("saved", out)
+    print("保存:", out)
     for k in KINDS:
         v = [mean[c] for c in names if kind_of(c) == k]
         print(f"  {k:12s} mean SD {np.mean(v):.3f} eV (n = {len(v)})")
@@ -214,6 +198,7 @@ def spread_by_cocatalyst(subs, cocs, e, collapsed, out):
 
 
 def spread_by_adsorbate(subs, cocs, e, out):
+    """同じ標準偏差を、助触媒の種類ごとに平均して、吸着種ごとに描く（overview_spread_by_adsorbate.png）"""
     sd = spread(subs, cocs, e)
     val = {k: [float(np.nanmean([sd[c][x] for c in cocs
                                  if kind_of(c) == k])) for x in ADS]
@@ -236,13 +221,14 @@ def spread_by_adsorbate(subs, cocs, e, out):
     fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
                 pad_inches=0.1)
     plt.close(fig)
-    print("saved", out)
+    print("保存:", out)
     for k in KINDS:
         print(f"  {k:12s} " + "  ".join(f"{a} {v:.2f}"
                                         for a, v in zip(ADS, val[k])))
 
 
 def spread_by_kind(subs, cocs, e, out):
+    """同じ標準偏差を、7 吸着種と表面の種類（助触媒なし、金属、酸化物、Cr 修飾）ごとに平均して描く（overview_spread_by_kind.png）"""
     sd = spread(subs, cocs, e)
     labels = [BARE] + KINDS
     val = [float(np.nanmean(list(sd["None"].values())))]
@@ -267,12 +253,13 @@ def spread_by_kind(subs, cocs, e, out):
     fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
                 pad_inches=0.1)
     plt.close(fig)
-    print("saved", out)
+    print("保存:", out)
     for k, v, m in zip(labels, val, n):
         print(f"  {k:12s} mean SD {v:.3f} eV (n = {m} surfaces)")
 
 
 def heat(ax, fig, v, xlabels, ylabels, vlim, font=FONT, cell_font=CELL_FONT):
+    """光触媒について平均した E_ads のヒートマップを ax に描く"""
     norm = TwoSlopeNorm(vcenter=0.0, vmin=-vlim, vmax=vlim)
     im = ax.imshow(v, cmap="coolwarm", norm=norm, aspect="auto")
     ax.set_xticks(range(len(xlabels)))
@@ -290,7 +277,7 @@ def heat(ax, fig, v, xlabels, ylabels, vlim, font=FONT, cell_font=CELL_FONT):
                         fontsize=cell_font,
                         color="white" if abs(v[i, j]) > 0.65 * vlim else INK)
     cb = fig.colorbar(im, ax=ax, fraction=0.05, pad=0.03)
-    # two lines: one line is longer than a map of four rows is high
+    # 2行に分ける（1行では、4行のヒートマップの高さより長くなる）
     cb.set_label("Mean E$_{\\mathrm{ads}}$ over the\nphotocatalysts (eV)",
                  fontsize=font)
     cb.ax.tick_params(labelsize=font)
@@ -298,20 +285,26 @@ def heat(ax, fig, v, xlabels, ylabels, vlim, font=FONT, cell_font=CELL_FONT):
 
 
 def mean_maps(subs, cocs, e, vlim, out_kind, out_all):
+    """
+    光触媒について平均した E_ads のヒートマップを2枚保存する
+
+    overview_mean_by_kind.png: 表面の種類ごとの平均（4 種類 x 7 吸着種）
+    overview_mean_eads.png: 表面ごとの平均（全表面 x 7 吸着種）
+    """
     def mean(sel, a):
         v = [e[(s, c, a)] for s in subs for c in sel if (s, c, a) in e]
         return float(np.nanmean(v)) if v else np.nan
     groups = [(BARE, ["None"])] + [(k, [c for c in cocs if kind_of(c) == k])
                                    for k in KINDS]
     v = np.array([[mean(sel, a) for a in ADS] for _, sel in groups])
-    # the small map is shown large on a slide: text 4 pt above the others
+    # 小さいヒートマップはスライドに大きく載せるので、文字をほかの図より 4 pt 大きくする
     fig, ax = plt.subplots(figsize=(1.55 * len(ADS) + 6.4, 1.15 * 4 + 1.8))
     heat(ax, fig, v, [sub(a) for a in ADS], [g for g, _ in groups], vlim,
          font=FONT + 4, cell_font=CELL_FONT + 4)
     fig.savefig(out_kind, dpi=150, facecolor="white", bbox_inches="tight",
                 pad_inches=0.1)
     plt.close(fig)
-    print("saved", out_kind)
+    print("保存:", out_kind)
     for (g, _), row in zip(groups, v):
         print(f"  {g:12s} " + "  ".join(f"{a} {x:+.2f}"
                                         for a, x in zip(ADS, row)))
@@ -328,10 +321,15 @@ def mean_maps(subs, cocs, e, vlim, out_kind, out_all):
     fig.savefig(out_all, dpi=150, facecolor="white", bbox_inches="tight",
                 pad_inches=0.1)
     plt.close(fig)
-    print("saved", out_all)
+    print("保存:", out_all)
 
 
 def scaling(subs, cocs, e, out):
+    """
+    全表面について E_OH を E_O に対して、E_OOH を E_OH に対して描く（overview_scaling.png）
+
+    色は表面の種類。直線は最小二乗法の当てはめ。2枚目のパネルには E_OOH = E_OH + 3.2 eV も描く
+    """
     pairs = [("O", "OH", None), ("OH", "OOH", OOH_OH_OFFSET)]
     fig, axes = plt.subplots(1, 2, figsize=(17.0, 7.6))
     for ax, (xa, ya, offset) in zip(axes, pairs):
@@ -378,11 +376,23 @@ def scaling(subs, cocs, e, out):
     fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
                 pad_inches=0.1)
     plt.close(fig)
-    print("saved", out)
+    print("保存:", out)
 
 
 def shares(subs, sel, e, a):
-    """% of the sum of squares: cocatalyst, combination, substrate"""
+    """
+    1つの吸着種の E_ads のばらつきを、助触媒・組み合わせ・光触媒に分ける
+
+    1マスに値が1つの二元配置の平方和: 助触媒（光触媒についての平均）、光触媒（助触媒についての平均）、
+    組み合わせに固有の部分（残り）
+
+    Returns
+    -------
+    share : numpy.ndarray
+        平方和の割合 [%]（助触媒, 組み合わせ, 光触媒）
+    sd_cocatalyst, sd_substrate, sd_rest : float
+        助触媒の平均、光触媒の平均、残りの標準偏差 [eV]
+    """
     m = np.array([[e[(s, c, a)] for c in sel] for s in subs])
     g = m.mean()
     row = m.mean(axis=1) - g
@@ -394,6 +404,7 @@ def shares(subs, sel, e, a):
 
 
 def variance_share(subs, cocs, e, out):
+    """吸着種ごとに、助触媒担持表面（光触媒 x 助触媒）での E_ads の分散の内訳を描く（overview_variance_share.png）"""
     loaded = [c for c in cocs if kind_of(c)]
     rows, sds = [], []
     for a in ADS:
@@ -431,7 +442,7 @@ def variance_share(subs, cocs, e, out):
     fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
                 pad_inches=0.1)
     plt.close(fig)
-    print("saved", out)
+    print("保存:", out)
     print(f"  loaded surfaces: {len(subs)} substrates x {len(loaded)} "
           "cocatalysts; share (%) cocatalyst / combination / substrate; "
           "SD (eV) of the cocatalyst means / substrate means / rest")
@@ -447,8 +458,13 @@ def variance_share(subs, cocs, e, out):
 
 
 def collapse_by_cocatalyst(subs, cocs, collapsed, out):
+    """
+    酸化物と Cr 修飾の助触媒ごとに、層がつぶれた光触媒の数を描く（overview_collapse_by_cocatalyst.png）
+
+    CSV に列 layer_collapsed（05_adsorption_energy.py が書く）が無ければ描かない
+    """
     if not collapsed:
-        print("no layer_collapsed column: collapse figure skipped")
+        print("列 layer_collapsed が無いので、層がつぶれた数の図は作りません")
         return
     count = {c: sum(collapsed.get((s, c), False) for s in subs)
              for c in cocs if kind_of(c)}
@@ -479,7 +495,7 @@ def collapse_by_cocatalyst(subs, cocs, collapsed, out):
     fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
                 pad_inches=0.1)
     plt.close(fig)
-    print("saved", out)
+    print("保存:", out)
     total = len(subs) * (len(count) + 1)
     n_all = sum(count.values())
     print(f"  collapsed: {n_all} of {total} surfaces "
@@ -491,6 +507,11 @@ def collapse_by_cocatalyst(subs, cocs, collapsed, out):
 
 
 def bare_surface(subs, e, src, vlim, out):
+    """
+    助触媒なしの表面の E_ads（光触媒 x 吸着種）を描く（overview_bare_surface.png）
+
+    吸着種が表面と反応した候補から得た値（src が "reacted"）を黒い枠で囲む
+    """
     v = np.array([[e.get((s, "None", a), np.nan) for a in ADS]
                   for s in subs])
     cw, ch = 1.25, 0.62
@@ -528,7 +549,7 @@ def bare_surface(subs, e, src, vlim, out):
     fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
                 pad_inches=0.1)
     plt.close(fig)
-    print("saved", out)
+    print("保存:", out)
     for j, a in enumerate(ADS):
         col = v[:, j]
         print(f"  {a:5s} {np.nanmin(col):+.2f} "
@@ -537,16 +558,18 @@ def bare_surface(subs, e, src, vlim, out):
 
 
 def main():
-    p = argparse.ArgumentParser()
+    """DB を読み、全部の図を保存して、図の元になった数値を表示する"""
+    p = argparse.ArgumentParser(description="全光触媒を見渡す図を作る")
     p.add_argument("--db", default=os.path.join("db",
-                                                "adsorption_energy_db.csv"))
-    p.add_argument("--out", default="figs")
+                                                "adsorption_energy_db.csv"),
+                   help="DB の CSV")
+    p.add_argument("--out", default="figs", help="図を保存するフォルダ")
     p.add_argument("--vlim", type=float, default=3.0,
-                   help="colour limit of the bare-surface map (eV)")
+                   help="ヒートマップの色の範囲 [eV]")
     args = p.parse_args()
     os.makedirs(args.out, exist_ok=True)
     subs, cocs, e, src, collapsed = load(args.db)
-    print(f"{len(subs)} substrates, {len(cocs)} surfaces each")
+    print(f"光触媒 {len(subs)} 種、それぞれ {len(cocs)} 表面")
     mean_maps(subs, cocs, e, args.vlim,
               os.path.join(args.out, "overview_mean_by_kind.png"),
               os.path.join(args.out, "overview_mean_eads.png"))

@@ -1,50 +1,7 @@
 # -*- coding: utf-8 -*-
-"""
-tools/plot_band_edges.py -- band-edge positions of the substrates (literature)
-against the limiting potentials of the reactions on the surfaces of the
-descriptor DB (seminar slides; added 2026-12-09). Reads CSV files only (numpy
-and matplotlib; default font, all text 20 pt, labels in English, as
-tools/plot_db.py).
-
-  python tools\\plot_band_edges.py
-  python tools\\plot_band_edges.py --db C:\\path\\to\\descriptor_db.csv --out figs
-
-Input
-  --db     db/descriptor_db.csv (06_build_descriptor_db.py)
-  --bands  CSV with the columns substrate, CB_V_RHE, VB_V_RHE (default
-           tools/band_edge_reference.csv). That file states for every value
-           the method, the source and how far it was checked; substrates
-           without a value are left out of the figures.
-
-Limiting potentials (V vs RHE; computational hydrogen electrode, from the
-energies of the DB: no zero-point, entropy or solvation terms)
-  HER       U_L = -|E_H|            (both steps downhill below U_L)
-  CO2 -> CO U_L = -CO2RR_dEmax      (max(E_COOH - E_CO2, E_CO - E_COOH))
-  OER       U_L = +OER_dEmax4       (largest of the four steps)
-A reduction counts as within reach of the conduction-band electrons when
-U_L > CB, the OER as within reach of the valence-band holes when U_L < VB.
-This compares energies only: it says nothing about rates, band bending,
-recombination or the transfer between substrate and cocatalyst.
-
-Output (folder --out, default figs/)
-  band_edges.png   CB and VB of each substrate with the H+/H2 (0 V) and
-                   O2/H2O (1.23 V) levels
-  band_reach.png   for each substrate the number of loaded surfaces (of 29)
-                   whose HER, CO2 -> CO and OER limiting potentials are
-                   within reach of its band edges
-  band_cb_vs_eads.png   for each adsorbate of --adsorbates (default H
-                   COOH) the mean E_ads over the loaded surfaces of each
-                   substrate, the substrates in the order of their CB (most
-                   negative on the left); the bars are the standard
-                   deviation over the cocatalysts, the dashed line the mean
-                   over all substrates
-  band_summary.png one wide figure for a slide: the band diagram on the
-                   left and the panels of band_cb_vs_eads.png on the right,
-                   the substrates in the order of their CB on both sides
-                   (shared axis of E_ads; text 24 / 20 pt because the figure
-                   is shown at about half its size)
-The numbers are printed.
-"""
+# 光触媒のバンド端の位置（文献値）と、特徴量の DB（db/descriptor_db.csv）の表面での反応の限界電位を比べる図を作る道具
+# 使い方: python tools\plot_band_edges.py
+#         python tools\plot_band_edges.py --db C:\path\to\descriptor_db.csv --out figs
 
 import argparse
 import csv
@@ -63,11 +20,17 @@ INK = "#191919"
 GRID = "#d9d9d9"
 MUTED = "#8a8a8a"
 COLOR = {"HER": "#257de0", "CO2RR": "#00b894", "OER": "#f47230"}
-NAME = {"HER": "HER", "CO2RR": "CO$_2$ $\\rightarrow$ CO", "OER": "OER"}
+NAME = {"HER": "HER", "CO2RR": "CO$_2$ $\\rightarrow$ CO", "OER": "OER"}  # 凡例に書く反応の名前
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def load_bands(path):
+    """
+    バンド端の CSV（列 substrate, CB_V_RHE, VB_V_RHE）を読み、{光触媒: (CB, VB)} [V vs RHE] を返す
+
+    既定の tools/band_edge_reference.csv には、値ごとに測定方法・出典・どこまで確かめたかが書いてある。
+    値の無い光触媒は図に入れない
+    """
     out = {}
     with open(path, newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -79,6 +42,7 @@ def load_bands(path):
 
 
 def load_db(path):
+    """特徴量の DB（06_features.py が作る db/descriptor_db.csv）を読み、(光触媒の名前のリスト, 全行) を返す"""
     with open(path, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     subs = list(dict.fromkeys(r["substrate"] for r in rows))
@@ -86,7 +50,26 @@ def load_db(path):
 
 
 def limits(r):
-    """{reaction: U_L (V vs RHE)}; None where a value is missing"""
+    """
+    1つの表面の、反応ごとの限界電位 U_L [V vs RHE] を返す
+
+    計算水素電極（CHE）で、DB のエネルギーから求める（ゼロ点エネルギー・エントロピー・溶媒和の項は入れない）
+      HER        U_L = -|E_H|           （U_L より負の電位で2つの段階がどちらも下り坂になる）
+      CO2 -> CO  U_L = -CO2RR_dEmax     （max(E_COOH - E_CO2, E_CO - E_COOH)）
+      OER        U_L = +OER_dEmax4      （4つの段階のうち最大のもの）
+    還元反応は U_L > CB のとき伝導帯の電子で進められる、OER は U_L < VB のとき価電子帯の正孔で進められるとみなす。
+    これはエネルギーだけの比較であり、速度、バンドの曲がり、再結合、光触媒と助触媒の間の移動については何も言えない
+
+    Parameters
+    ----------
+    r : dict
+        特徴量の DB の1行
+
+    Returns
+    -------
+    limits : dict
+        {反応: U_L}。値が無いときは None
+    """
     def num(k):
         return float(r[k]) if r.get(k) not in (None, "") else None
     h, c, o = num("HER_absE"), num("CO2RR_dEmax"), num("OER_dEmax4")
@@ -96,6 +79,7 @@ def limits(r):
 
 
 def band_diagram(names, band, out):
+    """各光触媒の CB と VB を、H+/H2 (0 V) と O2/H2O (1.23 V) の準位とともに描く（band_edges.png）"""
     fig, ax = plt.subplots(figsize=(1.75 * len(names) + 3.2, 7.6))
     w = 0.34
     for i, s in enumerate(names):
@@ -116,7 +100,7 @@ def band_diagram(names, band, out):
     ax.set_xlim(-0.6, len(names) + 0.45)
     lo = min(b[0] for b in band.values())
     hi = max(b[1] for b in band.values())
-    ax.set_ylim(hi + 0.55, lo - 0.55)           # negative potentials on top
+    ax.set_ylim(hi + 0.55, lo - 0.55)           # 負の電位を上にする
     ax.set_xticks(range(len(names)))
     ax.set_xticklabels([sub(s) for s in names], rotation=45, ha="right")
     ax.set_ylabel("Potential (V vs RHE)")
@@ -130,10 +114,11 @@ def band_diagram(names, band, out):
     fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
                 pad_inches=0.1)
     plt.close(fig)
-    print("saved", out)
+    print("保存:", out)
 
 
 def reach(names, band, rows, out):
+    """光触媒ごとに、HER, CO2 -> CO, OER の限界電位がバンド端の内側にある助触媒担持表面の数を描く（band_reach.png）"""
     count = {k: [] for k in COLOR}
     total = []
     for s in names:
@@ -172,7 +157,7 @@ def reach(names, band, rows, out):
     fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
                 pad_inches=0.1)
     plt.close(fig)
-    print("saved", out)
+    print("保存:", out)
     for i, s in enumerate(names):
         cb, vb = band[s]
         print(f"  {s:8s} CB {cb:+.2f} VB {vb:+.2f} V | within reach: "
@@ -180,15 +165,25 @@ def reach(names, band, rows, out):
 
 
 def loaded_values(rows, s, a):
+    """光触媒 s の助触媒担持表面での、吸着種 a の E_ads の配列を返す"""
     return np.array([float(r[f"E_{a}"]) for r in rows
                      if r["substrate"] == s and r["cocatalyst"] != "None"
                      and r.get(f"E_{a}") not in (None, "")])
 
 
 def eads_panel(ax, order, subs, rows, a, font, marker=150):
-    """mean E_ads of the loaded surfaces of each substrate (bars: SD over
-    the cocatalysts; dashed: mean over all substrates); `order` is the
-    substrates sorted by their CB, evenly spaced"""
+    """
+    光触媒ごとの、助触媒担持表面での E_ads の平均を描く
+
+    誤差棒は助触媒についての標準偏差、破線は全光触媒の平均。order は CB の順に並べた光触媒で、等間隔に置く
+
+    Returns
+    -------
+    mean : numpy.ndarray
+        光触媒ごとの平均 [eV]
+    sd : numpy.ndarray
+        光触媒ごとの標準偏差 [eV]
+    """
     mean = np.array([loaded_values(rows, s, a).mean() for s in order])
     sd = np.array([loaded_values(rows, s, a).std() for s in order])
     every = np.mean([loaded_values(rows, s, a).mean() for s in subs])
@@ -212,6 +207,7 @@ def eads_panel(ax, order, subs, rows, a, font, marker=150):
 
 
 def cb_vs_eads(names, subs, band, rows, ads, out):
+    """吸着種ごとに、光触媒を CB の順（負の側が左）に並べて E_ads の平均を描く（band_cb_vs_eads.png）"""
     order = sorted(names, key=lambda s: band[s][0])
     cb = np.array([band[s][0] for s in order])
     fig, axes = plt.subplots(1, len(ads), figsize=(8.6 * len(ads), 7.4),
@@ -231,18 +227,24 @@ def cb_vs_eads(names, subs, band, rows, ads, out):
     fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
                 pad_inches=0.1)
     plt.close(fig)
-    print("saved", out)
+    print("保存:", out)
 
 
 def summary(names, subs, band, rows, ads, out, big=24, small=20):
+    """
+    スライド用の横長の図を保存する（band_summary.png）
+
+    左にバンドの図、右に band_cb_vs_eads.png と同じパネルを置く。光触媒はどちらも CB の順に並べ、E_ads の軸は共通。
+    図は半分ほどの大きさで表示されるので、文字を 24 / 20 pt にする
+    """
     order = sorted(names, key=lambda s: band[s][0])
-    panel = 0.62 * len(order) + 1.4               # inches, each E_ads panel
+    panel = 0.62 * len(order) + 1.4               # E_ads のパネル1枚の幅 [inch]
     left = 1.25 * len(order) + 2.6
-    space = 1.9                 # inches, room for the axis label of panel 1
+    space = 1.9                 # 最初のパネルの軸ラベルを置く幅 [inch]
     fig = plt.figure(figsize=(left + space + panel * len(ads) + 1.6, 9.0))
     grid = fig.add_gridspec(1, 2 + len(ads), wspace=0.10,
                             width_ratios=[left, space] + [panel] * len(ads))
-    # --- band diagram
+    # バンドの図
     ax = fig.add_subplot(grid[0])
     w = 0.36
     for i, s in enumerate(order):
@@ -262,7 +264,7 @@ def summary(names, subs, band, rows, ads, out, big=24, small=20):
         ax.text(len(order) - 0.42, u - 0.05, lab, ha="left", va="bottom",
                 fontsize=small, color=INK)
     ax.set_xlim(-0.6, len(order) + 0.75)
-    ax.set_ylim(hi + 0.55, lo - 0.55)           # negative potentials on top
+    ax.set_ylim(hi + 0.55, lo - 0.55)           # 負の電位を上にする
     ax.set_xticks(range(len(order)))
     ax.set_xticklabels([sub(s) for s in order], rotation=45, ha="right",
                        fontsize=big)
@@ -273,7 +275,7 @@ def summary(names, subs, band, rows, ads, out, big=24, small=20):
     ax.text(-0.5, hi + 0.40, "VB", fontsize=small, color=INK, va="center")
     for side in ("top", "right", "bottom"):
         ax.spines[side].set_visible(False)
-    # --- mean E_ads of the loaded surfaces, substrates in the same order
+    # 助触媒担持表面での E_ads の平均（光触媒は同じ順）
     first = None
     for k, a in enumerate(ads):
         ax = fig.add_subplot(grid[2 + k], sharey=first)
@@ -288,17 +290,20 @@ def summary(names, subs, band, rows, ads, out, big=24, small=20):
     fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
                 pad_inches=0.1)
     plt.close(fig)
-    print("saved", out)
+    print("保存:", out)
 
 
 def main():
-    p = argparse.ArgumentParser()
-    p.add_argument("--db", default=os.path.join("db", "descriptor_db.csv"))
+    """バンド端と DB を読み、4枚の図を保存して、数値を表示する"""
+    p = argparse.ArgumentParser(description="バンド端の位置と反応の限界電位を比べる図を作る")
+    p.add_argument("--db", default=os.path.join("db", "descriptor_db.csv"),
+                   help="特徴量の DB（06_features.py が作る）")
     p.add_argument("--bands", default=os.path.join(
-        HERE, "band_edge_reference.csv"))
+        HERE, "band_edge_reference.csv"),
+        help="バンド端の CSV（列 substrate, CB_V_RHE, VB_V_RHE）")
     p.add_argument("--adsorbates", nargs="+", default=["H", "COOH"],
-                   choices=ADS)
-    p.add_argument("--out", default="figs")
+                   choices=ADS, help="E_ads の平均を描く吸着種")
+    p.add_argument("--out", default="figs", help="図を保存するフォルダ")
     args = p.parse_args()
     os.makedirs(args.out, exist_ok=True)
     band = load_bands(args.bands)
@@ -306,10 +311,10 @@ def main():
     names = [s for s in subs if s in band]
     missing = [s for s in subs if s not in band]
     if missing:
-        print("no band edges (left out):", ", ".join(missing))
+        print("バンド端の値が無い光触媒（図に入れない）:", ", ".join(missing))
     if not names:
-        sys.exit(f"no substrate of {args.db} has band edges in {args.bands}")
-    print("bare surfaces, limiting potentials (V vs RHE):")
+        sys.exit(f"{args.db} の光触媒のバンド端の値が {args.bands} に1つもありません")
+    print("助触媒なしの表面の限界電位 (V vs RHE):")
     for s in subs:
         r = [x for x in rows if x["substrate"] == s
              and x["cocatalyst"] == "None"]

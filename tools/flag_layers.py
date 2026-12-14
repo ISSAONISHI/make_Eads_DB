@@ -1,27 +1,7 @@
 # -*- coding: utf-8 -*-
-"""
-tools/flag_layers.py -- which cocatalyst layers collapsed? (added
-2026-12-03, seminar feedback). Reads files only (any environment with ASE).
-
-  python tools\\flag_layers.py --substrates NaTaO3 SrTiO3
-  python tools\\flag_layers.py --substrates SrTiO3 --step 02b
-
-For every loaded surface (02a manifest) the layer integrity of
-module/layers.py (same bond criterion as tools/check_layers.py and the 03b
-reaction check):
-  n_crossings  layered Cr-modified layers: atoms crossing the mean height
-               of the neighbouring part (order_kept: the strict max/min
-               test, informative)
-  n_oo_bonds   bonded O-O pairs with a layer O
-  n_detached   layer O/H/C/N groups bonded to nothing else (H2O, H2O2, ...)
-  collapsed    any crossing, or any O-O bond, or any detached group
-of the structure given by --step: "used" (default; the surface 03a / 03b
-use: 02c loaded_md if adopted, else 02b loaded), "02b" or "02c".
-
-Output: printed table and structure/<substrate>/layer_flags.csv (step
-"used" only); the collapsed surfaces are the input of
-tools/restrain_surfaces.py --flagged.
-"""
+# 助触媒の層がつぶれた表面を調べて一覧にする道具（ファイルを読むだけ）
+# 使い方: python tools\flag_layers.py --substrates NaTaO3 SrTiO3
+#         python tools\flag_layers.py --substrates SrTiO3 --step 02b
 
 import argparse
 import os
@@ -30,25 +10,51 @@ import sys
 from ase.io import read
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "module"))
-import layers  # noqa: E402
-from common import (STRUCTURE_DIR, read_csv, read_json,  # noqa: E402
-                    sidecar_path, step_dir, write_csv)
+sys.path.insert(0, ROOT)
+from eads import layers  # noqa: E402
+from eads.paths import (STRUCTURE_DIR, read_csv, read_json,  # noqa: E402
+                        sidecar_path, step_dir, write_csv)
 
+# layer_flags.csv の列
 FIELDS = ["substrate", "surface", "cocatalyst", "structure", "restrained",
           "order_kept", "n_crossings", "n_oo_bonds", "n_detached",
           "detached", "collapsed"]
 
 
 def flags_path(substrate):
+    """structure/<光触媒>/layer_flags.csv のパスを返す"""
     return os.path.join(STRUCTURE_DIR, substrate, "layer_flags.csv")
 
 
 def substrate_flags(substrate, step="used"):
+    """
+    1つの光触媒の、助触媒を載せた表面ごとの層の健全性（eads/layers.py の integrity）を返す
+
+    結合の基準は tools/check_layers.py、05_adsorption_energy.py の反応の検査と同じ
+      n_crossings  積層型の Cr 修飾の層で、隣の部分の平均の高さを越えた原子の数
+                   （order_kept は最大 / 最小で比べる厳しい判定。参考）
+      n_oo_bonds   層の O を含む O-O 結合の数
+      n_detached   ほかのどの原子にも結合していない層の O/H/C/N の集まりの数（H2O, H2O2, ...）
+      collapsed    越えた原子、O-O 結合、離れた集まりのどれかがあれば True
+
+    Parameters
+    ----------
+    substrate : str
+        光触媒の名前
+    step : str
+        調べる構造。"used": 04_adsorption_sites.py / 05_adsorption_energy.py が使う表面
+        （MD で平衡化した構造 loaded_md が採用されていればそれ、そうでなければ緩和後の構造 loaded）,
+        "02b": loaded, "02c": loaded_md
+
+    Returns
+    -------
+    rows : list of dict
+        表面ごとの結果（FIELDS の列）
+    """
     init_dir = step_dir(substrate, "loaded_initial")
     mpath = os.path.join(init_dir, "manifest.csv")
     if not os.path.isfile(mpath):
-        print(f"[skip] {substrate}: {mpath} not found")
+        print(f"[skip] {substrate}: {mpath} がありません")
         return []
     rows = []
     for m in read_csv(mpath):
@@ -80,10 +86,12 @@ def substrate_flags(substrate, step="used"):
 
 
 def main():
-    p = argparse.ArgumentParser(description="Flag collapsed cocatalyst "
-                                            "layers")
-    p.add_argument("--substrates", nargs="+", required=True)
-    p.add_argument("--step", choices=["used", "02b", "02c"], default="used")
+    """層の健全性の表を表示し、--step が "used" のときは structure/<光触媒>/layer_flags.csv に保存する"""
+    p = argparse.ArgumentParser(description="助触媒の層がつぶれた表面を調べる")
+    p.add_argument("--substrates", nargs="+", required=True, help="光触媒の名前")
+    p.add_argument("--step", choices=["used", "02b", "02c"], default="used",
+                   help="used: 吸着の計算に使う表面, 02b: 緩和後の構造（loaded）, "
+                        "02c: MD で平衡化した構造（loaded_md）")
     args = p.parse_args()
     for sub in args.substrates:
         rows = substrate_flags(sub, args.step)

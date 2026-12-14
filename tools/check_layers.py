@@ -1,32 +1,8 @@
 # -*- coding: utf-8 -*-
-"""
-tools/check_layers.py -- what happened to the cocatalyst layer in 02b (or
-02c)? Heights and bonds of the layer atoms, initial (02a) vs final.
-
-  python tools\\check_layers.py --substrate NaTaO3
-  python tools\\check_layers.py --substrate NaTaO3 --cocatalysts NiO RuO2
-  python tools\\check_layers.py --substrate NaTaO3 --step 02c
-
-For every structure (reads files only; any environment with ASE):
-  - heights above the topmost substrate atom of each layer element (for
-    the Cr-modified layers, of each part: lower / middle / upper), mean and
-    range, in the 02a structure and in the final one; for the layered
-    parts, whether their order along z is kept (max of a part below min
-    of the next);
-  - layer O: number of bonds to layer cations and to substrate cations
-    (bond: distance below 1.2 x the sum of the covalent radii, as the 03b
-    reaction check), and how many O lie below the mean layer-cation
-    height;
-  - layer cations: coordination by O (layer + substrate) initial / final,
-    and how many are bonded to a substrate O, all together and per element
-    (added 2026-12-01);
-  - detached fragments (added 2026-12-01): groups of layer atoms connected
-    by bonds that hold no cation and no substrate atom (e.g. H2O, OH, H2,
-    O2 formed in the layer), with their formula, height and the shortest
-    distance to any atom outside the group;
-  - layer O bonded to no cation (added 2026-12-01): height and every atom
-    it is bonded to (e.g. H of an OH / H2O, or another O: an O-O bond).
-"""
+# 助触媒の層が緩和（または MD による平衡化）でどう変わったかを、初期構造と比べて表示する道具（ファイルを読むだけ）
+# 使い方: python tools\check_layers.py --substrate NaTaO3
+#         python tools\check_layers.py --substrate NaTaO3 --cocatalysts NiO RuO2
+#         python tools\check_layers.py --substrate NaTaO3 --step 02c
 
 import argparse
 import os
@@ -37,14 +13,16 @@ import numpy as np
 from ase.data import covalent_radii
 from ase.io import read
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(
-    os.path.abspath(__file__))), "module"))
-from common import read_csv, read_json, sidecar_path, step_dir  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__))))
+from eads.paths import read_csv, read_json, sidecar_path, step_dir  # noqa: E402
 
+# 距離が共有結合半径の和のこの倍数より小さければ結合とみなす（05_adsorption_energy.py の反応の検査と同じ）
 BOND_SCALE = 1.2
 
 
 def bond_matrix(atoms):
+    """全原子の組について、結合しているかどうかの行列を返す"""
     d = atoms.get_all_distances(mic=True)
     r = covalent_radii[atoms.numbers]
     b = d < BOND_SCALE * (r[:, None] + r[None, :])
@@ -53,6 +31,21 @@ def bond_matrix(atoms):
 
 
 def parts_of(sc):
+    """
+    助触媒の層を部分に分けて返す
+
+    Cr で修飾した積層型の層は lower / middle / upper、それ以外は層全体を1つの部分 "layer" とする
+
+    Parameters
+    ----------
+    sc : dict
+        助触媒担持スラブの情報ファイルの内容
+
+    Returns
+    -------
+    parts : dict
+        {部分の名前: 原子の番号のリスト}
+    """
     ns = sc["n_slab"]
     layer = sc.get("layer") or {}
     if "n_lower" in layer:
@@ -67,6 +60,7 @@ def parts_of(sc):
 
 
 def heights(atoms, sc, parts):
+    """部分ごと・元素ごとに、光触媒の最上位の原子からの高さ（平均と範囲）を文字列で返す"""
     ns = sc["n_slab"]
     sym = atoms.get_chemical_symbols()
     zt = atoms.positions[:ns, 2].max()
@@ -81,6 +75,7 @@ def heights(atoms, sc, parts):
 
 
 def order_kept(atoms, parts):
+    """積層型の層で、部分の z 方向の順番が保たれているか（下の部分の最大 < 上の部分の最小）を返す。積層型でなければ None"""
     keys = [k for k in ("lower", "middle", "upper") if k in parts]
     if len(keys) < 2:
         return None
@@ -90,14 +85,24 @@ def order_kept(atoms, parts):
 
 
 def cation_o_cn(atoms, bonds, cations):
+    """陽イオンの O 配位数（層の O と光触媒の O）の分布を返す"""
     sym = atoms.get_chemical_symbols()
     return Counter(int(sum(1 for j in np.where(bonds[i])[0]
                            if sym[j] == "O")) for i in cations)
 
 
 def detached_fragments(atoms, bonds, ns, layer):
-    """Connected groups (bond graph) of layer atoms that contain no cation
-    and are not bonded to a cation or a substrate atom."""
+    """
+    層の中で、表面から離れた原子の集まりを探す
+
+    結合でつながった層の原子（O, H, C, N）の集まりのうち、陽イオンを含まず、陽イオンにも光触媒の原子にも
+    結合していないもの（例: 層の中でできた H2O, OH, H2, O2）
+
+    Returns
+    -------
+    fragments : list of str
+        集まりごとの説明（組成、高さ、集まりの外の最も近い原子までの距離）
+    """
     sym = atoms.get_chemical_symbols()
     light = {"O", "H", "C", "N"}
     cand = [i for i in layer if sym[i] in light]
@@ -139,10 +144,20 @@ def detached_fragments(atoms, bonds, ns, layer):
 
 
 def main():
-    p = argparse.ArgumentParser()
-    p.add_argument("--substrate", required=True)
-    p.add_argument("--step", choices=["02b", "02c"], default="02b")
-    p.add_argument("--cocatalysts", nargs="+", default=None)
+    """
+    助触媒を載せた表面ごとに、層の原子の高さと結合を、初期構造（03_cocatalyst.py が作った構造）と緩和後で比べて表示する
+
+    - 層の元素ごと（積層型の層は部分ごと）の高さと、部分の z 方向の順番が保たれているか
+    - 層の O: 層の陽イオン・光触媒の陽イオンとの結合の数と、層の陽イオンの平均の高さより下にある O の数
+    - 層の陽イオン: O 配位数（初期 / 緩和後）と、光触媒の O に結合している数（全体と元素ごと）
+    - 陽イオンに結合していない層の O: 高さと、結合している原子（例: OH / H2O の H、別の O = O-O 結合）
+    - 表面から離れた原子の集まり（detached_fragments）
+    """
+    p = argparse.ArgumentParser(description="助触媒の層の高さと結合を、初期構造と緩和後で比べる")
+    p.add_argument("--substrate", required=True, help="光触媒の名前")
+    p.add_argument("--step", choices=["02b", "02c"], default="02b",
+                   help="02b: 緩和後の構造（loaded）, 02c: MD で平衡化した構造（loaded_md）")
+    p.add_argument("--cocatalysts", nargs="+", default=None, help="助触媒の名前（省略すると全部）")
     args = p.parse_args()
     init_dir = step_dir(args.substrate, "loaded_initial")
     out_dir = step_dir(args.substrate,
@@ -162,11 +177,11 @@ def main():
         layer = sc["layer_indices"]
         parts = parts_of(sc)
         print(f"\n=== {name} ({a1[ns:].get_chemical_formula()})")
-        print(f"  02a  : {heights(a0, sc, parts)}")
-        print(f"  final: {heights(a1, sc, parts)}")
+        print(f"  初期  : {heights(a0, sc, parts)}")
+        print(f"  緩和後: {heights(a1, sc, parts)}")
         kept = order_kept(a1, parts)
         if kept is not None:
-            print(f"  order of the parts along z kept: {kept}")
+            print(f"  部分の z 方向の順番が保たれている: {kept}")
         b0, b1 = bond_matrix(a0), bond_matrix(a1)
         cat = [i for i in layer if sym[i] not in ("O", "H")]
         sub_cat = [i for i in range(ns) if sym[i] not in ("O", "H")]
@@ -178,22 +193,22 @@ def main():
             below = sum(a1.positions[i, 2] - zt < zc for i in o_layer)
             kinds = Counter((int(b1[i, cat].sum()), int(b1[i, sub_cat].sum()))
                             for i in o_layer)
-            print(f"  layer O ({len(o_layer)}): below the mean layer-cation "
-                  f"height {below}; (bonds to layer cations, to substrate "
-                  f"cations): {dict(sorted(kinds.items()))}")
+            print(f"  層の O ({len(o_layer)}): 層の陽イオンの平均の高さより下 "
+                  f"{below}; (層の陽イオンとの結合の数, 光触媒の陽イオンとの"
+                  f"結合の数): {dict(sorted(kinds.items()))}")
         if cat:
-            print(f"  layer cations ({len(cat)}): O coordination 02a "
+            print(f"  層の陽イオン ({len(cat)}): O 配位数 初期 "
                   f"{dict(sorted(cation_o_cn(a0, b0, cat).items()))} -> "
-                  f"final {dict(sorted(cation_o_cn(a1, b1, cat).items()))}; "
-                  f"bonded to a substrate O: "
+                  f"緩和後 {dict(sorted(cation_o_cn(a1, b1, cat).items()))}; "
+                  f"光触媒の O に結合: "
                   f"{sum(bool(b1[i, sub_o].any()) for i in cat)}")
             for e in sorted({sym[i] for i in cat}):
                 idx = [i for i in cat if sym[i] == e]
-                print(f"    {e} ({len(idx)}): O coordination 02a "
+                print(f"    {e} ({len(idx)}): O 配位数 初期 "
                       f"{dict(sorted(cation_o_cn(a0, b0, idx).items()))} -> "
-                      f"final "
+                      f"緩和後 "
                       f"{dict(sorted(cation_o_cn(a1, b1, idx).items()))}; "
-                      f"bonded to a substrate O: "
+                      f"光触媒の O に結合: "
                       f"{sum(bool(b1[i, sub_o].any()) for i in idx)}")
         if o_layer:
             d1 = a1.get_all_distances(mic=True)
@@ -204,12 +219,12 @@ def main():
                 nb = ", ".join(
                     f"{sym[j]}{j}{'(substrate)' if j < ns else ''} "
                     f"{d1[i, j]:.2f} A" for j in np.where(b1[i])[0])
-                print(f"    O{i} bonded to no cation: height "
-                      f"{a1.positions[i, 2] - zt1:+.2f}, bonded to "
+                print(f"    O{i} は陽イオンに結合していない: 高さ "
+                      f"{a1.positions[i, 2] - zt1:+.2f}, 結合している原子: "
                       f"{nb or 'nothing'}")
         frags = detached_fragments(a1, b1, ns, layer)
-        print(f"  detached fragments (no bond to a cation or the "
-              f"substrate): {len(frags)}")
+        print(f"  表面から離れた原子の集まり（陽イオンにも光触媒にも"
+              f"結合していない）: {len(frags)}")
         for f in frags:
             print(f"    {f}")
 
