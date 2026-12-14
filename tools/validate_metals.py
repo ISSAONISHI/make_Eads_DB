@@ -45,6 +45,17 @@ layers fixed in their bulk positions, lattice constant of the method itself)
   H2O counts as attached within 4 A of the surface (physisorbed) and must
   keep both O-H bonds.
   Relaxations: calculators.relax_with_route (UMA, fmax and steps as 03b).
+Second reference (added 2026-12-14)
+  Araujo et al., Nat. Commun. 13, 6853 (2022), "Adsorption energies on
+  transition metal surfaces: towards an accurate and balanced description",
+  Supplementary Information:
+    Supplementary Table 6, column "Site": the adsorption site of their
+          calculation for each reaction (top / fcc / br / hl) -> column
+          ref_site; site_match says whether the lowest UMA site is the same
+    Supplementary Table 4: lattice constants with PBE+D3 and RPBE -> printed
+          beside the UMA lattice constant
+  Their adsorption energies are not used: atoms are referenced to the gas
+  phase radical there (O, H), not to O2 / H2.
 Limits: UMA has no spin, so O2 is not treated as a triplet and Ni / Co are
 not spin-polarised; the oc20 / oc22 tasks were trained on slabs with
 adsorbates, not on isolated molecules, so the gas energies are the least
@@ -104,6 +115,21 @@ REACTIONS = [
 # Table 6 of the paper: no. -> (exp, PBE, RPBE) with H2O(g) - H2(g) for O
 O_H2O_REFERENCE = {14: (44, 39, 63), 15: (-2, 18, 12), 16: (321, 299, 297),
                    17: (174, 115, 101)}
+# Araujo et al. 2022, Supplementary Table 6, column "Site" (paper no. of
+# Wellendorff -> site in the names used here); H2O/Pt(111): "surface"
+REF_SITE = {1: "fcc", 2: "ontop", 3: "fcc", 4: "bridge", 5: "ontop",
+            6: "ontop", 7: "ontop", 8: "ontop", 9: "ontop",
+            14: "fcc", 15: "hollow", 16: "fcc", 17: "hollow",
+            18: "ontop", 19: "fcc", 20: "hollow", 21: "fcc", 22: "fcc"}
+# Araujo et al. 2022, Supplementary Table 4: metal -> (a, c) in A
+REF_LATTICE = {
+    "PBE+D3": {"Ni": (3.48, None), "Pt": (3.93, None), "Pd": (3.89, None),
+               "Rh": (3.79, None), "Ir": (3.84, None), "Cu": (3.57, None),
+               "Co": (2.46, 3.98), "Ru": (2.70, 4.24)},
+    "RPBE": {"Ni": (3.55, None), "Pt": (3.99, None), "Pd": (3.98, None),
+             "Rh": (3.85, None), "Ir": (3.89, None), "Cu": (3.67, None),
+             "Co": (2.51, 4.07), "Ru": (2.73, 4.28)},
+}
 HCP = {"Ru", "Co"}
 SITES = {"111": ["ontop", "bridge", "fcc", "hcp"],
          "0001": ["ontop", "bridge", "fcc", "hcp"],
@@ -115,7 +141,7 @@ GAS_BOND = {"CO": 1.14, "O2": 1.21, "H2": 0.74}
 ATTACHED_MOLECULE_ANG = 4.0
 R_OH, HOH_DEG = 0.97, 104.5
 FIELDS = ["task", "no", "surface", "adsorbate", "status", "best_site",
-          "sites_valid", "uma_kJ_mol", "exp_kJ_mol", "PBE_kJ_mol",
+          "ref_site", "site_match", "sites_valid", "site_energies_eV", "uma_kJ_mol", "exp_kJ_mol", "PBE_kJ_mol",
           "RPBE_kJ_mol", "uma_minus_exp", "uma_minus_PBE", "uma_minus_RPBE",
           "uma_eV", "lattice_a_ang", "lattice_c_ang", "detail"]
 
@@ -227,7 +253,8 @@ def one_task(task, calcs, args):
         surface = f"{metal}({facet})"
         row = {"task": task, "no": no, "surface": surface, "adsorbate": ads,
                "exp_kJ_mol": exp, "PBE_kJ_mol": pbe, "RPBE_kJ_mol": rpbe,
-               "status": "failed", "detail": ""}
+               "status": "failed", "detail": "",
+               "ref_site": REF_SITE.get(no, "")}
         rows.append(row)
         try:
             g = GAS[ads]
@@ -268,6 +295,11 @@ def one_task(task, calcs, args):
                 row["detail"] = "no valid adsorption structure"
                 continue
             e_ads, site = min(found)
+            # every valid site against the lowest one (eV per adsorbate)
+            row["site_energies_eV"] = " ".join(
+                f"{s}:{e - e_ads:+.3f}" for e, s in sorted(found))
+            if row["ref_site"]:
+                row["site_match"] = "yes" if site == row["ref_site"] else "no"
             if ads in ("CO", "H2O"):
                 de = e_ads - e_slab - gas[g]
             else:
@@ -328,6 +360,30 @@ def report(rows):
                          f"{np.abs(d).mean():5.1f} "
                          f"({np.abs(d).mean() / KJ_PER_EV:.2f})")
             print(line)
+        refd = [r for r in ok if r.get("site_match")
+                and r["adsorbate"] != "O/H2O"]
+        if refd:
+            diff = [r for r in refd if r["site_match"] == "no"]
+            print(f"  lowest site = site of Araujo et al.: "
+                  f"{len(refd) - len(diff)} of {len(refd)}")
+            for r in diff:
+                print(f"    #{r['no']} {r['surface']} {r['adsorbate']}: UMA "
+                      f"{r['best_site']}, reference {r['ref_site']}  "
+                      f"[{r.get('site_energies_eV', '')}]")
+        print("  lattice constant a (c) in A: UMA | PBE+D3 | RPBE "
+              "(Araujo et al., Supplementary Table 4)")
+        seen = set()
+        for r in ok:
+            metal = r["surface"].split("(")[0]
+            if metal in seen or not r.get("lattice_a_ang"):
+                continue
+            seen.add(metal)
+
+            def fmt(a, c):
+                return f"{float(a):.3f}" + (f" ({float(c):.3f})" if c else "")
+            print(f"    {metal:2s} {fmt(r['lattice_a_ang'], r['lattice_c_ang'])}"
+                  f" | {fmt(*REF_LATTICE['PBE+D3'][metal])}"
+                  f" | {fmt(*REF_LATTICE['RPBE'][metal])}")
 
 
 def main():
