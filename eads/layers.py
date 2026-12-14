@@ -291,7 +291,7 @@ def is_restrained(substrate, name):
 
 
 # --------------------------------------------------------------------------
-# 拘束を付ける表面の一覧（tools/restrain_surfaces.py が書き、03_cocatalyst.py が読む）
+# 拘束を付ける表面の一覧（old/restrain_surfaces.py が書き、03_cocatalyst.py が読む）
 # --------------------------------------------------------------------------
 
 def marker_path(substrate):

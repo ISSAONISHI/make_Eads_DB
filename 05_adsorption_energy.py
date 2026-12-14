@@ -32,39 +32,36 @@ for photocatalyst in photocatalysts:
                   maximum_steps=maximum_relaxation_steps, redo=redo_calculation,
                   retry_unconverged=retry_unconverged, retry_failed=retry_failed)
 
-    # 集計だけ・検査だけのときは、表面の差し替えを行わない
-    if adsorption_energy_summary_only or adsorption_energy_check_only:
-        continue
-
     # 吸着計算の途中で、吸着種を外して緩和した表面が今の表面より 0.1 eV を超えて低かった場合は、その表面に差し替えて、
-    # 吸着構造の作成と吸着エネルギーの計算をやり直す（差し替えが無くなるまで繰り返す）
-    for loop_number in range(1, maximum_surface_update_loops + 1):
-        surfaces_before = md_state(photocatalyst)
-        equilibrate_surfaces(photocatalyst, calculators, include_metals=True, use_03b_stripped=True,
-                             force_threshold=force_threshold, maximum_steps=maximum_relaxation_steps,
-                             redo=redo_calculation, temperature=md_temperature, time_step=md_time_step,
-                             number_of_steps=md_number_of_steps, number_of_snapshots=md_number_of_snapshots,
-                             friction=md_friction, random_seed=md_random_seed)
-        surfaces_after = md_state(photocatalyst)
-        changed_surfaces = sorted(name for name in surfaces_after
-                                  if surfaces_after[name] != surfaces_before.get(name))
-        if not changed_surfaces:
-            print(f'##### {photocatalyst}: 差し替えられた表面はありません（{loop_number} 回目）', flush=True)
-            break
-        print(f'##### {photocatalyst}: 差し替えた表面（{loop_number} 回目）: {", ".join(changed_surfaces)}', flush=True)
+    # 吸着構造の作成と吸着エネルギーの計算をやり直す（差し替えが無くなるまで繰り返す。集計だけ・検査だけのときは行わない）
+    if not (adsorption_energy_summary_only or adsorption_energy_check_only):
+        for loop_number in range(1, maximum_surface_update_loops + 1):
+            surfaces_before = md_state(photocatalyst)
+            equilibrate_surfaces(photocatalyst, calculators, include_metals=True, use_03b_stripped=True,
+                                 force_threshold=force_threshold, maximum_steps=maximum_relaxation_steps,
+                                 redo=redo_calculation, temperature=md_temperature, time_step=md_time_step,
+                                 number_of_steps=md_number_of_steps, number_of_snapshots=md_number_of_snapshots,
+                                 friction=md_friction, random_seed=md_random_seed)
+            surfaces_after = md_state(photocatalyst)
+            changed_surfaces = sorted(name for name in surfaces_after
+                                      if surfaces_after[name] != surfaces_before.get(name))
+            if not changed_surfaces:
+                print(f'##### {photocatalyst}: 差し替えられた表面はありません（{loop_number} 回目）', flush=True)
+                break
+            print(f'##### {photocatalyst}: 差し替えた表面（{loop_number} 回目）: {", ".join(changed_surfaces)}', flush=True)
 
-        # 差し替えた表面の吸着構造を作り直す
-        build_adsorption_structures(photocatalyst, adsorbates=adsorbates, surfaces=surfaces, site_mode=site_mode,
-                                    site_types=site_types, symprec=site_symmetry_tolerance, changed_only=True)
+            # 差し替えた表面の吸着構造を作り直す
+            build_adsorption_structures(photocatalyst, adsorbates=adsorbates, surfaces=surfaces, site_mode=site_mode,
+                                        site_types=site_types, symprec=site_symmetry_tolerance, changed_only=True)
 
-        # 差し替えた表面の吸着エネルギーを計算し直す
-        run_substrate(photocatalyst, calculators, surfaces=surfaces, adsorbates=adsorbates, site_types=site_types,
-                      stale_only=True, skip_unreachable=adsorption_energy_skip_unreachable,
-                      force_threshold=force_threshold, maximum_steps=maximum_relaxation_steps,
-                      redo=redo_calculation, retry_unconverged=retry_unconverged, retry_failed=retry_failed)
-    else:
-        print(f'##### {photocatalyst}: {maximum_surface_update_loops} 回繰り返しても表面の差し替えが続いています。'
-              f'structure/{photocatalyst}/loaded_md/manifest.csv を確認してください', flush=True)
+            # 差し替えた表面の吸着エネルギーを計算し直す
+            run_substrate(photocatalyst, calculators, surfaces=surfaces, adsorbates=adsorbates, site_types=site_types,
+                          stale_only=True, skip_unreachable=adsorption_energy_skip_unreachable,
+                          force_threshold=force_threshold, maximum_steps=maximum_relaxation_steps,
+                          redo=redo_calculation, retry_unconverged=retry_unconverged, retry_failed=retry_failed)
+        else:
+            print(f'##### {photocatalyst}: {maximum_surface_update_loops} 回繰り返しても表面の差し替えが続いています。'
+                  f'structure/{photocatalyst}/loaded_md/manifest.csv を確認してください', flush=True)
 
-# 全光触媒の吸着エネルギーをデータベースの CSV に出力する
-build_database(photocatalysts)
+    # ここまでに計算できた吸着エネルギーをデータベースの CSV に出力する（光触媒が1つ終わるたびに更新する）
+    build_database(photocatalysts)

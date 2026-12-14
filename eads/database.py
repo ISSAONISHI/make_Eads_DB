@@ -33,7 +33,7 @@ FRAG_SCALE = 1.25    # 金属の層がつながっているとみなす距離 = 
 # n_candidates, n_converged, n_reacted: その表面 x 吸着種の候補の数
 # layer_crossings: 層を重ねた Cr 修飾の助触媒で、隣の部分の平均の高さを越えた原子の数
 # layer_n_oo_bonds: 層の O を含む O-O 結合の数。layer_n_detached: どこにも結合していない層の O / H の集まりの数
-# layer_collapsed: 上の3つのどれかがある。layer_restrained: 層の拘束（tools/restrain_surfaces.py）をかけて計算した表面
+# layer_collapsed: 上の3つのどれかがある。layer_restrained: 層の拘束（old/restrain_surfaces.py）をかけて計算した表面
 #   （layer_... の5列は吸着に使った表面について調べる。助触媒なしの表面は空欄）
 # across_vacuum: 吸着に使った表面で、z 方向の周期像の原子に 6 Å より近い原子（例 "O163 - image of Ba3 3.05 A"）。
 #   原子が真空を通り抜けてスラブの底面に付いている。その表面の吸着構造はすべて src が "reacted" になる。無ければ空欄

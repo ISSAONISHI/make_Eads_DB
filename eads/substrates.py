@@ -196,15 +196,10 @@ PENDING = {}
 ORDER = ["NaTaO3", "SrTiO3", "CaTiO3", "BaTiO3", "KTaO3", "TiO2",
          "CaTaO2N", "SrTaO2N", "BiVO4"]
 
-# 吸着サイトの選び方（04_adsorption_sites.py）: "most_exposed"（サイトの集合・種類・元素ごとに
-# 最も露出したサイトだけに絞る）または "all"
-SITE_MODE = "most_exposed"
-
 # バルクの緩和に使う UMA のタスク: oc22（パイプライン全体で oc22 を使う）。
 # NaTaO3 のバルクでの比較: oc22 は a b c = 5.5323 5.5839 7.8694 Å、omat は 5.5308 5.5827 7.8695 Å。
 # スラブは <光触媒>_bulk_oc22.cif から作る
 BULK_TASK = "oc22"
-BULK_TASKS_COMPARED = ("oc22", "omat")
 
 
 def get(substrate):

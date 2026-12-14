@@ -82,6 +82,8 @@ def collect(args):
                      f"structure/{s}/ads/best_sites.csv",
                      f"structure/{s}/bulk/compare_tasks.csv",
                      f"structure/run_logs/{s}_*.log"]
+        # run_all.py のログ（スクリプトごと。光触媒ごとには分かれていない）
+        pats += ["structure/run_logs/0*.log"]
     if args.db:
         pats += ["db/*.csv", "structure/run_logs/all_*.log"]
     files = []

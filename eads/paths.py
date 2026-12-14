@@ -7,7 +7,6 @@ import os
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # リポジトリの最上位
 STRUCTURE_DIR = os.path.join(BASE_DIR, "structure")  # 各段階の入出力（git の管理外）
-CONFIG_DIR = os.path.join(BASE_DIR, "config")
 DB_DIR = os.path.join(BASE_DIR, "db")
 DB_CSV = os.path.join(DB_DIR, "adsorption_energy_db.csv")  # 吸着エネルギーのデータベース（05_adsorption_energy.py）
 
