@@ -1,63 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-calculators.py -- the UMA and MACE calculators of the pipeline and the
-relaxation with the MACE fallback route (specification 3.5). Every step
-that relaxes structures (00, 01b, 02b, 02c, 03b) uses relax_with_route.
-
-UMA (standard route)
---------------------
-  pretrained_mlip.get_predict_unit("uma-s-1p2", inference_settings="batch"),
-  FAIRChemCalculator(task_name="oc22"); relaxations inside torch.no_grad()
-  (as the previous 03b). BFGS (module/relax.py), fmax 0.002 eV/A, at most
-  3000 steps. A different task can be asked for (e.g. "omat" for the bulk
-  comparison of open question 9); the task is recorded.
-MACE (fallback route)
----------------------
-  mace_mp(model="medium-mpa-0", default_dtype="float64"), BFGS
-  (module/relax.py), fmax 0.0005 eV/A, at most 3000 steps. Not inside
-  torch.no_grad(): MACE computes the forces by automatic differentiation.
-  Loaded only when a structure needs it.
-  fairchem-core 2.23.0 needs e3nn>=0.5 and mace-torch 0.3.16 needs
-  e3nn==0.4.4, so MACE cannot be installed in uma_env. When mace cannot be
-  imported (mace_mode "auto" in uma_env, or "subprocess"), the MACE stage
-  runs in mace_env as a separate process: `conda run -n mace_env python
-  module/mace_worker.py <stage folder>` (conda from the CONDA_EXE
-  environment variable, else "conda"). The stage folder gets input.traj
-  (start structure, FixAtoms) and input.json (all constraints: FixAtoms,
-  leashes, tether; fmax, steps, cell mask, MACE settings); the worker
-  writes the same files as an in-process stage.
-Route (relax_with_route)
-------------------------
-  The constraints of the structure (FixAtoms, leashes, tether) are kept in
-  every stage, so MACE sees the same ones as UMA.
-  (a) The largest force of the start structure, evaluated with UMA (forces
-      after the constraints, as the convergence criterion), is above
-      INITIAL_FMAX_THRESHOLD (100 eV/A): MACE pre-relaxation of the start
-      structure, then UMA from the MACE result. reason "initial_fmax".
-  (b) Otherwise UMA from the start structure. If it ends "unconverged"
-      (3000 steps reached, or stopped after the last Hessian reset of
-      module/relax.py): MACE pre-relaxation of the START structure (not of
-      the UMA result), then UMA again from the MACE result. reason
-      "unconverged".
-  If the UMA run after MACE is not converged either, the structure is
-  "unconverged" (route "mace->uma"). An exception in any stage makes it
-  "failed" (no fallback).
-  Recorded energies are UMA energies of the last UMA stage, without any
-  constraint (leash / tether) energy.
-Files (in `work`)
------------------
-  uma/            first UMA run (relax.traj, relax_bfgs.json, relax.log,
-                  final.traj, status.json)
-  mace/           MACE pre-relaxation (route "mace->uma" only)
-  uma_after_mace/ UMA run after MACE (route "mace->uma" only)
-  final.traj, final.cif, status.json   result of the last UMA stage;
-                  status.json: status, relax_route ("uma" | "mace->uma"),
-                  route_reason (None | "initial_fmax" | "unconverged"),
-                  initial_fmax_eV_ang, every stage's status, settings.
-  Finished stages are skipped and interrupted ones resume from the last
-  trajectory frame. With a cell filter (bulk) a resumed stage starts with a
-  fresh Hessian, because the filter's reference cell changes on restart.
-"""
+# UMA と MACE の計算機、および MACE の前緩和を挟む構造緩和
 
 import os
 import time
@@ -73,47 +15,72 @@ from .relax import run_bfgs
 
 UMA_MODEL = "uma-s-1p2"
 UMA_TASK = "oc22"
-# "batch": no torch.compile and unmerged MOLE (fairchem-core 2.23.0). The
-# "default" settings compile the model, which needs Triton (not available on
-# Windows), and are meant for a fixed composition; here every structure has
-# a different composition. (Same reason as the previous 03b.)
+# "batch": torch.compile を使わず、MOLE を merge しない設定（fairchem-core 2.23.0）。
+# "default" はモデルをコンパイルするので Triton（Windows では使えない）が必要で、
+# 組成が一定の計算向け。ここでは構造ごとに組成が違う
 UMA_INFERENCE_SETTINGS = "batch"
-UMA_FMAX = 0.002
+UMA_FMAX = 0.002  # UMA の緩和を終える力のしきい値 [eV/Å]
 MACE_MODEL = "medium-mpa-0"
 MACE_DTYPE = "float64"
-MACE_FMAX = 0.0005
-MAX_STEPS = 3000
-INITIAL_FMAX_THRESHOLD = 100.0
-MACE_ENV = "mace_env"
+MACE_FMAX = 0.0005  # MACE の緩和を終える力のしきい値 [eV/Å]
+MAX_STEPS = 3000  # 1段階あたりの最大ステップ数
+INITIAL_FMAX_THRESHOLD = 100.0  # 最初の構造の最大の力がこれを超えたら MACE の前緩和から始める [eV/Å]
+MACE_ENV = "mace_env"  # MACE を別プロセスで実行する conda 環境
 WORKER = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                       "mace_worker.py")
 
-FINAL = ("converged", "unconverged", "failed")
+FINAL = ("converged", "unconverged", "failed")  # 終了状態
+# 段階のフォルダ名
 STAGE_UMA = "uma"
 STAGE_MACE = "mace"
 STAGE_UMA_AFTER_MACE = "uma_after_mace"
 
 
 class Calculators:
-    """UMA and MACE calculators, created on first use."""
+    """
+    UMA と MACE の計算機（最初に使うときに作る）
+
+    UMA は pretrained_mlip.get_predict_unit と FAIRChemCalculator、
+    MACE は mace_mp で作る。MACE は必要になった構造が出てから読み込む。
+    fairchem-core 2.23.0 は e3nn>=0.5、mace-torch 0.3.16 は e3nn==0.4.4 を必要とし、
+    MACE は uma_env に入れられない。mace を import できないときは、MACE の段階を
+    mace_env の別プロセス（eads/mace_worker.py）で実行する
+    """
 
     def __init__(self, device="cuda", uma_model=UMA_MODEL, uma_task=UMA_TASK,
                  mace_model=MACE_MODEL, mace_dtype=MACE_DTYPE,
                  mace_mode="auto", mace_env=MACE_ENV, mace_command=None,
                  require_uma=True):
-        """mace_mode: "auto" (in-process if mace can be imported, else
-        subprocess), "inprocess" or "subprocess"; mace_env: conda
-        environment of the subprocess; mace_command: full command list
-        replacing `conda run -n <mace_env> --no-capture-output python`.
-        require_uma: stop at once (before any structure is touched) if
-        fairchem cannot be imported, i.e. the script was started outside
-        uma_env."""
+        """
+        Parameters
+        ----------
+        device : str
+            計算に使う装置（'cuda' または 'cpu'）
+        uma_model : str
+            UMA のモデル名
+        uma_task : str
+            UMA のタスク（既定値。計算ごとに別のタスクも指定できる）
+        mace_model : str
+            MACE のモデル名
+        mace_dtype : str
+            MACE の浮動小数点の型
+        mace_mode : str
+            'auto'（mace を import できれば同じプロセス、できなければ別プロセス）、
+            'inprocess'（同じプロセス）、'subprocess'（別プロセス）
+        mace_env : str
+            別プロセスで使う conda 環境の名前
+        mace_command : list of str or None
+            `conda run -n <mace_env> --no-capture-output python` の代わりに使うコマンド
+        require_uma : bool
+            True なら、fairchem を import できないとき（uma_env の外で実行したとき）
+            構造に触れる前に終了する
+        """
         import importlib.util
         if require_uma and importlib.util.find_spec("fairchem") is None:
             raise SystemExit(
-                "fairchem (UMA) cannot be imported in this environment: run "
-                "this script in uma_env (conda activate uma_env). Nothing "
-                "was computed or written.")
+                "この環境では fairchem (UMA) を import できません。uma_env で"
+                "実行してください (conda activate uma_env)。計算も書き込みも"
+                "行っていません")
         self.device = device
         self.uma_model = uma_model
         self.uma_task = uma_task
@@ -132,6 +99,19 @@ class Calculators:
         self._mace = None
 
     def uma(self, task=None):
+        """
+        UMA の計算機を返す
+
+        Parameters
+        ----------
+        task : str or None
+            UMA のタスク。None なら既定値（uma_task）
+
+        Returns
+        -------
+        calculator : FAIRChemCalculator
+            タスクごとに1つだけ作り、使い回す
+        """
         task = task or self.uma_task
         if task not in self._uma:
             from fairchem.core import FAIRChemCalculator, pretrained_mlip
@@ -144,6 +124,7 @@ class Calculators:
         return self._uma[task]
 
     def mace(self):
+        """MACE の計算機を返す（1つだけ作り、使い回す）"""
         if self._mace is None:
             from mace.calculators import mace_mp
             self._mace = mace_mp(model=self.mace_model, device=self.device,
@@ -151,6 +132,7 @@ class Calculators:
         return self._mace
 
     def settings(self, task=None):
+        """status.json に記録する計算機の設定を返す"""
         return {"uma": {"model": self.uma_model,
                         "task": task or self.uma_task,
                         "inference_settings": UMA_INFERENCE_SETTINGS},
@@ -161,6 +143,7 @@ class Calculators:
                 "device": self.device}
 
     def subprocess_command(self):
+        """MACE の段階を別プロセスで実行するコマンドの前半を返す（conda は環境変数 CONDA_EXE、無ければ "conda"）"""
         if self.mace_command:
             return list(self.mace_command)
         conda = os.environ.get("CONDA_EXE") or "conda"
@@ -169,8 +152,11 @@ class Calculators:
 
     def run_mace_stage(self, atoms, work, fmax, max_steps, *, cell_mask,
                        retry, label):
-        """MACE stage in-process or in mace_env (see the module
-        docstring)."""
+        """
+        MACE の緩和を1段階実行する（同じプロセス、または mace_env の別プロセス）
+
+        引数と戻り値は run_stage / run_stage_subprocess と同じ
+        """
         if self.mace_mode == "inprocess":
             return run_stage(atoms, work, self.mace(), fmax, max_steps,
                              no_grad=False, cell_mask=cell_mask,
@@ -181,8 +167,11 @@ class Calculators:
 
 
 def _optimizable(atoms, cell_mask):
-    """The object BFGS works on: the atoms, or a FrechetCellFilter on them
-    (atoms + cell, `cell_mask` as in the previous 00)."""
+    """
+    BFGS が動かす対象を返す
+
+    cell_mask が None なら原子だけ、指定があれば FrechetCellFilter（原子とセル）
+    """
     if cell_mask is None:
         return atoms
     from ase.filters import FrechetCellFilter
@@ -190,12 +179,16 @@ def _optimizable(atoms, cell_mask):
 
 
 def _max_force(obj):
-    """Largest force (constraints applied; with a cell filter the cell
-    forces too), the quantity BFGS compares with fmax."""
+    """
+    最大の力を返す（BFGS が fmax と比べる量）
+
+    拘束を適用した後の力。セルのフィルターがあるときはセルにかかる力も含む
+    """
     return float(np.max(np.linalg.norm(obj.get_forces(), axis=1)))
 
 
 def _last_frame(path):
+    """trajectory の最後の構造とフレーム数を返す（ファイルが無い・空・読めないときは None）"""
     if not os.path.isfile(path):
         return None
     try:
@@ -207,6 +200,7 @@ def _last_frame(path):
 
 
 def _no_grad(enabled):
+    """enabled が True なら torch.no_grad()、False なら何もしないコンテキストを返す"""
     import contextlib
     if not enabled:
         return contextlib.nullcontext()
@@ -216,10 +210,42 @@ def _no_grad(enabled):
 
 def run_stage(atoms, work, calc, fmax, max_steps, *, no_grad, cell_mask=None,
               retry=(), label=""):
-    """One resumable BFGS relaxation of `atoms` (constraints set) in `work`.
-    A stage whose status.json is final is returned as it is, unless its
-    status is in `retry` (then it continues from its last frame). `atoms`
-    ends at the relaxed (or last) structure. Returns the stage status."""
+    """
+    BFGS による構造緩和を1段階実行する（途中から再開できる）
+
+    status.json が終了状態（converged / unconverged / failed）の段階は計算せずに
+    その内容を返す。ただし状態が retry に含まれるときは、trajectory の最後の構造から続ける。
+    セルのフィルターがあるときの再開は、フィルターの基準のセルが変わるので
+    ヘシアンを作り直す
+
+    Parameters
+    ----------
+    atoms : ase.Atoms
+        緩和する構造（拘束は設定済み）。緩和後（または最後）の構造に書き換わる
+    work : str
+        この段階のフォルダ（relax.traj, relax_bfgs.json, relax.log, final.traj,
+        final.cif, status.json を置く）
+    calc : ase の計算機
+        UMA または MACE
+    fmax : float
+        緩和を終える力のしきい値 [eV/Å]
+    max_steps : int
+        最大ステップ数
+    no_grad : bool
+        True なら torch.no_grad() の中で計算する（UMA）。MACE は自動微分で力を
+        求めるので False
+    cell_mask : list of bool or None
+        セルも緩和するときの FrechetCellFilter の mask。None なら原子だけ
+    retry : set of str
+        続きから計算し直す状態（'unconverged', 'failed'）
+    label : str
+        段階の名前（status.json に記録する）
+
+    Returns
+    -------
+    status : dict
+        この段階の status.json の内容
+    """
     os.makedirs(work, exist_ok=True)
     status_path = os.path.join(work, "status.json")
     old = read_json(status_path) if os.path.isfile(status_path) else {}
@@ -274,12 +300,14 @@ def run_stage(atoms, work, calc, fmax, max_steps, *, no_grad, cell_mask=None,
 
 
 def _set_structure(atoms, frame, with_cell):
+    """frame の原子位置（with_cell が True ならセルも）を atoms に写す"""
     if with_cell:
         atoms.set_cell(frame.get_cell(), scale_atoms=False)
     atoms.set_positions(frame.get_positions(), apply_constraint=False)
 
 
 def _write_final(atoms, work):
+    """final.traj と final.cif を保存する（拘束は FixAtoms だけを残す）"""
     out = atoms.copy()
     out.calc = None
     out.set_constraint([c for c in atoms.constraints
@@ -289,8 +317,11 @@ def _write_final(atoms, work):
 
 
 def serialize_constraints(atoms):
-    """JSON-ready list of the constraints of `atoms` (FixAtoms,
-    BondWindowLeash, ZWindowTether, LayerRestraint)."""
+    """
+    atoms の拘束を JSON に書ける形のリストにする
+
+    対象は FixAtoms, BondWindowLeash, ZWindowTether, LayerRestraint
+    """
     from .adsorbates import BondWindowLeash, LayerRestraint, ZWindowTether
     out = []
     for c in atoms.constraints:
@@ -312,6 +343,7 @@ def serialize_constraints(atoms):
 
 
 def restore_constraints(atoms, spec):
+    """serialize_constraints で作ったリスト spec から拘束を作り、atoms に設定する"""
     from .adsorbates import BondWindowLeash, LayerRestraint, ZWindowTether
     cons = []
     for c in spec:
@@ -330,8 +362,30 @@ def restore_constraints(atoms, spec):
 
 def run_stage_subprocess(atoms, work, calcs, fmax, max_steps, *, cell_mask,
                          retry, label):
-    """run_stage with MACE in mace_env (module/mace_worker.py). Returns
-    the stage status; `atoms` ends at the stage's final structure."""
+    """
+    MACE の緩和を mace_env の別プロセス（eads/mace_worker.py）で1段階実行する
+
+    段階のフォルダに input.traj（最初の構造と FixAtoms）と input.json（すべての拘束、
+    fmax、ステップ数、cell_mask、MACE の設定）を書き、
+    `conda run -n mace_env python eads/mace_worker.py <段階のフォルダ>` を実行する。
+    別プロセスは run_stage と同じファイルを書く
+
+    Parameters
+    ----------
+    atoms : ase.Atoms
+        緩和する構造（拘束は設定済み）。この段階の最後の構造に書き換わる
+    work : str
+        この段階のフォルダ
+    calcs : Calculators
+        MACE の設定と実行コマンドを持つ
+    fmax, max_steps, cell_mask, retry, label
+        run_stage と同じ
+
+    Returns
+    -------
+    status : dict
+        この段階の status.json の内容
+    """
     import subprocess
     os.makedirs(work, exist_ok=True)
     status_path = os.path.join(work, "status.json")
@@ -379,14 +433,63 @@ def relax_with_route(atoms, work, calcs, info=None, *, task=None,
                      initial_fmax_threshold=INITIAL_FMAX_THRESHOLD,
                      cell_mask=None, redo=False, retry_unconverged=False,
                      retry_failed=False, report=None):
-    """Relax `atoms` (constraints set) in `work` by the route of the module
-    docstring. `calcs`: Calculators; `task`: UMA task (default
-    calcs.uma_task); `info`: extra fields for status.json; `report`:
-    optional function(atoms) -> dict of extra fields computed on the final
-    structure (e.g. leash strains). Without `redo`, a finished structure is
-    returned as it is unless --retry-unconverged / --retry-failed applies;
-    a retry continues the last stage from its last frame. Returns the
-    status dict; `atoms` ends at the final structure."""
+    """
+    構造を UMA で緩和する。必要なら MACE の前緩和を挟む
+
+    構造の拘束（FixAtoms, leash, tether）はどの段階でも同じものを使う。
+    (a) 最初の構造の最大の力（UMA、拘束を適用した後）が initial_fmax_threshold を
+        超えるとき: 最初の構造を MACE で前緩和し、その結果から UMA で緩和する
+        （route_reason 'initial_fmax'）
+    (b) それ以外: 最初の構造から UMA で緩和する。未収束（最大ステップ数に達した、
+        または最後のヘシアンの作り直しの後で止まった）なら、UMA の結果ではなく
+        最初の構造を MACE で前緩和し、その結果からもう一度 UMA で緩和する
+        （route_reason 'unconverged'）
+    MACE の後の UMA も未収束なら 'unconverged'（relax_route 'mace->uma'）。
+    どの段階でも例外が起きたら 'failed'（別の経路は試さない）。
+    記録するエネルギーは最後の UMA の段階の UMA のエネルギーで、拘束（leash / tether）の
+    エネルギーは含まない。
+    work に作るもの: uma/（最初の UMA）、mace/（MACE の前緩和）、
+    uma_after_mace/（MACE の後の UMA）、final.traj, final.cif, status.json（最後の UMA の
+    段階の結果。status, relax_route, route_reason, initial_fmax_eV_ang, 各段階の状態、設定）。
+    終わった段階は飛ばし、中断した段階は trajectory の最後の構造から再開する
+
+    Parameters
+    ----------
+    atoms : ase.Atoms
+        緩和する構造（拘束は設定済み）。最後の構造に書き換わる
+    work : str
+        結果を置くフォルダ
+    calcs : Calculators
+        UMA と MACE の計算機
+    info : dict or None
+        status.json に追加で記録する項目
+    task : str or None
+        UMA のタスク。None なら calcs.uma_task
+    fmax_uma : float
+        UMA の緩和を終える力のしきい値 [eV/Å]
+    fmax_mace : float
+        MACE の緩和を終える力のしきい値 [eV/Å]
+    max_steps : int
+        1段階あたりの最大ステップ数
+    initial_fmax_threshold : float
+        最初の構造の最大の力がこれを超えたら MACE の前緩和から始める [eV/Å]
+    cell_mask : list of bool or None
+        セルも緩和するときの FrechetCellFilter の mask（バルク）。None なら原子だけ
+    redo : bool
+        True なら終わった構造も計算し直す
+    retry_unconverged : bool
+        True なら未収束の構造を、最後の段階の最後の構造から続ける
+    retry_failed : bool
+        True なら失敗した構造を、最後の段階の最後の構造から続ける
+    report : function or None
+        最後の構造から追加の項目を計算する関数（atoms を受け取り dict を返す。
+        例: leash のひずみ）
+
+    Returns
+    -------
+    status : dict
+        status.json の内容
+    """
     os.makedirs(work, exist_ok=True)
     status_path = os.path.join(work, "status.json")
     top = read_json(status_path) if os.path.isfile(status_path) else {}
@@ -461,7 +564,7 @@ def relax_with_route(atoms, work, calcs, info=None, *, task=None,
                         "route_reason": "unconverged"})
         write_json(status_path, top)
 
-    # MACE pre-relaxation of the start structure, then UMA again
+    # 最初の構造を MACE で前緩和し、その結果から UMA でもう一度緩和する
     mace_atoms = start.copy()
     s = calcs.run_mace_stage(
         mace_atoms, os.path.join(work, STAGE_MACE), fmax_mace, max_steps,
@@ -485,6 +588,7 @@ def relax_with_route(atoms, work, calcs, info=None, *, task=None,
 
 
 def _brief(stage_status):
+    """段階の status のうち、全体の status.json に記録する項目だけを取り出す"""
     return {k: stage_status.get(k) for k in
             ("status", "steps", "hessian_resets", "energy_eV", "fmax_eV_ang",
              "elapsed_s", "failure")}
