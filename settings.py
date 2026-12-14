@@ -82,7 +82,35 @@ adsorption_energy_only_retry = False
 adsorption_energy_skip_unreachable = False
 
 # ----- 06_features.py -----
-# (06 準備中)
+# この段階だけの設定は無い（対象は共通の photocatalysts。NEB の結果は 07_neb.py を実行済みの表面だけ入る）
 
 # ----- 07_neb.py -----
-# (07 準備中)
+# 計算する対象の切り替え
+# False: 光触媒に助触媒を載せた表面（04, 05 の結果が必要）, True: 検証用の清浄な金属 fcc(111) 表面（文献の DFT の値と比べる）
+neb_validation = False
+# 計算する光触媒（neb_validation = False のとき）
+neb_photocatalysts = ['NaTaO3']
+# 計算する表面（neb_validation = False のとき）。助触媒の名前または表面の名前で指定する
+neb_surfaces = ['Rh', 'CrOx-on-Rh', 'Cr2O3-on-Rh', 'Rh-on-Cr2O3',
+                'Au', 'CrOx-on-Au', 'Cr2O3-on-Au', 'Au-on-Cr2O3',
+                'Ag', 'CrOx-on-Ag', 'Cr2O3-on-Ag', 'Ag-on-Cr2O3']
+# 検証に使う fcc 金属（neb_validation = True のとき）
+neb_validation_metals = ['Pt', 'Rh']
+# 計算する反応
+# 'OH_formation': O* + H* -> OH*, 'H2O_formation': OH* + H* -> H2O*, 'O2_dissociation': O2* -> 2 O*
+neb_reactions = ['OH_formation', 'H2O_formation', 'O2_dissociation']
+# NEB に使う UMA のタスク（タスクは未定。担持表面は oc22 で計算済みなので、oc22 以外は検証のときだけ使える）
+neb_uma_task = 'oc22'
+# 2つ目の原子（H または O）を置くサイトの選び方: 先に置いた吸着種からの面内距離が範囲内のサイトを、近い順に試す
+neb_number_of_neighbour_sites = 4  # 試すサイトの数
+neb_minimum_site_distance = 1.5  # 面内距離の下限 [Å]
+neb_maximum_site_distance = 3.6  # 面内距離の上限 [Å]
+# NEB の条件（両端の構造の緩和には共通の force_threshold と maximum_relaxation_steps を使う）
+neb_number_of_images = 7  # 両端の間に置くイメージの数
+neb_spring_constant = 0.1  # ばね定数 [eV/Å^2]
+neb_force_threshold = 0.05  # NEB を終える力のしきい値 [eV/Å]
+neb_force_threshold_stage1 = 0.2  # 第1段階（climbing image なし）を終える力のしきい値 [eV/Å]
+neb_maximum_steps_stage1 = 300  # 第1段階の最大ステップ数
+neb_maximum_steps = 1000  # 第2段階（climbing image あり）の最大ステップ数。未収束の NEB はこの値を増やすと続きから計算する
+# True: 計算をせず、結果のまとめ（summary.csv）だけを作り直す
+neb_summary_only = False
