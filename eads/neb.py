@@ -380,6 +380,12 @@ def surface_displacement(a, b, n_surface, fixed):
     return float(np.linalg.norm(disp, axis=1)[free].max())
 
 
+def configuration_distance(a, b):
+    """構造 a と b の間の、配置空間での直線距離 [Å]（全原子の変位の2乗和の平方根。周期境界を考慮）を返す"""
+    disp, _ = find_mic(b.positions - a.positions, a.cell, a.pbc)
+    return float(np.sqrt((disp ** 2).sum()))
+
+
 # --------------------------------------------------------------------------
 # NEB
 # --------------------------------------------------------------------------

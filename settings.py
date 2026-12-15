@@ -129,3 +129,12 @@ neb_maximum_steps_stage1 = 300  # 第1段階の最大ステップ数
 neb_maximum_steps = 1000  # 第2段階（climbing image あり）の最大ステップ数。未収束の NEB はこの値を増やすと続きから計算する
 # True: 計算をせず、結果のまとめ（summary.csv）だけを作り直す
 neb_summary_only = False
+
+# ----- このファイルを書き換えずに設定を変える方法 -----
+# 同じフォルダに settings_local.py を作り、変えたい変数だけを書くと、上の値より優先される
+# （例: neb_validation = True）。settings_local.py は git で管理しないので、git pull でコードを更新しても
+# 消えず、更新の妨げにもならない。元に戻すときは settings_local.py の行を消すか、ファイルごと削除する
+try:
+    from settings_local import *  # noqa: F401,F403
+except ImportError:
+    pass

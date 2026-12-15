@@ -3,6 +3,7 @@
 
 import glob
 import os
+import shutil
 import sys
 
 import numpy as np
@@ -36,6 +37,15 @@ REACTIONS = {
                         "initial": "bound"},
 }
 BASE_BONDS = {"O": set(), "OH": {(0, 1)}}
+# separated の状態の選び方（反応の initial ごと）
+#   "closest_to_bound": 有効な候補のうち、bound の状態に最も近いもの（全原子の変位の2乗和の平方根が最小）。
+#       経路に反応の1段階だけが入るようにするため。エネルギーが最も低い候補を選ぶと、bound の状態から遠い
+#       候補が選ばれることがあり、表面上の拡散と反応が1本の経路に混ざって NEB が収束しない
+#       （Rh(111) の OH + H -> H2O で、直線距離 4.8 Å に対して経路の長さが 21.5 Å になった）
+#   "lowest_energy": 有効な候補のうち、エネルギーが最も低いもの（O2 の解離。bound の状態を separated の
+#       状態から作るので、先に separated の状態を決める必要がある）
+SEPARATED_SELECTION = {"separated": "closest_to_bound",
+                       "bound": "lowest_energy"}
 CR_METALS = ["Rh", "Au", "Ag"]
 # Cr で修飾した表面とその元の金属（M, CrOx-on-M, Cr2O3-on-M, M-on-Cr2O3）
 CR_FAMILY = [name for m in CR_METALS
@@ -65,7 +75,8 @@ SUMMARY_FIELDS = [
     "pair_dist_initial_ang", "pair_dist_saddle_ang", "pair_dist_final_ang",
     "base_site", "separated_site", "separated_dist_ang",
     "n_separated_valid", "surface_max_disp_ang", "surface_changed", "model",
-    "task", "elapsed_s", "literature_eV",
+    "task", "elapsed_s", "literature_eV", "separated_selection",
+    "separated_to_bound_ang", "separated_dE_vs_lowest_eV",
 ]
 
 
@@ -393,8 +404,10 @@ def run_reaction(ctx, reaction, calcs, number_of_neighbour_sites=4,
         base       base の吸着種（O, OH, O）が最安定サイトにある構造
         separated  base + 2つ目の原子（H, H, O）を近くのサイトに置いた構造。base の原子からの
                    面内距離が minimum_site_distance〜maximum_site_distance のサイトを近い順に
-                   number_of_neighbour_sites 個まで試し（同じ種類で距離の差が 0.1 Å 以内の
-                   サイトは1つと数える）、離れたまま収束したもののうちエネルギーが最も低いもの
+                   number_of_neighbour_sites 個まで試す（同じ種類で距離の差が 0.1 Å 以内の
+                   サイトは1つと数える）。離れたまま収束した候補のうち、O + H -> OH と
+                   OH + H -> H2O では bound の状態に最も近いもの、O2 の解離ではエネルギーが
+                   最も低いものを使う（SEPARATED_SELECTION の説明を参照）
         bound      OH: base の O に H を付ける。H2O: base の OH の O に2つ目の H を付ける
                    （H-O-H 104.5 度）。O2: separated の2つの O の中間に横向きの O2
                    （O-O 1.25 Å）を置く
@@ -451,7 +464,14 @@ def run_reaction(ctx, reaction, calcs, number_of_neighbour_sites=4,
         old = read_json(status_path)
         more = old.get("status") == "unconverged" and \
             neb_maximum_steps > (old.get("steps_stage2") or 0)
-        if old.get("status") not in ("running", "failed") and not more:
+        outdated = old.get("separated_selection") != \
+            SEPARATED_SELECTION[spec["initial"]]
+        if outdated:
+            # 以前の選び方で計算した結果: 両端の状態の緩和は再利用し、NEB は最初からやり直す
+            print(f"[redo] {ctx.name} {reaction}: separated の状態の選び方が"
+                  f"変わったので NEB を計算し直します", flush=True)
+            shutil.rmtree(os.path.join(work, "neb"), ignore_errors=True)
+        elif old.get("status") not in ("running", "failed") and not more:
             print(f"[skip] {ctx.name} {reaction}: {old.get('status')}",
                   flush=True)
             return old
@@ -459,7 +479,8 @@ def run_reaction(ctx, reaction, calcs, number_of_neighbour_sites=4,
     out = {"substrate": ctx.substrate, "surface": ctx.name,
            "cocatalyst": ctx.cocatalyst, "reaction": reaction,
            "equation": spec["equation"], "status": "running", "detail": "",
-           "model": calcs.uma_model, "task": calcs.uma_task}
+           "model": calcs.uma_model, "task": calcs.uma_task,
+           "separated_selection": SEPARATED_SELECTION[spec["initial"]]}
     print(f"\n--- {ctx.name}: {reaction} ({spec['equation']})", flush=True)
 
     def finish(status, detail=""):
@@ -510,9 +531,9 @@ def run_reaction(ctx, reaction, calcs, number_of_neighbour_sites=4,
         return finish("no_separated_state",
                       f"none of {len(near)} neighbouring sites gave a "
                       f"separated state")
-    _, k, label, d, separated = min(cands, key=lambda x: x[0])
-    out.update({"separated_site": f"separated_{k} ({label})",
-                "separated_dist_ang": d})
+    # O2 の解離では bound の状態を separated の状態から作るので、ここでエネルギーが最も低い候補に決める。
+    # ほかの反応では bound の状態を緩和したあとで、それに最も近い候補を選ぶ
+    separated = min(cands, key=lambda x: x[0])[4]
 
     # bound の状態
     if reaction == "OH_formation":
@@ -555,6 +576,23 @@ def run_reaction(ctx, reaction, calcs, number_of_neighbour_sites=4,
                       "bound state (no molecular state from this start)")
     if reason:
         return finish("bound_state_invalid", reason)
+
+    e_low = min(c[0] for c in cands)
+    if SEPARATED_SELECTION[spec["initial"]] == "closest_to_bound":
+        chosen = min(cands, key=lambda x:
+                     nebmod.configuration_distance(x[4], bound))
+    else:
+        chosen = min(cands, key=lambda x: x[0])
+    e_sep, k, label, d, separated = chosen
+    out.update({"separated_site": f"separated_{k} ({label})",
+                "separated_dist_ang": d,
+                "separated_to_bound_ang":
+                    nebmod.configuration_distance(separated, bound),
+                "separated_dE_vs_lowest_eV": e_sep - e_low})
+    print(f"  separated_{k} を使用（bound の状態までの直線距離 "
+          f"{out['separated_to_bound_ang']:.2f} A, 最もエネルギーの低い"
+          f"候補より {out['separated_dE_vs_lowest_eV']:+.3f} eV）",
+          flush=True)
 
     initial, final = (separated, bound) if spec["initial"] == "separated" \
         else (bound, separated)
