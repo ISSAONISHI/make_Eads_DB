@@ -13,13 +13,23 @@ from ase.units import GPa
 from . import substrates as cfg
 from .calculators import MACE_ENV, MAX_STEPS, UMA_FMAX, relax_with_route
 from .materials_project import fetch_selected
-from .paths import (BASE_DIR, COCATALYST_BULK_DIR, read_json, step_dir,
-                    write_csv, write_json)
+from . import paths
+from .paths import (BASE_DIR, COCATALYST_BULK_DIR, read_csv, read_json,
+                    step_dir, write_csv, write_json)
 
 ANGLE_TOL_DEG = 0.5
 NEAR_ANGLE_TOL_DEG = 1.5    # bulk_cell "near_orthogonal" のとき
 ORTHO_MASK = [True, True, True, False, False, False]
 RUTILE_SPACEGROUP = 136
+# 実験の格子定数（出典と注意は CSV の source, note の列）
+LATTICE_REFERENCE_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                     "bulk_lattice_reference.csv")
+LITERATURE_FIELDS = ["substrate", "task", "status", "a_ang", "b_ang", "c_ang",
+                     "a_ref_ang", "b_ref_ang", "c_ref_ang", "da_pct",
+                     "db_pct", "dc_pct", "mean_abs_dlength_pct",
+                     "volume_per_fu_A3", "volume_per_fu_ref_A3",
+                     "dvolume_pct", "reference_temperature",
+                     "reference_source", "reference_note"]
 COMPARE_FIELDS = ["substrate", "task", "status", "relax_route",
                   "route_reason", "mp_id", "a_mp", "b_mp", "c_mp", "a", "b",
                   "c", "volume_change_vs_mp_pct", "energy_per_fu_eV"]
@@ -377,3 +387,84 @@ def save_lattice_comparison(name, rows):
             print(f"  {r['task']:5s} a b c = {r['a']:.4f} {r['b']:.4f} "
                   f"{r['c']:.4f} A（体積は MP {r['mp_id']} から "
                   f"{r['volume_change_vs_mp_pct']:+.2f}%）")
+
+
+def compare_bulk_with_literature(names, tasks):
+    """
+    緩和後の格子定数を実験値と比べ、どのタスクが実験値に近いかを表示する
+
+    3辺の長さは小さい順に並べてから比べる（計算と実験で軸の取り方が違うため）。
+    実験のセルが計算のセルと違う場合（SrTiO3, SrTaO2N）は、対応するセルに換算した値と比べる。
+    実験値は主に室温の値で、計算は熱膨張を含まない。
+    結果は structure/bulk_literature_comparison.csv に保存する
+
+    Parameters
+    ----------
+    names : list of str
+        光触媒の名前
+    tasks : list of str
+        比べる UMA のタスク
+
+    Returns
+    -------
+    summary : dict
+        タスク -> 3辺の長さのずれ（絶対値、%）の全光触媒での平均。比べられた光触媒が無いタスクは含まない
+    """
+    reference = {r["substrate"]: r for r in read_csv(LATTICE_REFERENCE_CSV)}
+    rows = []
+    for name in names:
+        ref = reference.get(name)
+        if ref is None:
+            print(f"[skip] {name}: 実験の格子定数が {LATTICE_REFERENCE_CSV} "
+                  f"にありません")
+            continue
+        ref_abc = sorted(float(ref[k]) for k in ("a_ang", "b_ang", "c_ang"))
+        ref_vol = float(np.prod(ref_abc)) / int(ref["n_formula_units"])
+        for task in tasks:
+            path = os.path.join(step_dir(name, "bulk"),
+                                f"{name}_bulk_{task}.json")
+            if not os.path.isfile(path):
+                continue
+            result = read_json(path)
+            abc = sorted(result["lattice_ang"])
+            vol = float(np.prod(abc)) / result["n_formula_units"]
+            d = [100.0 * (x / y - 1.0) for x, y in zip(abc, ref_abc)]
+            rows.append({
+                "substrate": name, "task": task, "status": result["status"],
+                "a_ang": abc[0], "b_ang": abc[1], "c_ang": abc[2],
+                "a_ref_ang": ref_abc[0], "b_ref_ang": ref_abc[1],
+                "c_ref_ang": ref_abc[2], "da_pct": d[0], "db_pct": d[1],
+                "dc_pct": d[2],
+                "mean_abs_dlength_pct": float(np.mean(np.abs(d))),
+                "volume_per_fu_A3": vol, "volume_per_fu_ref_A3": ref_vol,
+                "dvolume_pct": 100.0 * (vol / ref_vol - 1.0),
+                "reference_temperature": ref["temperature"],
+                "reference_source": ref["source"],
+                "reference_note": ref["note"]})
+    path = os.path.join(paths.STRUCTURE_DIR, "bulk_literature_comparison.csv")
+    write_csv(path, rows, LITERATURE_FIELDS)
+    print("\n=== 実験の格子定数との比較（3辺を小さい順に並べた長さのずれ [%] と、"
+          "組成式あたりの体積のずれ [%]）")
+    for r in rows:
+        print(f"  {r['substrate']:8s} {r['task']:5s} "
+              f"{r['a_ang']:7.4f} {r['b_ang']:7.4f} {r['c_ang']:8.4f} A  "
+              f"da {r['da_pct']:+5.2f} db {r['db_pct']:+5.2f} "
+              f"dc {r['dc_pct']:+5.2f}  dV {r['dvolume_pct']:+5.2f}  "
+              f"[{r['status']}]")
+    summary = {}
+    for task in tasks:
+        sel = [r for r in rows if r["task"] == task]
+        if not sel:
+            continue
+        summary[task] = float(np.mean([r["mean_abs_dlength_pct"]
+                                       for r in sel]))
+        print(f"  {task}: 光触媒 {len(sel)} 個の平均  長さのずれの絶対値 "
+              f"{summary[task]:.2f} %, 体積のずれ "
+              f"{np.mean([r['dvolume_pct'] for r in sel]):+.2f} %, "
+              f"体積のずれの絶対値 "
+              f"{np.mean([abs(r['dvolume_pct']) for r in sel]):.2f} %")
+    if len(summary) > 1:
+        best = min(summary, key=summary.get)
+        print(f"  -> 実験値に最も近いタスク: {best}（長さのずれの絶対値の平均）")
+    print(f"保存: {path}")
+    return summary

@@ -28,7 +28,9 @@ retry_failed = False  # True: 失敗（failed）の構造だけ計算し直す
 clean_failed = False  # True: 失敗・未収束の構造のフォルダを消して最初から計算する
 
 # ----- 01_bulk.py -----
-# バルクの緩和に使う UMA のタスク
+# バルクを緩和して実験の格子定数と比べる UMA のタスク（それぞれ Materials Project の構造から出発して緩和する）
+bulk_uma_tasks_to_compare = ['oc20', 'oc22']
+# 採用するタスク（02_slab.py は、このタスクで緩和したバルクからスラブを作る。01_bulk.py の比較を見て決める）
 bulk_uma_task = 'oc22'
 # True: 取得済みのバルク構造があっても Materials Project から取り直す
 refetch_bulk = False
