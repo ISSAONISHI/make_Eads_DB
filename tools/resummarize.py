@@ -1,10 +1,14 @@
 # -*- coding: utf-8 -*-
 # 計算をやり直さずに、吸着エネルギーの集計と2つの DB（吸着エネルギー、特徴量）を作り直す道具
 # （settings.py の gas_reference_energies を変えたときなどに使う。UMA は使わない）
-# 使い方: python tools\\resummarize.py
+# 使い方: python tools\resummarize.py
 
 import os
+import subprocess
 import sys
+
+# True: 作り直した結果をリポジトリ（data-share ブランチ）に送る
+upload_results = True
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from eads.adsorption_relax import run_substrate, set_gas_references  # noqa: E402
