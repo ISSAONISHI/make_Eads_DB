@@ -1,0 +1,208 @@
+
+##### 2026-12-01 13:07:48 C:\Users\DCE_M\anaconda3\envs\uma_env\python.exe C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\02b_relax_loaded.py --substrates SrTiO3
+
+=== SrTiO3_f001_None (120 atoms, junction leash pairs 0, substrate tether atoms 80)
+W1201 13:07:53.258000 29140 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Warp 1.18.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.3
+   Devices:
+     "cpu"      : "AMD64 Family 26 Model 8 Stepping 1, AuthenticAMD"
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (32 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\DCE_M\AppData\Local\NVIDIA\warp\Cache\1.18.0
+  -> converged (uma): E=-943.4186788903762, fmax=0.0016531627625226974, steps=0, 11 s
+
+=== SrTiO3_f001_Fe (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1007.7908005569163, fmax=0.0016982967499643564, steps=183, 19 s
+
+=== SrTiO3_f001_Co (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-997.7358989719521, fmax=0.0019337321864441037, steps=217, 23 s
+
+=== SrTiO3_f001_Ni (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-954.2537236984468, fmax=0.00184537167660892, steps=154, 15 s
+
+=== SrTiO3_f001_Cu (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-985.8672768643567, fmax=0.0019636384677141905, steps=127, 14 s
+
+=== SrTiO3_f001_Ru (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1055.775530589511, fmax=0.0019843631889671087, steps=172, 16 s
+
+=== SrTiO3_f001_Rh (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1030.8870602376269, fmax=0.0017723176861181855, steps=181, 16 s
+
+=== SrTiO3_f001_Pd (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1008.8766688019009, fmax=0.001614385168068111, steps=127, 11 s
+
+=== SrTiO3_f001_Ag (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-977.9677998201561, fmax=0.0018924589967355132, steps=145, 14 s
+
+=== SrTiO3_f001_Os (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1082.2692368472292, fmax=0.0019053679425269365, steps=193, 17 s
+
+=== SrTiO3_f001_Ir (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1052.8700216550833, fmax=0.0017486813012510538, steps=111, 10 s
+
+=== SrTiO3_f001_Pt (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1016.3034387238206, fmax=0.0016791283851489425, steps=87, 8 s
+
+=== SrTiO3_f001_Au (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-985.1604070331455, fmax=0.0013320962898433208, steps=145, 14 s
+
+=== SrTiO3_f001_CoOx (164 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 2.42 A along z
+  -> converged (uma): E=-1189.4441766691755, fmax=0.0018006673781201243, steps=265, 27 s
+
+=== SrTiO3_f001_MnOx (160 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 2.69 A along z
+  -> converged (uma): E=-1222.1050082340191, fmax=0.0016629613237455487, steps=186, 19 s
+
+=== SrTiO3_f001_FeOOH (184 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 2.48 A along z
+  -> converged (uma): E=-1299.6632324469228, fmax=0.0017720836913213134, steps=395, 47 s
+
+=== SrTiO3_f001_NiO (152 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 2.10 A along z
+  -> converged (uma): E=-1087.7640245998846, fmax=0.0018381505506113172, steps=218, 22 s
+
+=== SrTiO3_f001_Cu2O (144 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1047.5019460409053, fmax=0.0018014742527157068, steps=150, 13 s
+
+=== SrTiO3_f001_Cr2O3 (160 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 2.39 A along z
+  -> converged (uma): E=-1230.467116821837, fmax=0.0019353473326191306, steps=213, 21 s
+
+=== SrTiO3_f001_IrOx (168 atoms, junction leash pairs 8, substrate tether atoms 80)
+  [WARNING] free atom moved 2.08 A along z
+  -> converged (uma): E=-1269.5268637618083, fmax=0.0018678181804716587, steps=214, 23 s
+
+=== SrTiO3_f001_RuO2 (168 atoms, junction leash pairs 8, substrate tether atoms 80)
+  -> converged (uma): E=-1289.9207713197575, fmax=0.0016818196745589375, steps=185, 19 s
+
+=== SrTiO3_f001_CrOx-on-Rh (152 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 3.32 A along z
+  -> converged (uma): E=-1136.6688290317934, fmax=0.0018932889215648174, steps=290, 28 s
+
+=== SrTiO3_f001_Cr2O3-on-Rh (146 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 3.40 A along z
+  -> converged (uma): E=-1107.9462070286274, fmax=0.0019159941002726555, steps=230, 21 s
+
+=== SrTiO3_f001_Rh-on-Cr2O3 (186 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 2.61 A along z
+  -> converged (uma): E=-1406.3953863641818, fmax=0.0019925578963011503, steps=377, 45 s
+
+=== SrTiO3_f001_CrOx-on-Au (152 atoms, junction leash pairs 16, substrate tether atoms 80)
+
+##### 2026-12-01 13:17:01 C:\Users\DCE_M\anaconda3\envs\uma_env\python.exe C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\02b_relax_loaded.py --substrates SrTiO3
+
+=== SrTiO3_f001_None (120 atoms, junction leash pairs 0, substrate tether atoms 80)
+  -> converged (uma): E=-943.4186788903762, fmax=0.0016531627625226974, steps=0, 11 s
+
+=== SrTiO3_f001_Fe (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1007.7908005569163, fmax=0.0016982967499643564, steps=183, 19 s
+
+=== SrTiO3_f001_Co (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-997.7358989719521, fmax=0.0019337321864441037, steps=217, 23 s
+
+=== SrTiO3_f001_Ni (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-954.2537236984468, fmax=0.00184537167660892, steps=154, 15 s
+
+=== SrTiO3_f001_Cu (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-985.8672768643567, fmax=0.0019636384677141905, steps=127, 14 s
+
+=== SrTiO3_f001_Ru (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1055.775530589511, fmax=0.0019843631889671087, steps=172, 16 s
+
+=== SrTiO3_f001_Rh (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1030.8870602376269, fmax=0.0017723176861181855, steps=181, 16 s
+
+=== SrTiO3_f001_Pd (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1008.8766688019009, fmax=0.001614385168068111, steps=127, 11 s
+
+=== SrTiO3_f001_Ag (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-977.9677998201561, fmax=0.0018924589967355132, steps=145, 14 s
+
+=== SrTiO3_f001_Os (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1082.2692368472292, fmax=0.0019053679425269365, steps=193, 17 s
+
+=== SrTiO3_f001_Ir (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1052.8700216550833, fmax=0.0017486813012510538, steps=111, 10 s
+
+=== SrTiO3_f001_Pt (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1016.3034387238206, fmax=0.0016791283851489425, steps=87, 8 s
+
+=== SrTiO3_f001_Au (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-985.1604070331455, fmax=0.0013320962898433208, steps=145, 14 s
+
+=== SrTiO3_f001_CoOx (164 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 2.42 A along z
+  -> converged (uma): E=-1189.4441766691755, fmax=0.0018006673781201243, steps=265, 27 s
+
+=== SrTiO3_f001_MnOx (160 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 2.69 A along z
+  -> converged (uma): E=-1222.1050082340191, fmax=0.0016629613237455487, steps=186, 19 s
+
+=== SrTiO3_f001_FeOOH (184 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 2.48 A along z
+  -> converged (uma): E=-1299.6632324469228, fmax=0.0017720836913213134, steps=395, 47 s
+
+=== SrTiO3_f001_NiO (152 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 2.10 A along z
+  -> converged (uma): E=-1087.7640245998846, fmax=0.0018381505506113172, steps=218, 22 s
+
+=== SrTiO3_f001_Cu2O (144 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1047.5019460409053, fmax=0.0018014742527157068, steps=150, 13 s
+
+=== SrTiO3_f001_Cr2O3 (160 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 2.39 A along z
+  -> converged (uma): E=-1230.467116821837, fmax=0.0019353473326191306, steps=213, 21 s
+
+=== SrTiO3_f001_IrOx (168 atoms, junction leash pairs 8, substrate tether atoms 80)
+  [WARNING] free atom moved 2.08 A along z
+  -> converged (uma): E=-1269.5268637618083, fmax=0.0018678181804716587, steps=214, 23 s
+
+=== SrTiO3_f001_RuO2 (168 atoms, junction leash pairs 8, substrate tether atoms 80)
+  -> converged (uma): E=-1289.9207713197575, fmax=0.0016818196745589375, steps=185, 19 s
+
+=== SrTiO3_f001_CrOx-on-Rh (152 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 3.32 A along z
+  -> converged (uma): E=-1136.6688290317934, fmax=0.0018932889215648174, steps=290, 28 s
+
+=== SrTiO3_f001_Cr2O3-on-Rh (146 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 3.40 A along z
+  -> converged (uma): E=-1107.9462070286274, fmax=0.0019159941002726555, steps=230, 21 s
+
+=== SrTiO3_f001_Rh-on-Cr2O3 (186 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 2.61 A along z
+  -> converged (uma): E=-1406.3953863641818, fmax=0.0019925578963011503, steps=377, 45 s
+
+=== SrTiO3_f001_CrOx-on-Au (152 atoms, junction leash pairs 16, substrate tether atoms 80)
+W1201 13:17:05.976000 75128 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Warp 1.18.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.3
+   Devices:
+     "cpu"      : "AMD64 Family 26 Model 8 Stepping 1, AuthenticAMD"
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (32 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\DCE_M\AppData\Local\NVIDIA\warp\Cache\1.18.0
+  [WARNING] free atom moved 2.52 A along z
+  -> converged (uma): E=-1085.5484948316375, fmax=0.0018258579075336456, steps=506, 20 s
+
+=== SrTiO3_f001_Cr2O3-on-Au (146 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1055.6988570898534, fmax=0.0018441276624798775, steps=282, 28 s
+
+=== SrTiO3_f001_Au-on-Cr2O3 (186 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 2.61 A along z
+  -> converged (uma): E=-1337.6303756991292, fmax=0.0018712369492277503, steps=729, 87 s
+
+=== SrTiO3_f001_CrOx-on-Ag (152 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1078.4130840182522, fmax=0.0019831054378300905, steps=426, 40 s
+
+=== SrTiO3_f001_Cr2O3-on-Ag (146 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1048.4638653306795, fmax=0.00196468411013484, steps=335, 30 s
+
+=== SrTiO3_f001_Ag-on-Cr2O3 (186 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 2.79 A along z
+  -> converged (uma): E=-1335.7477392420715, fmax=0.001963410759344697, steps=652, 79 s
+
+Manifest: C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\SrTiO3\loaded\manifest.csv
+##### exit 0

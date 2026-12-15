@@ -1,0 +1,119 @@
+
+##### 2026-12-03 16:50:21 C:\Users\DCE_M\anaconda3\envs\uma_env\python.exe C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\02b_relax_loaded.py --substrates KTaO3
+
+=== KTaO3_f001_None (135 atoms, junction leash pairs 0, substrate tether atoms 90)
+W1203 16:50:26.630000 72280 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Warp 1.18.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.3
+   Devices:
+     "cpu"      : "AMD64 Family 26 Model 8 Stepping 1, AuthenticAMD"
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (32 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\DCE_M\AppData\Local\NVIDIA\warp\Cache\1.18.0
+  -> converged (uma): E=-1089.0387102540326, fmax=0.0005444263806566596, steps=0, 13 s
+
+=== KTaO3_f001_Fe (160 atoms, junction leash pairs 25, substrate tether atoms 90)
+  -> converged (uma): E=-1181.078910164977, fmax=0.0019144938560202718, steps=117, 14 s
+
+=== KTaO3_f001_Co (160 atoms, junction leash pairs 25, substrate tether atoms 90)
+  -> converged (uma): E=-1174.627817759725, fmax=0.001639993628486991, steps=130, 16 s
+
+=== KTaO3_f001_Ni (160 atoms, junction leash pairs 25, substrate tether atoms 90)
+  -> converged (uma): E=-1108.2462809824165, fmax=0.0017865278059616685, steps=129, 15 s
+
+=== KTaO3_f001_Cu (160 atoms, junction leash pairs 25, substrate tether atoms 90)
+  -> converged (uma): E=-1159.2450398837673, fmax=0.001956517342478037, steps=115, 14 s
+
+=== KTaO3_f001_Ru (160 atoms, junction leash pairs 25, substrate tether atoms 90)
+  -> converged (uma): E=-1266.5781755593457, fmax=0.0015470555517822504, steps=201, 25 s
+
+=== KTaO3_f001_Rh (151 atoms, junction leash pairs 16, substrate tether atoms 90)
+  -> converged (uma): E=-1171.836286211885, fmax=0.001753062242642045, steps=189, 21 s
+
+=== KTaO3_f001_Pd (151 atoms, junction leash pairs 16, substrate tether atoms 90)
+  -> converged (uma): E=-1148.7998344867633, fmax=0.0018349275924265385, steps=191, 22 s
+
+=== KTaO3_f001_Ag (151 atoms, junction leash pairs 16, substrate tether atoms 90)
+  -> converged (uma): E=-1119.121501761525, fmax=0.0018358745146542788, steps=293, 33 s
+
+=== KTaO3_f001_Os (151 atoms, junction leash pairs 16, substrate tether atoms 90)
+  -> converged (uma): E=-1220.5348989561132, fmax=0.0016184638952836394, steps=253, 30 s
+
+=== KTaO3_f001_Ir (151 atoms, junction leash pairs 16, substrate tether atoms 90)
+  -> converged (uma): E=-1192.02569469239, fmax=0.001959406305104494, steps=217, 25 s
+
+=== KTaO3_f001_Pt (151 atoms, junction leash pairs 16, substrate tether atoms 90)
+  -> converged (uma): E=-1161.8686399153064, fmax=0.001952229649759829, steps=302, 34 s
+
+=== KTaO3_f001_Au (151 atoms, junction leash pairs 16, substrate tether atoms 90)
+  -> converged (uma): E=-1125.5559297366995, fmax=0.0019410745007917285, steps=339, 38 s
+
+=== KTaO3_f001_CoOx (204 atoms, junction leash pairs 25, substrate tether atoms 90)
+  [WARNING] free atom moved 3.49 A along z
+  -> converged (uma): E=-1443.096453833152, fmax=0.001972395461052656, steps=735, 112 s
+
+=== KTaO3_f001_MnOx (175 atoms, junction leash pairs 16, substrate tether atoms 90)
+  [WARNING] free atom moved 3.75 A along z
+  -> converged (uma): E=-1371.229325851684, fmax=0.0017682361649349332, steps=1195, 153 s
+
+=== KTaO3_f001_FeOOH (235 atoms, junction leash pairs 25, substrate tether atoms 90)
+  [WARNING] free atom moved 5.82 A along z
+  [WARNING] atom within 2.65 A of the cell boundary
+  -> converged (uma): E=-1622.365328957973, fmax=0.0019234070787206292, steps=1028, 186 s
+
+=== KTaO3_f001_NiO (185 atoms, junction leash pairs 25, substrate tether atoms 90)
+  [WARNING] free atom moved 3.65 A along z
+  -> converged (uma): E=-1285.4685049708694, fmax=0.0019610258750617504, steps=315, 43 s
+
+=== KTaO3_f001_Cu2O (172 atoms, junction leash pairs 25, substrate tether atoms 90)
+  [WARNING] free atom moved 3.19 A along z
+  -> converged (uma): E=-1242.7362280359039, fmax=0.0017499240348115563, steps=299, 38 s
+
+=== KTaO3_f001_Cr2O3 (175 atoms, junction leash pairs 16, substrate tether atoms 90)
+  [WARNING] free atom moved 3.35 A along z
+  -> converged (uma): E=-1383.0679369186307, fmax=0.0019721700809895992, steps=2112, 270 s
+
+=== KTaO3_f001_IrOx (183 atoms, junction leash pairs 8, substrate tether atoms 90)
+  -> converged (uma): E=-1412.7259217355336, fmax=0.0019483823562040925, steps=235, 32 s
+
+=== KTaO3_f001_RuO2 (183 atoms, junction leash pairs 8, substrate tether atoms 90)
+  -> converged (uma): E=-1430.131847717867, fmax=0.0018787321168929338, steps=307, 42 s
+
+=== KTaO3_f001_CrOx-on-Rh (167 atoms, junction leash pairs 16, substrate tether atoms 90)
+  [WARNING] free atom moved 3.25 A along z
+  -> converged (uma): E=-1277.061979938653, fmax=0.0019408451626077294, steps=422, 52 s
+
+=== KTaO3_f001_Cr2O3-on-Rh (161 atoms, junction leash pairs 16, substrate tether atoms 90)
+  [WARNING] free atom moved 2.60 A along z
+  -> converged (uma): E=-1247.1007817910133, fmax=0.001997618470340967, steps=354, 41 s
+
+=== KTaO3_f001_Rh-on-Cr2O3 (201 atoms, junction leash pairs 16, substrate tether atoms 90)
+  [WARNING] free atom moved 3.06 A along z
+  -> converged (uma): E=-1546.292490056721, fmax=0.0019019003957509995, steps=402, 60 s
+
+=== KTaO3_f001_CrOx-on-Au (167 atoms, junction leash pairs 16, substrate tether atoms 90)
+  [WARNING] free atom moved 3.05 A along z
+  -> converged (uma): E=-1228.7664660620048, fmax=0.001704876427538693, steps=362, 47 s
+
+=== KTaO3_f001_Cr2O3-on-Au (161 atoms, junction leash pairs 16, substrate tether atoms 90)
+  [WARNING] free atom moved 2.63 A along z
+  -> converged (uma): E=-1198.835954258333, fmax=0.001943561714142561, steps=257, 25 s
+
+=== KTaO3_f001_Au-on-Cr2O3 (201 atoms, junction leash pairs 16, substrate tether atoms 90)
+  [WARNING] free atom moved 3.07 A along z
+  -> converged (uma): E=-1493.824993748327, fmax=0.0019007207592949271, steps=673, 83 s
+
+=== KTaO3_f001_CrOx-on-Ag (167 atoms, junction leash pairs 16, substrate tether atoms 90)
+  [WARNING] free atom moved 2.67 A along z
+  -> converged (uma): E=-1221.0036430320463, fmax=0.001999873435124755, steps=357, 36 s
+
+=== KTaO3_f001_Cr2O3-on-Ag (161 atoms, junction leash pairs 16, substrate tether atoms 90)
+  [WARNING] free atom moved 2.60 A along z
+  -> converged (uma): E=-1191.1638432357122, fmax=0.001834331196732819, steps=322, 31 s
+
+=== KTaO3_f001_Ag-on-Cr2O3 (201 atoms, junction leash pairs 16, substrate tether atoms 90)
+  [WARNING] free atom moved 3.35 A along z
+  -> converged (uma): E=-1487.5366074291842, fmax=0.0018496046541258693, steps=428, 54 s
+
+Manifest: C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\KTaO3\loaded\manifest.csv
+##### exit 0

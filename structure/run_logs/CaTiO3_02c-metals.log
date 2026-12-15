@@ -1,0 +1,184 @@
+
+##### 2026-12-02 10:32:24 C:\Users\DCE_M\anaconda3\envs\uma_env\python.exe C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\02c_equilibrate_oxides.py --substrates CaTiO3 --include-metals --cocatalysts Fe Co Ni Cu Ru Rh Pd Ag Os Ir Pt Au
+CaTiO3: 12 surface(s): CaTiO3_f001_Fe, CaTiO3_f001_Co, CaTiO3_f001_Ni, CaTiO3_f001_Cu, CaTiO3_f001_Ru, CaTiO3_f001_Rh, CaTiO3_f001_Pd, CaTiO3_f001_Ag, CaTiO3_f001_Os, CaTiO3_f001_Ir, CaTiO3_f001_Pt, CaTiO3_f001_Au
+
+=== CaTiO3_f001_Fe (136 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+W1202 10:32:28.547000 35580 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\02c_equilibrate_oxides.py:110: DeprecationWarning: Use thermalize_momenta
+  MaxwellBoltzmannDistribution(atoms, temperature_K=args.temperature,
+Warp 1.18.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.3
+   Devices:
+     "cpu"      : "AMD64 Family 26 Model 8 Stepping 1, AuthenticAMD"
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (32 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\DCE_M\AppData\Local\NVIDIA\warp\Cache\1.18.0
+  MD step 1000: T = 306 K
+  MD step 2000: T = 297 K
+  MD step 3000: T = 323 K
+  MD step 4000: T = 295 K
+  MD step 5000: T = 305 K
+  02b     converged   (uma) E=-1014.0331043652661
+  md1000  converged   (uma) E=-1014.0331333214408
+  md2000  converged   (uma) E=-1014.033131621665
+  md3000  converged   (uma) E=-1014.0331326615278
+  md4000  converged   (uma) E=-1014.0331411204106
+  md5000  converged   (uma) E=-1014.0331368809706
+  -> md4000: E = -1014.0331 eV (-0.0000 eV vs 02b relaxed), 346 s -> not adopted (03a / 03b keep the 02b structure)
+
+=== CaTiO3_f001_Co (136 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 306 K
+  MD step 2000: T = 289 K
+  MD step 3000: T = 317 K
+  MD step 4000: T = 321 K
+  MD step 5000: T = 317 K
+  02b     converged   (uma) E=-1006.5610183115907
+  md1000  converged   (uma) E=-1006.5609594993598
+  md2000  converged   (uma) E=-1006.5452508344059
+  md3000  converged   (uma) E=-1006.5609103858473
+  md4000  converged   (uma) E=-1006.5563569573353
+  md5000  converged   (uma) E=-1006.5609611491413
+  -> 02b: E = -1006.5610 eV (+0.0000 eV vs 02b relaxed), 346 s -> not adopted (03a / 03b keep the 02b structure)
+
+=== CaTiO3_f001_Ni (136 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 293 K
+  MD step 2000: T = 270 K
+  MD step 3000: T = 292 K
+  MD step 4000: T = 301 K
+  MD step 5000: T = 315 K
+  02b     converged   (uma) E=-961.4487342983682
+  md1000  converged   (uma) E=-963.5812370040254
+  md2000  converged   (uma) E=-963.632126341765
+  md3000  converged   (uma) E=-963.3068197733498
+  md4000  converged   (uma) E=-963.3068336915107
+  md5000  converged   (uma) E=-963.2699747004233
+  -> md2000: E = -963.6321 eV (-2.1834 eV vs 02b relaxed), 401 s
+
+=== CaTiO3_f001_Cu (136 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 270 K
+  MD step 2000: T = 286 K
+  MD step 3000: T = 284 K
+  MD step 4000: T = 300 K
+  MD step 5000: T = 298 K
+  02b     converged   (uma) E=-994.563844035178
+  md1000  converged   (uma) E=-994.5638524740635
+  md2000  converged   (uma) E=-994.5638686119318
+  md3000  converged   (uma) E=-994.5638781306744
+  md4000  converged   (uma) E=-994.5638004209395
+  md5000  converged   (uma) E=-994.5638468348086
+  -> md3000: E = -994.5639 eV (-0.0000 eV vs 02b relaxed), 352 s -> not adopted (03a / 03b keep the 02b structure)
+
+=== CaTiO3_f001_Ru (136 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 296 K
+  MD step 2000: T = 253 K
+  MD step 3000: T = 323 K
+  MD step 4000: T = 294 K
+  MD step 5000: T = 299 K
+  02b     converged   (uma) E=-1065.06097551214
+  md1000  converged   (uma) E=-1065.060923938953
+  md2000  converged   (uma) E=-1065.060984350973
+  md3000  converged   (uma) E=-1065.0609345975454
+  md4000  converged   (uma) E=-1065.0609549548562
+  md5000  converged   (uma) E=-1065.0609650335243
+  -> md2000: E = -1065.0610 eV (-0.0000 eV vs 02b relaxed), 338 s -> not adopted (03a / 03b keep the 02b structure)
+
+=== CaTiO3_f001_Rh (136 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 261 K
+  MD step 2000: T = 276 K
+  MD step 3000: T = 271 K
+  MD step 4000: T = 306 K
+  MD step 5000: T = 306 K
+  02b     converged   (uma) E=-1039.112824809427
+  md1000  converged   (uma) E=-1040.1357821262093
+  md2000  converged   (uma) E=-1040.3165934643175
+  md3000  converged   (uma) E=-1040.3165716172032
+  md4000  converged   (uma) E=-1040.316580308555
+  md5000  converged   (uma) E=-1040.316062162
+  -> md2000: E = -1040.3166 eV (-1.2038 eV vs 02b relaxed), 356 s
+
+=== CaTiO3_f001_Pd (136 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 256 K
+  MD step 2000: T = 287 K
+  MD step 3000: T = 288 K
+  MD step 4000: T = 260 K
+  MD step 5000: T = 310 K
+  02b     converged   (uma) E=-1017.244742465288
+  md1000  converged   (uma) E=-1017.2446909120973
+  md2000  converged   (uma) E=-1017.4651152550002
+  md3000  converged   (uma) E=-1017.465107915969
+  md4000  converged   (uma) E=-1017.4651171147536
+  md5000  converged   (uma) E=-1017.5352199544733
+  -> md5000: E = -1017.5352 eV (-0.2905 eV vs 02b relaxed), 336 s
+
+=== CaTiO3_f001_Ag (136 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 256 K
+  MD step 2000: T = 272 K
+  MD step 3000: T = 300 K
+  MD step 4000: T = 306 K
+  MD step 5000: T = 303 K
+  02b     converged   (uma) E=-984.6156496976316
+  md1000  converged   (uma) E=-984.615556309968
+  md2000  converged   (uma) E=-984.6155761473473
+  md3000  converged   (uma) E=-984.6169410870448
+  md4000  converged   (uma) E=-984.6155825265046
+  md5000  converged   (uma) E=-984.6155886856914
+  -> md3000: E = -984.6169 eV (-0.0013 eV vs 02b relaxed), 361 s -> not adopted (03a / 03b keep the 02b structure)
+
+=== CaTiO3_f001_Os (136 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 289 K
+  MD step 2000: T = 276 K
+  MD step 3000: T = 294 K
+  MD step 4000: T = 312 K
+  MD step 5000: T = 268 K
+  02b     converged   (uma) E=-1089.7563737185392
+  md1000  converged   (uma) E=-1089.7563681592737
+  md2000  converged   (uma) E=-1089.7563489818072
+  md3000  converged   (uma) E=-1089.7563796377578
+  md4000  converged   (uma) E=-1089.7563618401082
+  md5000  converged   (uma) E=-1089.7563789778446
+  -> md3000: E = -1089.7564 eV (-0.0000 eV vs 02b relaxed), 333 s -> not adopted (03a / 03b keep the 02b structure)
+
+=== CaTiO3_f001_Ir (136 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 256 K
+  MD step 2000: T = 272 K
+  MD step 3000: T = 274 K
+  MD step 4000: T = 274 K
+  MD step 5000: T = 314 K
+  02b     converged   (uma) E=-1060.79029331117
+  md1000  converged   (uma) E=-1060.7903124486425
+  md2000  converged   (uma) E=-1060.7903189477831
+  md3000  converged   (uma) E=-1060.7903343057546
+  md4000  converged   (uma) E=-1060.7903461641888
+  md5000  converged   (uma) E=-1060.7903250869726
+  -> md4000: E = -1060.7903 eV (-0.0001 eV vs 02b relaxed), 314 s -> not adopted (03a / 03b keep the 02b structure)
+
+=== CaTiO3_f001_Pt (136 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 269 K
+  MD step 2000: T = 266 K
+  MD step 3000: T = 284 K
+  MD step 4000: T = 291 K
+  MD step 5000: T = 315 K
+  02b     converged   (uma) E=-1029.1928660160368
+  md1000  converged   (uma) E=-1030.1971082000073
+  md2000  converged   (uma) E=-1030.197113959246
+  md3000  converged   (uma) E=-1030.1940782002569
+  md4000  converged   (uma) E=-1030.1971011409391
+  md5000  converged   (uma) E=-1030.1971154190533
+  -> md5000: E = -1030.1971 eV (-1.0042 eV vs 02b relaxed), 306 s
+
+=== CaTiO3_f001_Au (136 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 244 K
+  MD step 2000: T = 249 K
+  MD step 3000: T = 313 K
+  MD step 4000: T = 277 K
+  MD step 5000: T = 305 K
+  02b     converged   (uma) E=-992.2098958158664
+  md1000  converged   (uma) E=-992.2097177593865
+  md2000  converged   (uma) E=-992.2097815509605
+  md3000  converged   (uma) E=-992.2098168462974
+  md4000  converged   (uma) E=-992.2098699792797
+  md5000  converged   (uma) E=-992.2099276916553
+  -> md5000: E = -992.2099 eV (-0.0000 eV vs 02b relaxed), 354 s -> not adopted (03a / 03b keep the 02b structure)
+
+Manifest: C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\CaTiO3\loaded_md\manifest.csv
+##### exit 0

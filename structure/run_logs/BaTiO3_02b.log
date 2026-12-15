@@ -1,0 +1,114 @@
+
+##### 2026-12-03 00:45:44 C:\Users\DCE_M\anaconda3\envs\uma_env\python.exe C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\02b_relax_loaded.py --substrates BaTiO3
+
+=== BaTiO3_f001_None (120 atoms, junction leash pairs 0, substrate tether atoms 80)
+W1203 00:45:48.639000 73212 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Warp 1.18.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.3
+   Devices:
+     "cpu"      : "AMD64 Family 26 Model 8 Stepping 1, AuthenticAMD"
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (32 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\DCE_M\AppData\Local\NVIDIA\warp\Cache\1.18.0
+  -> converged (uma): E=-942.9154314284507, fmax=0.001617498928681016, steps=0, 11 s
+
+=== BaTiO3_f001_Fe (145 atoms, junction leash pairs 25, substrate tether atoms 80)
+  -> converged (uma): E=-1042.7334926477047, fmax=0.001953462604433298, steps=942, 90 s
+
+=== BaTiO3_f001_Co (145 atoms, junction leash pairs 25, substrate tether atoms 80)
+  -> converged (uma): E=-1036.131995215303, fmax=0.0017536605009809136, steps=164, 17 s
+
+=== BaTiO3_f001_Ni (145 atoms, junction leash pairs 25, substrate tether atoms 80)
+  -> converged (uma): E=-968.1038912223704, fmax=0.001754127093590796, steps=185, 17 s
+
+=== BaTiO3_f001_Cu (145 atoms, junction leash pairs 25, substrate tether atoms 80)
+  -> converged (uma): E=-1019.3839864504171, fmax=0.0018322303658351302, steps=298, 28 s
+
+=== BaTiO3_f001_Ru (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1054.7656083721197, fmax=0.0019593804609030485, steps=822, 74 s
+
+=== BaTiO3_f001_Rh (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1030.3503854963, fmax=0.0014205831103026867, steps=904, 83 s
+
+=== BaTiO3_f001_Pd (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1005.912638938639, fmax=0.0014139274135231972, steps=146, 13 s
+
+=== BaTiO3_f001_Ag (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-974.9086259450049, fmax=0.0017424924299120903, steps=122, 11 s
+
+=== BaTiO3_f001_Os (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1083.0235724340469, fmax=0.0019257892854511738, steps=130, 12 s
+
+=== BaTiO3_f001_Ir (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1051.0976763554681, fmax=0.0016380916349589825, steps=158, 15 s
+
+=== BaTiO3_f001_Pt (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1019.9547631210028, fmax=0.0017900745151564479, steps=215, 18 s
+
+=== BaTiO3_f001_Au (136 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-981.3404418152256, fmax=0.0019369474612176418, steps=131, 12 s
+
+=== BaTiO3_f001_CoOx (189 atoms, junction leash pairs 25, substrate tether atoms 80)
+  [WARNING] free atom moved 13.60 A along z
+  [WARNING] atom within -5.12 A of the cell boundary
+  -> converged (uma): E=-1310.7485527350161, fmax=0.0018873789813369513, steps=1628, 206 s
+
+=== BaTiO3_f001_MnOx (160 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 2.39 A along z
+  -> converged (uma): E=-1216.2776045350006, fmax=0.0015613806899636984, steps=125, 13 s
+
+=== BaTiO3_f001_FeOOH (184 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1315.8405981184726, fmax=0.001860210788436234, steps=341, 43 s
+
+=== BaTiO3_f001_NiO (170 atoms, junction leash pairs 25, substrate tether atoms 80)
+  [WARNING] free atom moved 2.79 A along z
+  -> converged (uma): E=-1138.7748014709043, fmax=0.0018497554119676352, steps=325, 36 s
+
+=== BaTiO3_f001_Cu2O (144 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1041.413758325323, fmax=0.0018406608141958714, steps=135, 13 s
+
+=== BaTiO3_f001_Cr2O3 (160 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 2.57 A along z
+  -> converged (uma): E=-1239.9735819503662, fmax=0.0017805234529078007, steps=190, 20 s
+
+=== BaTiO3_f001_IrOx (168 atoms, junction leash pairs 8, substrate tether atoms 80)
+  -> converged (uma): E=-1270.09237410162, fmax=0.0016175896162167192, steps=199, 21 s
+
+=== BaTiO3_f001_RuO2 (168 atoms, junction leash pairs 8, substrate tether atoms 80)
+  -> converged (uma): E=-1289.4167260732156, fmax=0.0018406264716759324, steps=153, 17 s
+
+=== BaTiO3_f001_CrOx-on-Rh (152 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 3.45 A along z
+  -> converged (uma): E=-1135.7578915364502, fmax=0.0017182636074721813, steps=369, 36 s
+
+=== BaTiO3_f001_Cr2O3-on-Rh (146 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 3.43 A along z
+  -> converged (uma): E=-1107.198487770363, fmax=0.001727973809465766, steps=476, 46 s
+
+=== BaTiO3_f001_Rh-on-Cr2O3 (186 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 3.88 A along z
+  -> converged (uma): E=-1413.1967926542304, fmax=0.001897331909276545, steps=1791, 221 s
+
+=== BaTiO3_f001_CrOx-on-Au (152 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 2.51 A along z
+  -> converged (uma): E=-1086.0747333065917, fmax=0.0016854206332936883, steps=343, 34 s
+
+=== BaTiO3_f001_Cr2O3-on-Au (146 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1056.1514808789893, fmax=0.001982040936127305, steps=277, 27 s
+
+=== BaTiO3_f001_Au-on-Cr2O3 (186 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 2.76 A along z
+  -> converged (uma): E=-1349.564629297349, fmax=0.0016353660030290484, steps=442, 55 s
+
+=== BaTiO3_f001_CrOx-on-Ag (152 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1077.388431236705, fmax=0.0018470233771950006, steps=378, 37 s
+
+=== BaTiO3_f001_Cr2O3-on-Ag (146 atoms, junction leash pairs 16, substrate tether atoms 80)
+  -> converged (uma): E=-1047.644827353309, fmax=0.00180241244379431, steps=329, 32 s
+
+=== BaTiO3_f001_Ag-on-Cr2O3 (186 atoms, junction leash pairs 16, substrate tether atoms 80)
+  [WARNING] free atom moved 2.61 A along z
+  -> converged (uma): E=-1342.5005169307467, fmax=0.001992851495742798, steps=708, 86 s
+
+Manifest: C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\BaTiO3\loaded\manifest.csv
+##### exit 0

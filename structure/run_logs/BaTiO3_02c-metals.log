@@ -1,0 +1,184 @@
+
+##### 2026-12-03 03:08:18 C:\Users\DCE_M\anaconda3\envs\uma_env\python.exe C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\02c_equilibrate_oxides.py --substrates BaTiO3 --include-metals --cocatalysts Fe Co Ni Cu Ru Rh Pd Ag Os Ir Pt Au
+BaTiO3: 12 surface(s): BaTiO3_f001_Fe, BaTiO3_f001_Co, BaTiO3_f001_Ni, BaTiO3_f001_Cu, BaTiO3_f001_Ru, BaTiO3_f001_Rh, BaTiO3_f001_Pd, BaTiO3_f001_Ag, BaTiO3_f001_Os, BaTiO3_f001_Ir, BaTiO3_f001_Pt, BaTiO3_f001_Au
+
+=== BaTiO3_f001_Fe (145 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+W1203 03:08:23.291000 11504 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\02c_equilibrate_oxides.py:110: DeprecationWarning: Use thermalize_momenta
+  MaxwellBoltzmannDistribution(atoms, temperature_K=args.temperature,
+Warp 1.18.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.3
+   Devices:
+     "cpu"      : "AMD64 Family 26 Model 8 Stepping 1, AuthenticAMD"
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (32 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\DCE_M\AppData\Local\NVIDIA\warp\Cache\1.18.0
+  MD step 1000: T = 298 K
+  MD step 2000: T = 283 K
+  MD step 3000: T = 334 K
+  MD step 4000: T = 373 K
+  MD step 5000: T = 363 K
+  02b     converged   (uma) E=-1042.733496362214
+  md1000  converged   (uma) E=-1043.2922967021163
+  md2000  converged   (uma) E=-1043.3809979925613
+  md3000  converged   (uma) E=-1043.5011300286417
+  md4000  converged   (uma) E=-1043.5910470034999
+  md5000  converged   (uma) E=-1043.592225557818
+  -> md5000: E = -1043.5922 eV (-0.8587 eV vs 02b relaxed), 356 s
+
+=== BaTiO3_f001_Co (145 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 314 K
+  MD step 2000: T = 298 K
+  MD step 3000: T = 336 K
+  MD step 4000: T = 319 K
+  MD step 5000: T = 291 K
+  02b     converged   (uma) E=-1036.1319993347583
+  md1000  converged   (uma) E=-1036.0856568963936
+  md2000  converged   (uma) E=-1036.471745615751
+  md3000  converged   (uma) E=-1036.677637518326
+  md4000  converged   (uma) E=-1036.6776189807747
+  md5000  converged   (uma) E=-1036.5663013053554
+  -> md3000: E = -1036.6776 eV (-0.5456 eV vs 02b relaxed), 350 s
+
+=== BaTiO3_f001_Ni (145 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 312 K
+  MD step 2000: T = 284 K
+  MD step 3000: T = 332 K
+  MD step 4000: T = 325 K
+  MD step 5000: T = 323 K
+  02b     converged   (uma) E=-968.1038927621672
+  md1000  converged   (uma) E=-968.3935414008403
+  md2000  converged   (uma) E=-968.2724886513824
+  md3000  converged   (uma) E=-968.2793443857697
+  md4000  converged   (uma) E=-968.9653456479834
+  md5000  converged   (uma) E=-969.0117955321555
+  -> md5000: E = -969.0118 eV (-0.9079 eV vs 02b relaxed), 358 s
+
+=== BaTiO3_f001_Cu (145 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 299 K
+  MD step 2000: T = 294 K
+  MD step 3000: T = 321 K
+  MD step 4000: T = 348 K
+  MD step 5000: T = 289 K
+  02b     converged   (uma) E=-1019.3839890700714
+  md1000  converged   (uma) E=-1019.429306783798
+  md2000  converged   (uma) E=-1019.429301184538
+  md3000  converged   (uma) E=-1019.4293222217591
+  md4000  converged   (uma) E=-1019.4193708962855
+  md5000  converged   (uma) E=-1019.4293409992787
+  -> md5000: E = -1019.4293 eV (-0.0454 eV vs 02b relaxed), 328 s -> not adopted (03a / 03b keep the 02b structure)
+
+=== BaTiO3_f001_Ru (136 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 275 K
+  MD step 2000: T = 280 K
+  MD step 3000: T = 284 K
+  MD step 4000: T = 312 K
+  MD step 5000: T = 275 K
+  02b     converged   (uma) E=-1054.7656097719346
+  md1000  converged   (uma) E=-1054.7656204305265
+  md2000  converged   (uma) E=-1054.867192588286
+  md3000  converged   (uma) E=-1054.8672020370377
+  md4000  converged   (uma) E=-1054.8128368584416
+  md5000  converged   (uma) E=-1054.86717333083
+  -> md3000: E = -1054.8672 eV (-0.1016 eV vs 02b relaxed), 315 s
+
+=== BaTiO3_f001_Rh (136 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 272 K
+  MD step 2000: T = 283 K
+  MD step 3000: T = 288 K
+  MD step 4000: T = 314 K
+  MD step 5000: T = 299 K
+  02b     converged   (uma) E=-1030.350398159627
+  md1000  converged   (uma) E=-1031.4027388149987
+  md2000  converged   (uma) E=-1031.402742839467
+  md3000  converged   (uma) E=-1031.3351827638592
+  md4000  converged   (uma) E=-1031.3351739150278
+  md5000  converged   (uma) E=-1031.508780832309
+  -> md5000: E = -1031.5088 eV (-1.1584 eV vs 02b relaxed), 345 s
+
+=== BaTiO3_f001_Pd (136 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 297 K
+  MD step 2000: T = 301 K
+  MD step 3000: T = 301 K
+  MD step 4000: T = 309 K
+  MD step 5000: T = 296 K
+  02b     converged   (uma) E=-1005.9126370188926
+  md1000  converged   (uma) E=-1008.7844780211734
+  md2000  converged   (uma) E=-1009.1380440366385
+  md3000  converged   (uma) E=-1009.1378873173408
+  md4000  converged   (uma) E=-1009.1378352442191
+  md5000  converged   (uma) E=-1009.1378023885592
+  -> md2000: E = -1009.1380 eV (-3.2254 eV vs 02b relaxed), 419 s
+
+=== BaTiO3_f001_Ag (136 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 270 K
+  MD step 2000: T = 278 K
+  MD step 3000: T = 302 K
+  MD step 4000: T = 280 K
+  MD step 5000: T = 298 K
+  02b     converged   (uma) E=-974.9086155863739
+  md1000  converged   (uma) E=-976.1673240364555
+  md2000  converged   (uma) E=-976.1673481132751
+  md3000  converged   (uma) E=-976.1673877480398
+  md4000  converged   (uma) E=-976.1673211568366
+  md5000  converged   (uma) E=-976.1673460735445
+  -> md3000: E = -976.1674 eV (-1.2588 eV vs 02b relaxed), 333 s
+
+=== BaTiO3_f001_Os (136 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 259 K
+  MD step 2000: T = 279 K
+  MD step 3000: T = 295 K
+  MD step 4000: T = 316 K
+  MD step 5000: T = 265 K
+  02b     converged   (uma) E=-1083.0235716541501
+  md1000  converged   (uma) E=-1083.0236350057814
+  md2000  converged   (uma) E=-1083.0236150984108
+  md3000  converged   (uma) E=-1083.023619377846
+  md4000  converged   (uma) E=-1083.023610439026
+  md5000  converged   (uma) E=-1083.0235852423546
+  -> md1000: E = -1083.0236 eV (-0.0001 eV vs 02b relaxed), 314 s -> not adopted (03a / 03b keep the 02b structure)
+
+=== BaTiO3_f001_Ir (136 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 263 K
+  MD step 2000: T = 260 K
+  MD step 3000: T = 279 K
+  MD step 4000: T = 307 K
+  MD step 5000: T = 281 K
+  02b     converged   (uma) E=-1051.0976871540418
+  md1000  converged   (uma) E=-1051.0976532585191
+  md2000  converged   (uma) E=-1051.0976732758756
+  md3000  converged   (uma) E=-1050.9447199403462
+  md4000  converged   (uma) E=-1051.0032244721515
+  md5000  converged   (uma) E=-1051.0976545383505
+  -> 02b: E = -1051.0977 eV (+0.0000 eV vs 02b relaxed), 319 s -> not adopted (03a / 03b keep the 02b structure)
+
+=== BaTiO3_f001_Pt (136 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 271 K
+  MD step 2000: T = 294 K
+  MD step 3000: T = 268 K
+  MD step 4000: T = 305 K
+  MD step 5000: T = 279 K
+  02b     converged   (uma) E=-1019.9547646208042
+  md1000  converged   (uma) E=-1021.6920956219266
+  md2000  converged   (uma) E=-1021.692174841462
+  md3000  converged   (uma) E=-1021.6919197851543
+  md4000  converged   (uma) E=-1021.6921578337091
+  md5000  converged   (uma) E=-1021.6921106999353
+  -> md2000: E = -1021.6922 eV (-1.7374 eV vs 02b relaxed), 326 s
+
+=== BaTiO3_f001_Au (136 atoms): MD 298 K, 5000 x 1.0 fs, 5 snapshots
+  MD step 1000: T = 275 K
+  MD step 2000: T = 280 K
+  MD step 3000: T = 305 K
+  MD step 4000: T = 302 K
+  MD step 5000: T = 268 K
+  02b     converged   (uma) E=-981.3404498141692
+  md1000  converged   (uma) E=-983.5537825825256
+  md2000  converged   (uma) E=-983.8324798478277
+  md3000  converged   (uma) E=-983.8324648098148
+  md4000  converged   (uma) E=-983.8325482987859
+  md5000  converged   (uma) E=-983.8325151431661
+  -> md4000: E = -983.8325 eV (-2.4921 eV vs 02b relaxed), 342 s
+
+Manifest: C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\BaTiO3\loaded_md\manifest.csv
+##### exit 0

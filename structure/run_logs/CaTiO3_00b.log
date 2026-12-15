@@ -1,0 +1,17 @@
+
+##### 2026-12-02 08:05:22 C:\Users\DCE_M\anaconda3\envs\uma_env\python.exe C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\00b_relax_bulk.py --substrates CaTiO3
+
+=== CaTiO3 (Ca4O12Ti4, 4 f.u.), task oc22: MP lengths [5.372, 5.4628, 7.6364] A
+W1202 08:05:27.202000 72372 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Warp 1.18.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.3
+   Devices:
+     "cpu"      : "AMD64 Family 26 Model 8 Stepping 1, AuthenticAMD"
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (32 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     \\?\C:\Users\DCE_M\AppData\Local\NVIDIA\warp\Cache\1.18.0
+  -> converged (uma): lengths [5.4082, 5.509, 7.7006] A, volume +2.38% vs MP
+
+CaTiO3: comparison -> C:\Users\DCE_M\Photocatalyst Research8\make_Eads_DB\structure\CaTiO3\bulk\compare_tasks.csv
+  oc22  a b c = 5.4082 5.5090 7.7006 A (+2.38% volume vs MP mp-4019)
+##### exit 0
