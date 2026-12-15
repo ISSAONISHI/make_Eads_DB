@@ -3,6 +3,7 @@
 # （診断用。05_adsorption_energy.py の結果と DB は変えない）
 # 使い方（uma_env）: python tools\compare_tasks.py
 #                    python tools\compare_tasks.py --summary-only
+#                    python tools\compare_tasks.py --skip NaTaO3_f001_Cr2O3-on-Au:OOH
 
 import argparse
 import os
@@ -165,6 +166,9 @@ def run_surface(substrate, surface, best, task, calcs, args):
           f"({st.get('relax_route')}) steps={st.get('steps')}", flush=True)
     for r in rows:
         ads, site = r["adsorbate"], r["best_site"]
+        if f"{surface}:{ads}" in args.skip:
+            print(f"  {ads:5s} {site:16s} [skip] --skip で指定", flush=True)
+            continue
         sc = read_json(os.path.join(step_dir(substrate, "ads_initial"),
                                     surface, ads, f"{site}.json"))
         st = compute(
@@ -202,6 +206,8 @@ def summary_rows(substrate, chosen, best, task):
             if not os.path.isfile(os.path.join(work, "status.json")):
                 continue
             st = read_json(os.path.join(work, "status.json"))
+            if st.get("status") not in ("converged", "unconverged"):
+                st = {"status": st.get("status")}
             sp = read_json(os.path.join(work, "single_point.json"))
             e22 = float(r["e_ads_eV"])
             row = {"substrate": substrate, "kind": kind, "surface": surface,
@@ -309,6 +315,8 @@ def main():
     p.add_argument("--device", default="cuda", help="計算に使う装置（cuda または cpu）")
     p.add_argument("--fmax", type=float, default=UMA_FMAX, help="緩和を終える力のしきい値 [eV/A]")
     p.add_argument("--max-steps", type=int, default=MAX_STEPS, help="緩和の最大ステップ数")
+    p.add_argument("--skip", nargs="+", default=[], metavar="SURFACE:ADSORBATE",
+                   help="計算しない構造（例: NaTaO3_f001_Cr2O3-on-Au:OOH）。時間のかかる構造を飛ばすときに使う")
     p.add_argument("--redo", action="store_true", help="計算済みの構造もやり直す")
     p.add_argument("--summary-only", action="store_true", help="計算をせず、まとめの作成と表示だけを行う")
     args = p.parse_args()
