@@ -26,6 +26,11 @@ BARE = "Bare surface"
 BARE_COLOR = "#8a8a8a"
 SHARE = [("Cocatalyst", "#257de0"), ("Combination", "#b5b5b5"),
          ("Photocatalyst", "#f47230")]
+# 拘束を外した OOH の行き先（06_features.py の OOH_class）: 値 -> (凡例の文字, 色)
+OOH_CLASSES = {"kept": ("O\u2013O bond kept", "#257de0"),
+               "split": ("O\u2013O bond broken", "#f47230"),
+               "h_transfer": ("H transferred", "#17b08a"),
+               "depends": ("Depends on the release", "#8a8a8a")}
 OOH_OH_OFFSET = 3.2     # E_OOH = E_OH + 3.2 の関係（universal scaling）の定数 [eV]
 SEQ = LinearSegmentedColormap.from_list(
     "seq_blue", ["#cce3fd", "#6aabf1", "#257de0", "#0e3d7e"])
@@ -73,6 +78,30 @@ def load(path):
             collapsed[(r["substrate"], r["cocatalyst"])] = \
                 r["layer_collapsed"] == "True"
     return subs, cocs, e, src, collapsed
+
+
+def load_ooh_class(descriptor, release):
+    """
+    拘束を外した OOH の行き先を読み込む
+
+    特徴量の DB（06_features.py が作る。列 OOH_class）を優先し、その列が無ければ
+    tools/release_adsorbate.py が作る db/ooh_release.csv（列 ooh_class。h_transfer の区別は無い）を使う
+
+    Returns
+    -------
+    ooh_class : dict
+        {(光触媒, 助触媒): "kept" / "split" / "h_transfer" / "depends"}（どちらのファイルも無ければ空）
+    """
+    for path, column in ((descriptor, "OOH_class"), (release, "ooh_class")):
+        if not os.path.isfile(path):
+            continue
+        with open(path, newline="", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+        out = {(r["substrate"], r["cocatalyst"]): r[column] for r in rows
+               if r.get(column)}
+        if out:
+            return out
+    return {}
 
 
 def clean_axes(ax):
@@ -379,6 +408,46 @@ def scaling(subs, cocs, e, out):
     print("保存:", out)
 
 
+def scaling_by_ooh_class(subs, cocs, e, ooh_class, out):
+    """
+    全表面について E_OOH を E_OH に対して描き、拘束を外した OOH の行き先で色を分ける
+    （overview_scaling_ooh_class.png）
+
+    破線は E_OOH = E_OH + 3.2 eV。O-O 結合が切れる表面の E_OOH は、拘束で O-O をつないだまま
+    緩和した構造の値なので、この関係から外れる
+    """
+    fig, ax = plt.subplots(figsize=(9.6, 7.6))
+    xs_all = []
+    print("  E_OOH - E_OH by the fate of OOH after the release:")
+    for key, (label, colour) in OOH_CLASSES.items():
+        pts = [(e[(s, c, "OH")], e[(s, c, "OOH")]) for s in subs
+               for c in cocs if ooh_class.get((s, c)) == key]
+        pts = [p for p in pts if not np.isnan(p[0]) and not np.isnan(p[1])]
+        if not pts:
+            continue
+        x, y = np.array(pts).T
+        ax.scatter(x, y, s=70, color=colour, edgecolor="white",
+                   linewidth=1.0, zorder=3, label=f"{label} ({len(x)})")
+        xs_all += list(x)
+        print(f"    {key:11s} n = {len(x):3d}, mean {np.mean(y - x):+.2f} "
+              f"+- {np.std(y - x):.2f} eV")
+    xs = np.array([min(xs_all), max(xs_all)])
+    ax.plot(xs, xs + OOH_OH_OFFSET, color=INK, lw=2.5, ls=(0, (5, 4)),
+            zorder=4, label=f"E$_{{\\mathrm{{OH}}}}$ + {OOH_OH_OFFSET}")
+    ax.set_xlabel(f"E$_{{\\mathrm{{ads}}}}$ of OH (eV)")
+    ax.set_ylabel(f"E$_{{\\mathrm{{ads}}}}$ of OOH (eV)")
+    ax.grid(True, color=GRID, linewidth=0.8)
+    ax.set_axisbelow(True)
+    clean_axes(ax)
+    ax.legend(frameon=False, loc="upper left", fontsize=CELL_FONT,
+              handlelength=1.4)
+    fig.tight_layout()
+    fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
+                pad_inches=0.1)
+    plt.close(fig)
+    print("保存:", out)
+
+
 def shares(subs, sel, e, a):
     """
     1つの吸着種の E_ads のばらつきを、助触媒・組み合わせ・光触媒に分ける
@@ -564,6 +633,10 @@ def main():
                                                 "adsorption_energy_db.csv"),
                    help="DB の CSV")
     p.add_argument("--out", default="figs", help="図を保存するフォルダ")
+    p.add_argument("--descriptor", default=os.path.join("db", "descriptor_db.csv"),
+                   help="特徴量の DB（OOH の行き先の列 OOH_class を読む）")
+    p.add_argument("--release", default=os.path.join("db", "ooh_release.csv"),
+                   help="tools/release_adsorbate.py の結果（特徴量の DB に OOH_class が無いときに使う）")
     p.add_argument("--vlim", type=float, default=3.0,
                    help="ヒートマップの色の範囲 [eV]")
     args = p.parse_args()
@@ -574,6 +647,13 @@ def main():
               os.path.join(args.out, "overview_mean_by_kind.png"),
               os.path.join(args.out, "overview_mean_eads.png"))
     scaling(subs, cocs, e, os.path.join(args.out, "overview_scaling.png"))
+    ooh_class = load_ooh_class(args.descriptor, args.release)
+    if ooh_class:
+        scaling_by_ooh_class(subs, cocs, e, ooh_class, os.path.join(
+            args.out, "overview_scaling_ooh_class.png"))
+    else:
+        print(f"[skip] overview_scaling_ooh_class.png: {args.descriptor} に "
+              f"OOH_class の列が無く、{args.release} もありません")
     variance_share(subs, cocs, e, os.path.join(
         args.out, "overview_variance_share.png"))
     pairwise_mae(subs, cocs, e,
