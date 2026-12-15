@@ -82,6 +82,13 @@ adsorption_energy_check_only = False
 adsorption_energy_only_retry = False
 # True: 吸着種の拘束を初期構造で満たせないサイト（吸着構造の leash_reachable が False）を計算しない
 adsorption_energy_skip_unreachable = False
+# 気相の参照分子のエネルギー [eV]。値を書いた分子はその値を使い、None の分子は UMA で計算した値を使う
+#   H2, H2O: OC22（oc22 のタスクの学習データ）と同じ計算条件の DFT（PBE）の値。
+#            Tran et al. (2023) ACS Catal. 13, 3066 の Supporting Information Table S9 の
+#            H: -3.386 eV = E(H2) / 2 と O: -7.459 eV = E(H2O) - E(H2) から求めた
+#            （oc22 は気相分子を学習していないので、UMA で計算すると H2 が 0.64 eV、H2O が 1.42 eV ずれる）
+#   CO2:     同じ表に値が無いので UMA の値を使う（DFT の値と比べて確かめられていない）
+gas_reference_energies = {'H2': -6.772, 'H2O': -14.231, 'CO2': None}
 # 吸着計算の途中でより安定な表面が見つかったときに、表面を差し替えて計算し直す回数の上限
 maximum_surface_update_loops = 3
 

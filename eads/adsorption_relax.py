@@ -155,6 +155,56 @@ def gas_references(calcs, force_threshold=UMA_FMAX, maximum_steps=MAX_STEPS,
     return energies
 
 
+def set_gas_references(fixed_energies=None):
+    """
+    吸着エネルギーの計算に使う気相の参照エネルギーを決めて保存する
+
+    値が指定された分子はその値（文献の DFT の値）を使い、指定の無い分子は UMA で計算した値
+    （structure/gas/<分子>/status.json）を使う。oc22 のタスクは気相分子を学習していないので、
+    UMA で計算した気相分子のエネルギーは DFT の値から大きくずれる（H2 で 0.64 eV、H2O で 1.42 eV）。
+    使う値は structure/gas/gas_references.json に、出どころは structure/gas/gas_reference_sources.json に保存する
+
+    Parameters
+    ----------
+    fixed_energies : dict or None
+        分子の名前（"CO2", "H2", "H2O"）-> エネルギー [eV]。値が None の分子と、書かれていない分子は UMA の値を使う
+
+    Returns
+    -------
+    energies : dict
+        分子の名前 -> 使うエネルギー [eV]
+    """
+    fixed_energies = fixed_energies or {}
+    unknown = set(fixed_energies) - set(GAS_REFERENCES)
+    if unknown:
+        sys.exit(f"気相の参照分子ではありません: {sorted(unknown)}"
+                 f"（指定できるのは {GAS_REFERENCES}）")
+    energies, sources = {}, {}
+    for name in GAS_REFERENCES:
+        path = os.path.join(paths.GAS_DIR, name, "status.json")
+        uma = read_json(path).get("energy_eV") if os.path.isfile(path) \
+            else None
+        fixed = fixed_energies.get(name)
+        if fixed is None and uma is None:
+            sys.exit(f"気相の参照分子 {name} のエネルギーがありません。"
+                     f"05_adsorption_energy.py で計算するか、settings.py の "
+                     f"gas_reference_energies に値を書いてください")
+        energies[name] = float(uma if fixed is None else fixed)
+        sources[name] = {"energy_eV": energies[name],
+                         "source": "uma" if fixed is None else "fixed",
+                         "uma_energy_eV": uma}
+        print(f"  気相 {name}: E = {energies[name]:.4f} eV "
+              + ("（UMA で計算した値）" if fixed is None else
+                 "（指定された値" + ("" if uma is None else
+                                 f"。UMA の値は {uma:.4f} eV") + "）"),
+              flush=True)
+    os.makedirs(paths.GAS_DIR, exist_ok=True)
+    write_json(os.path.join(paths.GAS_DIR, "gas_references.json"), energies)
+    write_json(os.path.join(paths.GAS_DIR, "gas_reference_sources.json"),
+               sources)
+    return energies
+
+
 def surface_constraints(surface_dir, no_junction_leash=False,
                         no_substrate_tether=False):
     """

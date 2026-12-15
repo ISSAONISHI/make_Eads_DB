@@ -2,7 +2,7 @@
 # 吸着構造を UMA で緩和して吸着エネルギーを計算し、データベース（db/adsorption_energy_db.csv）を出力する
 # 実行環境: uma_env
 
-from eads.adsorption_relax import gas_references, run_substrate
+from eads.adsorption_relax import gas_references, run_substrate, set_gas_references
 from eads.adsorption_sites import build_adsorption_structures
 from eads.calculators import Calculators
 from eads.cocatalyst_equilibrate import equilibrate_surfaces, md_state
@@ -12,7 +12,7 @@ from settings import (photocatalysts, adsorbates, surfaces, site_mode, site_type
                       md_temperature, md_time_step, md_number_of_steps, md_number_of_snapshots, md_friction,
                       md_random_seed, adsorption_energy_stale_only, adsorption_energy_summary_only,
                       adsorption_energy_check_only, adsorption_energy_only_retry,
-                      adsorption_energy_skip_unreachable, maximum_surface_update_loops)
+                      adsorption_energy_skip_unreachable, maximum_surface_update_loops, gas_reference_energies)
 
 calculators = None
 if not adsorption_energy_summary_only:
@@ -22,6 +22,9 @@ if not adsorption_energy_summary_only:
     # 気相の参照分子（CO2, H2, H2O）を緩和する（全光触媒で共通）
     gas_references(calculators, force_threshold=force_threshold, maximum_steps=maximum_relaxation_steps,
                    redo=redo_calculation, retry_unconverged=retry_unconverged, retry_failed=retry_failed)
+
+# 吸着エネルギーの計算に使う気相の参照エネルギーを決める（settings.py に値を書いた分子はその値、ほかは UMA の値）
+set_gas_references(gas_reference_energies)
 
 for photocatalyst in photocatalysts:
     # 清浄表面と吸着構造を緩和し、吸着エネルギーと最安定サイトをまとめる（candidates.csv, best_sites.csv）

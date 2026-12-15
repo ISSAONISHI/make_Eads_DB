@@ -37,6 +37,8 @@ FRAG_SCALE = 1.25    # 金属の層がつながっているとみなす距離 = 
 #   （layer_... の5列は吸着に使った表面について調べる。助触媒なしの表面は空欄）
 # across_vacuum: 吸着に使った表面で、z 方向の周期像の原子に 6 Å より近い原子（例 "O163 - image of Ba3 3.05 A"）。
 #   原子が真空を通り抜けてスラブの底面に付いている。その表面の吸着構造はすべて src が "reacted" になる。無ければ空欄
+# gas_reference: 吸着エネルギーの計算に使った気相の参照エネルギー [eV] と出どころ
+#   （"fixed": settings.py の gas_reference_energies に書いた値, "uma": UMA で計算した値）
 FIELDS = [
     "substrate", "facet", "termination", "bulk_mp_id", "bulk_task",
     "surface", "cocatalyst", "cocatalyst_type", "adsorbate", "reaction",
@@ -48,6 +50,7 @@ FIELDS = [
     "surface_disp_gt_0p5", "site_changed", "n_candidates", "n_converged",
     "n_reacted", "layer_crossings", "layer_n_oo_bonds", "layer_n_detached",
     "layer_collapsed", "layer_restrained", "across_vacuum",
+    "gas_reference",
 ]
 
 
@@ -111,6 +114,16 @@ def metal_layer_indices(sc):
     return None
 
 
+def gas_reference_text():
+    """気相の参照エネルギーと出どころを DB の gas_reference の列の文字列にする（記録が無ければ空文字）"""
+    path = os.path.join(paths.GAS_DIR, "gas_reference_sources.json")
+    if not os.path.isfile(path):
+        return ""
+    sources = read_json(path)
+    return "; ".join(f"{name} {v['energy_eV']:.4f} ({v['source']})"
+                     for name, v in sorted(sources.items()))
+
+
 def reacted_fallback(cands):
     """
     収束した候補がすべて反応していた表面 x 吸着種の値を選ぶ（src "reacted"）
@@ -166,6 +179,7 @@ def substrate_rows(sub):
         DB の行（一覧か best_sites.csv が無ければ空）
     """
     conf = cfg.get(sub)
+    gas_text = gas_reference_text()
     init_dir = step_dir(sub, "loaded_initial")
     ads_dir = step_dir(sub, "ads")
     mpath = os.path.join(init_dir, "manifest.csv")
@@ -240,6 +254,7 @@ def substrate_rows(sub):
                    "surface_source": ("loaded_md" if "/loaded_md/" in src_rel
                                       else "loaded" if src_rel else ""),
                    "model": UMA_MODEL, "task": UMA_TASK,
+                   "gas_reference": gas_text,
                    "site_mode": site_mode,
                    "layer_strain_max_pct": m.get("layer_strain_max_pct"),
                    "fragmented": frag, **integ}
