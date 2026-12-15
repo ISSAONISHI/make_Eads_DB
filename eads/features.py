@@ -23,7 +23,16 @@ FIELDS = (["substrate", "facet", "termination", "slab", "surface",
              "HER_absE", "dE_COOH_H", "dE_CO_H",
              "layer_collapsed", "layer_restrained"]
           + [f"{p}_{r}" for r in NEB_REACTIONS
-             for p in ("Ea", "Ea_rev", "dE", "neb")])
+             for p in ("Ea", "Ea_rev", "dE", "neb")]
+          + ["rxn_O_H_to_OH", "rxn_OH_H_to_H2O", "rxn_OOH_to_O_OH",
+             "rxn_COOH_to_CO_OH", "rxn_CO2_to_CO_O"]
+          + [f"{p}_{a}" for a in ADS
+             for p in ("site", "bond", "cn", "site_changed")]
+          + ["OOH_class", "layer_strain_max_pct", "fragmented",
+             "layer_crossings", "layer_n_oo_bonds", "layer_n_detached",
+             "surface_source", "surface_chosen", "surface_dE_vs_relaxed_eV"])
+# OOH の H と O が結合しているとみなす距離の上限 [Å]（1.2 x 共有結合半径の和）
+OH_BOND_LIMIT_ANG = 1.2 * (0.66 + 0.31)
 
 
 def barrier_descriptors(e, oer_total=OER_TOTAL_EV):
@@ -152,7 +161,139 @@ def neb_results(substrates):
     return out
 
 
-def build(db_rows, neb, oer_total=OER_TOTAL_EV):
+def reaction_energies(e):
+    """
+    吸着エネルギーから、表面での素反応の反応エネルギー [eV] を計算する
+
+    各吸着種が別々のスラブの最安定サイトにあるとした値（共吸着の相互作用は含まない）。
+    気相の参照エネルギーは式の中で打ち消し合う（左辺と右辺の参照が同じ）:
+        rxn_O_H_to_OH      O* + H* -> OH* + *       E_OH - E_O - E_H
+        rxn_OH_H_to_H2O    OH* + H* -> H2O(g) + 2*  -E_OH - E_H
+        rxn_OOH_to_O_OH    OOH* + * -> O* + OH*     E_O + E_OH - E_OOH
+        rxn_COOH_to_CO_OH  COOH* + * -> CO* + OH*   E_CO + E_OH - E_COOH
+        rxn_CO2_to_CO_O    CO2* + * -> CO* + O*     E_CO + E_O - E_CO2
+    負なら右向きに発熱。rxn_OOH_to_O_OH が大きく負の表面では、OOH は O と OH に分かれやすい
+
+    Parameters
+    ----------
+    e : dict
+        吸着種 -> 吸着エネルギー [eV]（無い吸着種は None）
+
+    Returns
+    -------
+    out : dict
+        計算できた反応エネルギー
+    """
+    def have(*names):
+        return all(e.get(n) is not None for n in names)
+
+    out = {}
+    if have("OH", "O", "H"):
+        out["rxn_O_H_to_OH"] = e["OH"] - e["O"] - e["H"]
+    if have("OH", "H"):
+        out["rxn_OH_H_to_H2O"] = -e["OH"] - e["H"]
+    if have("O", "OH", "OOH"):
+        out["rxn_OOH_to_O_OH"] = e["O"] + e["OH"] - e["OOH"]
+    if have("CO", "OH", "COOH"):
+        out["rxn_COOH_to_CO_OH"] = e["CO"] + e["OH"] - e["COOH"]
+    if have("CO", "O", "CO2"):
+        out["rxn_CO2_to_CO_O"] = e["CO"] + e["O"] - e["CO2"]
+    return out
+
+
+def structure_features(substrates):
+    """
+    計算済みの構造の記録から、表面ごとの特徴量を読み込む（新しい計算はしない）
+
+    読み込むもの（無いファイルは飛ばす）:
+        structure/<光触媒>/ads/best_sites.csv       最安定サイトの吸着の形
+        structure/<光触媒>/loaded_md/<表面>/status.json   吸着に使った表面の選ばれ方
+        structure/<光触媒>/ads_release/summary.csv  OOH の拘束を外して緩和した結果（tools/release_adsorbate.py）
+    1表面の内容:
+        site_<吸着種>          最安定サイトの種類（top / bridge / hollow）
+        bond_<吸着種>          緩和後に吸着種の結合原子と結合している表面の原子の元素と数（例 "Cr1Rh2"。結合が無ければ空）
+        cn_<吸着種>            その原子の数
+        site_changed_<吸着種>  吸着種が初期のサイトを離れたか
+        surface_chosen           吸着に使った表面の出どころ（02b: 緩和しただけ, md####: MD の途中の構造,
+                                 03b-stripped:...: 吸着の計算の途中で見つかった構造）
+        surface_dE_vs_relaxed_eV 吸着に使った表面と、緩和しただけの表面のエネルギーの差 [eV]
+                                 （大きく負なら、助触媒の層が緩和だけでは落ち着かず、大きく組み替わっている）
+        OOH_class   拘束を外した OOH の行き先:
+                    kept       O-O 結合も O-H 結合も保たれる
+                    h_transfer O-O 結合は保たれるが、H が吸着種から離れる（表面の O に移る）
+                    split      O-O 結合が切れる（O と OH に分かれる）
+                    depends    拘束の外し方によって結果が違う
+
+    Parameters
+    ----------
+    substrates : list of str
+        光触媒の名前
+
+    Returns
+    -------
+    out : dict
+        {(光触媒, 表面): 特徴量}
+    """
+    out = {}
+    for sub in substrates:
+        path = os.path.join(paths.STRUCTURE_DIR, sub, "ads", "best_sites.csv")
+        if os.path.isfile(path):
+            for r in read_rows(path):
+                f = out.setdefault((sub, r["surface"]), {})
+                a = r["adsorbate"]
+                count = {}
+                for item in r.get("final_site_atoms", "").split():
+                    element = item.split("@")[0]
+                    count[element] = count.get(element, 0) + 1
+                f.update({f"site_{a}": r.get("site_type", ""),
+                          f"bond_{a}": "".join(f"{k}{count[k]}"
+                                               for k in sorted(count)),
+                          f"cn_{a}": sum(count.values()),
+                          f"site_changed_{a}": r.get("site_changed", "")})
+        md_dir = os.path.join(paths.STRUCTURE_DIR, sub, "loaded_md")
+        if os.path.isdir(md_dir):
+            for name in sorted(os.listdir(md_dir)):
+                st_path = os.path.join(md_dir, name, "status.json")
+                if not os.path.isfile(st_path):
+                    continue
+                st = paths.read_json(st_path)
+                if st.get("status") != "converged":
+                    continue
+                f = out.setdefault((sub, name), {})
+                if st.get("adopt", True):
+                    f["surface_chosen"] = st.get("chosen", "")
+                    if st.get("dE_vs_02b_relaxed_eV") is not None:
+                        f["surface_dE_vs_relaxed_eV"] = \
+                            st["dE_vs_02b_relaxed_eV"]
+                else:
+                    f.update({"surface_chosen": "02b",
+                              "surface_dE_vs_relaxed_eV": 0.0})
+        path = os.path.join(paths.STRUCTURE_DIR, sub, "ads_release",
+                            "summary.csv")
+        if os.path.isfile(path):
+            runs = {}
+            for r in read_rows(path):
+                if r["adsorbate"] == "OOH" and r["status"] == "converged" \
+                        and r.get("oo_bonded_final") in ("True", "False"):
+                    runs.setdefault(r["surface"], []).append(r)
+            for surface, rs in runs.items():
+                if len(rs) < 2:
+                    continue
+                bonded = [r["oo_bonded_final"] == "True" for r in rs]
+                if not any(bonded):
+                    cls = "split"
+                elif not all(bonded):
+                    cls = "depends"
+                elif any(r.get("d_OH_final") and float(r["d_OH_final"])
+                         > OH_BOND_LIMIT_ANG for r in rs):
+                    cls = "h_transfer"
+                else:
+                    cls = "kept"
+                out.setdefault((sub, surface), {})["OOH_class"] = cls
+    return out
+
+
+def build(db_rows, neb, oer_total=OER_TOTAL_EV, structure=None):
     """
     表面（光触媒 x 助触媒）ごとに1行の表を作る
 
@@ -162,7 +303,10 @@ def build(db_rows, neb, oer_total=OER_TOTAL_EV):
         src_<吸着種> その値の出所（DB の src: own / filled:<金属> / reacted / missing）
         n_own, n_filled, n_reacted, n_missing   7つの src の内訳の数
         エネルギー障壁の記述子（barrier_descriptors を参照）
-        layer_collapsed, layer_restrained       DB の同じ名前の列
+        素反応の反応エネルギー（reaction_energies を参照）
+        吸着の形・吸着に使った表面・OOH の行き先（structure_features を参照）
+        layer_collapsed, layer_restrained, layer_strain_max_pct, fragmented, layer_crossings,
+        layer_n_oo_bonds, layer_n_detached, surface_source   DB の同じ名前の列
         NEB の結果（計算済みの反応のみ）。反応 R = OH_formation（O* + H* -> OH*）,
         H2O_formation（OH* + H* -> H2O*）, O2_dissociation（O2* -> 2 O*）ごとに
             Ea_<R>      正反応の障壁 [eV]（最も高いイメージ - 始状態）
@@ -178,12 +322,15 @@ def build(db_rows, neb, oer_total=OER_TOTAL_EV):
         neb_results の結果
     oer_total : float
         OER の4段階の合計 [eV]
+    structure : dict or None
+        structure_features の結果（None なら構造の特徴量の列は空）
 
     Returns
     -------
     rows : list of dict
         表面ごとの行（DB に現れる順）。計算できなかった列はキーが無い
     """
+    structure = structure or {}
     order, grouped = [], {}
     for r in db_rows:
         key = (r["substrate"], r["surface"])
@@ -201,7 +348,9 @@ def build(db_rows, neb, oer_total=OER_TOTAL_EV):
             else surface
         row = {k: first.get(k, "") for k in
                ("substrate", "facet", "termination", "surface", "cocatalyst",
-                "cocatalyst_type", "layer_collapsed", "layer_restrained")}
+                "cocatalyst_type", "layer_collapsed", "layer_restrained",
+                "layer_strain_max_pct", "fragmented", "layer_crossings",
+                "layer_n_oo_bonds", "layer_n_detached", "surface_source")}
         row["slab"] = slab
         e = {}
         for r in rs:
@@ -216,6 +365,8 @@ def build(db_rows, neb, oer_total=OER_TOTAL_EV):
         row["n_reacted"] = sum(s == "reacted" for s in srcs)
         row["n_missing"] = sum(s in ("missing", "") for s in srcs)
         row.update(barrier_descriptors(e, oer_total))
+        row.update(reaction_energies(e))
+        row.update(structure.get((first["substrate"], surface), {}))
         for reac in NEB_REACTIONS:
             n = neb.get((first["substrate"], surface, reac))
             if n:

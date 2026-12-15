@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 # 表面反応（O* + H* -> OH*, OH* + H* -> H2O*, O2* -> 2 O*）のエネルギー障壁を NEB 法と UMA で計算する
 # 実行環境: uma_env（両端の構造の緩和で MACE が必要になったときは、自動で mace_env が使われる）
+# 保留中: 始状態の選び方によって障壁が大きく変わることが分かり（eads/neb_reactions.py の SEPARATED_SELECTION の説明）、
+#         結果はまだ特徴量として採用していない
 
 from eads.calculators import Calculators
 from eads.neb_reactions import (check_neb_settings, loaded_surface, run_reaction, summarize_loaded_surfaces,

@@ -13,7 +13,8 @@ upload_results = True
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from eads.adsorption_relax import run_substrate, set_gas_references  # noqa: E402
 from eads.database import build_database  # noqa: E402
-from eads.features import build, neb_results, read_adsorption_energies, save_descriptor_db, substrates_in  # noqa: E402
+from eads.features import (build, neb_results, read_adsorption_energies, save_descriptor_db,  # noqa: E402
+                           structure_features, substrates_in)
 from settings import photocatalysts, adsorbates, surfaces, site_types, gas_reference_energies  # noqa: E402
 
 # 吸着エネルギーの計算に使う気相の参照エネルギーを決める（settings.py に値を書いた分子はその値、ほかは UMA の値）
@@ -29,7 +30,8 @@ build_database(photocatalysts)
 
 # 特徴量の DB（db/descriptor_db.csv）を作り直す
 adsorption_rows = read_adsorption_energies(photocatalysts)
-descriptor_rows = build(adsorption_rows, neb_results(substrates_in(adsorption_rows)))
+descriptor_rows = build(adsorption_rows, neb_results(substrates_in(adsorption_rows)),
+                        structure=structure_features(substrates_in(adsorption_rows)))
 save_descriptor_db(descriptor_rows)
 
 # 作り直した DB・集計・気相の参照エネルギーをリポジトリ（data-share ブランチ）に送る
