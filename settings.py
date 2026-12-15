@@ -83,12 +83,16 @@ adsorption_energy_only_retry = False
 # True: 吸着種の拘束を初期構造で満たせないサイト（吸着構造の leash_reachable が False）を計算しない
 adsorption_energy_skip_unreachable = False
 # 気相の参照分子のエネルギー [eV]。値を書いた分子はその値を使い、None の分子は UMA で計算した値を使う
+# （oc22 は気相分子を学習していないので、UMA で計算すると H2 が 0.64 eV、H2O が 1.42 eV、CO2 が 0.42 eV ずれる）
 #   H2, H2O: OC22（oc22 のタスクの学習データ）と同じ計算条件の DFT（PBE）の値。
 #            Tran et al. (2023) ACS Catal. 13, 3066 の Supporting Information Table S9 の
 #            H: -3.386 eV = E(H2) / 2 と O: -7.459 eV = E(H2O) - E(H2) から求めた
-#            （oc22 は気相分子を学習していないので、UMA で計算すると H2 が 0.64 eV、H2O が 1.42 eV ずれる）
-#   CO2:     同じ表に値が無いので UMA の値を使う（DFT の値と比べて確かめられていない）
-gas_reference_energies = {'H2': -6.772, 'H2O': -14.231, 'CO2': None}
+#   CO2:     同じ表に CO2 の値は無いので、表の C: -7.332 eV = E(CO) - E(O) と、PBE での水性ガスシフト反応
+#            CO + H2O -> CO2 + H2 の反応エネルギー -0.723 eV から求めた:
+#            E(CO2) = E(CO) + [E(H2O) - E(H2)] - 0.723 = -14.791 - 7.459 - 0.723
+#            反応エネルギーの出典: Kitchin, Modeling Materials Using Density Functional Theory の
+#            "Water gas shift example"（VASP, PBE, カットオフ 350 eV。OC22 は 500 eV なので、数十 meV の違いはありうる）
+gas_reference_energies = {'H2': -6.772, 'H2O': -14.231, 'CO2': -22.973}
 # 吸着計算の途中でより安定な表面が見つかったときに、表面を差し替えて計算し直す回数の上限
 maximum_surface_update_loops = 3
 
