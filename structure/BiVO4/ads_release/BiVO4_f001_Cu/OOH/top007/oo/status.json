@@ -1,0 +1,60 @@
+{
+  "name": "BiVO4_f001_Cu/OOH/top007/oo",
+  "variant": "oo",
+  "start": "BiVO4\\ads\\BiVO4_f001_Cu\\OOH\\top007\\final.traj",
+  "kept_leash_pairs": [
+    [
+      109,
+      112,
+      1.0,
+      2.0
+    ],
+    [
+      113,
+      114,
+      0.873,
+      1.067
+    ]
+  ],
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 0.3864624798297882,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 283,
+      "hessian_resets": 0,
+      "energy_eV": -714.6127128966981,
+      "fmax_eV_ang": 0.0019429388921707869,
+      "elapsed_s": 22.567983627319336,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 22.635984897613525,
+  "energy_eV": -714.6127128966981,
+  "fmax_eV_ang": 0.0019429388921707869,
+  "steps": 283,
+  "hessian_resets": 0,
+  "leash_strain_kept_final": 0.00428315327951978
+}

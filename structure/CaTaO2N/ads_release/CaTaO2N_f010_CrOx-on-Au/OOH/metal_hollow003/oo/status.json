@@ -1,0 +1,72 @@
+{
+  "name": "CaTaO2N_f010_CrOx-on-Au/OOH/metal_hollow003/oo",
+  "variant": "oo",
+  "start": "CaTaO2N\\ads\\CaTaO2N_f010_CrOx-on-Au\\OOH\\metal_hollow003\\final.traj",
+  "kept_leash_pairs": [
+    [
+      125,
+      152,
+      1.0,
+      2.0
+    ],
+    [
+      126,
+      152,
+      1.0,
+      2.0
+    ],
+    [
+      129,
+      152,
+      1.0,
+      2.0
+    ],
+    [
+      153,
+      154,
+      0.873,
+      1.067
+    ]
+  ],
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 3.908590316772461,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 509,
+      "hessian_resets": 0,
+      "energy_eV": -1196.2468203391861,
+      "fmax_eV_ang": 0.0018849051557481289,
+      "elapsed_s": 47.75369954109192,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 47.81370449066162,
+  "energy_eV": -1196.2468203391861,
+  "fmax_eV_ang": 0.0018849051557481289,
+  "steps": 509,
+  "hessian_resets": 0,
+  "leash_strain_kept_final": 0.079362916695354
+}

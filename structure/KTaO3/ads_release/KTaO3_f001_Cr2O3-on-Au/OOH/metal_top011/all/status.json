@@ -1,0 +1,47 @@
+{
+  "name": "KTaO3_f001_Cr2O3-on-Au/OOH/metal_top011/all",
+  "variant": "all",
+  "start": "KTaO3\\ads\\KTaO3_f001_Cr2O3-on-Au\\OOH\\metal_top011\\final.traj",
+  "kept_leash_pairs": [],
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 1.0315290689468384,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 257,
+      "hessian_resets": 0,
+      "energy_eV": -1213.6858298469524,
+      "fmax_eV_ang": 0.0019708031322807074,
+      "elapsed_s": 25.84783124923706,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 25.85182809829712,
+  "energy_eV": -1213.6858298469524,
+  "fmax_eV_ang": 0.0019708031322807074,
+  "steps": 257,
+  "hessian_resets": 0,
+  "leash_strain_kept_final": null
+}

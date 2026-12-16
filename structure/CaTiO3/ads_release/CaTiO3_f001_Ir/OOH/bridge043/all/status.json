@@ -1,0 +1,47 @@
+{
+  "name": "CaTiO3_f001_Ir/OOH/bridge043/all",
+  "variant": "all",
+  "start": "CaTiO3\\ads\\CaTiO3_f001_Ir\\OOH\\bridge043\\final.traj",
+  "kept_leash_pairs": [],
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 6.4795145988464355,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 95,
+      "hessian_resets": 0,
+      "energy_eV": -1078.5538315651104,
+      "fmax_eV_ang": 0.0018315225606784225,
+      "elapsed_s": 8.341375589370728,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 8.401370763778687,
+  "energy_eV": -1078.5538315651104,
+  "fmax_eV_ang": 0.0018315225606784225,
+  "steps": 95,
+  "hessian_resets": 0,
+  "leash_strain_kept_final": null
+}
