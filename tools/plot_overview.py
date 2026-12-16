@@ -448,6 +448,53 @@ def scaling_by_ooh_class(subs, cocs, e, ooh_class, out):
     print("保存:", out)
 
 
+def ooh_broken_by_cocatalyst(subs, cocs, ooh_class, out):
+    """
+    助触媒ごとに、拘束を外した OOH の O-O 結合が切れた光触媒の数を描く
+    （overview_ooh_broken_by_cocatalyst.png）
+
+    助触媒なしの表面も含める。棒の色は表面の種類
+    """
+    count = {c: sum(ooh_class.get((s, c)) == "split" for s in subs)
+             for c in cocs}
+    names = sorted(cocs, key=lambda c: (count[c], c))
+    colour = {c: KIND_COLOR.get(kind_of(c), BARE_COLOR) for c in names}
+    fig, ax = plt.subplots(figsize=(11.5, 0.5 * len(names) + 2.0))
+    y = np.arange(len(names))
+    ax.barh(y, [count[c] for c in names], height=0.66,
+            color=[colour[c] for c in names], edgecolor="white",
+            linewidth=1.5)
+    for yi, c in zip(y, names):
+        ax.text(count[c] + 0.12, yi, str(count[c]), va="center", ha="left",
+                fontsize=CELL_FONT, color=INK)
+    ax.set_yticks(y)
+    ax.set_yticklabels([BARE if c == "None" else sub(c) for c in names])
+    ax.set_ylim(-0.7, len(names) - 0.3)
+    ax.set_xlim(0, len(subs) + 0.9)
+    ax.set_xticks(range(0, len(subs) + 1, 3))
+    ax.set_xlabel(f"Photocatalysts on which the O\u2013O bond of OOH broke "
+                  f"(of {len(subs)})")
+    labels = KINDS + [BARE]
+    ax.legend([Rectangle((0, 0), 1, 1,
+                         color=KIND_COLOR.get(k, BARE_COLOR)) for k in labels],
+              labels, frameon=False, loc="lower right")
+    ax.xaxis.grid(True, color=GRID, linewidth=0.8)
+    ax.set_axisbelow(True)
+    ax.tick_params(axis="y", length=0)
+    clean_axes(ax)
+    fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
+                pad_inches=0.1)
+    plt.close(fig)
+    print("保存:", out)
+    print("  O-O bond of OOH broken after the release:")
+    for k in labels:
+        sel = [c for c in cocs if (kind_of(c) or BARE) == k]
+        n = sum(count[c] for c in sel)
+        print(f"    {k:12s} {n} of {len(sel) * len(subs)}")
+    print("    by cocatalyst: " + ", ".join(
+        f"{c} {count[c]}" for c in reversed(names)))
+
+
 def shares(subs, sel, e, a):
     """
     1つの吸着種の E_ads のばらつきを、助触媒・組み合わせ・光触媒に分ける
@@ -651,6 +698,8 @@ def main():
     if ooh_class:
         scaling_by_ooh_class(subs, cocs, e, ooh_class, os.path.join(
             args.out, "overview_scaling_ooh_class.png"))
+        ooh_broken_by_cocatalyst(subs, cocs, ooh_class, os.path.join(
+            args.out, "overview_ooh_broken_by_cocatalyst.png"))
     else:
         print(f"[skip] overview_scaling_ooh_class.png: {args.descriptor} に "
               f"OOH_class の列が無く、{args.release} もありません")
