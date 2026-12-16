@@ -3,6 +3,7 @@
 # 使い方: python tools\share.py --db
 #         python tools\share.py --summary NaTaO3
 #         python tools\share.py --structures NaTaO3 SrTiO3 --dry-run
+#         python tools\share.py --release all
 
 import argparse
 import glob
@@ -65,7 +66,7 @@ def git(args, cwd, check=True, capture=False):
 
 
 def collect(args):
-    """コマンドラインの指定（--bulk, --summary, --db, --structures, --paths）に当たるファイルの一覧を返す"""
+    """コマンドラインの指定（--bulk, --summary, --db, --structures, --release, --paths）に当たるファイルの一覧を返す"""
     pats = []
     subs = []
     for group in (args.bulk, args.summary):
@@ -86,6 +87,12 @@ def collect(args):
         pats += ["structure/run_logs/0*.log"]
     if args.db:
         pats += ["db/*.csv", "structure/run_logs/all_*.log"]
+    if args.release:
+        # tools/release_adsorbate.py の結果（<表面>/<吸着種>/<サイト>/<外し方>/ の緩和後の構造と status、集計）
+        for s in (cfg.ORDER if "all" in args.release else args.release):
+            pats += [f"structure/{s}/ads_release/summary.csv",
+                     f"structure/{s}/ads_release/*/*/*/*/final.cif",
+                     f"structure/{s}/ads_release/*/*/*/*/status.json"]
     files = []
     if args.structures:
         files += structure_files(cfg.ORDER if "all" in args.structures
@@ -116,6 +123,9 @@ def main():
                    help="manifest.csv, candidates.csv, best_sites.csv と実行ログ")
     p.add_argument("--db", action="store_true",
                    help="db/*.csv と structure/run_logs/all_*.log")
+    p.add_argument("--release", nargs="+", metavar="SUBSTRATE",
+                   help="tools/release_adsorbate.py の結果（拘束を外して緩和した構造の final.cif と status.json、"
+                        "summary.csv）。'all' で全光触媒")
     p.add_argument("--paths", nargs="+",
                    help="ファイルまたは glob のパターン（リポジトリの最上位からの相対パス）")
     p.add_argument("--structures", nargs="+", metavar="SUBSTRATE",
