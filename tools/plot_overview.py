@@ -453,34 +453,33 @@ def ooh_broken_by_cocatalyst(subs, cocs, ooh_class, out):
     助触媒ごとに、拘束を外した OOH の O-O 結合が切れた光触媒の数を描く
     （overview_ooh_broken_by_cocatalyst.png）
 
-    助触媒なしの表面も含める。棒の色は表面の種類
+    助触媒なしの表面も含める。棒の色は表面の種類。スライドに置きやすいように横長にする
     """
     count = {c: sum(ooh_class.get((s, c)) == "split" for s in subs)
              for c in cocs}
-    names = sorted(cocs, key=lambda c: (count[c], c))
+    names = sorted(cocs, key=lambda c: (-count[c], c))
     colour = {c: KIND_COLOR.get(kind_of(c), BARE_COLOR) for c in names}
-    fig, ax = plt.subplots(figsize=(11.5, 0.5 * len(names) + 2.0))
-    y = np.arange(len(names))
-    ax.barh(y, [count[c] for c in names], height=0.66,
-            color=[colour[c] for c in names], edgecolor="white",
-            linewidth=1.5)
-    for yi, c in zip(y, names):
-        ax.text(count[c] + 0.12, yi, str(count[c]), va="center", ha="left",
+    fig, ax = plt.subplots(figsize=(15.0, 6.2))
+    x = np.arange(len(names))
+    ax.bar(x, [count[c] for c in names], width=0.7,
+           color=[colour[c] for c in names], edgecolor="white", linewidth=1.5)
+    for xi, c in zip(x, names):
+        ax.text(xi, count[c] + 0.15, str(count[c]), va="bottom", ha="center",
                 fontsize=CELL_FONT, color=INK)
-    ax.set_yticks(y)
-    ax.set_yticklabels([BARE if c == "None" else sub(c) for c in names])
-    ax.set_ylim(-0.7, len(names) - 0.3)
-    ax.set_xlim(0, len(subs) + 0.9)
-    ax.set_xticks(range(0, len(subs) + 1, 3))
-    ax.set_xlabel(f"Photocatalysts on which the O\u2013O bond of OOH broke "
-                  f"(of {len(subs)})")
+    ax.set_xticks(x)
+    ax.set_xticklabels([BARE if c == "None" else sub(c) for c in names],
+                       rotation=90)
+    ax.set_xlim(-0.7, len(names) - 0.3)
+    ax.set_ylim(0, len(subs) + 1.2)
+    ax.set_yticks(range(0, len(subs) + 1, 3))
+    ax.set_ylabel(f"Photocatalysts with\nO\u2013O bond broken (of {len(subs)})")
     labels = KINDS + [BARE]
     ax.legend([Rectangle((0, 0), 1, 1,
                          color=KIND_COLOR.get(k, BARE_COLOR)) for k in labels],
-              labels, frameon=False, loc="lower right")
-    ax.xaxis.grid(True, color=GRID, linewidth=0.8)
+              labels, frameon=False, loc="upper right")
+    ax.yaxis.grid(True, color=GRID, linewidth=0.8)
     ax.set_axisbelow(True)
-    ax.tick_params(axis="y", length=0)
+    ax.tick_params(axis="x", length=0)
     clean_axes(ax)
     fig.savefig(out, dpi=150, facecolor="white", bbox_inches="tight",
                 pad_inches=0.1)
@@ -492,7 +491,7 @@ def ooh_broken_by_cocatalyst(subs, cocs, ooh_class, out):
         n = sum(count[c] for c in sel)
         print(f"    {k:12s} {n} of {len(sel) * len(subs)}")
     print("    by cocatalyst: " + ", ".join(
-        f"{c} {count[c]}" for c in reversed(names)))
+        f"{c} {count[c]}" for c in names))
 
 
 def shares(subs, sel, e, a):
