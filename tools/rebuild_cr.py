@@ -131,6 +131,8 @@ def main():
             archive(sub, old)
         elif found:
             print(f"{sub}: 殻の構造で作成済みです（古い結果の移動はしません）")
+        # 古い構造を移したとき、または Cr 修飾金属の構造がまだ無いときだけ、初期構造を作る
+        # （作り直し済みなら作らない。作ると緩和済みの結果と初期構造が食い違うため）
         if old or not found:
             build_substrate(sub, cocatalysts=cr, update=True)
     if args.archive_only:

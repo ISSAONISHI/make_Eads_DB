@@ -47,8 +47,6 @@ for _m in CR_METALS:
     CR_COMPOSITES[f"{_m}-on-Cr2O3"] = ("sandwich", _m, "CrOOH")
 COCATALYSTS = (["None"] + METALS + list(GRID_OXIDES) + list(RUTILE)
                + list(CR_COMPOSITES))
-CR_O_CR_DEG = 120.0         # Cr4 クラスターの Cr-O-Cr 角 [度]
-TERMINAL_TILT_DEG = 35.0    # 水和クラスターの末端 OH の傾き [度]
 
 OH_BOND_ANG = 0.97          # O-H 距離 [Å]
 # 層の面内ひずみの絶対値がこれ [%] を超えたら警告を記録する（計算は続ける）
@@ -409,75 +407,6 @@ def build_rutile110_layer(metal, target_cell_2d, cif_path, meta_path):
             "n_O": n1 * n2 * n_o,
             "strain_pct": [100.0 * strain[0], 100.0 * strain[1]]}
     return layer, info
-
-
-def build_cr4_cluster(hydrated):
-    """
-    Cr4 クラスターを作る
-
-    アダマンタン型の Cr4O6 のかご（Cr 1個が上、3個が下）、または水和した
-    Cr4O8H4。Cr の重心を x = y = 0、最も低い原子を z = 0 に置く
-
-    Parameters
-    ----------
-    hydrated : bool
-        True なら水和した Cr4O8H4
-
-    Returns
-    -------
-    cluster : ase.Atoms
-        クラスター
-    info : dict
-        クラスターの情報（Cr-O 距離 [Å]、Cr-O-Cr 角 [度]）
-    """
-    bond = covalent_radii[atomic_numbers["Cr"]] + \
-        covalent_radii[atomic_numbers["O"]]
-    # Cr は s(+-1, +-1, +-1)（符号の積が正）、O は t(+-1,0,0) など。
-    # Cr-O-Cr 角を a とすると (t - s)^2 = 2 s^2 (1 + cos a) / (1 - cos a)
-    c = np.cos(CR_O_CR_DEG * np.pi / 180.0)
-    k = np.sqrt(2.0 * (1.0 + c) / (1.0 - c))
-    s = bond / np.sqrt(k ** 2 + 2.0)
-    t = s * (1.0 + k)
-    cr = s * np.array([[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]])
-    o = t * np.array([[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0],
-                      [0, 0, 1], [0, 0, -1]], dtype=float)
-    cl = Atoms("Cr4O6", positions=np.vstack([cr, o]))
-    cl.rotate((1, 1, 1), (0, 0, 1))          # Cr0 を上にする
-    pos = cl.positions
-    top = int(np.argmax(pos[:4, 2]))
-    if hydrated:
-        sym = cl.get_chemical_symbols()
-        extra = []
-        # 上の Cr に末端 OH を2個付ける。x-z 面内で +z から
-        # +-TERMINAL_TILT_DEG 傾け、H は各 O の真上に置く
-        # （クラスターの占める範囲からはみ出さないようにする）
-        tilt = TERMINAL_TILT_DEG * np.pi / 180.0
-        for sign in (1.0, -1.0):
-            o_t = pos[top] + bond * np.array([sign * np.sin(tilt), 0.0,
-                                              np.cos(tilt)])
-            extra += [("O", o_t), ("H", o_t + [0.0, 0.0, OH_BOND_ANG])]
-        # 上の Cr に橋かけしている3個の O のうち2個に、外向きに H を付ける
-        upper = [j for j in range(4, 10)
-                 if np.linalg.norm(pos[j] - pos[top]) < bond + 1e-6]
-        centre = pos[:4].mean(axis=0)
-        for j in sorted(upper)[:2]:
-            r = pos[j] - centre
-            r = r / np.linalg.norm(r)
-            extra.append(("H", pos[j] + OH_BOND_ANG * r))
-        cl = Atoms(sym + [e for e, _ in extra],
-                   positions=np.vstack([pos] + [p for _, p in extra]))
-    cl.translate(-np.array([*cl.positions[:4, :2].mean(axis=0),
-                            cl.positions[:, 2].min()]))
-    return cl, {"type": ("hydrated Cr4 cluster (Cr4O8H4 = 2 Cr2O3.H2O)"
-                         if hydrated else "Cr4O6 cluster (2 Cr2O3)"),
-                "Cr_O_ang": float(bond), "Cr_O_Cr_deg": CR_O_CR_DEG}
-
-
-def at_cell_centre(part, cell2d, z0=0.0):
-    """部品をセルの面内の中心に移した写しを返す"""
-    part = part.copy()
-    part.translate([*(0.5 * (cell2d[0] + cell2d[1])), z0])
-    return part
 
 
 def build_cr_composite(name, slab, cell2d):

@@ -592,7 +592,8 @@ def build_surface(substrate, name, adsorbates=ADSORBATE_ORDER,
     出力は structure/<光触媒>/ads_initial/<表面>/ の sites.json と <吸着種>/<サイト>.traj / .cif / .json。
     サイトは、表面原子から作る組（surface）のほかに、表面原子に金属が無い（O と H だけの）ときは
     最も高い自由な金属原子から HEIGHT_ANG 以内の金属原子から作る組（metal。名前は metal_top001 など）も作る。
-    Cr で修飾した金属（sidecar の layer.site_elements = [M]）では、M の原子から作る metal の組だけにする。
+    sidecar に layer.site_elements = [M] がある表面（旧モデルの Cr 修飾金属。今の Cr 修飾金属は殻で覆うので無い）では、
+    M の原子から作る metal の組だけにする。
     サイトの名前は site_mode によらず全サイトの一覧から付けるので、site_mode を変えても同じサイトは同じ名前になる。
     拘束（leash）は サイトの原子とアンカーの組ごとに D_ADS_LOW〜D_ADS_HIGH の範囲で、
     開始時にこの範囲に入れられないサイトは leash_reachable = False とする
@@ -673,7 +674,7 @@ def build_surface(substrate, name, adsorbates=ADSORBATE_ORDER,
     site_sets = [("surface", surf)]
     site_elements = (sidecar.get("layer") or {}).get("site_elements")
     if site_elements:
-        # Cr で修飾した金属: M の原子だけからサイトを作る（layer.site_elements）
+        # 旧モデルの Cr 修飾金属: M の原子だけからサイトを作る（layer.site_elements）
         site_sets = [("metal", metal_surface_atoms(surface, free,
                                                    set(site_elements)))]
     elif not any(is_metal(symbols[i]) for i in surf):

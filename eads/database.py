@@ -202,6 +202,7 @@ def substrate_rows(sub):
         name = m["name"]
         sc = read_json(sidecar_path(init_dir, name))
         layer = sc.get("layer") or {}
+        # 旧モデルの Cr 修飾金属（M の上だけにサイトを作った）なら M。今の殻で覆う構造では None
         metal = layer.get("metal") if layer.get("site_elements") else None
         # 吸着に使った表面（どれか1つの吸着構造の json から読む）
         src_rel, site_mode, frag = "", "", ""

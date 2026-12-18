@@ -11,26 +11,22 @@ import os
 import sys
 
 import numpy as np
-from ase import Atoms
 from ase.io import read, write
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from eads import layers, paths  # noqa: E402
 from eads import substrates as cfg  # noqa: E402
-from eads.cocatalyst_build import (build_grid_oxide_layer,  # noqa: E402
-                                   build_metal_layer, load_substrate, merge,
-                                   seat_layer_z)
+from eads.cocatalyst_build import (CR_SHELLS,  # noqa: E402
+                                   build_grid_oxide_layer, build_metal_layer,
+                                   load_substrate, merge, seat_layer_z)
 from eads.paths import (read_csv, read_json, sidecar_path,  # noqa: E402
                         step_dir, write_csv, write_json)
 import settings  # noqa: E402
 
 TEST_ROOT = os.path.join(paths.STRUCTURE_DIR, "cr_shell_test")  # テストの結果を置くフォルダ
-# 殻の層の組成: 名前 -> (陽イオン, 陽イオン1個あたりの O の数, H の数)（格子状の酸化物の層として作る）
-SHELLS = {
-    "Cr2O3": ("Cr", 3.0 / 2.0, 0.0),   # Cr:O = 2:3
-    "CrOOH": ("Cr", 2.0, 1.0),         # Cr:O:H = 1:2:1（水和した Cr(III) 酸化物）
-}
+# 殻の層の組成: 名前 -> (陽イオン, 陽イオン1個あたりの O の数, H の数)（本番の Cr 修飾金属と同じもの）
+SHELLS = CR_SHELLS
 CR_METALS = ["Rh", "Au", "Ag"]
 LATERAL_COVER_ANG = 2.0   # 金属原子の真上からこの距離 [Å] 以内に殻の原子があれば「覆われている」とする
 FIELDS = ["substrate", "name", "metal", "shell", "shell_layers", "n_atoms",
