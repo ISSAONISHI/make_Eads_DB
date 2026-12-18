@@ -107,10 +107,10 @@ def metal_layer_indices(sc):
     if sc.get("cocatalyst_type") == "metal":
         return sc["layer_indices"]
     if sc.get("cocatalyst_type") == "Cr-modified":
-        if "n_middle" in layer:          # Cr2O3 の層 / M / クラスター
+        if "n_middle" in layer:          # Cr2O3 の層 / M / 殻
             i0 = ns + layer["n_lower"]
             return list(range(i0, i0 + layer["n_middle"]))
-        return list(range(ns, ns + layer["n_lower"]))   # M / クラスター
+        return list(range(ns, ns + layer["n_lower"]))   # M / 殻
     return None
 
 

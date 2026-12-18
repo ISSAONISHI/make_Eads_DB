@@ -31,14 +31,20 @@ CR2O3_GRID = GRID_OXIDES["Cr2O3"]
 RUTILE = {"IrOx": ("Ir", "IrO2"), "RuO2": ("Ru", "RuO2")}
 RUTILE_SPACEGROUP = 136   # P4_2/mnm
 CR_METALS = ["Rh", "Au", "Ag"]
-# Cr 修飾金属: 名前 -> (種類, M, 水和の有無)
-# "shell": M の単原子層 + Cr4 クラスター（水和あり / なし）
-# "sandwich": Cr2O3 の層 + M の単原子層 + Cr4O6 クラスター
+# Cr 修飾金属で M を覆う殻の層: 名前 -> (陽イオン, 陽イオン1個あたりの O の数, H の数)
+# （格子状の酸化物の層として面内いっぱいに敷く）
+CR_SHELLS = {
+    "Cr2O3": CR2O3_GRID,          # Cr:O = 2:3
+    "CrOOH": ("Cr", 2.0, 1.0),    # Cr:O:H = 1:2:1（水和した Cr(III) 酸化物）
+}
+# Cr 修飾金属: 名前 -> (種類, M, 殻の組成)
+# "shell": M の単原子層 + 殻の層（M を覆いきる）
+# "sandwich": Cr2O3 の層 + M の単原子層 + 殻の層（M を覆いきる）
 CR_COMPOSITES = {}
 for _m in CR_METALS:
-    CR_COMPOSITES[f"CrOx-on-{_m}"] = ("shell", _m, True)
-    CR_COMPOSITES[f"Cr2O3-on-{_m}"] = ("shell", _m, False)
-    CR_COMPOSITES[f"{_m}-on-Cr2O3"] = ("sandwich", _m, False)
+    CR_COMPOSITES[f"CrOx-on-{_m}"] = ("shell", _m, "CrOOH")
+    CR_COMPOSITES[f"Cr2O3-on-{_m}"] = ("shell", _m, "Cr2O3")
+    CR_COMPOSITES[f"{_m}-on-Cr2O3"] = ("sandwich", _m, "CrOOH")
 COCATALYSTS = (["None"] + METALS + list(GRID_OXIDES) + list(RUTILE)
                + list(CR_COMPOSITES))
 CR_O_CR_DEG = 120.0         # Cr4 クラスターの Cr-O-Cr 角 [度]
@@ -478,12 +484,14 @@ def build_cr_composite(name, slab, cell2d):
     """
     Cr 修飾金属の層を作り、スラブに載せる
 
-    Kotani et al., EES Catal. 1, 255 (2023) を簡略化した構造。
-    CrOx-on-M / Cr2O3-on-M: M の fcc(100) 単原子層 + Cr4 クラスター1個
-    （CrOx は水和した Cr4O8H4、Cr2O3 は Cr4O6）。
-    M-on-Cr2O3: Cr2O3 の格子状の層 / M の単原子層 / Cr4O6 クラスター。
+    M を Cr 酸化物の殻で覆いきった構造（Kotani et al., EES Catal. 1, 255 (2023) の
+    Cr 酸化物で覆われた金属を、格子状の層で簡略化したもの）。
+    CrOx-on-M: M の fcc(100) 単原子層 + CrOOH の格子状の層（水和）。
+    Cr2O3-on-M: M の fcc(100) 単原子層 + Cr2O3 の格子状の層。
+    M-on-Cr2O3: Cr2O3 の格子状の層 / M の単原子層 / CrOOH の格子状の層。
+    殻の層は本番の Cr2O3 と同じ作り方（build_grid_oxide_layer）で面内いっぱいに敷く。
     各部品は、それより下にあるものすべての上に順に載せる。
-    吸着サイトは M の上だけに作る（info の site_elements = [M]）
+    吸着サイトは、ほかの表面と同じく表面の原子（殻）から作る
 
     Parameters
     ----------
@@ -503,17 +511,17 @@ def build_cr_composite(name, slab, cell2d):
     contact : float
         最も近い原子対の距離 / 共有結合半径の和（各部品の最小値）
     """
-    kind, metal, hydrated = CR_COMPOSITES[name]
+    kind, metal, shell = CR_COMPOSITES[name]
     m_layer, mi = build_metal_layer(metal, cell2d)
-    cluster, ci = build_cr4_cluster(hydrated)
+    shell_layer, si = build_grid_oxide_layer(shell, cell2d,
+                                             spec=CR_SHELLS[shell])
     if kind == "shell":
         keys = ["lower", "upper"]
-        parts, infos = [m_layer, cluster], [mi, ci]
+        parts, infos = [m_layer, shell_layer], [mi, si]
     else:
         oxide, oi = build_grid_oxide_layer("Cr2O3", cell2d, spec=CR2O3_GRID)
         keys = ["lower", "middle", "upper"]
-        parts, infos = [oxide, m_layer, cluster], [oi, mi, ci]
-    parts[-1] = at_cell_centre(parts[-1], cell2d)
+        parts, infos = [oxide, m_layer, shell_layer], [oi, mi, si]
     below = slab.copy()
     below.set_constraint()
     layer, contacts, info = None, [], {}
@@ -529,9 +537,10 @@ def build_cr_composite(name, slab, cell2d):
             layer += part
         info[key] = part_info
         info[f"n_{key}"] = len(part)
-    info = {"type": ("M monolayer + Cr4 cluster" if kind == "shell"
-                     else "Cr2O3 layer + M monolayer + Cr4O6 cluster"),
-            "metal": metal, "site_elements": [metal], **info,
+    info = {"type": (f"M monolayer + full {shell} grid layer" if kind == "shell"
+                     else f"Cr2O3 layer + M monolayer + full {shell} grid "
+                          f"layer"),
+            "metal": metal, "shell": shell, **info,
             "strain_pct": mi.get("strain_pct")}
     return layer, info, min(contacts)
 
