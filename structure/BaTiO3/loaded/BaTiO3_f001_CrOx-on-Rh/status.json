@@ -4,7 +4,7 @@
   "slab": "BaTiO3_f001",
   "cocatalyst": "CrOx-on-Rh",
   "cocatalyst_type": "Cr-modified",
-  "n_atoms": 152,
+  "n_atoms": 200,
   "pbc_relax": [
     true,
     true,
@@ -596,6 +596,8 @@
     ],
     "k": 20.0
   },
+  "layer_restraint": null,
+  "layer_restrained": false,
   "status": "converged",
   "failure": null,
   "settings": {
@@ -617,31 +619,32 @@
     "initial_fmax_threshold": 100.0,
     "cell_mask": null
   },
-  "initial_fmax_eV_ang": 10.258739471435547,
+  "initial_fmax_eV_ang": 9.834939956665039,
   "stages": {
     "uma": {
       "status": "converged",
-      "steps": 369,
+      "steps": 429,
       "hessian_resets": 0,
-      "energy_eV": -1135.7578915364502,
-      "fmax_eV_ang": 0.0017182636074721813,
-      "elapsed_s": 36.0492799282074,
+      "energy_eV": -1467.5009867485994,
+      "fmax_eV_ang": 0.0019901662599295378,
+      "elapsed_s": 185.83201098442078,
       "failure": null
     }
   },
   "relax_route": "uma",
   "route_reason": null,
-  "elapsed_s": 36.10879898071289,
-  "energy_eV": -1135.7578915364502,
-  "fmax_eV_ang": 0.0017182636074721813,
-  "steps": 369,
+  "elapsed_s": 326.5552554130554,
+  "energy_eV": -1467.5009867485994,
+  "fmax_eV_ang": 0.0019901662599295378,
+  "steps": 429,
   "hessian_resets": 0,
-  "max_dz_ang": 3.454899170786966,
-  "max_substrate_dz_ang": 0.262426340191503,
-  "junction_leash_max_strain_ang": 0.011293158808037607,
+  "max_dz_ang": 3.2872695487406283,
+  "max_substrate_dz_ang": 0.14473665919508605,
+  "junction_leash_max_strain_ang": 0.007110065186459735,
   "substrate_tether_max_strain_ang": 0.0,
+  "layer_restraint_max_strain_ang": null,
   "min_vacuum_margin_ang": 7.5,
   "warnings": [
-    "free atom moved 3.45 A along z"
+    "free atom moved 3.29 A along z"
   ]
 }

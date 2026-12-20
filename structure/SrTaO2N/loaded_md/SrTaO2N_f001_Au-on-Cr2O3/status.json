@@ -7,69 +7,75 @@
   "oxide_surface": true,
   "chosen": "md5000",
   "chosen_relax_route": "uma",
-  "energy_eV": -777.9428548733449,
-  "energy_02b_relaxed_eV": -777.7962937559319,
-  "dE_vs_02b_relaxed_eV": -0.14656111741305722,
+  "energy_eV": -945.6942388057643,
+  "energy_02b_relaxed_eV": -924.587449475935,
+  "dE_vs_02b_relaxed_eV": -21.106789329829212,
   "candidates": {
     "02b": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -777.7962937559319,
-      "fmax_eV_ang": 0.0019500504713505507,
+      "energy_eV": -924.587449475935,
+      "fmax_eV_ang": 0.0017260006861761212,
       "steps": 0,
-      "junction_leash_max_strain_ang": 0.15428373643327875,
-      "substrate_tether_max_strain_ang": 0.0
+      "junction_leash_max_strain_ang": 0.10306146479799683,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     },
     "md1000": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -777.9427722092644,
-      "fmax_eV_ang": 0.0019978336058557034,
-      "steps": 115,
-      "junction_leash_max_strain_ang": 0.12139824739579641,
-      "substrate_tether_max_strain_ang": 0.0
+      "energy_eV": -937.7776217889781,
+      "fmax_eV_ang": 0.0014995078090578318,
+      "steps": 1322,
+      "junction_leash_max_strain_ang": 0.08465626150396588,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     },
     "md2000": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -777.942652060135,
-      "fmax_eV_ang": 0.0018521725432947278,
-      "steps": 140,
-      "junction_leash_max_strain_ang": 0.12146541017240953,
-      "substrate_tether_max_strain_ang": 0.0
+      "energy_eV": -941.4935169228748,
+      "fmax_eV_ang": 0.0018047754419967532,
+      "steps": 397,
+      "junction_leash_max_strain_ang": 0.09215821579427219,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     },
     "md3000": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -777.9427948962673,
-      "fmax_eV_ang": 0.0016441791085526347,
-      "steps": 165,
-      "junction_leash_max_strain_ang": 0.12152048477089927,
-      "substrate_tether_max_strain_ang": 0.0
+      "energy_eV": -945.6939717360431,
+      "fmax_eV_ang": 0.001981395063921809,
+      "steps": 394,
+      "junction_leash_max_strain_ang": 0.10407344008523811,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     },
     "md4000": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -777.9427717768212,
-      "fmax_eV_ang": 0.0019095613388344646,
-      "steps": 153,
-      "junction_leash_max_strain_ang": 0.12142845982714201,
-      "substrate_tether_max_strain_ang": 0.0
+      "energy_eV": -945.6941769139399,
+      "fmax_eV_ang": 0.0019352808594703674,
+      "steps": 374,
+      "junction_leash_max_strain_ang": 0.10413381589196513,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     },
     "md5000": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -777.9428548733449,
-      "fmax_eV_ang": 0.0017815909814089537,
-      "steps": 138,
-      "junction_leash_max_strain_ang": 0.12144144657601696,
-      "substrate_tether_max_strain_ang": 0.0
+      "energy_eV": -945.6942388057643,
+      "fmax_eV_ang": 0.0018775323405861855,
+      "steps": 397,
+      "junction_leash_max_strain_ang": 0.10417144983128734,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     }
   },
   "settings": {
@@ -401,6 +407,7 @@
     ],
     "k": 20.0
   },
+  "layer_restraint": null,
   "source": "loaded/SrTaO2N_f001_Au-on-Cr2O3/final.traj",
-  "elapsed_s": 350.95431780815125
+  "elapsed_s": 1434.3697273731232
 }

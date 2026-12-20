@@ -5,71 +5,77 @@
   "status": "converged",
   "adopt": true,
   "oxide_surface": true,
-  "chosen": "md5000",
+  "chosen": "md4000",
   "chosen_relax_route": "uma",
-  "energy_eV": -1112.5390593646744,
-  "energy_02b_relaxed_eV": -1112.3042920514165,
-  "dE_vs_02b_relaxed_eV": -0.23476731325786204,
+  "energy_eV": -1432.0796045031736,
+  "energy_02b_relaxed_eV": -1431.85246345252,
+  "dE_vs_02b_relaxed_eV": -0.2271410506536995,
   "candidates": {
     "02b": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -1112.3042920514165,
-      "fmax_eV_ang": 0.0017246095230802894,
+      "energy_eV": -1431.85246345252,
+      "fmax_eV_ang": 0.0018187033711001277,
       "steps": 0,
-      "junction_leash_max_strain_ang": 0.011073235773332968,
-      "substrate_tether_max_strain_ang": 0.0
+      "junction_leash_max_strain_ang": 0.0027114237040288813,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     },
     "md1000": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -1112.2911956563935,
-      "fmax_eV_ang": 0.0017764701042324305,
-      "steps": 235,
-      "junction_leash_max_strain_ang": 0.010742146734637359,
-      "substrate_tether_max_strain_ang": 0.0
+      "energy_eV": -1431.9638804998121,
+      "fmax_eV_ang": 0.0017995871603488922,
+      "steps": 204,
+      "junction_leash_max_strain_ang": 0.003553284695788861,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     },
     "md2000": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -1112.3039931359017,
-      "fmax_eV_ang": 0.0019380473531782627,
-      "steps": 204,
-      "junction_leash_max_strain_ang": 0.010989563064356389,
-      "substrate_tether_max_strain_ang": 0.0
+      "energy_eV": -1431.9845587883003,
+      "fmax_eV_ang": 0.0019355968106538057,
+      "steps": 228,
+      "junction_leash_max_strain_ang": 0.005283974301690364,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     },
     "md3000": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -1112.4684824175822,
-      "fmax_eV_ang": 0.0019995439797639847,
-      "steps": 391,
-      "junction_leash_max_strain_ang": 0.01334447156141394,
-      "substrate_tether_max_strain_ang": 0.0
+      "energy_eV": -1432.0431919481146,
+      "fmax_eV_ang": 0.0018789548194035888,
+      "steps": 217,
+      "junction_leash_max_strain_ang": 0.005212355358735543,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     },
     "md4000": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -1112.5390390573564,
-      "fmax_eV_ang": 0.0019981106743216515,
-      "steps": 347,
-      "junction_leash_max_strain_ang": 0.021013092459118976,
-      "substrate_tether_max_strain_ang": 0.0
+      "energy_eV": -1432.0796045031736,
+      "fmax_eV_ang": 0.0019092451548203826,
+      "steps": 238,
+      "junction_leash_max_strain_ang": 0.005197264281914027,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     },
     "md5000": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -1112.5390593646744,
-      "fmax_eV_ang": 0.0018300663214176893,
-      "steps": 324,
-      "junction_leash_max_strain_ang": 0.02098759077891188,
-      "substrate_tether_max_strain_ang": 0.0
+      "energy_eV": -1432.0765179508944,
+      "fmax_eV_ang": 0.001977108186110854,
+      "steps": 224,
+      "junction_leash_max_strain_ang": 0.004177444694686283,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     }
   },
   "settings": {
@@ -683,6 +689,7 @@
     ],
     "k": 20.0
   },
+  "layer_restraint": null,
   "source": "loaded/NaTaO3_f001_CrOx-on-Au/final.traj",
-  "elapsed_s": 459.07746839523315
+  "elapsed_s": 1722.1773409843445
 }

@@ -4,7 +4,7 @@
   "slab": "TiO2_f101",
   "cocatalyst": "CrOx-on-Ag",
   "cocatalyst_type": "Cr-modified",
-  "n_atoms": 176,
+  "n_atoms": 224,
   "pbc_relax": [
     true,
     true,
@@ -548,6 +548,8 @@
     ],
     "k": 20.0
   },
+  "layer_restraint": null,
+  "layer_restrained": false,
   "status": "converged",
   "failure": null,
   "settings": {
@@ -569,29 +571,32 @@
     "initial_fmax_threshold": 100.0,
     "cell_mask": null
   },
-  "initial_fmax_eV_ang": 6.601607799530029,
+  "initial_fmax_eV_ang": 6.707873344421387,
   "stages": {
     "uma": {
       "status": "converged",
-      "steps": 413,
+      "steps": 497,
       "hessian_resets": 0,
-      "energy_eV": -1409.3116821841372,
-      "fmax_eV_ang": 0.0019270748598501086,
-      "elapsed_s": 49.97377920150757,
+      "energy_eV": -1706.0004881905948,
+      "fmax_eV_ang": 0.0015093007823452353,
+      "elapsed_s": 113.76951456069946,
       "failure": null
     }
   },
   "relax_route": "uma",
   "route_reason": null,
-  "elapsed_s": 50.040780544281006,
-  "energy_eV": -1409.3116821841372,
-  "fmax_eV_ang": 0.0019270748598501086,
-  "steps": 413,
+  "elapsed_s": 113.9993417263031,
+  "energy_eV": -1706.0004881905948,
+  "fmax_eV_ang": 0.0015093007823452353,
+  "steps": 497,
   "hessian_resets": 0,
-  "max_dz_ang": 1.3743422235077425,
-  "max_substrate_dz_ang": 0.10582986737304267,
-  "junction_leash_max_strain_ang": 0.026705061722896772,
+  "max_dz_ang": 2.48186047339388,
+  "max_substrate_dz_ang": 0.1354816758397881,
+  "junction_leash_max_strain_ang": 0.027710920325263455,
   "substrate_tether_max_strain_ang": 0.0,
-  "min_vacuum_margin_ang": 7.5,
-  "warnings": []
+  "layer_restraint_max_strain_ang": null,
+  "min_vacuum_margin_ang": 5.794125902878559,
+  "warnings": [
+    "free atom moved 2.48 A along z"
+  ]
 }

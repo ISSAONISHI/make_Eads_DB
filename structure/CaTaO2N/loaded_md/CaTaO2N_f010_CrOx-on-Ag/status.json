@@ -5,71 +5,77 @@
   "status": "converged",
   "adopt": true,
   "oxide_surface": true,
-  "chosen": "md3000",
+  "chosen": "md5000",
   "chosen_relax_route": "uma",
-  "energy_eV": -1170.966212207365,
-  "energy_02b_relaxed_eV": -1170.7254652039978,
-  "dE_vs_02b_relaxed_eV": -0.24074700336723254,
+  "energy_eV": -1489.5363297451336,
+  "energy_02b_relaxed_eV": -1483.7683141549335,
+  "dE_vs_02b_relaxed_eV": -5.768015590200093,
   "candidates": {
     "02b": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -1170.7254652039978,
-      "fmax_eV_ang": 0.0019948093686252832,
+      "energy_eV": -1483.7683141549335,
+      "fmax_eV_ang": 0.0019395611016079783,
       "steps": 0,
-      "junction_leash_max_strain_ang": 0.006233250108322874,
-      "substrate_tether_max_strain_ang": 0.0
+      "junction_leash_max_strain_ang": 0.0,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     },
     "md1000": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -1170.7826405913775,
-      "fmax_eV_ang": 0.0019394526025280356,
-      "steps": 360,
-      "junction_leash_max_strain_ang": 0.011608363986978176,
-      "substrate_tether_max_strain_ang": 0.0
+      "energy_eV": -1484.0490969897414,
+      "fmax_eV_ang": 0.0019394791452214122,
+      "steps": 363,
+      "junction_leash_max_strain_ang": 0.0,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     },
     "md2000": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -1170.7826936768652,
-      "fmax_eV_ang": 0.001844919053837657,
-      "steps": 376,
-      "junction_leash_max_strain_ang": 0.011678605542088327,
-      "substrate_tether_max_strain_ang": 0.0
+      "energy_eV": -1484.2697441607081,
+      "fmax_eV_ang": 0.0017433424945920706,
+      "steps": 341,
+      "junction_leash_max_strain_ang": 0.0027814412174800296,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     },
     "md3000": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -1170.966212207365,
-      "fmax_eV_ang": 0.001842058845795691,
-      "steps": 341,
-      "junction_leash_max_strain_ang": 0.00924901904372133,
-      "substrate_tether_max_strain_ang": 0.0
+      "energy_eV": -1484.2199881107663,
+      "fmax_eV_ang": 0.0019506289390847087,
+      "steps": 261,
+      "junction_leash_max_strain_ang": 0.0019861620012702197,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     },
     "md4000": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -1170.9658050686464,
-      "fmax_eV_ang": 0.0019155405461788177,
-      "steps": 190,
-      "junction_leash_max_strain_ang": 0.008587330309317576,
-      "substrate_tether_max_strain_ang": 0.0
+      "energy_eV": -1489.0281083339735,
+      "fmax_eV_ang": 0.001943105598911643,
+      "steps": 301,
+      "junction_leash_max_strain_ang": 0.009385009444474068,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     },
     "md5000": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -1170.9547201954097,
-      "fmax_eV_ang": 0.001999424770474434,
-      "steps": 272,
-      "junction_leash_max_strain_ang": 0.007980785902381715,
-      "substrate_tether_max_strain_ang": 0.0
+      "energy_eV": -1489.5363297451336,
+      "fmax_eV_ang": 0.0018291767919436097,
+      "steps": 240,
+      "junction_leash_max_strain_ang": 0.008454604145405664,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     }
   },
   "settings": {
@@ -683,6 +689,7 @@
     ],
     "k": 20.0
   },
+  "layer_restraint": null,
   "source": "loaded/CaTaO2N_f010_CrOx-on-Ag/final.traj",
-  "elapsed_s": 450.86102747917175
+  "elapsed_s": 1207.3768844604492
 }

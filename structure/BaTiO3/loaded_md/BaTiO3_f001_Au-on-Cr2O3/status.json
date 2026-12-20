@@ -5,76 +5,77 @@
   "status": "converged",
   "adopt": true,
   "oxide_surface": true,
-  "chosen": "03b-stripped:OH/metal_bridge008",
+  "chosen": "md5000",
   "chosen_relax_route": "uma",
-  "energy_eV": -1352.8780400301864,
-  "energy_02b_relaxed_eV": -1349.5646324369322,
-  "dE_vs_02b_relaxed_eV": -3.313407593254169,
+  "energy_eV": -1705.90851097923,
+  "energy_02b_relaxed_eV": -1699.6968927695098,
+  "dE_vs_02b_relaxed_eV": -6.2116182097202,
   "candidates": {
     "02b": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -1349.5646324369322,
-      "fmax_eV_ang": 0.0016356533160433173,
+      "energy_eV": -1699.6968927695098,
+      "fmax_eV_ang": 0.0018817512318491936,
       "steps": 0,
-      "junction_leash_max_strain_ang": 0.09352526674177364,
-      "substrate_tether_max_strain_ang": 0.06885477349265301
+      "junction_leash_max_strain_ang": 0.024011537387663928,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     },
     "md1000": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -1349.570042502288,
-      "fmax_eV_ang": 0.0019422642653807998,
-      "steps": 186,
-      "junction_leash_max_strain_ang": 0.10177649043883763,
-      "substrate_tether_max_strain_ang": 0.04272276338466696
+      "energy_eV": -1703.1386328331007,
+      "fmax_eV_ang": 0.0019017300801351666,
+      "steps": 286,
+      "junction_leash_max_strain_ang": 0.024522627084059057,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     },
     "md2000": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -1351.0085648697307,
-      "fmax_eV_ang": 0.0017983840079978108,
-      "steps": 185,
-      "junction_leash_max_strain_ang": 0.0862402116642138,
-      "substrate_tether_max_strain_ang": 0.024426108297593174
+      "energy_eV": -1703.3026354490655,
+      "fmax_eV_ang": 0.0019304926972836256,
+      "steps": 127,
+      "junction_leash_max_strain_ang": 0.02376376987401807,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     },
     "md3000": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -1351.338819702005,
-      "fmax_eV_ang": 0.0019543063826858997,
-      "steps": 417,
-      "junction_leash_max_strain_ang": 0.06251051209721048,
-      "substrate_tether_max_strain_ang": 0.0157853486042967
+      "energy_eV": -1704.7889259590486,
+      "fmax_eV_ang": 0.0019292290089651942,
+      "steps": 134,
+      "junction_leash_max_strain_ang": 0.02537774760553324,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     },
     "md4000": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -1352.5909441243084,
-      "fmax_eV_ang": 0.001781556522473693,
-      "steps": 660,
-      "junction_leash_max_strain_ang": 0.07126847606472664,
-      "substrate_tether_max_strain_ang": 0.05241710940404687
+      "energy_eV": -1704.7225229181017,
+      "fmax_eV_ang": 0.0019681041594594717,
+      "steps": 198,
+      "junction_leash_max_strain_ang": 0.026560339427167623,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     },
     "md5000": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -1351.3016499919613,
-      "fmax_eV_ang": 0.0019155011978000402,
-      "steps": 288,
-      "junction_leash_max_strain_ang": 0.06466625380134161,
-      "substrate_tether_max_strain_ang": 0.01957117369919459
-    },
-    "03b-stripped:OH/metal_bridge008": {
-      "status": "converged",
-      "relax_route": "uma",
-      "energy_eV": -1352.8780400301864
+      "energy_eV": -1705.90851097923,
+      "fmax_eV_ang": 0.0019957160111516714,
+      "steps": 316,
+      "junction_leash_max_strain_ang": 0.02262213422449255,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     }
   },
   "settings": {
@@ -688,8 +689,7 @@
     ],
     "k": 20.0
   },
+  "layer_restraint": null,
   "source": "loaded/BaTiO3_f001_Au-on-Cr2O3/final.traj",
-  "elapsed_s": 511.7448287010193,
-  "replaced": "02c md4000",
-  "dE_vs_replaced_eV": -0.2870959058780045
+  "elapsed_s": 1369.3704957962036
 }

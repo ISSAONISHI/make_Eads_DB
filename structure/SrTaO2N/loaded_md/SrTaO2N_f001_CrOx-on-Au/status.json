@@ -5,76 +5,77 @@
   "status": "converged",
   "adopt": true,
   "oxide_surface": true,
-  "chosen": "03b-stripped:CO/metal_bridge026",
+  "chosen": "md2000",
   "chosen_relax_route": "uma",
-  "energy_eV": -640.0641462765577,
-  "energy_02b_relaxed_eV": -639.7567575562717,
-  "dE_vs_02b_relaxed_eV": -0.3073887202859851,
+  "energy_eV": -773.7372064182483,
+  "energy_02b_relaxed_eV": -772.0574511966156,
+  "dE_vs_02b_relaxed_eV": -1.6797552216327176,
   "candidates": {
     "02b": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -639.7567575562717,
-      "fmax_eV_ang": 0.001789407804608345,
+      "energy_eV": -772.0574511966156,
+      "fmax_eV_ang": 0.001815248280763626,
       "steps": 0,
-      "junction_leash_max_strain_ang": 0.01281754036134064,
-      "substrate_tether_max_strain_ang": 0.0
+      "junction_leash_max_strain_ang": 0.017880735089927935,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     },
     "md1000": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -639.7613734215363,
-      "fmax_eV_ang": 0.001910329214297235,
-      "steps": 342,
-      "junction_leash_max_strain_ang": 0.013539502544104742,
-      "substrate_tether_max_strain_ang": 0.0
+      "energy_eV": -773.6333444554627,
+      "fmax_eV_ang": 0.001910715363919735,
+      "steps": 414,
+      "junction_leash_max_strain_ang": 0.017777884990743953,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     },
     "md2000": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -639.85783969876,
-      "fmax_eV_ang": 0.0017934045754373074,
-      "steps": 136,
-      "junction_leash_max_strain_ang": 0.008962986916337456,
-      "substrate_tether_max_strain_ang": 0.0
+      "energy_eV": -773.7372064182483,
+      "fmax_eV_ang": 0.0019577788189053535,
+      "steps": 398,
+      "junction_leash_max_strain_ang": 0.018557962598602096,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     },
     "md3000": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -639.8619047517846,
-      "fmax_eV_ang": 0.0018606501398608088,
-      "steps": 333,
-      "junction_leash_max_strain_ang": 0.010739347058217774,
-      "substrate_tether_max_strain_ang": 0.0
+      "energy_eV": -773.737170185535,
+      "fmax_eV_ang": 0.0018709071446210146,
+      "steps": 242,
+      "junction_leash_max_strain_ang": 0.018542890120122113,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     },
     "md4000": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -639.8562427397118,
-      "fmax_eV_ang": 0.0018410844495519996,
-      "steps": 311,
-      "junction_leash_max_strain_ang": 0.01295683387765445,
-      "substrate_tether_max_strain_ang": 0.0
+      "energy_eV": -773.737122029396,
+      "fmax_eV_ang": 0.0015960684977471828,
+      "steps": 223,
+      "junction_leash_max_strain_ang": 0.018613670888382394,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     },
     "md5000": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -639.861938367344,
-      "fmax_eV_ang": 0.0019109448185190558,
-      "steps": 232,
-      "junction_leash_max_strain_ang": 0.010811953793198992,
-      "substrate_tether_max_strain_ang": 0.0
-    },
-    "03b-stripped:CO/metal_bridge026": {
-      "status": "converged",
-      "relax_route": "uma",
-      "energy_eV": -640.0641462765577
+      "energy_eV": -773.7371822989344,
+      "fmax_eV_ang": 0.0019673265051096678,
+      "steps": 191,
+      "junction_leash_max_strain_ang": 0.018463290376516728,
+      "substrate_tether_max_strain_ang": 0.0,
+      "layer_restraint_max_strain_ang": null
     }
   },
   "settings": {
@@ -165,205 +166,205 @@
     "entries": [
       [
         20,
-        11.620490436920901,
+        11.620490436920903,
         -1.0,
         1.0
       ],
       [
         21,
-        11.619269828863382,
+        11.619269828863384,
         -1.0,
         1.0
       ],
       [
         22,
-        11.61927961799342,
+        11.619279617993422,
         -1.0,
         1.0
       ],
       [
         23,
-        11.620477267725077,
+        11.620477267725079,
         -1.0,
         1.0
       ],
       [
         24,
-        11.630204505476538,
+        11.63020450547654,
         -1.0,
         1.0
       ],
       [
         25,
-        11.540486237262924,
+        11.540486237262925,
         -1.0,
         1.0
       ],
       [
         26,
-        11.540483663718552,
+        11.540483663718554,
         -1.0,
         1.0
       ],
       [
         27,
-        11.630202527532417,
+        11.630202527532418,
         -1.0,
         1.0
       ],
       [
         28,
-        13.424049317291393,
+        13.424049317291395,
         -1.0,
         1.0
       ],
       [
         29,
-        13.584729265972506,
+        13.584729265972507,
         -1.0,
         1.0
       ],
       [
         30,
-        13.68361222221915,
+        13.683612222219152,
         -1.0,
         1.0
       ],
       [
         31,
-        13.424036641855439,
+        13.42403664185544,
         -1.0,
         1.0
       ],
       [
         32,
-        13.651331056192523,
+        13.651331056192525,
         -1.0,
         1.0
       ],
       [
         33,
-        13.537520581654293,
+        13.537520581654295,
         -1.0,
         1.0
       ],
       [
         34,
-        13.876972981539403,
+        13.876972981539405,
         -1.0,
         1.0
       ],
       [
         35,
-        13.876958159581683,
+        13.876958159581685,
         -1.0,
         1.0
       ],
       [
         36,
-        13.57283507001096,
+        13.572835070010962,
         -1.0,
         1.0
       ],
       [
         37,
-        13.57600257892202,
+        13.576002578922022,
         -1.0,
         1.0
       ],
       [
         38,
-        13.576016566933422,
+        13.576016566933424,
         -1.0,
         1.0
       ],
       [
         39,
-        13.572819979331996,
+        13.572819979331998,
         -1.0,
         1.0
       ],
       [
         40,
-        15.639184280228545,
+        15.639184280228546,
         -1.0,
         1.0
       ],
       [
         41,
-        15.640201848137755,
+        15.640201848137757,
         -1.0,
         1.0
       ],
       [
         42,
-        15.640194585659492,
+        15.640194585659493,
         -1.0,
         1.0
       ],
       [
         43,
-        15.639167704467354,
+        15.639167704467356,
         -1.0,
         1.0
       ],
       [
         44,
-        15.664168441747911,
+        15.664168441747913,
         -1.0,
         1.0
       ],
       [
         45,
-        15.82327506067528,
+        15.823275060675282,
         -1.0,
         1.0
       ],
       [
         46,
-        15.823230652267117,
+        15.823230652267119,
         -1.0,
         1.0
       ],
       [
         47,
-        15.664194288756816,
+        15.664194288756818,
         -1.0,
         1.0
       ],
       [
         48,
-        17.62977189358562,
+        17.629771893585623,
         -1.0,
         1.0
       ],
       [
         49,
-        17.577351262949833,
+        17.577351262949836,
         -1.0,
         1.0
       ],
       [
         50,
-        17.577345415785068,
+        17.57734541578507,
         -1.0,
         1.0
       ],
       [
         51,
-        17.706894834954923,
+        17.706894834954927,
         -1.0,
         1.0
       ],
       [
         52,
-        17.791044317088158,
+        17.79104431708816,
         -1.0,
         1.0
       ],
       [
         53,
-        17.506426224170575,
+        17.50642622417058,
         -1.0,
         1.0
       ],
@@ -406,8 +407,7 @@
     ],
     "k": 20.0
   },
+  "layer_restraint": null,
   "source": "loaded/SrTaO2N_f001_CrOx-on-Au/final.traj",
-  "elapsed_s": 391.2337574958801,
-  "replaced": "02c md5000",
-  "dE_vs_replaced_eV": -0.2022079092137119
+  "elapsed_s": 1045.3030562400818
 }
