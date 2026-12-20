@@ -4,7 +4,7 @@
   "slab": "SrTaO2N_f001",
   "cocatalyst": "Au-on-Cr2O3",
   "cocatalyst_type": "Cr-modified",
-  "n_atoms": 128,
+  "n_atoms": 127,
   "pbc_relax": [
     true,
     true,
@@ -13,56 +13,26 @@
   "junction_leash": {
     "pairs": [
       [
-        60,
+        78,
         48,
         2.0,
         3.0
       ],
       [
-        61,
-        51,
+        79,
+        48,
         2.0,
         3.0
       ],
       [
-        62,
-        51,
+        80,
+        56,
         2.0,
         3.0
       ],
       [
-        63,
-        57,
-        2.0,
-        3.0
-      ],
-      [
-        64,
-        52,
-        2.0,
-        3.0
-      ],
-      [
-        65,
-        49,
-        2.0,
-        3.0
-      ],
-      [
-        66,
-        58,
-        2.0,
-        3.0
-      ],
-      [
-        67,
+        81,
         50,
-        2.0,
-        3.0
-      ],
-      [
-        68,
-        55,
         2.0,
         3.0
       ]
@@ -337,32 +307,32 @@
     "initial_fmax_threshold": 100.0,
     "cell_mask": null
   },
-  "initial_fmax_eV_ang": 10.93281078338623,
+  "initial_fmax_eV_ang": 5.977242469787598,
   "stages": {
     "uma": {
       "status": "converged",
-      "steps": 748,
+      "steps": 386,
       "hessian_resets": 0,
-      "energy_eV": -924.5874513756839,
-      "fmax_eV_ang": 0.0017260636668652296,
-      "elapsed_s": 151.70145726203918,
+      "energy_eV": -942.6751995541615,
+      "fmax_eV_ang": 0.0018565072678029537,
+      "elapsed_s": 31.93068218231201,
       "failure": null
     }
   },
   "relax_route": "uma",
   "route_reason": null,
-  "elapsed_s": 151.85689759254456,
-  "energy_eV": -924.5874513756839,
-  "fmax_eV_ang": 0.0017260636668652296,
-  "steps": 748,
+  "elapsed_s": 31.993841409683228,
+  "energy_eV": -942.6751995541615,
+  "fmax_eV_ang": 0.0018565072678029537,
+  "steps": 386,
   "hessian_resets": 0,
-  "max_dz_ang": 3.121326271140905,
-  "max_substrate_dz_ang": 0.8511311597059397,
-  "junction_leash_max_strain_ang": 0.10306146479799683,
+  "max_dz_ang": 3.029659300260178,
+  "max_substrate_dz_ang": 0.4686025824800524,
+  "junction_leash_max_strain_ang": 0.020826473225451725,
   "substrate_tether_max_strain_ang": 0.0,
   "layer_restraint_max_strain_ang": null,
-  "min_vacuum_margin_ang": 5.084985680725165,
+  "min_vacuum_margin_ang": 7.179696502891328,
   "warnings": [
-    "free atom moved 3.12 A along z"
+    "free atom moved 3.03 A along z"
   ]
 }
