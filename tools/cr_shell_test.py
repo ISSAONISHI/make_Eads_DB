@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from eads import layers, paths  # noqa: E402
 from eads import substrates as cfg  # noqa: E402
-from eads.cocatalyst_build import (CR_SHELLS,  # noqa: E402
+from eads.cocatalyst_build import (CR_OO_MIN_ANG, CR_SHELLS,  # noqa: E402
                                    build_grid_oxide_layer, build_metal_layer,
                                    load_substrate, merge, seat_layer_z)
 from eads.paths import (read_csv, read_json, sidecar_path,  # noqa: E402
@@ -75,7 +75,8 @@ def build_shell_layer(metal, shell, n_layers, slab, cell2d):
     m_layer, mi = build_metal_layer(metal, cell2d)
     parts, infos = [m_layer], [mi]
     for _ in range(n_layers):
-        oxide, oi = build_grid_oxide_layer(shell, cell2d, spec=SHELLS[shell])
+        oxide, oi = build_grid_oxide_layer(shell, cell2d, spec=SHELLS[shell],
+                                           split_o=True, floor_o=True)
         parts.append(oxide)
         infos.append(oi)
     keys = ["lower", "upper"] if n_layers == 1 else ["lower", "middle", "upper"]
@@ -85,7 +86,7 @@ def build_shell_layer(metal, shell, n_layers, slab, cell2d):
     for key, part, part_info in zip(keys, parts, infos):
         part.set_cell(below.cell)
         part.pbc = below.pbc
-        part, c = seat_layer_z(below, part)
+        part, c = seat_layer_z(below, part, oo_min_ang=CR_OO_MIN_ANG)
         contacts.append(c)
         below += part
         layer = part.copy() if layer is None else layer + part

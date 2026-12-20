@@ -37,6 +37,12 @@ CR_SHELLS = {
     "Cr2O3": CR2O3_GRID,          # Cr:O = 2:3
     "CrOOH": ("Cr", 2.0, 1.0),    # Cr:O:H = 1:2:1（水和した Cr(III) 酸化物）
 }
+# Cr 修飾金属の Cr 酸化物の層の作り方の版。2: O を Cr の面の上下に振り分け、O の数を切り捨てにした
+# （1: O をすべて上に置いた版。O どうしが 1.96 Å と近く、緩和で O-O 結合ができた）
+CR_MODEL_VERSION = 2
+# Cr 酸化物の層を載せるとき、層の O と下にある O の距離の下限 [Å]
+# （共有結合半径の和 1.32 Å まで近づけると、界面に O-O 結合ができるため）
+CR_OO_MIN_ANG = 2.6
 # Cr 修飾金属: 名前 -> (種類, M, 殻の組成)
 # "shell": M の単原子層 + 殻の層（M を覆いきる）
 # "sandwich": Cr2O3 の層 + M の単原子層 + 殻の層（M を覆いきる）
@@ -229,7 +235,8 @@ def bridge_sites(nx, ny, o_ratio):
     return sites
 
 
-def build_grid_oxide_layer(name, target_cell_2d, spec=None):
+def build_grid_oxide_layer(name, target_cell_2d, spec=None, split_o=False,
+                           floor_o=False):
     """
     格子状の酸化物の層を作る
 
@@ -247,6 +254,11 @@ def build_grid_oxide_layer(name, target_cell_2d, spec=None):
         光触媒の面内のセル（2 x 2）
     spec : tuple or None
         (陽イオン, 陽イオン1個あたりの O の数, H の数)。None なら GRID_OXIDES[name]
+    split_o : bool
+        True なら y 方向のブリッジの O を陽イオンの面の下側（同じ深さ）に置く（x 方向のブリッジの O と H は上側）。
+        False なら O をすべて上側に置く（従来の作り方）
+    floor_o : bool
+        True なら O の数（陽イオンの数 x O の比）を切り捨てる。False なら四捨五入（従来の作り方）
 
     Returns
     -------
@@ -271,7 +283,10 @@ def build_grid_oxide_layer(name, target_cell_2d, spec=None):
             positions.append([xy[0], xy[1], 0.0])
             symbols.append(cation)
 
-    n_o = round(n_cat * o_ratio)
+    if floor_o:
+        n_o = int(np.floor(n_cat * o_ratio + 1e-9))
+    else:
+        n_o = round(n_cat * o_ratio)
     bond = r_cation + r_o
     if n_o > 2 * n_cat:
         raise ValueError(f"{name}: ブリッジ位置 {2 * n_cat} 個に対して O が "
@@ -283,6 +298,8 @@ def build_grid_oxide_layer(name, target_cell_2d, spec=None):
         dz = np.sqrt(max(bond ** 2 - half[axis] ** 2, 0.1))
         if axis == 0:
             first_o_of_cation.setdefault(idx, len(positions))
+        if split_o and axis == 1:
+            dz = -dz   # y 方向のブリッジの O は陽イオンの面の下側
         positions.append([xy[0], xy[1], dz])
         symbols.append("O")
 
@@ -308,7 +325,8 @@ def build_grid_oxide_layer(name, target_cell_2d, spec=None):
                              "x-bridges, then y-bridges i+j even, then odd"),
             "grid": [nx, ny],
             "n_cation": n_cat, "n_O": n_o, "n_H": n_h,
-            "O_per_cation": n_o / n_cat}
+            "O_per_cation": n_o / n_cat,
+            "O_split_above_below": split_o, "O_count_floor": floor_o}
     return layer, info
 
 
@@ -418,8 +436,10 @@ def build_cr_composite(name, slab, cell2d):
     CrOx-on-M: M の fcc(100) 単原子層 + CrOOH の格子状の層（水和）。
     Cr2O3-on-M: M の fcc(100) 単原子層 + Cr2O3 の格子状の層。
     M-on-Cr2O3: Cr2O3 の格子状の層 / M の単原子層 / CrOOH の格子状の層。
-    殻の層は本番の Cr2O3 と同じ作り方（build_grid_oxide_layer）で面内いっぱいに敷く。
-    各部品は、それより下にあるものすべての上に順に載せる。
+    Cr 酸化物の層は格子状の層（build_grid_oxide_layer）で面内いっぱいに敷く。ただし Cr2O3 助触媒とは違い、
+    O を Cr の面の上下に振り分け（x 方向のブリッジの O と H は上、y 方向のブリッジの O は下）、
+    O の数は切り捨てる（Cr が +3 価より酸化されないようにする）。
+    各部品は、それより下にあるものすべての上に順に載せる（O どうしは CR_OO_MIN_ANG より近づけない）。
     吸着サイトは、ほかの表面と同じく表面の原子（殻）から作る
 
     Parameters
@@ -443,12 +463,14 @@ def build_cr_composite(name, slab, cell2d):
     kind, metal, shell = CR_COMPOSITES[name]
     m_layer, mi = build_metal_layer(metal, cell2d)
     shell_layer, si = build_grid_oxide_layer(shell, cell2d,
-                                             spec=CR_SHELLS[shell])
+                                             spec=CR_SHELLS[shell],
+                                             split_o=True, floor_o=True)
     if kind == "shell":
         keys = ["lower", "upper"]
         parts, infos = [m_layer, shell_layer], [mi, si]
     else:
-        oxide, oi = build_grid_oxide_layer("Cr2O3", cell2d, spec=CR2O3_GRID)
+        oxide, oi = build_grid_oxide_layer("Cr2O3", cell2d, spec=CR2O3_GRID,
+                                           split_o=True, floor_o=True)
         keys = ["lower", "middle", "upper"]
         parts, infos = [oxide, m_layer, shell_layer], [oi, mi, si]
     below = slab.copy()
@@ -457,7 +479,7 @@ def build_cr_composite(name, slab, cell2d):
     for key, part, part_info in zip(keys, parts, infos):
         part.set_cell(below.cell)
         part.pbc = below.pbc
-        part, c = seat_layer_z(below, part)
+        part, c = seat_layer_z(below, part, oo_min_ang=CR_OO_MIN_ANG)
         contacts.append(c)
         below += part
         if layer is None:
@@ -469,12 +491,13 @@ def build_cr_composite(name, slab, cell2d):
     info = {"type": (f"M monolayer + full {shell} grid layer" if kind == "shell"
                      else f"Cr2O3 layer + M monolayer + full {shell} grid "
                           f"layer"),
-            "metal": metal, "shell": shell, **info,
+            "metal": metal, "shell": shell,
+            "model_version": CR_MODEL_VERSION, **info,
             "strain_pct": mi.get("strain_pct")}
     return layer, info, min(contacts)
 
 
-def seat_layer_z(slab, layer, gap_ang=0.0):
+def seat_layer_z(slab, layer, gap_ang=0.0, oo_min_ang=None):
     """
     層をスラブの上に下ろす
 
@@ -489,6 +512,8 @@ def seat_layer_z(slab, layer, gap_ang=0.0):
         層
     gap_ang : float
         共有結合半径の和に足す距離 [Å]
+    oo_min_ang : float or None
+        層の O と下にある O の距離の下限 [Å]。None なら O どうしも共有結合半径の和で接してよい（従来の作り方）
 
     Returns
     -------
@@ -516,6 +541,9 @@ def seat_layer_z(slab, layer, gap_ang=0.0):
             dxy = np.linalg.norm(inplane_mic(lay_pos[i, :2] - slab_pos[j, :2]))
             target = covalent_radii[lay_num[i]] + covalent_radii[slab_num[j]] \
                 + gap_ang
+            if oo_min_ang is not None and lay_num[i] == 8 and \
+                    slab_num[j] == 8:
+                target = max(target, oo_min_ang)
             if dxy >= target:
                 continue
             delta = slab_pos[j, 2] + np.sqrt(target ** 2 - dxy ** 2) \

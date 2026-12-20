@@ -1,12 +1,15 @@
 # -*- coding: utf-8 -*-
 # Cr 修飾金属の表面（CrOx-on-M, Cr2O3-on-M, M-on-Cr2O3）だけを、M を殻で覆いきった構造で作り直す道具
-# 古い（Cr4 クラスターの）結果は structure/<光触媒>/archive_cr_cluster/ に移してから、
+# 今の作り方（eads/cocatalyst_build.py の CR_MODEL_VERSION）より古い構造の結果は
+# structure/<光触媒>/ の下の archive_cr_cluster/（Cr4 クラスターの構造）または
+# archive_cr_shell_v1/（O をすべて上に置いた殻の構造）に移してから、
 # 初期構造の作成 -> 緩和 -> MD による平衡化 を 03_cocatalyst.py と同じ条件で行う。
 # このあと 04_adsorption_sites.py と 05_adsorption_energy.py をそのまま実行すれば、
 # 作り直した表面だけ吸着エネルギーが計算される（ほかの表面は計算済みなので飛ばされる）
 # 使い方（uma_env）: python tools\rebuild_cr.py
 #                    python tools\rebuild_cr.py --substrates NaTaO3 SrTiO3
 #                    python tools\rebuild_cr.py --archive-only
+#                    python tools\rebuild_cr.py --substrates NaTaO3 SrTaO2N --no-md   （試しに緩和だけ）
 
 import argparse
 import os
@@ -15,12 +18,12 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from eads.cocatalyst_build import CR_COMPOSITES, build_substrate  # noqa: E402
+from eads.cocatalyst_build import (CR_COMPOSITES, CR_MODEL_VERSION,  # noqa: E402
+                                   build_substrate)
 from eads.paths import (read_csv, read_json, sidecar_path,  # noqa: E402
                         step_dir, substrate_dir, write_csv)
 import settings  # noqa: E402
 
-ARCHIVE = "archive_cr_cluster"   # 古い結果の移し先（structure/<光触媒>/ の下）
 # 表面ごとのフォルダを移す段階（structure/<光触媒>/<段階>/<表面>/）
 SURFACE_STEPS = ["loaded", "loaded_md", "ads_initial", "ads", "ads_release",
                  "neb"]
@@ -29,14 +32,33 @@ SUMMARIES = [os.path.join("ads_release", "summary.csv"),
              os.path.join("neb", "summary.csv")]
 
 
-def cr_names(substrate):
+def archive_name(sidecar):
     """
-    Cr 修飾金属の表面の名前と、古い構造（殻の情報が無い）かどうかを返す
+    Cr 修飾金属の表面の情報ファイルから、古い構造の結果の移し先のフォルダの名前を返す
 
     Returns
     -------
-    names : list of (str, bool)
-        (表面の名前, 古い構造なら True)
+    name : str or None
+        "archive_cr_cluster"（Cr4 クラスターの構造）, "archive_cr_shell_v<版>"（今より古い殻の構造）,
+        今の作り方の構造なら None
+    """
+    layer = (sidecar or {}).get("layer") or {}
+    if "shell" not in layer:
+        return "archive_cr_cluster"
+    version = layer.get("model_version", 1)
+    if version != CR_MODEL_VERSION:
+        return f"archive_cr_shell_v{version}"
+    return None
+
+
+def cr_names(substrate):
+    """
+    Cr 修飾金属の表面の名前と、古い構造なら結果の移し先を返す
+
+    Returns
+    -------
+    names : list of (str, str or None)
+        (表面の名前, 移し先のフォルダの名前。今の作り方の構造なら None)
     """
     in_dir = step_dir(substrate, "loaded_initial")
     mpath = os.path.join(in_dir, "manifest.csv")
@@ -47,9 +69,8 @@ def cr_names(substrate):
         if r["cocatalyst"] not in CR_COMPOSITES:
             continue
         sc = sidecar_path(in_dir, r["name"])
-        old = not (os.path.isfile(sc) and
-                   "shell" in (read_json(sc).get("layer") or {}))
-        out.append((r["name"], old))
+        out.append((r["name"],
+                    archive_name(read_json(sc) if os.path.isfile(sc) else None)))
     return out
 
 
@@ -63,16 +84,16 @@ def move(src, dst):
     shutil.move(src, dst)
 
 
-def archive(substrate, names):
+def archive(substrate, names, arc_name):
     """
-    古い Cr 修飾金属の表面の結果を structure/<光触媒>/archive_cr_cluster/ に移す
+    古い Cr 修飾金属の表面の結果を structure/<光触媒>/<arc_name>/ に移す
 
     移すもの: 初期構造（loaded_initial/<表面>.traj / .cif / .json）、
     SURFACE_STEPS の各段階の <表面>/ フォルダ、SUMMARIES の集計表のその表面の行
-    （移した行は archive_cr_cluster/ の下の同じ名前の csv に足す）
+    （移した行は <arc_name>/ の下の同じ名前の csv に足す）
     """
     root = substrate_dir(substrate)
-    arc = os.path.join(root, ARCHIVE)
+    arc = os.path.join(root, arc_name)
     in_dir = step_dir(substrate, "loaded_initial")
     n = 0
     for name in names:
@@ -120,17 +141,19 @@ def main():
                    help="光触媒（既定: settings.py の photocatalysts）")
     p.add_argument("--archive-only", action="store_true",
                    help="古い結果を移して初期構造を作るだけで、緩和・MD はしない")
+    p.add_argument("--no-md", action="store_true",
+                   help="緩和までで止め、MD による平衡化はしない（試しに構造を確かめるとき）")
     args = p.parse_args()
     cr = list(CR_COMPOSITES)
 
     for sub in args.substrates:
         print(f"\n=== {sub}: Cr 修飾金属の表面を作り直す")
         found = cr_names(sub)
-        old = [n for n, is_old in found if is_old]
-        if old:
-            archive(sub, old)
-        elif found:
-            print(f"{sub}: 殻の構造で作成済みです（古い結果の移動はしません）")
+        old = [n for n, arc in found if arc]
+        for arc in sorted({a for _, a in found if a}):
+            archive(sub, [n for n, a in found if a == arc], arc)
+        if found and not old:
+            print(f"{sub}: 今の作り方（版 {CR_MODEL_VERSION}）で作成済みです（古い結果の移動はしません）")
         # 古い構造を移したとき、または Cr 修飾金属の構造がまだ無いときだけ、初期構造を作る
         # （作り直し済みなら作らない。作ると緩和済みの結果と初期構造が食い違うため）
         if old or not found:
@@ -152,6 +175,8 @@ def main():
                            retry_unconverged=settings.retry_unconverged,
                            retry_failed=settings.retry_failed,
                            clean_failed=settings.clean_failed)
+        if args.no_md:
+            continue
         print(f"\n=== {sub}: MD による平衡化", flush=True)
         equilibrate_surfaces(sub, calcs, cocatalysts=cr,
                              force_threshold=settings.force_threshold,
