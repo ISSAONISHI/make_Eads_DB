@@ -7,18 +7,18 @@
   "oxide_surface": true,
   "chosen": "md5000",
   "chosen_relax_route": "uma",
-  "energy_eV": -945.6942388057643,
-  "energy_02b_relaxed_eV": -924.587449475935,
-  "dE_vs_02b_relaxed_eV": -21.106789329829212,
+  "energy_eV": -943.3162579131374,
+  "energy_02b_relaxed_eV": -942.6752014614096,
+  "dE_vs_02b_relaxed_eV": -0.6410564517277635,
   "candidates": {
     "02b": {
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -924.587449475935,
-      "fmax_eV_ang": 0.0017260006861761212,
+      "energy_eV": -942.6752014614096,
+      "fmax_eV_ang": 0.001855918555520475,
       "steps": 0,
-      "junction_leash_max_strain_ang": 0.10306146479799683,
+      "junction_leash_max_strain_ang": 0.020826473225451725,
       "substrate_tether_max_strain_ang": 0.0,
       "layer_restraint_max_strain_ang": null
     },
@@ -26,10 +26,10 @@
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -937.7776217889781,
-      "fmax_eV_ang": 0.0014995078090578318,
-      "steps": 1322,
-      "junction_leash_max_strain_ang": 0.08465626150396588,
+      "energy_eV": -942.6752010189678,
+      "fmax_eV_ang": 0.0019556060433387756,
+      "steps": 199,
+      "junction_leash_max_strain_ang": 0.02077383268274091,
       "substrate_tether_max_strain_ang": 0.0,
       "layer_restraint_max_strain_ang": null
     },
@@ -37,10 +37,10 @@
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -941.4935169228748,
-      "fmax_eV_ang": 0.0018047754419967532,
-      "steps": 397,
-      "junction_leash_max_strain_ang": 0.09215821579427219,
+      "energy_eV": -942.6752138672709,
+      "fmax_eV_ang": 0.0018194146687164903,
+      "steps": 213,
+      "junction_leash_max_strain_ang": 0.020764165846867577,
       "substrate_tether_max_strain_ang": 0.0,
       "layer_restraint_max_strain_ang": null
     },
@@ -48,10 +48,10 @@
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -945.6939717360431,
-      "fmax_eV_ang": 0.001981395063921809,
-      "steps": 394,
-      "junction_leash_max_strain_ang": 0.10407344008523811,
+      "energy_eV": -942.6752020463325,
+      "fmax_eV_ang": 0.001555393566377461,
+      "steps": 232,
+      "junction_leash_max_strain_ang": 0.020721355016585452,
       "substrate_tether_max_strain_ang": 0.0,
       "layer_restraint_max_strain_ang": null
     },
@@ -59,10 +59,10 @@
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -945.6941769139399,
-      "fmax_eV_ang": 0.0019352808594703674,
-      "steps": 374,
-      "junction_leash_max_strain_ang": 0.10413381589196513,
+      "energy_eV": -943.3161570864561,
+      "fmax_eV_ang": 0.001620385330170393,
+      "steps": 233,
+      "junction_leash_max_strain_ang": 0.010274151601606274,
       "substrate_tether_max_strain_ang": 0.0,
       "layer_restraint_max_strain_ang": null
     },
@@ -70,10 +70,10 @@
       "status": "converged",
       "relax_route": "uma",
       "route_reason": null,
-      "energy_eV": -945.6942388057643,
-      "fmax_eV_ang": 0.0018775323405861855,
-      "steps": 397,
-      "junction_leash_max_strain_ang": 0.10417144983128734,
+      "energy_eV": -943.3162579131374,
+      "fmax_eV_ang": 0.0018657312029972672,
+      "steps": 228,
+      "junction_leash_max_strain_ang": 0.010356898578482987,
       "substrate_tether_max_strain_ang": 0.0,
       "layer_restraint_max_strain_ang": null
     }
@@ -106,56 +106,26 @@
   "junction_leash": {
     "pairs": [
       [
-        60,
+        78,
         48,
         2.0,
         3.0
       ],
       [
-        61,
-        51,
+        79,
+        48,
         2.0,
         3.0
       ],
       [
-        62,
-        51,
+        80,
+        56,
         2.0,
         3.0
       ],
       [
-        63,
-        57,
-        2.0,
-        3.0
-      ],
-      [
-        64,
-        52,
-        2.0,
-        3.0
-      ],
-      [
-        65,
-        49,
-        2.0,
-        3.0
-      ],
-      [
-        66,
-        58,
-        2.0,
-        3.0
-      ],
-      [
-        67,
+        81,
         50,
-        2.0,
-        3.0
-      ],
-      [
-        68,
-        55,
         2.0,
         3.0
       ]
@@ -409,5 +379,5 @@
   },
   "layer_restraint": null,
   "source": "loaded/SrTaO2N_f001_Au-on-Cr2O3/final.traj",
-  "elapsed_s": 1434.3697273731232
+  "elapsed_s": 895.7431771755219
 }

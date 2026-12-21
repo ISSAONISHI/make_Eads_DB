@@ -619,32 +619,30 @@
     "initial_fmax_threshold": 100.0,
     "cell_mask": null
   },
-  "initial_fmax_eV_ang": 10.540233612060547,
+  "initial_fmax_eV_ang": 10.895142555236816,
   "stages": {
     "uma": {
       "status": "converged",
-      "steps": 1474,
-      "hessian_resets": 1,
-      "energy_eV": -1272.9632049680451,
-      "fmax_eV_ang": 0.0018971046665683389,
-      "elapsed_s": 682.0321171283722,
+      "steps": 376,
+      "hessian_resets": 0,
+      "energy_eV": -1272.9702625557672,
+      "fmax_eV_ang": 0.0015474195824936032,
+      "elapsed_s": 79.36219143867493,
       "failure": null
     }
   },
   "relax_route": "uma",
   "route_reason": null,
-  "elapsed_s": 682.278214931488,
-  "energy_eV": -1272.9632049680451,
-  "fmax_eV_ang": 0.0018971046665683389,
-  "steps": 1474,
-  "hessian_resets": 1,
-  "max_dz_ang": 3.997886647652752,
-  "max_substrate_dz_ang": 0.0911321113291983,
-  "junction_leash_max_strain_ang": 0.00939891217215072,
+  "elapsed_s": 79.49027800559998,
+  "energy_eV": -1272.9702625557672,
+  "fmax_eV_ang": 0.0015474195824936032,
+  "steps": 376,
+  "hessian_resets": 0,
+  "max_dz_ang": 1.5586677283124786,
+  "max_substrate_dz_ang": 0.0767484714268214,
+  "junction_leash_max_strain_ang": 0.009919247822740118,
   "substrate_tether_max_strain_ang": 0.0,
   "layer_restraint_max_strain_ang": null,
   "min_vacuum_margin_ang": 7.500000000000002,
-  "warnings": [
-    "free atom moved 4.00 A along z"
-  ]
+  "warnings": []
 }
