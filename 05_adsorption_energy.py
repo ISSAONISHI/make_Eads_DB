@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # 吸着構造を UMA で緩和して吸着エネルギーを計算し、データベース（db/adsorption_energy_db.csv）を出力する
 # 実行環境: uma_env
+# 光触媒を絞って並列に動かすとき: python 05_adsorption_energy.py NaTaO3 SrTiO3
+#   （光触媒の名前を並べると、その光触媒だけを計算する。DB の CSV は同時に書き込まないよう作らないので、
+#   全部終わったら python 05_adsorption_energy.py を名前なしで実行し直して DB を作る。計算済みの表面は飛ばされる）
+import sys
 
 from eads.adsorption_relax import gas_references, run_substrate, set_gas_references
 from eads.adsorption_sites import build_adsorption_structures
@@ -26,7 +30,14 @@ if not adsorption_energy_summary_only:
 # 吸着エネルギーの計算に使う気相の参照エネルギーを決める（settings.py に値を書いた分子はその値、ほかは UMA の値）
 set_gas_references(gas_reference_energies)
 
-for photocatalyst in photocatalysts:
+# コマンドで光触媒の名前を指定したときは、その光触媒だけを計算する
+selected = sys.argv[1:] or photocatalysts
+unknown = [name for name in selected if name not in photocatalysts]
+if unknown:
+    raise SystemExit(f'settings.py の photocatalysts に無い光触媒です: {unknown}')
+write_database = not sys.argv[1:]
+
+for photocatalyst in selected:
     # 清浄表面と吸着構造を緩和し、吸着エネルギーと最安定サイトをまとめる（candidates.csv, best_sites.csv）
     run_substrate(photocatalyst, calculators, surfaces=surfaces, adsorbates=adsorbates, site_types=site_types,
                   stale_only=adsorption_energy_stale_only, summary_only=adsorption_energy_summary_only,
@@ -67,4 +78,9 @@ for photocatalyst in photocatalysts:
                   f'structure/{photocatalyst}/loaded_md/manifest.csv を確認してください', flush=True)
 
     # ここまでに計算できた吸着エネルギーをデータベースの CSV に出力する（光触媒が1つ終わるたびに更新する）
-    build_database(photocatalysts)
+    if write_database:
+        build_database(photocatalysts)
+
+if not write_database:
+    print(f'##### {", ".join(selected)} の計算が終わりました。DB の CSV は作っていません。'
+          f'並列に動かした計算が全部終わったら、python 05_adsorption_energy.py を名前なしで実行してください', flush=True)
