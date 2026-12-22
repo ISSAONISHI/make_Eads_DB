@@ -5,11 +5,11 @@
   "status": "converged",
   "adopt": true,
   "oxide_surface": true,
-  "chosen": "md4000",
+  "chosen": "03b-stripped:O/metal_hollow009",
   "chosen_relax_route": "uma",
-  "energy_eV": -1472.0138989250077,
+  "energy_eV": -1472.3708582422323,
   "energy_02b_relaxed_eV": -1466.767674403474,
-  "dE_vs_02b_relaxed_eV": -5.246224521533577,
+  "dE_vs_02b_relaxed_eV": -5.603183838758241,
   "candidates": {
     "02b": {
       "status": "converged",
@@ -76,6 +76,11 @@
       "junction_leash_max_strain_ang": 0.0044761157437465116,
       "substrate_tether_max_strain_ang": 0.0,
       "layer_restraint_max_strain_ang": null
+    },
+    "03b-stripped:O/metal_hollow009": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -1472.3708582422323
     }
   },
   "settings": {
@@ -691,5 +696,7 @@
   },
   "layer_restraint": null,
   "source": "loaded/BaTiO3_f001_CrOx-on-Rh/final.traj",
-  "elapsed_s": 1031.9744808673859
+  "elapsed_s": 1031.9744808673859,
+  "replaced": "02c md4000",
+  "dE_vs_replaced_eV": -0.3569593172246641
 }
