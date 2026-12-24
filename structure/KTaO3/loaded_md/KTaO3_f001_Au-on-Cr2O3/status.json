@@ -5,11 +5,11 @@
   "status": "converged",
   "adopt": true,
   "oxide_surface": true,
-  "chosen": "md2000",
+  "chosen": "03b-stripped:O/metal_hollow001",
   "chosen_relax_route": "uma",
-  "energy_eV": -1844.5421882311425,
+  "energy_eV": -1845.78541006444,
   "energy_02b_relaxed_eV": -1842.2763811994075,
-  "dE_vs_02b_relaxed_eV": -2.265807031734994,
+  "dE_vs_02b_relaxed_eV": -3.5090288650324055,
   "candidates": {
     "02b": {
       "status": "converged",
@@ -76,6 +76,16 @@
       "junction_leash_max_strain_ang": 0.031566780153843066,
       "substrate_tether_max_strain_ang": 0.0,
       "layer_restraint_max_strain_ang": null
+    },
+    "03b-stripped:OH/metal_hollow006": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -1845.0116981034284
+    },
+    "03b-stripped:O/metal_hollow001": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -1845.78541006444
     }
   },
   "settings": {
@@ -703,5 +713,7 @@
   },
   "layer_restraint": null,
   "source": "loaded/KTaO3_f001_Au-on-Cr2O3/final.traj",
-  "elapsed_s": 1163.4834532737732
+  "elapsed_s": 1163.4834532737732,
+  "replaced": "02c 03b-stripped:OH/metal_hollow006",
+  "dE_vs_replaced_eV": -0.773711961011486
 }

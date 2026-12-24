@@ -1,0 +1,46 @@
+{
+  "name": "SrTiO3_f001_Ag-on-Cr2O3/O/metal_top001",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 4.774791240692139,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 365,
+      "hessian_resets": 0,
+      "energy_eV": -1712.337743002759,
+      "fmax_eV_ang": 0.0019276526290923357,
+      "elapsed_s": 84.31653809547424,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 84.44596529006958,
+  "energy_eV": -1712.337743002759,
+  "fmax_eV_ang": 0.0019276526290923357,
+  "steps": 365,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.05955661068172535,
+  "junction_leash_max_strain_ang": 0.0,
+  "substrate_tether_max_strain_ang": 0.0
+}

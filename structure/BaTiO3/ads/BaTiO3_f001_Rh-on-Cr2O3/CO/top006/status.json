@@ -1,0 +1,46 @@
+{
+  "name": "BaTiO3_f001_Rh-on-Cr2O3/CO/top006",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 1.8307180404663086,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 261,
+      "hessian_resets": 0,
+      "energy_eV": -1784.0422328752495,
+      "fmax_eV_ang": 0.001967743970453739,
+      "elapsed_s": 77.25122380256653,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 77.38924169540405,
+  "energy_eV": -1784.0422328752495,
+  "fmax_eV_ang": 0.001967743970453739,
+  "steps": 261,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.014354784074396942,
+  "junction_leash_max_strain_ang": 0.01775676352575628,
+  "substrate_tether_max_strain_ang": 0.0017459345670900461
+}

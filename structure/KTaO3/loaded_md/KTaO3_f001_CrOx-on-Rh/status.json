@@ -5,11 +5,11 @@
   "status": "converged",
   "adopt": true,
   "oxide_surface": true,
-  "chosen": "md5000",
+  "chosen": "03b-stripped:OOH/bridge001",
   "chosen_relax_route": "uma",
-  "energy_eV": -1596.8017721549786,
+  "energy_eV": -1598.8287679876353,
   "energy_02b_relaxed_eV": -1594.5483746390005,
-  "dE_vs_02b_relaxed_eV": -2.253397515978122,
+  "dE_vs_02b_relaxed_eV": -4.280393348634789,
   "candidates": {
     "02b": {
       "status": "converged",
@@ -76,6 +76,21 @@
       "junction_leash_max_strain_ang": 0.045556636687054564,
       "substrate_tether_max_strain_ang": 0.0,
       "layer_restraint_max_strain_ang": null
+    },
+    "03b-stripped:O/metal_hollow005": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -1597.0025221592753
+    },
+    "03b-stripped:OOH/metal_hollow001": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -1598.1257730052184
+    },
+    "03b-stripped:OOH/bridge001": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -1598.8287679876353
     }
   },
   "settings": {
@@ -751,5 +766,7 @@
   },
   "layer_restraint": null,
   "source": "loaded/KTaO3_f001_CrOx-on-Rh/final.traj",
-  "elapsed_s": 1057.8462994098663
+  "elapsed_s": 1057.8462994098663,
+  "replaced": "02c 03b-stripped:OOH/metal_hollow001",
+  "dE_vs_replaced_eV": -0.7029949824168398
 }

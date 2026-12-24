@@ -1,0 +1,43 @@
+{
+  "name": "BaTiO3_f001_Cr2O3-on-Au/H/top006",
+  "status": "failed",
+  "failure": "MemoryError: Unable to allocate 2.15 MiB for an array with shape (531, 531) and data type float64",
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 0.39543214440345764,
+  "stages": {
+    "uma": {
+      "status": "failed",
+      "steps": null,
+      "hessian_resets": null,
+      "energy_eV": null,
+      "fmax_eV_ang": null,
+      "elapsed_s": 11.437385559082031,
+      "failure": "MemoryError: Unable to allocate 2.15 MiB for an array with shape (531, 531) and data type float64"
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 11.545832395553589,
+  "energy_eV": null,
+  "fmax_eV_ang": null,
+  "steps": null,
+  "hessian_resets": null
+}

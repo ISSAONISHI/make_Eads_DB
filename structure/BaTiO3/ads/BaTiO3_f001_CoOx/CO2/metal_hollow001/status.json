@@ -21,35 +21,26 @@
     "initial_fmax_threshold": 100.0,
     "cell_mask": null
   },
-  "initial_fmax_eV_ang": 114.75228881835938,
+  "initial_fmax_eV_ang": 31.30252456665039,
   "stages": {
-    "mace": {
+    "uma": {
       "status": "converged",
-      "steps": 587,
+      "steps": 273,
       "hessian_resets": 0,
-      "energy_eV": -1342.1997879609494,
-      "fmax_eV_ang": 0.0004045627518232266,
-      "elapsed_s": 126.54626488685608,
-      "failure": null
-    },
-    "uma_after_mace": {
-      "status": "converged",
-      "steps": 309,
-      "hessian_resets": 0,
-      "energy_eV": -1341.2584832513373,
-      "fmax_eV_ang": 0.001474245567806065,
-      "elapsed_s": 45.82429814338684,
+      "energy_eV": -1346.0221547010349,
+      "fmax_eV_ang": 0.0018142550252377987,
+      "elapsed_s": 91.96084260940552,
       "failure": null
     }
   },
-  "relax_route": "mace->uma",
-  "route_reason": "initial_fmax",
-  "elapsed_s": 180.6257359981537,
-  "energy_eV": -1341.2584832513373,
-  "fmax_eV_ang": 0.001474245567806065,
-  "steps": 309,
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 92.11686754226685,
+  "energy_eV": -1346.0221547010349,
+  "fmax_eV_ang": 0.0018142550252377987,
+  "steps": 273,
   "hessian_resets": 0,
-  "leash_max_strain_ang": 0.1493337825713561,
-  "junction_leash_max_strain_ang": 0.08089486477594976,
-  "substrate_tether_max_strain_ang": 0.0898592209891298
+  "leash_max_strain_ang": 0.2062877166013508,
+  "junction_leash_max_strain_ang": 0.14270648328859137,
+  "substrate_tether_max_strain_ang": 0.055573475002077544
 }

@@ -1,0 +1,46 @@
+{
+  "name": "NaTaO3_f001_Cr2O3-on-Au/CO2/top001",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 5.714576721191406,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 190,
+      "hessian_resets": 0,
+      "energy_eV": -1329.523029297299,
+      "fmax_eV_ang": 0.0019428253872320056,
+      "elapsed_s": 57.958226919174194,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 58.118446350097656,
+  "energy_eV": -1329.523029297299,
+  "fmax_eV_ang": 0.0019428253872320056,
+  "steps": 190,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.1254382236952707,
+  "junction_leash_max_strain_ang": 0.013996572150150488,
+  "substrate_tether_max_strain_ang": 0.0
+}

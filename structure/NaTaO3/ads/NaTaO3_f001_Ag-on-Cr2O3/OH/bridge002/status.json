@@ -1,0 +1,46 @@
+{
+  "name": "NaTaO3_f001_Ag-on-Cr2O3/OH/bridge002",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 7.3104987144470215,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 284,
+      "hessian_resets": 0,
+      "energy_eV": -1747.2831817944916,
+      "fmax_eV_ang": 0.0018336903303861618,
+      "elapsed_s": 80.0650143623352,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 80.2405333518982,
+  "energy_eV": -1747.2831817944916,
+  "fmax_eV_ang": 0.0018336903303861618,
+  "steps": 284,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.15495579608244725,
+  "junction_leash_max_strain_ang": 0.0,
+  "substrate_tether_max_strain_ang": 0.0
+}

@@ -1,0 +1,46 @@
+{
+  "name": "NaTaO3_f001_Ag-on-Cr2O3/OOH/metal_top004",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 13.100625038146973,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 184,
+      "hessian_resets": 0,
+      "energy_eV": -1751.0172021102017,
+      "fmax_eV_ang": 0.001877197646535933,
+      "elapsed_s": 57.744118213653564,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 57.8796284198761,
+  "energy_eV": -1751.0172021102017,
+  "fmax_eV_ang": 0.001877197646535933,
+  "steps": 184,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.04148585286220374,
+  "junction_leash_max_strain_ang": 0.0,
+  "substrate_tether_max_strain_ang": 0.0
+}

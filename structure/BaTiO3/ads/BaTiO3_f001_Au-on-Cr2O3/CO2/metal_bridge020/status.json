@@ -1,0 +1,46 @@
+{
+  "name": "BaTiO3_f001_Au-on-Cr2O3/CO2/metal_bridge020",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 34.7369499206543,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 192,
+      "hessian_resets": 0,
+      "energy_eV": -1731.475104951331,
+      "fmax_eV_ang": 0.0019437167793512344,
+      "elapsed_s": 44.14511227607727,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 44.23638725280762,
+  "energy_eV": -1731.475104951331,
+  "fmax_eV_ang": 0.0019437167793512344,
+  "steps": 192,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.08049507289649105,
+  "junction_leash_max_strain_ang": 0.0,
+  "substrate_tether_max_strain_ang": 0.0
+}

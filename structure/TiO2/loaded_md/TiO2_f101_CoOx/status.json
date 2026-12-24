@@ -5,11 +5,11 @@
   "status": "converged",
   "adopt": true,
   "oxide_surface": true,
-  "chosen": "03b-stripped:H/metal_bridge004",
+  "chosen": "03b-stripped:O/metal_hollow001",
   "chosen_relax_route": "uma",
-  "energy_eV": -1579.8578041453034,
+  "energy_eV": -1580.3103202073974,
   "energy_02b_relaxed_eV": -1566.971936864888,
-  "dE_vs_02b_relaxed_eV": -12.885867280415368,
+  "dE_vs_02b_relaxed_eV": -13.33838334250936,
   "candidates": {
     "02b": {
       "status": "converged",
@@ -85,6 +85,11 @@
       "status": "converged",
       "relax_route": "uma",
       "energy_eV": -1579.8578041453034
+    },
+    "03b-stripped:O/metal_hollow001": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -1580.3103202073974
     }
   },
   "settings": {
@@ -676,6 +681,7 @@
   },
   "source": "loaded/TiO2_f101_CoOx/final.traj",
   "elapsed_s": 1207.9406077861786,
-  "replaced": "02c 03b-stripped:CO/metal_hollow001",
-  "dE_vs_replaced_eV": -0.6674535597844624
+  "replaced": "02c 03b-stripped:H/metal_bridge004",
+  "dE_vs_replaced_eV": -0.4525160620939914,
+  "layer_restraint": null
 }

@@ -1,0 +1,46 @@
+{
+  "name": "NaTaO3_f001_CrOx-on-Rh/OOH/metal_hollow005",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 65.47460174560547,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 377,
+      "hessian_resets": 0,
+      "energy_eV": -1502.750230817348,
+      "fmax_eV_ang": 0.0019453198183327913,
+      "elapsed_s": 111.99017524719238,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 112.12571668624878,
+  "energy_eV": -1502.750230817348,
+  "fmax_eV_ang": 0.0019453198183327913,
+  "steps": 377,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.1922102238008152,
+  "junction_leash_max_strain_ang": 0.008949936966018424,
+  "substrate_tether_max_strain_ang": 0.0
+}
