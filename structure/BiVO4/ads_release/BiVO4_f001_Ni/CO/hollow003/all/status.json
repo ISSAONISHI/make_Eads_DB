@@ -1,0 +1,47 @@
+{
+  "name": "BiVO4_f001_Ni/CO/hollow003/all",
+  "variant": "all",
+  "start": "BiVO4\\ads\\BiVO4_f001_Ni\\CO\\hollow003\\final.traj",
+  "kept_leash_pairs": [],
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 0.051217347383499146,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 50,
+      "hessian_resets": 0,
+      "energy_eV": -681.0986099745027,
+      "fmax_eV_ang": 0.0016187861328944564,
+      "elapsed_s": 5.225421190261841,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 5.227426767349243,
+  "energy_eV": -681.0986099745027,
+  "fmax_eV_ang": 0.0016187861328944564,
+  "steps": 50,
+  "hessian_resets": 0,
+  "leash_strain_kept_final": null
+}

@@ -1,0 +1,47 @@
+{
+  "name": "TiO2_f101_Ag-on-Cr2O3/CO/metal_bridge033/all",
+  "variant": "all",
+  "start": "TiO2\\ads\\TiO2_f101_Ag-on-Cr2O3\\CO\\metal_bridge033\\final.traj",
+  "kept_leash_pairs": [],
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 0.523267924785614,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 209,
+      "hessian_resets": 0,
+      "energy_eV": -2049.516509009201,
+      "fmax_eV_ang": 0.0019362912280485034,
+      "elapsed_s": 49.82546091079712,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 49.96124982833862,
+  "energy_eV": -2049.516509009201,
+  "fmax_eV_ang": 0.0019362912280485034,
+  "steps": 209,
+  "hessian_resets": 0,
+  "leash_strain_kept_final": null
+}

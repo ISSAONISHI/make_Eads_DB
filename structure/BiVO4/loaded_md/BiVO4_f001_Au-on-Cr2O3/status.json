@@ -5,11 +5,11 @@
   "status": "converged",
   "adopt": true,
   "oxide_surface": true,
-  "chosen": "md5000",
+  "chosen": "03b-stripped:COOH/metal_top003",
   "chosen_relax_route": "uma",
-  "energy_eV": -1413.7346605344892,
+  "energy_eV": -1415.8233137274765,
   "energy_02b_relaxed_eV": -1411.4580280152522,
-  "dE_vs_02b_relaxed_eV": -2.276632519236955,
+  "dE_vs_02b_relaxed_eV": -4.365285712224249,
   "candidates": {
     "02b": {
       "status": "converged",
@@ -76,6 +76,16 @@
       "junction_leash_max_strain_ang": 0.01716545416809412,
       "substrate_tether_max_strain_ang": 0.05300344607901408,
       "layer_restraint_max_strain_ang": null
+    },
+    "03b-stripped:COOH/metal_bridge001": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -1415.635720387742
+    },
+    "03b-stripped:COOH/metal_top003": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -1415.8233137274765
     }
   },
   "settings": {
@@ -451,5 +461,7 @@
   },
   "layer_restraint": null,
   "source": "loaded/BiVO4_f001_Au-on-Cr2O3/final.traj",
-  "elapsed_s": 1403.5404074192047
+  "elapsed_s": 1403.5404074192047,
+  "replaced": "02c 03b-stripped:COOH/metal_bridge001",
+  "dE_vs_replaced_eV": -0.18759333973457615
 }

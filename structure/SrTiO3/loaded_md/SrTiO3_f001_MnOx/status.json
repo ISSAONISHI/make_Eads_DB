@@ -5,11 +5,11 @@
   "status": "converged",
   "adopt": true,
   "oxide_surface": true,
-  "chosen": "03b-stripped:CO/top001",
+  "chosen": "03b-stripped:OOH/metal_top009",
   "chosen_relax_route": "uma",
-  "energy_eV": -1231.6652694575466,
+  "energy_eV": -1231.973721294898,
   "energy_02b_relaxed_eV": -1222.1050111336356,
-  "dE_vs_02b_relaxed_eV": -9.560258323911057,
+  "dE_vs_02b_relaxed_eV": -9.86871016126247,
   "candidates": {
     "02b": {
       "status": "converged",
@@ -85,6 +85,11 @@
       "status": "converged",
       "relax_route": "uma",
       "energy_eV": -1231.6652694575466
+    },
+    "03b-stripped:OOH/metal_top009": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -1231.973721294898
     }
   },
   "settings": {
@@ -700,6 +705,7 @@
   },
   "source": "loaded/SrTiO3_f001_MnOx/final.traj",
   "elapsed_s": 382.6666169166565,
-  "replaced": "02c 03b-stripped:OH/metal_hollow002",
-  "dE_vs_replaced_eV": -0.4441547890826314
+  "replaced": "02c 03b-stripped:CO/top001",
+  "dE_vs_replaced_eV": -0.3084518373514129,
+  "layer_restraint": null
 }

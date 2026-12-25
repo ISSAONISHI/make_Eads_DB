@@ -1,0 +1,54 @@
+{
+  "name": "SrTiO3_f001_Os/COOH/top004/intra",
+  "variant": "intra",
+  "start": "SrTiO3\\ads\\SrTiO3_f001_Os\\COOH\\top004\\final.traj",
+  "kept_leash_pairs": [
+    [
+      133,
+      136,
+      1.0,
+      2.0
+    ]
+  ],
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 0.0018441792344674468,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 0,
+      "hessian_resets": 0,
+      "energy_eV": -1110.6235177760202,
+      "fmax_eV_ang": 0.0018441792344674468,
+      "elapsed_s": 0.0,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 0.06424379348754883,
+  "energy_eV": -1110.6235177760202,
+  "fmax_eV_ang": 0.0018441792344674468,
+  "steps": 0,
+  "hessian_resets": 0,
+  "leash_strain_kept_final": 0.0
+}

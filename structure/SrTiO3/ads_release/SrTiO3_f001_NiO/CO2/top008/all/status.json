@@ -1,0 +1,47 @@
+{
+  "name": "SrTiO3_f001_NiO/CO2/top008/all",
+  "variant": "all",
+  "start": "SrTiO3\\ads\\SrTiO3_f001_NiO\\CO2\\top008\\final.traj",
+  "kept_leash_pairs": [],
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 1.5063743591308594,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 102,
+      "hessian_resets": 0,
+      "energy_eV": -1113.1489230031805,
+      "fmax_eV_ang": 0.0017214992549270391,
+      "elapsed_s": 9.904497385025024,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 9.914412260055542,
+  "energy_eV": -1113.1489230031805,
+  "fmax_eV_ang": 0.0017214992549270391,
+  "steps": 102,
+  "hessian_resets": 0,
+  "leash_strain_kept_final": null
+}

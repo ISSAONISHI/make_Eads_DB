@@ -1,0 +1,46 @@
+{
+  "name": "SrTiO3_f001_Cr2O3-on-Ag/COOH/bridge003",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 60.77503204345703,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 223,
+      "hessian_resets": 0,
+      "energy_eV": -1301.345639051654,
+      "fmax_eV_ang": 0.0018678003689274192,
+      "elapsed_s": 33.99097394943237,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 34.07522678375244,
+  "energy_eV": -1301.345639051654,
+  "fmax_eV_ang": 0.0018678003689274192,
+  "steps": 223,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.17966452180987913,
+  "junction_leash_max_strain_ang": 0.01981713677824848,
+  "substrate_tether_max_strain_ang": 0.0
+}

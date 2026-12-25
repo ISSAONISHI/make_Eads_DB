@@ -1,0 +1,47 @@
+{
+  "name": "BaTiO3_f001_CrOx-on-Rh/CO2/top019/all",
+  "variant": "all",
+  "start": "BaTiO3\\ads\\BaTiO3_f001_CrOx-on-Rh\\CO2\\top019\\final.traj",
+  "kept_leash_pairs": [],
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 0.6267749071121216,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 240,
+      "hessian_resets": 0,
+      "energy_eV": -1495.4549369688111,
+      "fmax_eV_ang": 0.001403841539286077,
+      "elapsed_s": 36.61457324028015,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 36.63221859931946,
+  "energy_eV": -1495.4549369688111,
+  "fmax_eV_ang": 0.001403841539286077,
+  "steps": 240,
+  "hessian_resets": 0,
+  "leash_strain_kept_final": null
+}

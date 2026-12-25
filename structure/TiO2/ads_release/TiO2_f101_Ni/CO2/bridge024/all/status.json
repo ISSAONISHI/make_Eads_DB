@@ -1,0 +1,47 @@
+{
+  "name": "TiO2_f101_Ni/CO2/bridge024/all",
+  "variant": "all",
+  "start": "TiO2\\ads\\TiO2_f101_Ni\\CO2\\bridge024\\final.traj",
+  "kept_leash_pairs": [],
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 0.7966099977493286,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 279,
+      "hessian_resets": 0,
+      "energy_eV": -1315.5569849986205,
+      "fmax_eV_ang": 0.001971655525267124,
+      "elapsed_s": 41.586379289627075,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 41.60784316062927,
+  "energy_eV": -1315.5569849986205,
+  "fmax_eV_ang": 0.001971655525267124,
+  "steps": 279,
+  "hessian_resets": 0,
+  "leash_strain_kept_final": null
+}

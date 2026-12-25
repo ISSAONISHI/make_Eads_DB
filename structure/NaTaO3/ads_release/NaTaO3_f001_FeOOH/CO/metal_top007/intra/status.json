@@ -1,0 +1,54 @@
+{
+  "name": "NaTaO3_f001_FeOOH/CO/metal_top007/intra",
+  "variant": "intra",
+  "start": "NaTaO3\\ads\\NaTaO3_f001_FeOOH\\CO\\metal_top007\\final.traj",
+  "kept_leash_pairs": [
+    [
+      133,
+      184,
+      1.0,
+      2.0
+    ]
+  ],
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 0.0018928105710074306,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 0,
+      "hessian_resets": 0,
+      "energy_eV": -1358.70119621977,
+      "fmax_eV_ang": 0.0018928105710074306,
+      "elapsed_s": 0.0010061264038085938,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 0.07547497749328613,
+  "energy_eV": -1358.70119621977,
+  "fmax_eV_ang": 0.0018928105710074306,
+  "steps": 0,
+  "hessian_resets": 0,
+  "leash_strain_kept_final": 0.017575006537676963
+}

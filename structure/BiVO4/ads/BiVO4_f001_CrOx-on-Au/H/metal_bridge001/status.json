@@ -1,6 +1,6 @@
 {
   "name": "BiVO4_f001_CrOx-on-Au/H/metal_bridge001",
-  "status": "running",
+  "status": "converged",
   "failure": null,
   "settings": {
     "uma": {
@@ -21,5 +21,26 @@
     "initial_fmax_threshold": 100.0,
     "cell_mask": null
   },
-  "initial_fmax_eV_ang": 29.11188507080078
+  "initial_fmax_eV_ang": 29.11188507080078,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 443,
+      "hessian_resets": 0,
+      "energy_eV": -1112.7378686280113,
+      "fmax_eV_ang": 0.0019729887135326862,
+      "elapsed_s": 87.28978300094604,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 87.38570475578308,
+  "energy_eV": -1112.7378686280113,
+  "fmax_eV_ang": 0.0019729887135326862,
+  "steps": 443,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.06901193734132338,
+  "junction_leash_max_strain_ang": 0.012996960517334344,
+  "substrate_tether_max_strain_ang": 0.0
 }

@@ -5,11 +5,11 @@
   "status": "converged",
   "adopt": true,
   "oxide_surface": true,
-  "chosen": "md5000",
+  "chosen": "03b-stripped:OH/metal_bridge003",
   "chosen_relax_route": "uma",
-  "energy_eV": -1405.9396613398617,
+  "energy_eV": -1411.8306381999125,
   "energy_02b_relaxed_eV": -1399.824138633842,
-  "dE_vs_02b_relaxed_eV": -6.115522706019647,
+  "dE_vs_02b_relaxed_eV": -12.006499566070488,
   "candidates": {
     "02b": {
       "status": "converged",
@@ -76,6 +76,16 @@
       "junction_leash_max_strain_ang": 0.02831011539315842,
       "substrate_tether_max_strain_ang": 0.05146901145811,
       "layer_restraint_max_strain_ang": null
+    },
+    "03b-stripped:H/metal_hollow001": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -1410.9893065311708
+    },
+    "03b-stripped:OH/metal_bridge003": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -1411.8306381999125
     }
   },
   "settings": {
@@ -451,5 +461,7 @@
   },
   "layer_restraint": null,
   "source": "loaded/BiVO4_f001_Ag-on-Cr2O3/final.traj",
-  "elapsed_s": 1427.4735732078552
+  "elapsed_s": 1427.4735732078552,
+  "replaced": "02c 03b-stripped:H/metal_hollow001",
+  "dE_vs_replaced_eV": -0.8413316687417591
 }
