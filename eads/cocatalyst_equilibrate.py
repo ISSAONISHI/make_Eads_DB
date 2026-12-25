@@ -9,6 +9,7 @@ import time
 import numpy as np
 from ase import units
 from ase.constraints import FixAtoms
+from ase.data import covalent_radii
 from ase.io import read, write
 from ase.io.trajectory import Trajectory
 from ase.md.langevin import Langevin
@@ -29,6 +30,9 @@ MD_TRAJ_INTERVAL = 10               # md.traj に保存する間隔（ステッ�
 # 金属の表面は、緩和し直した構造よりこの値 [eV] を超えて低いときだけ採用する
 # （酸化物の表面は常に採用する）
 ADOPT_DE_EV = 0.1
+# 表面から離れた分子の判定: 距離が DETACHED_BOND_SCALE x 共有結合半径の和より短い原子どうしをつなぎ、
+# スラブとつながらなかった原子のまとまりを「離れた分子」とする
+DETACHED_BOND_SCALE = 1.25
 
 MANIFEST_FIELDS = ["name", "cocatalyst", "status", "adopt", "chosen",
                    "chosen_relax_route", "energy_eV",
@@ -43,6 +47,44 @@ def constrained(atoms, fixed, surface_cons):
                          + [c.copy() for c in surface_cons if c])
     atoms.pbc = True
     return atoms
+
+
+def detached_fragments(atoms):
+    """
+    表面から離れた分子（H2, H2O, OH など）を探す
+
+    Parameters
+    ----------
+    atoms : ase.Atoms
+        表面の構造
+
+    Returns
+    -------
+    fragments : list of str
+        スラブ（最も大きいまとまり）とつながっていない分子の化学式。無ければ空。
+        金属を含むまとまり（スラブとの距離が長い助触媒の層など）は分子とみなさない
+    """
+    atoms = atoms.copy()
+    atoms.set_constraint()
+    atoms.pbc = [True, True, False]
+    r = covalent_radii[atoms.numbers]
+    bonded = atoms.get_all_distances(mic=True) < \
+        DETACHED_BOND_SCALE * (r[:, None] + r[None, :])
+    left = set(range(len(atoms)))
+    groups = []
+    while left:
+        todo = [left.pop()]
+        group = list(todo)
+        while todo:
+            new = left & set(np.where(bonded[todo.pop()])[0].tolist())
+            left -= new
+            todo += new
+            group += new
+        groups.append(group)
+    groups.sort(key=len)
+    molecules = [atoms[sorted(g)] for g in groups[:-1]]
+    return sorted(m.get_chemical_formula() for m in molecules
+                  if set(m.get_chemical_symbols()) <= {"H", "C", "N", "O"})
 
 
 def run_md(atoms, calc, work, temperature=DEFAULT_TEMPERATURE_K,
@@ -269,7 +311,9 @@ def adopt_03b_stripped(substrate, name):
     （structure/<光触媒>/ads/<名前>/<吸着種>/<サイト>/stripped/。清浄表面と同じ設定、
     同じ拘束）。そのうち最もエネルギーの低いものが、いま使っている表面（採用済みの
     loaded_md の構造、なければ吸着の計算の清浄表面）より ADOPT_DE_EV を超えて低い
-    とき、それを新しい loaded_md/<名前> にする（adopt は True）
+    とき、それを新しい loaded_md/<名前> にする（adopt は True）。
+    H2 や H2O などが表面から離れた構造（detached_fragments）は、分子が外れた分だけ
+    エネルギーが低く見えることがあるので採用しない
 
     Parameters
     ----------
@@ -296,7 +340,23 @@ def adopt_03b_stripped(substrate, name):
               f"収束したものがありません",
               flush=True)
         return False
-    e_new, d_new, route = min(found)
+    n_found = len(found)
+    detached = []
+    d_new = None
+    for e_new, d, route in sorted(found):
+        gone = detached_fragments(read(os.path.join(d, "final.traj")))
+        if not gone:
+            d_new = d
+            break
+        detached.append("/".join(d.split(os.sep)[-3:-1])
+                        + "（" + ", ".join(gone) + "）")
+    if detached:
+        print(f"  [03b stripped] {name}: 分子が表面から離れているので"
+              f"採用しません: {'; '.join(detached)}", flush=True)
+    if d_new is None:
+        print(f"  [03b stripped] {name}: 収束した {n_found} 個すべてで"
+              f"分子が離れています -> そのまま", flush=True)
+        return False
     work = os.path.join(step_dir(substrate, "loaded_md"), name)
     status_path = os.path.join(work, "status.json")
     s = read_json(status_path) if os.path.isfile(status_path) else {}
