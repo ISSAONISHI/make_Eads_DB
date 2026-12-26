@@ -5,11 +5,11 @@
   "status": "converged",
   "adopt": true,
   "oxide_surface": true,
-  "chosen": "03b-stripped:COOH/metal_bridge015",
+  "chosen": "md5000",
   "chosen_relax_route": "uma",
-  "energy_eV": -2034.347156450253,
+  "energy_eV": -2033.4543297887753,
   "energy_02b_relaxed_eV": -2033.4292972954593,
-  "dE_vs_02b_relaxed_eV": -0.9178591547936321,
+  "dE_vs_02b_relaxed_eV": -0.025032493316075488,
   "candidates": {
     "02b": {
       "status": "converged",
@@ -606,6 +606,5 @@
   "layer_restraint": null,
   "source": "loaded/TiO2_f101_Ag-on-Cr2O3/final.traj",
   "elapsed_s": 603.1688115596771,
-  "replaced": "02c 03b-stripped:O/metal_hollow012",
-  "dE_vs_replaced_eV": -0.11177848954775982
+  "reverted_from": "03b-stripped:COOH/metal_bridge015"
 }

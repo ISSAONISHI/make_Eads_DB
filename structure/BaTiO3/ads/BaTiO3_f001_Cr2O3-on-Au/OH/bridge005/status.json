@@ -1,7 +1,7 @@
 {
   "name": "BaTiO3_f001_Cr2O3-on-Au/OH/bridge005",
-  "status": "failed",
-  "failure": "MemoryError: Unable to allocate 2.18 MiB for an array with shape (534, 534) and data type float64",
+  "status": "converged",
+  "failure": null,
   "settings": {
     "uma": {
       "model": "uma-s-1p2",
@@ -24,20 +24,23 @@
   "initial_fmax_eV_ang": 13.491719245910645,
   "stages": {
     "uma": {
-      "status": "failed",
-      "steps": null,
-      "hessian_resets": null,
-      "energy_eV": null,
-      "fmax_eV_ang": null,
-      "elapsed_s": 13.684052228927612,
-      "failure": "MemoryError: Unable to allocate 2.18 MiB for an array with shape (534, 534) and data type float64"
+      "status": "converged",
+      "steps": 169,
+      "hessian_resets": 0,
+      "energy_eV": -1291.4379182779303,
+      "fmax_eV_ang": 0.001916260807774961,
+      "elapsed_s": 29.914212226867676,
+      "failure": null
     }
   },
   "relax_route": "uma",
   "route_reason": null,
-  "elapsed_s": 13.792563199996948,
-  "energy_eV": null,
-  "fmax_eV_ang": null,
-  "steps": null,
-  "hessian_resets": null
+  "elapsed_s": 30.033726930618286,
+  "energy_eV": -1291.4379182779303,
+  "fmax_eV_ang": 0.001916260807774961,
+  "steps": 169,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.03044866756114928,
+  "junction_leash_max_strain_ang": 0.03387240864402896,
+  "substrate_tether_max_strain_ang": 0.0
 }

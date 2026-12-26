@@ -5,11 +5,11 @@
   "status": "converged",
   "adopt": true,
   "oxide_surface": true,
-  "chosen": "md4000",
+  "chosen": "md2000",
   "chosen_relax_route": "uma",
-  "energy_eV": -1710.9095693161514,
+  "energy_eV": -1709.9069837333511,
   "energy_02b_relaxed_eV": -1704.0824280568509,
-  "dE_vs_02b_relaxed_eV": -6.827141259300561,
+  "dE_vs_02b_relaxed_eV": -5.8245556765002675,
   "candidates": {
     "02b": {
       "status": "converged",
@@ -643,5 +643,6 @@
   },
   "layer_restraint": null,
   "source": "loaded/BaTiO3_f001_Au-on-Cr2O3/final.traj",
-  "elapsed_s": 1180.692302942276
+  "elapsed_s": 1180.692302942276,
+  "reverted_from": "md4000"
 }

@@ -5,11 +5,11 @@
   "status": "converged",
   "adopt": true,
   "oxide_surface": true,
-  "chosen": "md5000",
+  "chosen": "02b",
   "chosen_relax_route": "uma",
-  "energy_eV": -2100.61613377812,
+  "energy_eV": -2098.1448032901408,
   "energy_02b_relaxed_eV": -2098.1448032901408,
-  "dE_vs_02b_relaxed_eV": -2.4713304879792304,
+  "dE_vs_02b_relaxed_eV": 0.0,
   "candidates": {
     "02b": {
       "status": "converged",
@@ -595,5 +595,6 @@
   },
   "layer_restraint": null,
   "source": "loaded/TiO2_f101_Rh-on-Cr2O3/final.traj",
-  "elapsed_s": 1347.2110731601715
+  "elapsed_s": 1347.2110731601715,
+  "reverted_from": "md5000"
 }

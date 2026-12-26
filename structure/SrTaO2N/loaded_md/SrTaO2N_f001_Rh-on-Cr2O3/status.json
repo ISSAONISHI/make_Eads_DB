@@ -5,11 +5,11 @@
   "status": "converged",
   "adopt": true,
   "oxide_surface": true,
-  "chosen": "03b-stripped:O/metal_hollow008",
+  "chosen": "md4000",
   "chosen_relax_route": "uma",
-  "energy_eV": -977.1654939223938,
+  "energy_eV": -976.9943753914082,
   "energy_02b_relaxed_eV": -976.6801026379735,
-  "dE_vs_02b_relaxed_eV": -0.4853912844203023,
+  "dE_vs_02b_relaxed_eV": -0.3142727534346932,
   "candidates": {
     "02b": {
       "status": "converged",
@@ -385,6 +385,5 @@
   "layer_restraint": null,
   "source": "loaded/SrTaO2N_f001_Rh-on-Cr2O3/final.traj",
   "elapsed_s": 1052.5463676452637,
-  "replaced": "02c md4000",
-  "dE_vs_replaced_eV": -0.17111853098560914
+  "reverted_from": "03b-stripped:O/metal_hollow008"
 }

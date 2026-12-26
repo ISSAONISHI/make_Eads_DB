@@ -5,11 +5,11 @@
   "status": "converged",
   "adopt": true,
   "oxide_surface": true,
-  "chosen": "03b-stripped:OOH/top002",
+  "chosen": "03b-stripped:OH/metal_bridge002",
   "chosen_relax_route": "uma",
-  "energy_eV": -1475.6366156831543,
+  "energy_eV": -1475.0774576979943,
   "energy_02b_relaxed_eV": -1469.9734663905726,
-  "dE_vs_02b_relaxed_eV": -5.663149292581693,
+  "dE_vs_02b_relaxed_eV": -5.103991307421666,
   "candidates": {
     "02b": {
       "status": "converged",
@@ -91,6 +91,16 @@
       "status": "converged",
       "relax_route": "uma",
       "energy_eV": -1475.6366156831543
+    },
+    "03b-stripped:H/metal_hollow008": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -1474.792918344408
+    },
+    "03b-stripped:OH/metal_bridge002": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -1475.0774576979943
     }
   },
   "settings": {
@@ -707,6 +717,7 @@
   "layer_restraint": null,
   "source": "loaded/CaTiO3_f001_CrOx-on-Rh/final.traj",
   "elapsed_s": 963.5010983943939,
-  "replaced": "02c 03b-stripped:OOH/metal_bridge001",
-  "dE_vs_replaced_eV": -0.5472713878275499
+  "reverted_from": "03b-stripped:OOH/top002",
+  "replaced": "02c 03b-stripped:H/metal_hollow008",
+  "dE_vs_replaced_eV": -0.2845393535862968
 }

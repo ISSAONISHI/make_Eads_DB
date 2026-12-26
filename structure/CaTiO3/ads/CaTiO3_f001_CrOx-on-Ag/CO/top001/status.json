@@ -1,7 +1,7 @@
 {
   "name": "CaTiO3_f001_CrOx-on-Ag/CO/top001",
-  "status": "failed",
-  "failure": "MemoryError: ",
+  "status": "converged",
+  "failure": null,
   "settings": {
     "uma": {
       "model": "uma-s-1p2",
@@ -21,23 +21,26 @@
     "initial_fmax_threshold": 100.0,
     "cell_mask": null
   },
-  "initial_fmax_eV_ang": 5.780731201171875,
+  "initial_fmax_eV_ang": 5.780730247497559,
   "stages": {
     "uma": {
-      "status": "failed",
-      "steps": null,
-      "hessian_resets": null,
-      "energy_eV": null,
-      "fmax_eV_ang": null,
-      "elapsed_s": 9.390416622161865,
-      "failure": "MemoryError: "
+      "status": "converged",
+      "steps": 146,
+      "hessian_resets": 0,
+      "energy_eV": -1420.8924759488284,
+      "fmax_eV_ang": 0.0016966928960755467,
+      "elapsed_s": 22.99712038040161,
+      "failure": null
     }
   },
   "relax_route": "uma",
   "route_reason": null,
-  "elapsed_s": 9.503302335739136,
-  "energy_eV": null,
-  "fmax_eV_ang": null,
-  "steps": null,
-  "hessian_resets": null
+  "elapsed_s": 23.079577445983887,
+  "energy_eV": -1420.8924759488284,
+  "fmax_eV_ang": 0.0016966928960755467,
+  "steps": 146,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.0557778829244695,
+  "junction_leash_max_strain_ang": 0.02033586851925584,
+  "substrate_tether_max_strain_ang": 0.0
 }

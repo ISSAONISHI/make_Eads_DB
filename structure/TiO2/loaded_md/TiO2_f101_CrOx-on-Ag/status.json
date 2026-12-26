@@ -5,11 +5,11 @@
   "status": "converged",
   "adopt": true,
   "oxide_surface": true,
-  "chosen": "03b-stripped:CO/metal_top002",
+  "chosen": "03b-stripped:OOH/metal_bridge006",
   "chosen_relax_route": "uma",
-  "energy_eV": -1729.6765633439293,
+  "energy_eV": -1728.8097515360032,
   "energy_02b_relaxed_eV": -1727.453666718916,
-  "dE_vs_02b_relaxed_eV": -2.2228966250131634,
+  "dE_vs_02b_relaxed_eV": -1.356084817087094,
   "candidates": {
     "02b": {
       "status": "converged",
@@ -91,6 +91,11 @@
       "status": "converged",
       "relax_route": "uma",
       "energy_eV": -1729.6765633439293
+    },
+    "03b-stripped:OOH/metal_bridge006": {
+      "status": "converged",
+      "relax_route": "uma",
+      "energy_eV": -1728.8097515360032
     }
   },
   "settings": {
@@ -659,6 +664,7 @@
   "layer_restraint": null,
   "source": "loaded/TiO2_f101_CrOx-on-Ag/final.traj",
   "elapsed_s": 1058.2728781700134,
-  "replaced": "02c 03b-stripped:H/top001",
-  "dE_vs_replaced_eV": -0.10252061747200969
+  "reverted_from": "03b-stripped:CO/metal_top002",
+  "replaced": "02c md1000",
+  "dE_vs_replaced_eV": -1.2005923169708694
 }

@@ -1,7 +1,7 @@
 {
   "name": "KTaO3_f001_Ag-on-Cr2O3/O/metal_hollow002",
-  "status": "failed",
-  "failure": "MACE: MemoryError: Unable to allocate 4.50 MiB for an array with shape (768, 768) and data type float64",
+  "status": "converged",
+  "failure": null,
   "settings": {
     "uma": {
       "model": "uma-s-1p2",
@@ -24,20 +24,32 @@
   "initial_fmax_eV_ang": 102.26490020751953,
   "stages": {
     "mace": {
-      "status": "failed",
-      "steps": null,
-      "hessian_resets": null,
-      "energy_eV": null,
-      "fmax_eV_ang": null,
-      "elapsed_s": 177.52009654045105,
-      "failure": "MemoryError: Unable to allocate 4.50 MiB for an array with shape (768, 768) and data type float64"
+      "status": "converged",
+      "steps": 380,
+      "hessian_resets": 0,
+      "energy_eV": -1849.156014704756,
+      "fmax_eV_ang": 0.0004780709372129764,
+      "elapsed_s": 123.98513650894165,
+      "failure": null
+    },
+    "uma_after_mace": {
+      "status": "converged",
+      "steps": 337,
+      "hessian_resets": 0,
+      "energy_eV": -1842.734769024284,
+      "fmax_eV_ang": 0.001778030302375555,
+      "elapsed_s": 84.90523934364319,
+      "failure": null
     }
   },
   "relax_route": "mace->uma",
   "route_reason": "initial_fmax",
-  "elapsed_s": 345.8137888908386,
-  "energy_eV": null,
-  "fmax_eV_ang": null,
-  "steps": null,
-  "hessian_resets": null
+  "elapsed_s": 220.43922924995422,
+  "energy_eV": -1842.734769024284,
+  "fmax_eV_ang": 0.001778030302375555,
+  "steps": 337,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.05095928051368004,
+  "junction_leash_max_strain_ang": 0.033885277301897165,
+  "substrate_tether_max_strain_ang": 0.0
 }

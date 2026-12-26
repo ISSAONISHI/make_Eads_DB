@@ -1,0 +1,46 @@
+{
+  "name": "TiO2_f101_CrOx-on-Ag/OH/top005",
+  "status": "converged",
+  "failure": null,
+  "settings": {
+    "uma": {
+      "model": "uma-s-1p2",
+      "task": "oc22",
+      "inference_settings": "batch"
+    },
+    "mace": {
+      "model": "medium-mpa-0",
+      "dtype": "float64",
+      "mode": "subprocess",
+      "env": "mace_env"
+    },
+    "device": "cuda",
+    "fmax_uma": 0.002,
+    "fmax_mace": 0.0005,
+    "max_steps_per_run": 3000,
+    "initial_fmax_threshold": 100.0,
+    "cell_mask": null
+  },
+  "initial_fmax_eV_ang": 2.8446829319000244,
+  "stages": {
+    "uma": {
+      "status": "converged",
+      "steps": 412,
+      "hessian_resets": 0,
+      "energy_eV": -1738.6874588353808,
+      "fmax_eV_ang": 0.001902702497318387,
+      "elapsed_s": 72.46886706352234,
+      "failure": null
+    }
+  },
+  "relax_route": "uma",
+  "route_reason": null,
+  "elapsed_s": 72.552481174469,
+  "energy_eV": -1738.6874588353808,
+  "fmax_eV_ang": 0.001902702497318387,
+  "steps": 412,
+  "hessian_resets": 0,
+  "leash_max_strain_ang": 0.0,
+  "junction_leash_max_strain_ang": 0.02774547282794604,
+  "substrate_tether_max_strain_ang": 0.0
+}
