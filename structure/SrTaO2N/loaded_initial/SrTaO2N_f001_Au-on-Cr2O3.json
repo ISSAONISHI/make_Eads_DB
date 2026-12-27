@@ -6,7 +6,7 @@
   "cocatalyst_type": "Cr-modified",
   "slab_status_01b": "converged",
   "n_slab": 60,
-  "n_layer": 42,
+  "n_layer": 67,
   "layer_indices": [
     60,
     61,
@@ -49,7 +49,32 @@
     98,
     99,
     100,
-    101
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126
   ],
   "fixed_indices": [
     0,
@@ -156,7 +181,6 @@
     "O",
     "O",
     "O",
-    "O",
     "Au",
     "Au",
     "Au",
@@ -170,19 +194,44 @@
     "Cr",
     "Cr",
     "Cr",
+    "Cr",
+    "Cr",
+    "Cr",
+    "Cr",
+    "Cr",
     "O",
     "O",
     "O",
     "O",
     "O",
-    "O"
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "H",
+    "H",
+    "H",
+    "H",
+    "H",
+    "H",
+    "H",
+    "H",
+    "H"
   ],
   "layer": {
-    "type": "Cr2O3 layer + M monolayer + Cr4O6 cluster",
+    "type": "Cr2O3 layer + M monolayer + full CrOOH grid layer",
     "metal": "Au",
-    "site_elements": [
-      "Au"
-    ],
+    "shell": "CrOOH",
+    "model_version": 2,
     "lower": {
       "type": "grid oxide, O on cation-cation bridges",
       "bridge_order": "x-bridges, then y-bridges i+j even, then odd",
@@ -191,11 +240,13 @@
         3
       ],
       "n_cation": 9,
-      "n_O": 14,
+      "n_O": 13,
       "n_H": 0,
-      "O_per_cation": 1.5555555555555556
+      "O_per_cation": 1.4444444444444444,
+      "O_split_above_below": true,
+      "O_count_floor": true
     },
-    "n_lower": 23,
+    "n_lower": 22,
     "middle": {
       "type": "fcc(100) monolayer",
       "a_fcc_ang": 4.08,
@@ -211,17 +262,26 @@
     },
     "n_middle": 9,
     "upper": {
-      "type": "Cr4O6 cluster (2 Cr2O3)",
-      "Cr_O_ang": 2.05,
-      "Cr_O_Cr_deg": 120.0
+      "type": "grid oxide, O on cation-cation bridges",
+      "bridge_order": "x-bridges, then y-bridges i+j even, then odd",
+      "grid": [
+        3,
+        3
+      ],
+      "n_cation": 9,
+      "n_O": 18,
+      "n_H": 9,
+      "O_per_cation": 2.0,
+      "O_split_above_below": true,
+      "O_count_floor": true
     },
-    "n_upper": 10,
+    "n_upper": 36,
     "strain_pct": [
       -5.10130011980439,
       -6.109858364214479
     ]
   },
-  "contact_ratio_min": 0.9999999999999993,
+  "contact_ratio_min": 0.9999999999999996,
   "layer_strain_max_pct": 6.109858364214479,
   "warnings": [
     "in-plane strain 6.11% above 5.0%"
@@ -230,7 +290,7 @@
   "cell_lengths_ang": [
     8.213470139435376,
     8.126179554476874,
-    36.71828482062195
+    37.352422069008476
   ],
   "vacuum_below_above_ang": [
     7.5,

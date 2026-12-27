@@ -6,7 +6,7 @@
   "cocatalyst_type": "Cr-modified",
   "slab_status_01b": "converged",
   "n_slab": 96,
-  "n_layer": 26,
+  "n_layer": 56,
   "layer_indices": [
     96,
     97,
@@ -33,7 +33,37 @@
     118,
     119,
     120,
-    121
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151
   ],
   "fixed_indices": [
     0,
@@ -202,6 +232,36 @@
     "Cr",
     "Cr",
     "Cr",
+    "Cr",
+    "Cr",
+    "Cr",
+    "Cr",
+    "Cr",
+    "Cr",
+    "Cr",
+    "Cr",
+    "Cr",
+    "Cr",
+    "Cr",
+    "Cr",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
     "O",
     "O",
     "O",
@@ -210,11 +270,10 @@
     "O"
   ],
   "layer": {
-    "type": "M monolayer + Cr4 cluster",
+    "type": "M monolayer + full Cr2O3 grid layer",
     "metal": "Au",
-    "site_elements": [
-      "Au"
-    ],
+    "shell": "Cr2O3",
+    "model_version": 2,
     "lower": {
       "type": "fcc(100) monolayer",
       "a_fcc_ang": 4.08,
@@ -230,17 +289,26 @@
     },
     "n_lower": 16,
     "upper": {
-      "type": "Cr4O6 cluster (2 Cr2O3)",
-      "Cr_O_ang": 2.05,
-      "Cr_O_Cr_deg": 120.0
+      "type": "grid oxide, O on cation-cation bridges",
+      "bridge_order": "x-bridges, then y-bridges i+j even, then odd",
+      "grid": [
+        4,
+        4
+      ],
+      "n_cation": 16,
+      "n_O": 24,
+      "n_H": 0,
+      "O_per_cation": 1.5,
+      "O_split_above_below": true,
+      "O_count_floor": true
     },
-    "n_upper": 10,
+    "n_upper": 40,
     "strain_pct": [
       -9.97705322792922,
       -9.959375227596585
     ]
   },
-  "contact_ratio_min": 0.9999999999999997,
+  "contact_ratio_min": 0.9999999999999998,
   "layer_strain_max_pct": 9.97705322792922,
   "warnings": [
     "in-plane strain 9.98% above 5.0%"
@@ -249,10 +317,10 @@
   "cell_lengths_ang": [
     10.388632455588066,
     10.390672493762672,
-    32.97754926160525
+    32.17093701524469
   ],
   "vacuum_below_above_ang": [
-    7.499999999999998,
-    7.4999999999999964
+    7.5,
+    7.5
   ]
 }

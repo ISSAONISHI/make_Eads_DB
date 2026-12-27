@@ -6,7 +6,7 @@
   "cocatalyst_type": "Cr-modified",
   "slab_status_01b": "converged",
   "n_slab": 60,
-  "n_layer": 19,
+  "n_layer": 31,
   "layer_indices": [
     60,
     61,
@@ -26,7 +26,19 @@
     75,
     76,
     77,
-    78
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90
   ],
   "fixed_indices": [
     0,
@@ -124,6 +136,18 @@
     "Cr",
     "Cr",
     "Cr",
+    "Cr",
+    "Cr",
+    "Cr",
+    "Cr",
+    "Cr",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
     "O",
     "O",
     "O",
@@ -132,11 +156,10 @@
     "O"
   ],
   "layer": {
-    "type": "M monolayer + Cr4 cluster",
+    "type": "M monolayer + full Cr2O3 grid layer",
     "metal": "Au",
-    "site_elements": [
-      "Au"
-    ],
+    "shell": "Cr2O3",
+    "model_version": 2,
     "lower": {
       "type": "fcc(100) monolayer",
       "a_fcc_ang": 4.08,
@@ -152,17 +175,26 @@
     },
     "n_lower": 9,
     "upper": {
-      "type": "Cr4O6 cluster (2 Cr2O3)",
-      "Cr_O_ang": 2.05,
-      "Cr_O_Cr_deg": 120.0
+      "type": "grid oxide, O on cation-cation bridges",
+      "bridge_order": "x-bridges, then y-bridges i+j even, then odd",
+      "grid": [
+        3,
+        3
+      ],
+      "n_cation": 9,
+      "n_O": 13,
+      "n_H": 0,
+      "O_per_cation": 1.4444444444444444,
+      "O_split_above_below": true,
+      "O_count_floor": true
     },
-    "n_upper": 10,
+    "n_upper": 22,
     "strain_pct": [
       -5.10130011980439,
       -6.109858364214479
     ]
   },
-  "contact_ratio_min": 1.0000000000000002,
+  "contact_ratio_min": 1.0000000000000004,
   "layer_strain_max_pct": 6.109858364214479,
   "warnings": [
     "in-plane strain 6.11% above 5.0%"
@@ -171,10 +203,10 @@
   "cell_lengths_ang": [
     8.213470139435376,
     8.126179554476874,
-    33.64975123791888
+    32.567009801475194
   ],
   "vacuum_below_above_ang": [
-    7.5,
+    7.499999999999998,
     7.5
   ]
 }

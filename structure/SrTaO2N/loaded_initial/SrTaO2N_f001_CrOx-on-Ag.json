@@ -6,7 +6,7 @@
   "cocatalyst_type": "Cr-modified",
   "slab_status_01b": "converged",
   "n_slab": 60,
-  "n_layer": 25,
+  "n_layer": 45,
   "layer_indices": [
     60,
     61,
@@ -32,7 +32,27 @@
     81,
     82,
     83,
-    84
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104
   ],
   "fixed_indices": [
     0,
@@ -130,6 +150,22 @@
     "Cr",
     "Cr",
     "Cr",
+    "Cr",
+    "Cr",
+    "Cr",
+    "Cr",
+    "Cr",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
+    "O",
     "O",
     "O",
     "O",
@@ -138,17 +174,20 @@
     "O",
     "O",
     "H",
-    "O",
+    "H",
+    "H",
+    "H",
+    "H",
+    "H",
     "H",
     "H",
     "H"
   ],
   "layer": {
-    "type": "M monolayer + Cr4 cluster",
+    "type": "M monolayer + full CrOOH grid layer",
     "metal": "Ag",
-    "site_elements": [
-      "Ag"
-    ],
+    "shell": "CrOOH",
+    "model_version": 2,
     "lower": {
       "type": "fcc(100) monolayer",
       "a_fcc_ang": 4.09,
@@ -164,17 +203,26 @@
     },
     "n_lower": 9,
     "upper": {
-      "type": "hydrated Cr4 cluster (Cr4O8H4 = 2 Cr2O3.H2O)",
-      "Cr_O_ang": 2.05,
-      "Cr_O_Cr_deg": 120.0
+      "type": "grid oxide, O on cation-cation bridges",
+      "bridge_order": "x-bridges, then y-bridges i+j even, then odd",
+      "grid": [
+        3,
+        3
+      ],
+      "n_cation": 9,
+      "n_O": 18,
+      "n_H": 9,
+      "O_per_cation": 2.0,
+      "O_split_above_below": true,
+      "O_count_floor": true
     },
-    "n_upper": 16,
+    "n_upper": 36,
     "strain_pct": [
       -5.333326280880646,
       -6.339418612712716
     ]
   },
-  "contact_ratio_min": 0.9999999999999997,
+  "contact_ratio_min": 0.9999999999999996,
   "layer_strain_max_pct": 6.339418612712716,
   "warnings": [
     "in-plane strain 6.34% above 5.0%"
@@ -183,10 +231,10 @@
   "cell_lengths_ang": [
     8.213470139435376,
     8.126179554476874,
-    36.48186169154084
+    33.7490309601841
   ],
   "vacuum_below_above_ang": [
-    7.500000000000002,
+    7.5,
     7.5
   ]
 }
